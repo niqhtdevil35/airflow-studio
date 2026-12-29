@@ -24,4 +24,4 @@ Report bugs or suggest changes in [Issues](https://github.com/nightdevil35/airfl
 
 ## License
 
-No repository-wide license has been specified in the root of this repository. Public visibility alone does not grant reuse rights. Check third-party materials and their terms separately.
+Original project-authored source code is licensed under the [MIT License](LICENSE). Embedded third-party code, assets and dependencies retain their own terms. The HTML includes three.js; OpenFOAM is separate software with its own terms. Third-party provenance and notices have not been fully audited.
