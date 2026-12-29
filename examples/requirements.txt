@@ -1,3 +1,4 @@
 # Python 3.12, for the numerical test suite and thermal replay.
 numpy==2.2.6
+pandas==2.2.3
 scipy==1.15.3
