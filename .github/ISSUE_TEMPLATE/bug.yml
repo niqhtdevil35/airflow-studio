@@ -1,0 +1,28 @@
+name: Bug report · Hata bildirimi
+description: Reproduce an unexpected behavior in the browser, desktop app or tools.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Reports in English or Turkish are welcome. Remove account details, local paths, serial numbers and sensor IDs. Share only material you can publish.
+  - type: input
+    id: environment
+    attributes:
+      label: Version, system and runtime · Sürüm ve ortam
+      placeholder: Studio 6.0, Windows 11, Chrome, offline HTML, 1366 × 768, 125%
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal steps · Tekrar adımları
+      description: Start from an included profile if possible. Give the fan slot, view, settings and last action.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior · Beklenen ve gerçekleşen
+      description: A cropped screenshot or short error message can help.
+    validations:
+      required: true
