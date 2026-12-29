@@ -1,26 +1,34 @@
-# Airflow Studio
+# Airflow Studio 8.0 RC
 
-[![Studio checks](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml) · [Türkçe rehber](docs/TR.md) · [First experiment](docs/lab.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/niqhtdevil35/airflow-studio/discussions)
+[![Studio checks](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml) · [Türkçe kullanım kılavuzu](docs/guide.md) · [Video · MP4](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.1/Airflow-Studio-8.mp4) · [Build from source](studio8/) · [Discussions](https://github.com/niqhtdevil35/airflow-studio/discussions)
 
-**Explore PC cooling offline, then check the numbers yourself.** Change a fan in a 3D build, inspect how the other fans respond, and replay the thermal calculation behind a published OpenFOAM case. The browser app runs locally with a Turkish interface. This guide includes the Turkish control names.
+**What changes when one fan slows down?** Open a PC build in 3D, move a fan along its rail, and compare two layouts from the same camera angle. Save your work as a profile or export a 4K image. The app runs offline with a Turkish interface.
 
-[![Airflow Studio 6.0: a Jonsbo Z20 configuration with fan controls, illustrative airflow paths and thermal estimates](airflow-studio-demo.png)](airflow-studio-demo.png)
-
-## Try it in your browser
-
-1. **[Download the standalone HTML](https://raw.githubusercontent.com/niqhtdevil35/airflow-studio/main/pc_airflow_studio.html)** and save it as `pc_airflow_studio.html`. If you see source text, use **Save As**. Open the saved file in Chrome or Edge. No server, account or build step is required.
-2. Save your current layout. Download the [O11D + RTX 4090 reference JSON](O11D_RTX4090_Studio6.json) using **Download raw file**. Choose **Profiller → İçe aktar** (Profiles → Import) and select `O11D_RTX4090_Studio6.json`. The built-in **Örnek sistem** button loads an older profile with different results.
-3. Under **Fan düzeni** (Fan layout), select **Arka** (Rear). Keep **Egzoz** (Exhaust) and lower the fan from **1,450 to 950 RPM**. What happens to total exhaust? [Check your prediction](docs/lab.md).
-
-For live hardware queries on Windows, see the [desktop companion](AirflowStudio.exe) and [integrity checks](CONTRIBUTING.md). The browser experiment works without the executable.
-
-| Explore | What you can learn |
+| Download Portable · 8.0.0-rc.1 | What to open |
 |---|---|
-| [14 example builds](Airflow_Studio_6_Profiller/README.md) · [case gallery](Airflow_Studio_6_Kasalar.jpg) · [GPU gallery](Airflow_Studio_6_Ekran_Kartlari.jpg) | Compare layouts, keep power and room temperature fixed, and save a profile to repeat the comparison. |
-| [Hardware sources](pcCaseAirflow/studio/Database/README.md) · [geometry checks](pcCaseAirflow/validation/CAD6.md) | Trace 23,978 selectable records to their sources. Variants and templates are included. Only 14 case assemblies use STEP-derived geometry. |
-| [Simulation methods](pcCaseAirflow/validation/README.md) · [engineering report](Airflow_Studio_6_Dogrulama.pdf) | Distinguish quick estimates, dimensionless 3D previews, archived CFD results and physical measurements. |
+| **[Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.1/Airflow-Studio-8-Windows.zip)** | Extract and launch `AirflowStudio.exe` for local monitoring, or use the included HTML. The optional executable is unsigned. |
+| **[Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.1/Airflow-Studio-8-Web.zip)** | Extract and open `AirflowStudio.html` in Chrome or Edge. No installation or server required. |
+| [Illustrated PDF · TR](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.1/Airflow-Studio-8-TR.pdf) · [Release notes and checksums](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.1) | Both ZIPs include the PDF and [16 editable profiles](studio8/profiles/). Choose the named ZIP for the ready-to-run app. |
 
-## How can two converged simulations disagree by 8.42 °C?
+[![Airflow Studio 8 Portable: 3D case, fan controls and model estimates](docs/media/product.jpg)](docs/guide.md)
+
+## From a case layout to a comparison
+
+| [![Rotating APNX case from the running application](docs/media/orbit.gif)](docs/guide.md) | [![Rear fan controls set to 950 RPM](docs/media/fan.jpg)](docs/guide.md) |
+|---|---|
+| **Inspect the build.** Select **APNX V2 · örnek düzen**. Switch **Görünüm** to **Ürün** (Product) and drag to orbit. Choose **Montaj** (Mount) to place fans. | **Change one input.** Use **Profiller → İçe aktar** to load `profiles/o11d.json`. Choose **Arka** (Rear), adjust **Devir sınırı** from 1,450 to 950 RPM and apply. |
+
+1. Before editing, expand **Katmanlar ve karşılaştırma** and click **A’yı sakla** to store a baseline. Keep power and room temperature fixed.
+2. After applying the edit, toggle **A’yı göster**. Check the other fans too: pressure changes can shift their operating points.
+3. Save with **Profiller → V8 JSON indir**. Export a clean product shot or an annotated 4K PNG from the comparison menu.
+
+**Release candidate.** Portable uses simplified case shells and estimated or user-entered fan curves. Vendor STEP surfaces, checks against those surfaces and external fan test tables are excluded. Hardware monitoring uses HWiNFO shared memory or LibreHardwareMonitor on Windows. [8.0 source and validation limits](studio8/README.md) · [16 numerical summaries](studio8/results/) · [Report a problem](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=bug.yml)
+
+## Explore the original 6.0 experiments
+
+The [archived 6.0 delivery](studio6/) keeps its original catalogue, [14 builds](studio6/Airflow_Studio_6_Profiller/README.md), [engineering report](studio6/Airflow_Studio_6_Dogrulama.pdf) and [hardware sources](studio6/pcCaseAirflow/studio/Database/README.md) together. Its numerical examples use the original inputs. [Türkçe 6.0](docs/TR.md) · [Run both experiments](docs/lab.md) · [Original interface](docs/airflow-studio-demo.png)
+
+## Studio 6 lab · How can two converged simulations disagree by 8.42 °C?
 
 The same nine fan flows, inlet temperature and 510 W heat load were used on four grids. The coarsest and finest runs both passed the residual test. Their mean GPU **block** temperatures still differ by **8.42 °C**. A small residual tells us how well the equations were solved on a particular grid. Changing that grid can change how the model represents the cooler and surrounding air.
 
@@ -40,10 +48,10 @@ The [script](examples/mesh_study.py) reads the archived slices and checks all si
 
 | Question | Start here |
 |---|---|
-| How does RPM affect the other fans? | [Runnable example](examples/rear-fan.mjs) → [fan curves and pressure balance](pcCaseAirflow/studio/engine.js) |
-| Where is the scene assembled? | [Layout](pcCaseAirflow/studio/design.js) → [Three.js view](pcCaseAirflow/studio/view.js) → [3D preview](pcCaseAirflow/studio/volume.js) |
-| When can a reference result be reused? | [Input comparison](pcCaseAirflow/studio/case-input.js) → [box model](pcCaseAirflow/case6.py) → [thermal replay](pcCaseAirflow/case6_heat.py) |
-| How do I verify a change? | [Contributor setup](CONTRIBUTING.md) → [CI workflow](.github/workflows/checks.yml) → [test suite](pcCaseAirflow/tests/) |
+| How does RPM affect the other fans? | [Runnable example](examples/rear-fan.mjs) → [fan curves and pressure balance](studio6/pcCaseAirflow/studio/engine.js) |
+| Where is the scene assembled? | [Layout](studio6/pcCaseAirflow/studio/design.js) → [Three.js view](studio6/pcCaseAirflow/studio/view.js) → [3D preview](studio6/pcCaseAirflow/studio/volume.js) |
+| When can a reference result be reused? | [Input comparison](studio6/pcCaseAirflow/studio/case-input.js) → [box model](studio6/pcCaseAirflow/case6.py) → [thermal replay](studio6/pcCaseAirflow/case6_heat.py) |
+| How do I verify a change? | [Contributor setup](CONTRIBUTING.md) → [CI workflow](.github/workflows/checks.yml) → [test suite](studio6/pcCaseAirflow/tests/) |
 
 ## Help improve the next comparison
 
