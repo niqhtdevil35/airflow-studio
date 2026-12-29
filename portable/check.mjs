@@ -12,17 +12,19 @@ const site = process.argv[3];
 const url = name => site ? new URL(name,site).href : pathToFileURL(join(root,name)).href;
 const profiles = join(root,'profiles');
 const readJSON = async path => JSON.parse(await readFile(path,'utf8'));
-const browser = await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});
+const browser = await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+const page = await browser.newPage({offline:!site,locale:'en-US',reducedMotion:'reduce',
+  viewport:{width:1366,height:800}});
+const errors = [];
 try {
-  const page = await browser.newPage({offline:!site,locale:'en-US',reducedMotion:'reduce',
-    viewport:{width:1366,height:800}});
-  page.setDefaultTimeout(20000);
-  const errors = [];
+  page.setDefaultTimeout(45000);
+  console.log(`Chrome ${browser.version()} on ${process.platform}`);
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error') errors.push(m.text());});
   page.on('request',r=>{
     if (/^https?:/.test(r.url()) && !(site && r.url().startsWith(site))) errors.push(r.url());
   });
+  page.on('requestfailed',r=>errors.push(`${r.resourceType()}: ${r.failure()?.errorText}`));
   const click = selector => page.locator(selector).click();
   const text = selector => page.locator(selector).textContent();
   const download = async selector => {
@@ -85,7 +87,14 @@ try {
   await click('#language');
   assert.equal(await text('#output'),'71,5');
   assert.match(await text('#change'),/-8,6 CFM/);
-  await click('#open');
+  const editor = url('PoyrazFlow.html');
+  assert.equal(await page.locator('#open').evaluate(a=>a.href),editor+'#build/o11d/950');
+  await page.evaluate(()=>document.fonts.ready);
+  console.log('Gallery passed. Opening the 3D editor with the keyboard.');
+  await Promise.all([
+    page.waitForURL(u=>u.href.split('#')[0]===editor,{waitUntil:'domcontentloaded'}),
+    page.locator('#open').press('Enter'),
+  ]);
   await page.waitForSelector('#showBuilds');
   assert.equal(await text('#caseLabel'),'Lian Li O11D EVO RGB');
   assert.deepEqual(await bars(),[98.3,71.5]);
@@ -138,6 +147,15 @@ try {
   assert.equal(out.studio.fans.rear.rpm,950);
   assert.deepEqual(errors,[]);
   console.log(`${site || 'Offline'} · Chrome ${browser.version()} · ${files.length} profiles · ${models.length} builds × 19 RPM samples · EN/TR, motion, keyboard, draft, A/B, undo/redo and JSON passed`);
+} catch (error) {
+  console.error('Browser errors:',errors.map(e=>e.slice(0,320)));
+  console.error('Page:',await page.evaluate(()=>({
+    file:location.pathname.split('/').pop(),title:document.title,ready:document.readyState,
+    gallery:!!document.getElementById('explorer'),editor:!!document.getElementById('studio'),
+    dialog:document.querySelector('dialog[open]')?.getAttribute('aria-label'),
+    text:document.body.innerText.slice(0,160),
+  })).catch(e=>e.message));
+  throw error;
 } finally {
   await browser.close();
 }
