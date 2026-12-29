@@ -62,5 +62,9 @@ jobs:
       - name: Test Studio 8 and build Portable on Linux
         if: runner.os == 'Linux'
         run: python portable/build.py dist --test
+      - name: Install locked browser test runner
+        run: npm ci --prefix portable --ignore-scripts --no-audit --no-fund
+      - name: Exercise the delivered app in offline Chrome
+        run: node portable/check.mjs dist
       - name: Build offline HTML in the disposable checkout
         run: npm run build --prefix studio6/pcCaseAirflow/studio

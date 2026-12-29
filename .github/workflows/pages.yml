@@ -1,0 +1,48 @@
+name: Publish Poyraz Flow demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  site:
+    if: github.repository == 'niqhtdevil35/airflow-studio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Use the exact HTML published in the Web ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version portable/package.json)
+          zip=Poyraz-Flow-8-Web.zip
+          gh release download "v$version" --pattern "$zip"
+          digest=$(gh release view "v$version" --json assets --jq '.assets[] | select(.name == "Poyraz-Flow-8-Web.zip") | .digest')
+          echo "${digest#sha256:}  $zip" | sha256sum --check
+          mkdir site
+          unzip -p "$zip" Poyraz-Flow-8/Start.html > site/index.html
+          unzip -p "$zip" Poyraz-Flow-8/PoyrazFlow.html > site/PoyrazFlow.html
+          grep -qF "$version" site/index.html
+          grep -qF "$version" site/PoyrazFlow.html
+          cp LICENSE NOTICE.md site/
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: site
+  deploy:
+    needs: site
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
