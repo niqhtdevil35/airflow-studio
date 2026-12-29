@@ -4,6 +4,10 @@
 
 English and Turkish are welcome. Use [Discussions](https://github.com/niqhtdevil35/airflow-studio/discussions) for questions and proposals, [Issues](https://github.com/niqhtdevil35/airflow-studio/issues/new/choose) for reproducible problems. Remove usernames, serial numbers, private file paths and sensor IDs from anything you post. Do not upload someone else's CAD or full hardware logs.
 
+## Studio 8.0 RC
+
+Follow the [Portable build and test instructions](studio8/README.md). Keep changes to the candidate under `studio8/pcCaseAirflow`. Its files take precedence over the shared 6.0 sources during assembly. Review the offline HTML with the [illustrated guide](docs/guide.md). The commands below cover the shared 6.0 baseline.
+
 ## Start small
 
 - **No development environment:** follow the Turkish or English instructions using a fresh browser profile. Report the exact step, label or screenshot that was unclear.
@@ -23,11 +27,11 @@ python -m venv .venv
 Activate with `source .venv/bin/activate` on Linux or macOS, or `.\.venv\Scripts\Activate.ps1` in PowerShell. Run the following from the repository root:
 
 ```sh
-python pcCaseAirflow/release_check.py
+python studio6/pcCaseAirflow/release_check.py
 python -m pip install -r examples/requirements.txt
-npm ci --prefix pcCaseAirflow/studio
-npm test --prefix pcCaseAirflow/studio
-python -B -X utf8 -m unittest discover -s pcCaseAirflow/tests -v
+npm ci --prefix studio6/pcCaseAirflow/studio
+npm test --prefix studio6/pcCaseAirflow/studio
+python -B -X utf8 -m unittest discover -s studio6/pcCaseAirflow/tests -v
 node examples/rear-fan.mjs
 python examples/mesh_study.py --check
 python examples/replay_all.py
@@ -38,9 +42,9 @@ The integrity check compares the unchanged Studio 6.0 delivery against its SHA-2
 
 ## Build and review
 
-Use a disposable checkout for `npm run build --prefix pcCaseAirflow/studio`: it regenerates `catalog.json` and both HTML files. Keep `pcCaseAirflow/validation` in the checkout because the interface embeds reference results. On Windows, `npm run desktop --prefix pcCaseAirflow/studio` also replaces the executable and requires PowerShell 7 and the .NET Framework compiler. Keep generated assets out of routine PRs. `npm run catalog` refreshes data from the network and is unnecessary for normal development.
+Use a disposable checkout for `npm run build --prefix studio6/pcCaseAirflow/studio`: it regenerates `catalog.json` and both HTML files. Keep `studio6/pcCaseAirflow/validation` in the checkout because the interface embeds reference results. On Windows, `npm run desktop --prefix studio6/pcCaseAirflow/studio` also replaces the executable and requires PowerShell 7 and the .NET Framework compiler. Keep generated assets out of routine PRs. `npm run catalog` refreshes data from the network and is unnecessary for normal development.
 
-For UI changes, import the [O11D profile](O11D_RTX4090_Studio6.json), change one fan, undo, export and reload. Record the browser, window size, scaling and before/after state. For archive changes, preserve the original inputs and run a comparison in a fresh directory. Review any figure regenerated with `python examples/mesh_study.py --write` alongside the data.
+For UI changes, import the [O11D profile](studio6/O11D_RTX4090_Studio6.json), change one fan, undo, export and reload. Record the browser, window size, scaling and before/after state. For archive changes, preserve the original inputs and run a comparison in a fresh directory. Review any figure regenerated with `python examples/mesh_study.py --write` alongside the data.
 
 ## Pull requests
 

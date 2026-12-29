@@ -1,12 +1,12 @@
-// Run from any directory with Node 22.12+ after npm ci in pcCaseAirflow/studio.
+// Run from any directory with Node 22.12+ after npm ci in studio6/pcCaseAirflow/studio.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { solve, validate } from '../pcCaseAirflow/studio/engine.js';
-import { caseInput, sameCaseInput } from '../pcCaseAirflow/studio/case-input.js';
+import { solve, validate } from '../studio6/pcCaseAirflow/studio/engine.js';
+import { caseInput, sameCaseInput } from '../studio6/pcCaseAirflow/studio/case-input.js';
 
 const load = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const original = load('../O11D_RTX4090_Studio6.json').studio;
-const reference = load('../pcCaseAirflow/validation/long6-26/input.json');
+const original = load('../studio6/O11D_RTX4090_Studio6.json').studio;
+const reference = load('../studio6/pcCaseAirflow/validation/long6-26/input.json');
 
 function run(rpm) {
   const draft = structuredClone(original);

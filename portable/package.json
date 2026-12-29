@@ -1,0 +1,9 @@
+{
+  "name": "@niqhtdevil35/airflow-studio",
+  "version": "8.0.0-rc.1",
+  "description": "Offline PC case airflow explorer with a standalone HTML app and example profiles",
+  "repository": "git+https://github.com/niqhtdevil35/airflow-studio.git",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "files": ["AirflowStudio.html", "profiles/*.json", "LICENSE", "NOTICE.md", "README.md"],
+  "publishConfig": {"registry": "https://npm.pkg.github.com"}
+}

@@ -7,7 +7,7 @@ from collections import deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / 'pcCaseAirflow' / 'validation'
+ARCHIVE = ROOT / 'studio6' / 'pcCaseAirflow' / 'validation'
 FIGURE = ROOT / 'docs' / 'mesh-study.svg'
 FIELDS = ('p', 'Ux', 'Uy', 'Uz', 'k', 'omega')
 LIMIT = 1e-5
