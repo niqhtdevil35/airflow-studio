@@ -28,6 +28,8 @@ node portable/capture.mjs out/updated out/screens
 
 Review the images before committing. The [gallery generator](gallery/prepare.mjs) combines the [preset list](gallery/models.json), reduced WebP images, V8 profiles and 19 points per layout. Each sample changes only the rear exhaust RPM. [Explorer](gallery/explorer.js) displays those points; [the editor](pcCaseAirflow/studio/main.js) solves again on every edit. Link format: `?lang=en#build/o11d/950`. Links contain only the language, preset and speed. Check `docs/media` against the rendered pages after any UI change.
 
+After updating `docs/guide.md` and the images in `docs/media`, run `node portable/guide.mjs out/Poyraz-Flow-8-TR.pdf` to print the Turkish guide. It uses the same numbered sections and checks for page overflow.
+
 ## Numerical limits
 
 Of [16 archived OpenFOAM runs](results/), eleven met the candidate criteria. Both partition runs, the short radiator run, reference 48 and graded 38 failed. Inspect [reference 26](results/ref26.json), [38](results/ref38.json) and [48](results/ref48.json) before comparing block averages. The mesh study missed the 1 °C target (1.58 °C). [Solver](pcCaseAirflow/case8.py) · [Heat calculation](pcCaseAirflow/case8_heat.py). These summaries omit raw flux fields. CI replays 32 earlier cases separately.

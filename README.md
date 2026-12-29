@@ -1,62 +1,57 @@
-# Airflow Studio 8.0 RC
+# Poyraz Flow
 
-[![Studio checks](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml) · [Türkçe kullanım kılavuzu](docs/guide.md) · [Video · MP4](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.1/Airflow-Studio-8.mp4) · [Build from source](studio8/) · [Discussions](https://github.com/niqhtdevil35/airflow-studio/discussions)
+**Explore PC case airflow in 3D.** Pick a PC, slow down one fan and see how the other fans respond. Save a layout, compare two designs from the same angle, or export a 4K render.
 
-**What changes when one fan slows down?** Open a PC build in 3D, move a fan along its rail, and compare two layouts from the same camera angle. Save your work as a profile or export a 4K image. The app runs offline with a Turkish interface.
+**[Try the live demo](https://niqhtdevil35.github.io/airflow-studio/?lang=en)** · **[Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip)** · **[Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip)** · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8.mp4) · [Türkçe kılavuz](docs/guide.md) · [PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-TR.pdf)
 
-| Download Portable · 8.0.0-rc.1 | What to open |
+<a href="https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/gallery.jpg">
+    <img src="docs/media/rpm.gif" alt="Lian Li O11D EVO RGB: changing the rear fan from 1,450 to 950 RPM reduces estimated total exhaust from 80.1 to 71.5 CFM. Open the experiment." width="100%">
+  </picture>
+</a>
+
+## Try one change
+
+1. Open the [O11D EVO RGB](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450). Follow the blue intake and orange exhaust paths. Select **Try 950 RPM**.
+2. Watch **Rear fan** fall from **26.3 to 17.4 CFM**. Total exhaust falls from **80.1 to 71.5 CFM**. Why the difference? The case pressure changes, so the other fans move slightly more air at the same speed.
+3. Choose **Open in 3D**. In the Turkish editor, use **Katmanlar ve karşılaştırma → A’yı sakla** to pin a layout. Edit a fan under **Fan düzeni**. Use **A’yı göster** and **B’yi göster** to compare. [English walkthrough and all eight builds](docs/builds.md)
+
+| <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/product.jpg"><img src="docs/media/orbit.gif" alt="APNX V2 in the 3D product view" width="100%"></picture> | [![Fan mounts and size labels in the editor](docs/media/mount.jpg)](docs/guide.md) |
 |---|---|
-| **[Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.1/Airflow-Studio-8-Windows.zip)** | Extract and launch `AirflowStudio.exe` for local monitoring, or use the included HTML. The optional executable is unsigned. |
-| **[Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.1/Airflow-Studio-8-Web.zip)** | Extract and open `AirflowStudio.html` in Chrome or Edge. No installation or server required. |
-| [Illustrated PDF · TR](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.1/Airflow-Studio-8-TR.pdf) · [Release notes and checksums](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.1) | Both ZIPs include the PDF and [16 editable profiles](studio8/profiles/). Choose the named ZIP for the ready-to-run app. |
+| **Inspect a build.** Drag to orbit the APNX V2. Export a transparent product image from the layers menu. | **Move a fan.** Switch **Görünüm** to **Montaj**. Select a slot by name and check the mount labels. |
 
-[![Airflow Studio 8 Portable: 3D case, fan controls and model estimates](docs/media/product.jpg)](docs/guide.md)
+The [gallery](docs/builds.md) includes **Lian Li, Corsair, Fractal Design, NZXT, Cooler Master, be quiet!, Antec and APNX**. Try different layouts with AMD or Intel CPUs, Radeon or GeForce cards and fans from ARCTIC, Noctua and Corsair. These are illustrative configurations. Check dimensions and clearances before buying hardware.
 
-## From a case layout to a comparison
+## Run offline · 8.0.0-rc.2
 
-| [![Rotating APNX case from the running application](docs/media/orbit.gif)](docs/guide.md) | [![Rear fan controls set to 950 RPM](docs/media/fan.jpg)](docs/guide.md) |
-|---|---|
-| **Inspect the build.** Select **APNX V2 · örnek düzen**. Switch **Görünüm** to **Ürün** (Product) and drag to orbit. Choose **Montaj** (Mount) to place fans. | **Change one input.** Use **Profiller → İçe aktar** to load `profiles/o11d.json`. Choose **Arka** (Rear), adjust **Devir sınırı** from 1,450 to 950 RPM and apply. |
+Extract the entire ZIP. Open **`Start.html`** in Chrome or Edge for the English/Turkish gallery, or **`PoyrazFlow.html`** for the Turkish editor. Both ZIPs include [22 editable profiles](studio8/profiles/) and an illustrated Turkish PDF. Use **Profiller → İçe aktar** to import JSON and **V8 JSON indir** to back up your edits.
 
-1. Before editing, expand **Katmanlar ve karşılaştırma** and click **A’yı sakla** to store a baseline. Keep power and room temperature fixed.
-2. After applying the edit, toggle **A’yı göster**. Check the other fans too: pressure changes can shift their operating points.
-3. Save with **Profiller → V8 JSON indir**. Export a clean product shot or an annotated 4K PNG from the comparison menu.
+Windows adds the optional, unsigned `PoyrazFlow.exe` for local sensor monitoring. The HTML works independently. [Release notes and SHA-256](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2) · [GitHub Packages](https://github.com/niqhtdevil35/airflow-studio/pkgs/npm/airflow-studio) · [Build and test](studio8/README.md)
 
-**Release candidate.** Portable uses simplified case shells and estimated or user-entered fan curves. Vendor STEP surfaces, checks against those surfaces and external fan test tables are excluded. Hardware monitoring uses HWiNFO shared memory or LibreHardwareMonitor on Windows. [8.0 source and validation limits](studio8/README.md) · [16 numerical summaries](studio8/results/) · [Report a problem](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=bug.yml)
+[![Poyraz Flow editor showing intake and exhaust, the hardware list and the thermal panel](docs/media/flow.jpg)](https://niqhtdevil35.github.io/airflow-studio/PoyrazFlow.html#build/o11d/950)
 
-## Explore the original 6.0 experiments
+## How far can you trust the numbers?
 
-The [archived 6.0 delivery](studio6/) keeps its original catalogue, [14 builds](studio6/Airflow_Studio_6_Profiller/README.md), [engineering report](studio6/Airflow_Studio_6_Dogrulama.pdf) and [hardware sources](studio6/pcCaseAirflow/studio/Database/README.md) together. Its numerical examples use the original inputs. [Türkçe 6.0](docs/TR.md) · [Run both experiments](docs/lab.md) · [Original interface](docs/airflow-studio-demo.png)
+The gallery uses 152 precomputed points from the same pressure network as the editor. The paths illustrate direction. Portable simplifies case geometry and uses estimated or user-entered fan curves. Changing RPM runs the quick model in the editor. A fresh OpenFOAM solve is a separate experiment.
 
-## Studio 6 lab · How can two converged simulations disagree by 8.42 °C?
+**11 of 16** archived 8.0 runs met the numerical criteria. The mesh study missed the 1 °C target at **1.58 °C**. Physical A/B/A validation is still open. [Results and limitations](studio8/README.md#numerical-limits) · [All 16 summaries](studio8/results/)
 
-The same nine fan flows, inlet temperature and 510 W heat load were used on four grids. The coarsest and finest runs both passed the residual test. Their mean GPU **block** temperatures still differ by **8.42 °C**. A small residual tells us how well the equations were solved on a particular grid. Changing that grid can change how the model represents the cooler and surrounding air.
+<details>
+<summary>Airflow Studio 6.0 archive · Why do two converged simulations disagree by 8.42 °C?</summary>
 
-[![Four thermal slices with a shared color scale. Grids 26, 36, 38 and 48 give GPU block averages of 49.36, 53.75, 53.37 and 57.78 degrees Celsius. Grid 36 fails the residual check.](docs/mesh-study.svg)](docs/lab.md)
+The [original 6.0 release](studio6/) uses the same nine fan flows, inlet temperature and 510 W heat load across four grids. Both extremes pass the residual check. Changing resolution changes how the cooler and surrounding air are represented. A GPU block average and a chip sensor are different quantities.
 
-**Reproduce the figure** from a checkout with Python 3.12 and the standard library:
+[![Four thermal slices on a shared scale. Grids 26, 36, 38 and 48 give GPU block averages of 49.36, 53.75, 53.37 and 57.78 °C. Grid 36 fails the residual check.](docs/mesh-study.svg)](docs/lab.md)
 
-```sh
-python examples/mesh_study.py --check
-```
+Run `python examples/mesh_study.py --check` in a checkout with Python 3.12. The [script](examples/mesh_study.py) checks six residual histories over the final 200 iterations. [Reproduce the experiments](docs/lab.md) · [Türkçe 6.0](docs/TR.md) · [Original interface](docs/airflow-studio-demo.png) · [Engineering report](studio6/Airflow_Studio_6_Dogrulama.pdf)
 
-The [script](examples/mesh_study.py) reads the archived slices and checks all six residual histories over the final 200 iterations. The [lab](docs/lab.md) shows how to recalculate temperatures from the saved fluxes without installing OpenFOAM. Editing a profile does not start a new CFD run.
+</details>
 
-> **Scope of Studio 6.0:** Use the estimates to investigate a design. Check mechanical fit against manufacturer drawings and verify temperatures on hardware. The main scene uses illustrative streamlines. A block average and a GPU junction sensor measure different quantities.
+## Help improve Poyraz Flow
 
-## Find your way through the source
+[![Studio checks](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml) · [Contributing](CONTRIBUTING.md) · [Discussions](https://github.com/niqhtdevil35/airflow-studio/discussions) · [Report a bug](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=bug.yml) · [Share an experiment](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=experiment.yml) · [Security](SECURITY.md)
 
-| Question | Start here |
-|---|---|
-| How does RPM affect the other fans? | [Runnable example](examples/rear-fan.mjs) → [fan curves and pressure balance](studio6/pcCaseAirflow/studio/engine.js) |
-| Where is the scene assembled? | [Layout](studio6/pcCaseAirflow/studio/design.js) → [Three.js view](studio6/pcCaseAirflow/studio/view.js) → [3D preview](studio6/pcCaseAirflow/studio/volume.js) |
-| When can a reference result be reused? | [Input comparison](studio6/pcCaseAirflow/studio/case-input.js) → [box model](studio6/pcCaseAirflow/case6.py) → [thermal replay](studio6/pcCaseAirflow/case6_heat.py) |
-| How do I verify a change? | [Contributor setup](CONTRIBUTING.md) → [CI workflow](.github/workflows/checks.yml) → [test suite](studio6/pcCaseAirflow/tests/) |
+Try a build on your machine and tell us the first step that felt unclear. To add a layout, start with the [preset list](studio8/gallery/models.json) and [profile generator checks](studio8/gallery/prepare.mjs). For numerical changes, see the [model](studio8/pcCaseAirflow/studio/engine.js) and [browser regression tests](portable/check.mjs). English and Turkish contributions are welcome.
 
-## Help improve the next comparison
-
-Try the [two experiments](docs/lab.md) and tell us where the explanation breaks down. A small, reproducible report with the profile, changed setting, units and observed result is valuable. English and Turkish are welcome.
-
-[Report a bug](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=bug.yml) · [Share a numerical comparison](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=experiment.yml) · [Contribution guide](CONTRIBUTING.md)
-
-**License:** [MIT](LICENSE) covers original project-authored source code only. Data, models and bundled components have separate terms. Redistribution rights for the STEP-derived models remain unverified. Read the [attribution and scope notes](NOTICE.md) before repackaging.
+Poyraz Flow was previously named Airflow Studio. Existing repository links and the package name remain valid. [MIT](LICENSE) covers original project-authored source only. Third-party material has separate terms. [Attribution and redistribution limits](NOTICE.md)

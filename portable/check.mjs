@@ -55,11 +55,14 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width}`);
   }
   const expected = new Map();
+  const guide = await readFile(new URL('../docs/builds.md',import.meta.url),'utf8');
   for (const m of models) {
     await click(`[data-case="${m.id}"]`);
     assert.equal(await text('#title'),m.model);
     await page.locator('#case').evaluate(img=>img.decode());
     const original = await readJSON(join(profiles,m.id+'.json'));
+    const row = guide.split('\n').find(line=>line.includes(`#build/${m.id}/${original.studio.fans.rear.rpm})`));
+    const baseline = await text('#output');
     assert.equal(await page.inputValue('#rpm'),String(original.studio.fans.rear.rpm));
     for(let rpm=600;rpm<=1500;rpm+=50){
       await page.locator('#rpm').evaluate((el,r)=>{el.value=r;el.dispatchEvent(new Event('input'));},rpm);
@@ -68,6 +71,7 @@ try {
       if(rpm===950) expected.set(m.id,values.slice(0,2));
     }
     await click('#target');
+    assert.ok(row?.includes(`${baseline} → ${await text('#output')} CFM`),`Update docs/builds.md: ${m.id}`);
     original.studio.fans.rear.rpm = 950;
     assert.deepEqual(await download('#export'),original,m.id);
     assert.ok((await page.getAttribute('#open','href')).endsWith(`#build/${m.id}/950`));
