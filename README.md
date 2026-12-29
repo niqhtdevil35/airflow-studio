@@ -16,6 +16,12 @@ In the app, use Profiles → Import to load the [O11D/RTX 4090 example](O11D_RTX
 
 [pcCaseAirflow](pcCaseAirflow/) contains the simulation project, tests and a detailed [README](pcCaseAirflow/README.md). The [engineering validation report](Airflow_Studio_6_Dogrulama.pdf) and [profiles](Airflow_Studio_6_Profiler/) are also included.
 
+## Tests
+
+From the `pcCaseAirflow` directory, run `python -m unittest discover -s tests -v`.
+
+On Windows, 18 tests passed on 2026-12-29 against `pcCaseAirflow` tree `659b41ec`. Passing tests alone does not establish CFD accuracy or complete UI coverage.
+
 ## Scope and limitations
 
 Hardware visuals are approximate and do not verify physical fit, manufacturer fan support or temperatures. A modified draft does not start a new OpenFOAM solve. Consult the validation guide for assumptions and convergence limits.
