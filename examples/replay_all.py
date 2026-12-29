@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-APP = Path(__file__).resolve().parents[1] / 'pcCaseAirflow'
+APP = Path(__file__).resolve().parents[1] / 'studio6' / 'pcCaseAirflow'
 
 if __name__ == '__main__':
     folders = sorted(p.parent.relative_to(APP) for p in (APP / 'validation').rglob('flux.json.gz'))
