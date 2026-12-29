@@ -1,14 +1,32 @@
-# Airflow Studio 8.0-rc · source and results
+# Poyraz Flow 8.0.0-rc.2 · source and results
 
-The 48 changed or new files under `pcCaseAirflow` build on the shared [Studio 6 sources](../studio6/). [The build script](../portable/build.py) combines both trees in a temporary directory, runs the candidate source tests with `--test`, then builds Portable. The original 6.0 tree stays intact.
+The files under `pcCaseAirflow` build on the shared [Airflow Studio 6 sources](../studio6/). [The build script](../portable/build.py) combines both trees in a temporary directory, runs the candidate source tests with `--test`, removes restricted inputs and builds Portable. The original 6.0 tree stays intact.
 
 ```sh
 python -m pip install -r examples/requirements.txt
 npm ci --prefix studio6/pcCaseAirflow/studio
 python portable/build.py dist --test
+npm ci --prefix portable --ignore-scripts
+node portable/check.mjs dist
 ```
 
-Use a fresh output directory, Python 3.12, npm and Node 24. Add `--windows` on Windows with PowerShell 7 and the .NET Framework 4 compiler. The resulting HTML runs offline. [Guide](../docs/guide.md) · [16 profiles](profiles/) · [Windows launcher](pcCaseAirflow/studio/Desktop.cs) · [Mount geometry](pcCaseAirflow/studio/mount.js) · [Tests](pcCaseAirflow/studio/studio8.test.js).
+Use a fresh output directory, Python 3.12, npm and Node 24. Add `--windows` on Windows with PowerShell 7 and the .NET Framework 4 compiler. Open `dist/Start.html` for the bilingual walkthrough or `dist/PoyrazFlow.html` for the Turkish editor. The last two commands require installed Chrome and test the **built** HTML offline, including JSON round trips, mobile viewport sizes, saved drafts and A/B comparison.
+
+[Guide](../docs/guide.md) · [22 profiles](profiles/) · [Windows launcher](pcCaseAirflow/studio/Desktop.cs) · [Mount geometry](pcCaseAirflow/studio/mount.js) · [Source tests](pcCaseAirflow/studio/studio8.test.js) · [Browser checks](../portable/check.mjs)
+
+## Refresh gallery images
+
+From the repository root, use a working Portable build and the locked browser tools above. The optional conversion step needs Pillow. New profiles can be imported into a previous build if they use existing parts. The [capture script](../portable/capture.mjs) runs in a fresh offline browser context.
+
+```sh
+node portable/render.mjs dist/PoyrazFlow.html out/renders
+python -m pip install Pillow
+python portable/images.py out/renders
+python portable/build.py out/updated
+node portable/capture.mjs out/updated out/screens
+```
+
+Review the images before committing. The [gallery generator](gallery/prepare.mjs) combines the [preset list](gallery/models.json), reduced WebP images, V8 profiles and 19 points per layout. Each sample changes only the rear exhaust RPM. [Explorer](gallery/explorer.js) displays those points; [the editor](pcCaseAirflow/studio/main.js) solves again on every edit. Link format: `?lang=en#build/o11d/950`. Links contain only the language, preset and speed. Check `docs/media` against the rendered pages after any UI change.
 
 ## Numerical limits
 

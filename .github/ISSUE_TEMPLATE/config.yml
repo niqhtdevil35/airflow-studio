@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Private security report · Gizli güvenlik bildirimi
+    url: https://github.com/niqhtdevil35/airflow-studio/security/advisories/new
+    about: Report a suspected vulnerability to the maintainer privately.
   - name: Questions and ideas · Sorular ve fikirler
     url: https://github.com/niqhtdevil35/airflow-studio/discussions
     about: Ask how to use a feature or discuss a proposal before implementing it.
