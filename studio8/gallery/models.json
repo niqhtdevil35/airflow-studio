@@ -1,0 +1,10 @@
+[
+  {"id":"o11d","brand":"Lian Li","model":"O11D EVO RGB","gpu":"ASUS ROG Strix · RTX 4090","intake":"side"},
+  {"id":"corsair","brand":"Corsair","model":"4000D Airflow","gpu":"MSI Ventus 2X · RTX 4070 SUPER","intake":"front"},
+  {"id":"north","brand":"Fractal Design","model":"North","gpu":"Sapphire Pulse · RX 7800 XT","intake":"front"},
+  {"id":"nzxt","brand":"NZXT","model":"H7 Flow (2024)","gpu":"Gigabyte Windforce V2 · RTX 4080 SUPER","intake":"front"},
+  {"id":"masterbox","brand":"Cooler Master","model":"MasterBox TD500 Mesh V2","gpu":"ASUS Dual EVO · RTX 4070","intake":"front"},
+  {"id":"purebase","brand":"be quiet!","model":"Pure Base 500DX","gpu":"Sapphire Pulse · RX 9070 XT","intake":"front"},
+  {"id":"flux","brand":"Antec","model":"Flux Pro","gpu":"NVIDIA GeForce RTX 4070 Ti","intake":"front"},
+  {"id":"apnx","brand":"APNX","model":"V2","gpu":"NVIDIA GeForce RTX 4080 SUPER","intake":"side"}
+]

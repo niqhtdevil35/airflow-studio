@@ -341,7 +341,7 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
         if(id&&id!==draft.cpu){$('tDevices').insertAdjacentHTML('beforeend',button('tUseCPU',safe(db.cpu[id].name)+' · taslağa al'));$('tUseCPU').onclick=()=>{draft.cpu=id;delete draft.calibration;experiment=null;draw();};}
       };devices();
       $('tDetect').onclick=async e=>{
-        if(location.origin!=='http://127.0.0.1:17848'){err('Donanım okumak için AirflowStudio.exe içinden açın.');return;}
+        if(location.origin!=='http://127.0.0.1:17848'){err('Donanım okumak için PoyrazFlow.exe içinden açın.');return;}
         const b=e.target;b.disabled=true;
         if($('tAuto'))$('tAuto').disabled=$('tRecord').disabled=true;
         const controller=new AbortController(),cancel=()=>{controller.abort();cancelRead=undefined;};
@@ -373,7 +373,7 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
       $('tGoal').onchange=()=>{$('tOptions').innerHTML='';};
     }else if(page==='report'){
       const h=water(t,r),end=aging(draft).at(-1);
-      const body=`<h2>Airflow Studio 6.0 · Tasarım raporu</h2><p>${new Date().toLocaleDateString('tr-TR')} · ${safe(db.case[draft.case].name)} · Geometri ${safe(db.case[draft.case].grade||'D')} · ${draft.room} °C oda</p><p>${['cpu','cooler','gpu','board','psu','ram'].filter(k=>draft[k]).map(k=>safe(db[k][draft[k]].name)).join(' · ')}</p><h3>Hızlı model · tahmin</h3>`+
+      const body=`<h2>Poyraz Flow ${RELEASE} · Tasarım raporu</h2><p>${new Date().toLocaleDateString('tr-TR')} · ${safe(db.case[draft.case].name)} · Geometri ${safe(db.case[draft.case].grade||'D')} · ${draft.room} °C oda</p><p>${['cpu','cooler','gpu','board','psu','ram'].filter(k=>draft[k]).map(k=>safe(db[k][draft[k]].name)).join(' · ')}</p><h3>Hızlı model · tahmin</h3>`+
         grid(['CPU','GPU','Giriş','Egzoz','Basınç','Fan sesi'],[[`${r.w} W / ${num(r.cpuT)} °C`,`${r.g} W / ${num(r.gpuT)} °C`,num(r.input)+' CFM',num(r.output)+' CFM',num(r.p,3)+' Pa',num(r.noise)+' dBA']])+grid(['Yuva','Model','Yön','RPM','CFM','Eğri'],Object.entries(r.fans).map(([k,f])=>[slots[k],safe(db.fan[f.model].name),f.dir>0?'Giriş':'Çıkış',f.rpm,num(f.q),origin(f)]))+
         `<p>${safe(assess(draft).issues.join(' · ')||'Geçerli montaj kontrollerinde uyarı yok.')} ${r.limited?'Isıl sınır etkin.':''} ${r.unstable?'Kontrol kararsız.':''}</p><p>${t.months} ayda tahmini filtre yükü ${num(end.collected)} g. Bağımsız sıvı devresi: ${h?num(h.q,2)+' L/dk, '+num(h.drop,2)+' kPa':'pompa kapalı'}.</p>${experiment?checkResult():`<p>Bağımsız ölçüm karşılaştırması bu oturumda yok. ${draft.calibration?'Profilde sıcaklık düzeltmesi var.':''}</p>`}<h3>Referans deney · O11D EVO RGB · 510 W</h3>${validationTable()}<p>Sabit arşiv: 4.500 iterasyon, SST, kutu geometrisi ve tek yönlü ısı hesabı. Son 200 iterasyonda 10⁻⁵ eşiğini referansta orta ağ, düşük gevşetme katsayılı kontrol deneyinde ince ağ aşmıştır. Ağ bağımsızlığı gösterilemedi. Blok ortalamaları yonga sıcaklığı olarak yorumlanamaz.</p>`;
       panel.innerHTML=`<div id="tReport">${body}</div>${button('tPrint','Yazdır / PDF kaydet')}${button('tData','Sonuçları JSON indir')}`;

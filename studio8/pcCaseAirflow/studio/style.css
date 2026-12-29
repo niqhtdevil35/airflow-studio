@@ -1965,3 +1965,7 @@ dialog input[type='file'] {
 .sceneSettings{margin:10px 0;font-size:13px}.sceneSettings label{display:flex;gap:8px;align-items:center;min-height:32px}.sceneSettings select{flex:1;min-width:0}.sceneSettings summary{cursor:pointer;padding:9px 0;color:#8cdee3}.sceneSettings p{line-height:1.5;color:#b4c6da}
 #sourceLabel{position:absolute;top:104px;left:14px;pointer-events:none;max-width:68%;font:500 12px/1.35 Inter,sans-serif;color:#d6e8f7;background:#0b1727d6;border-radius:5px;padding:4px 7px;z-index:2}
 @media(max-height:690px),(max-width:600px){#sourceLabel{top:87px;left:8px;max-width:76%}}
+dialog.builds {width:min(1220px,97vw);max-width:97vw;max-height:95dvh;overscroll-behavior:contain;background:#090e14}
+#showBuilds {width:100%;min-height:44px;border:1px solid #285965;color:#97eff9;background:#102932}
+#showBuilds:hover {background:#153947;border-color:#4abcce}
+#showBuilds svg:last-child {margin-left:auto}

@@ -77,6 +77,7 @@ import { assess, selectPart,apnx,previewMount } from './compatibility.js';
 import {layout} from './design.js';
 import {engineeringUI} from './engineering-ui.js';
 import {twinUI} from './twin-ui.js';
+import {explorer, profileAt, selection} from './gallery/explorer.js';
 
 const $ = (id) => document.getElementById(id),
   dialog = $('dialog');
@@ -184,11 +185,12 @@ const presets = loads
   )
   .join('');
 const logo = `<svg class="logo" width="34" height="34" viewBox="-19 -19 38 38" fill="currentColor" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<path transform="rotate(${i * 60})" d="M-1 -4 Q-7 -10 2 -17 Q10 -18 14 -11 Q4 -15 3 -3Z"/>`).join('')}<circle r="2.8"/></svg>`;
-$('studio').innerHTML = `<header><div class="brand">${logo}<strong>Airflow <span>Studio</span></strong></div>
+$('studio').innerHTML = `<header><div class="brand">${logo}<strong>Poyraz <span>Flow</span></strong></div>
 <nav>${btn('home', Box, 'Simülatör', 'nav active')}${btn('lab', SlidersHorizontal, 'Tasarım', 'nav')}${btn('compare', ChartColumn, 'Karşılaştır', 'nav')}${btn('cfd', Layers, 'OpenFOAM', 'nav')}</nav>
 <div class="actions">${btn('help', CircleHelp, 'Model bilgisi')}${btn('profiles', FolderOpen, 'Profiller', 'sub')}${btn('save', Save, 'Kaydet', 'primary')}</div></header>
 <main><aside class="left">
 <section class="hardware">${head(Cpu, 'Donanım', '<button class="badge" id="library">' + ico(Box, 15) + 'Katalog</button>' + btn('reset', RotateCcw, 'Varsayılana dön'))}
+<button id="showBuilds">${ico(Wind,19)}Hazır sistemler${ico(ChevronRight,16)}</button>
 <div class="fields">${parts
   .map(
     ([k, icon, title]) =>
@@ -235,7 +237,7 @@ ${input('room', 'Oda sıcaklığı', s.room, 10, 40, '°C', 0.5)}</section>
 <div id="temps"></div><div id="plot"></div><div id="extra"></div></section>
 <section class="balance">${head(Wind, 'Hava dengesi')}<div id="bars"></div><div id="stats"></div>
 <button class="primary optimize" id="optimize">${ico(Sparkles, 19)} Otomatik optimize et</button></section></aside></main>
-<footer><span>${ico(Box, 14)} <b id="caseLabel"></b><i></i> <span id="volume"></span></span><span id="engine">${ico(Activity, 15)} Hızlı model · Yerel hesaplama</span><span><button id="undo">${ico(Undo2, 14)} Geri al</button><i></i>Airflow Studio ${RELEASE}</span></footer>`;
+<footer><span>${ico(Box, 14)} <b id="caseLabel"></b><i></i> <span id="volume"></span></span><span id="engine">${ico(Activity, 15)} Hızlı model · Yerel hesaplama</span><span><button id="undo">${ico(Undo2, 14)} Geri al</button><i></i>Poyraz Flow ${RELEASE}</span></footer>`;
 let moving = null;
 function dropFan(to) {
   if (moving && to && moving !== to) {
@@ -1200,3 +1202,41 @@ for (const [id, fn] of Object.entries({
 render();
 transport();
 updateMode();
+
+function applyBuild(choice) {
+  mode = 'flow';
+  commit(validate(profileAt(choice).studio));
+  for (const el of document.querySelectorAll('[data-layer]')) el.checked = true;
+  view.layers([]);
+  applyStyle('flow');
+  view.reset();
+  comparison = undefined;
+  $('switchAB').disabled = true;
+  $('switchAB').textContent = 'A/B';
+  if (dialog.open) backdrop();
+  toast(`${db.case[s.case].name} · Arka fan ${s.fans.rear.rpm} RPM`);
+}
+
+function showBuilds(start) {
+  dialog.className = 'builds';
+  dialog.setAttribute('aria-label', 'Hazır sistemler');
+  dialog.innerHTML = '<div id="gallery"></div>';
+  const dispose = explorer($('gallery'), {start, apply:applyBuild, close:backdrop});
+  dialog.addEventListener('close', dispose, {once:true});
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+$('showBuilds').onclick=()=>showBuilds();
+function openRequestedBuild() {
+  const requested = selection(location.hash);
+  if (!requested || dialog.open) return;
+  // Opening a shared link must never silently overwrite a returning user's draft.
+  if (undo.length || store.get('draft', null)) showBuilds(requested);
+  else applyBuild(requested);
+  try { history.replaceState(null, '', location.href.split('#')[0]); } catch { /* file URL */ }
+}
+openRequestedBuild();
+window.addEventListener('hashchange',openRequestedBuild);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e=>{
+  if (e.matches && view.playing) {view.toggle();transport();}
+});

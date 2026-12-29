@@ -876,7 +876,7 @@ export function partPreview(canvas) {
       );
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'airflow-studio-mm.stl';
+    a.download = 'poyraz-flow-mm.stl';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     },

@@ -11,7 +11,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'studio6'
 APP = SOURCE / 'pcCaseAirflow'
-STUDIO = APP / 'studio'
+GALLERY = ROOT / 'studio8' / 'gallery'
+VERSION = json.loads((ROOT / 'portable/package.json').read_bytes())['version']
 EXCLUDED = {'o11.json', 'cases6.json', 'curves6.json'}
 
 
@@ -33,10 +34,11 @@ def build(output, windows, test):
         # Keep the complete 6.0 tree intact. V8 replaces only the changed paths.
         shutil.copytree(APP, app, ignore=shutil.ignore_patterns('__pycache__', 'pc_airflow_studio.html', 'AirflowStudio*.exe', 'runs'))
         shutil.copytree(ROOT / 'studio8' / 'pcCaseAirflow', app, dirs_exist_ok=True)
+        shutil.copytree(GALLERY, studio / 'gallery')
         for name in ['O11D_RTX4090.json','O11D_RTX4090_Studio6.json']:
             shutil.copy2(SOURCE / name, base / name)
         shutil.copytree(SOURCE / 'Airflow_Studio_6_Profiller', base / 'Airflow_Studio_6_Profiller', ignore=shutil.ignore_patterns('4K'))
-        env = dict(os.environ, AIRFLOW_BUILD_DIR=str(base), AIRFLOW_VERSION='8.0-rc', PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
+        env = dict(os.environ, AIRFLOW_BUILD_DIR=str(base), AIRFLOW_VERSION=VERSION, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
         if test:
             subprocess.run(['npm.cmd' if os.name == 'nt' else 'npm', 'test'], cwd=studio, env=env, check=True)
             subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'], cwd=app, env=env, check=True)
@@ -62,22 +64,24 @@ def build(output, windows, test):
         update(ui, 'Orta ve yüksek ayrıntıda üretici kabuğu gösterilir.', 'Kasa dış yüzeyleri basitleştirilmiştir. STEP yüzeyleri dahil değildir.')
         old = next(x for x in ui.read_text('utf8').splitlines() if 'Cybenetics yalnız' in x)
         update(ui, old, "          `<p>Portable: yerel eğri önceliklidir. Diğer fanlar için tahmini eğri kullanılır.</p>`+")
-        update(studio / 'main.js', 'Airflow Studio ${RELEASE}</span></footer>', 'Airflow Studio ${RELEASE} Portable</span></footer>')
         launcher = studio / 'Desktop.cs'
         launcher.write_text(launcher.read_text('utf8').replace('17848','17849'), encoding='utf8')
         script = studio / 'build.mjs'
         source = script.read_text('utf8')
         update(script, source[source.index("  '\\nLIAN LI:"):source.index("  '\\nMarcos Ponce")],
                "  '\\nPortable edition: simplified cases and estimated fan curves. No vendor STEP surfaces or fan tables.' +\n")
+        subprocess.run(['node', 'gallery/prepare.mjs', ROOT / 'studio8/profiles', VERSION],
+                       cwd=studio, env=env, check=True)
         subprocess.run(['node', 'build.mjs'], cwd=studio, env=env, check=True)
+        shutil.copy2(base / 'Start.html', output)
         html = base / 'pc_airflow_studio.html'
         data = html.read_bytes()
-        if not 1_000_000 < len(data) < 12_000_000 or b'Portable' not in data:
+        if not 1_000_000 < len(data) < 12_000_000 or b'Portable' not in data or VERSION.encode() not in data:
             raise ValueError('Unexpected portable build')
-        shutil.copy2(html, output / 'AirflowStudio.html')
+        shutil.copy2(html, output / 'PoyrazFlow.html')
         if windows:
             subprocess.run(['pwsh', '-NoProfile', '-File', 'desktop.ps1'], cwd=studio, env=env, check=True)
-            exe = base / 'AirflowStudio.exe'
+            exe = base / 'PoyrazFlow.exe'
             if data not in exe.read_bytes():
                 raise ValueError('Desktop payload mismatch')
             shutil.copy2(exe, output)

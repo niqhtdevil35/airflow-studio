@@ -156,7 +156,7 @@ static class Desktop {
                 return found.Length>0?0:2;
             }
             Application.EnableVisualStyles();
-            var form=new Form{Text="Airflow Studio 6.0",Width=485,Height=220,StartPosition=FormStartPosition.CenterScreen,MaximizeBox=false,FormBorderStyle=FormBorderStyle.FixedDialog};
+            var form=new Form{Text="Poyraz Flow {VERSION}",Width=485,Height=220,StartPosition=FormStartPosition.CenterScreen,MaximizeBox=false,FormBorderStyle=FormBorderStyle.FixedDialog};
             var label=new Label{Text="Yerel uygulama açık · "+Url+"\r\n\r\nCanlı okuma: HWiNFO paylaşımlı bellek veya LibreHardwareMonitor.\r\nİsteğe bağlı: Güvendiğiniz liquidctl.exe dosyasını seçin.\r\nPencereyi kapattığınızda sensör bağlantısı durur.",Left=18,Top=15,Width=438,Height=98};
             var open=new Button{Text="Stüdyoyu aç",Left=18,Top=120,Width=190,Height=38};
             open.Click+=(s,e)=>Process.Start(Url);
@@ -171,7 +171,7 @@ static class Desktop {
             form.Controls.AddRange(new Control[]{label,open,usb});
             if(Array.IndexOf(args,"--no-open")<0)form.Shown+=(s,e)=>open.PerformClick();
             Application.Run(form);return 0;
-        }catch(Exception ex){if(!check)MessageBox.Show(ex.Message,"Airflow Studio");return 1;}
+        }catch(Exception ex){if(!check)MessageBox.Show(ex.Message,"Poyraz Flow");return 1;}
         finally{closing=true;Listener.Stop();}
     }
 }
