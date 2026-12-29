@@ -132,6 +132,8 @@ export function clearance(s, g = layout(s)) {
   }
   for(const a of g.occupied){
     const offset=s.mounts?.[a.key];
+    if (a.panel==='bottom' && s.twin?.wires && routeContacts(s,g,a).includes('Kablo'))
+      issues.push(`${slots[a.key]}: güç kablosuyla çakışıyor. Kablo ve hortum bölümünden güzergâhı değiştirin.`);
     if(!offset||a.panel==='aux')continue;
     if(offset.some(v=>Math.abs(v)>.01)){
       for(const part of [s.board&&g.board,s.board&&g.vrm,...(s.ram?g.ram:[])].filter(Boolean)){

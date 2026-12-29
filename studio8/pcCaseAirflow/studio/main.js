@@ -191,6 +191,8 @@ $('studio').innerHTML = `<header><div class="brand">${logo}<strong>Poyraz <span>
 <main><aside class="left">
 <section class="hardware">${head(Cpu, 'Donanım', '<button class="badge" id="library">' + ico(Box, 15) + 'Katalog</button>' + btn('reset', RotateCcw, 'Varsayılana dön'))}
 <button id="showBuilds">${ico(Wind,19)}Hazır sistemler${ico(ChevronRight,16)}</button>
+<button id="middleFan" hidden><span></span><b></b></button>
+<p id="visionCable" hidden>Alt fanlarla GPU kablosunu kartın üstünden geçirin. M-ATX anakartın ikinci PCIe yuvasında dört yuva kalınlığında kart varsa alt fan kullanmayın.</p>
 <div class="fields">${parts
   .map(
     ([k, icon, title]) =>
@@ -555,12 +557,25 @@ function render() {
   $('count').textContent =
     `${Object.values(r.fans).filter((f) => f.rpm).length} / ${Object.keys(s.fans).length} aktif`;
   const lower = bottomRow(s);
+  const middle = s.fans.bottom_mid;
+  const shortcut = $('middleFan');
+  shortcut.hidden = !middle;
+  $('visionCable').hidden = !['vm','vmd'].includes(db.case[s.case].assembly) ||
+    !lower?.keys.some(k=>s.fans[k]?.dir);
+  if (middle) {
+    const row = Object.entries(s.fans).filter(([key])=>key.startsWith('bottom_'));
+    const count = row.filter(([,fan])=>fan.dir).length;
+    shortcut.firstElementChild.textContent = `${lower?.shroud?'PSU üstü':'Alt sıra'} · ${count}/${row.length} fan`;
+    shortcut.lastElementChild.textContent = middle.rad?'Radyatör':middle.locked?'Kilitli':middle.dir?'Orta fanı düzenle':'+ Orta fanı tak';
+    shortcut.title = `${slots.bottom_mid} · ${db.fan[middle.model].size} mm · ${dirName(middle.dir)}`;
+  }
   $('setLower').hidden = !canSetBottom(s);
   $('lowerIntake').hidden = !lower;
   if (lower) {
-    const active = lower.keys.every(k => s.fans[k].dir === 1);
+    const keys=lower.keys.filter(k=>s.fans[k] && !s.fans[k].rad && !s.fans[k].locked);
+    const active = keys.every(k => s.fans[k].dir === 1);
     $('lowerLabel').textContent = `${lower.manual ? 'Özel alt sıra' : lower.shroud ? 'PSU üstü' : 'Alt sıra'} · ${lower.keys.length} × ${lower.size} mm`;
-    $('lowerAction').textContent = active ? 'Girişte' : 'Giriş yap';
+    $('lowerAction').textContent = !keys.length ? 'Sabit' : active ? 'Girişte' : 'Giriş yap';
     $('lowerIntake').disabled = active;
     $('lowerIntake').title = active ? 'Alt fanların tümü giriş yönünde' : 'Tüm alt yuvalara içeri hava üfleyen fan tak';
   }
@@ -645,14 +660,31 @@ $('setLower').onclick = () => {
   $('saveLower').onclick=()=>{commit(next);backdrop();};
   preview();
 };
+function addIntakes(keys) {
+  const next = copy(s);
+  for (const key of keys) {
+    const f = next.fans[key];
+    if (!f || f.rad || f.locked) continue;
+    f.dir = 1;
+  }
+  const old = assess(s).issues;
+  const warning = assess(next).issues.find(t=>!old.includes(t));
+  if (warning) {toast(warning); return false;}
+  delete next.calibration;
+  commit(next);
+  return true;
+}
+$('middleFan').onclick = () => {
+  const fan = s.fans.bottom_mid;
+  if (!fan) return;
+  if (fan.dir || fan.locked || fan.rad) return editFan('bottom_mid');
+  if (addIntakes(['bottom_mid'])) toast(`Alt orta · ${db.fan[fan.model].name} · Giriş`);
+};
 $('lowerIntake').onclick = () => {
   const lower = bottomRow(s);
   if (!lower) return;
-  change(next => {
-    for (const key of lower.keys) next.fans[key].dir = 1;
-    delete next.calibration;
-  });
-  toast(`${lower.keys.length} alt fan giriş yönüne ayarlandı.`);
+  const keys = lower.keys.filter(k=>s.fans[k]&&!s.fans[k].rad&&!s.fans[k].locked&&s.fans[k].dir!==1);
+  if (keys.length && addIntakes(keys)) toast(`${keys.length} alt fan giriş yönüne ayarlandı.`);
 };
 function editFan(k) {
   const socket=layout(s).fans.find(a=>a.key===k),m=socket.surface;

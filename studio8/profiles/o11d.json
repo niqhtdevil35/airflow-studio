@@ -80,10 +80,10 @@
         "rpm": 1100
       },
       "bottom_mid": {
-        "model": "standard_120",
-        "dir": 0,
+        "model": "v4_104xgzk_13bi8ho",
+        "dir": 1,
         "rad": false,
-        "rpm": 1100,
+        "rpm": 1300,
         "pwm": false
       }
     },

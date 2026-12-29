@@ -1,4 +1,5 @@
 import {cardBody} from './card-body.js';
+import {leadPath,lowerClearance} from './display-lead.js';
 import {pickFans} from './picking.js';
 import {caseBody,caseStyle} from './case-body.js';
 import * as T from 'three';
@@ -718,10 +719,16 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
   if(detail&&!focus&&!s.twin?.wires&&!geo.frontCard&&card.connector!=='none'){
     const x=geo.gpu.p[0]+port-len/2,y=gpuY+(vertical?breadth/2:thick*.219),
       z=geo.gpu.p[2]+(vertical?-thick*.219:breadth/2),out=Math.max(z+3,Math.min(z+24,W-8));
-    const returnY=Math.max(floor+14,gpuY-thick*.5-36),through=!!shell&&(floor<=20||['torrent','ap201'].includes(shell.family)||/focus 2|z20/i.test(product.name));
+    const lower=lowerClearance(geo,product.assembly);
+    const returnY=lower?.y??Math.max(floor+14,gpuY-thick*.5-36);
+    const through=lower?lower.room:!!shell&&(floor<=20||['torrent','ap201'].includes(shell.family)||/focus 2|z20/i.test(product.name));
     if(through&&!vertical)box(x+21,returnY,geo.tray+3,35,16,6,black,2);
     for(let i=0;i<6;i++){
       const u=x+(i-2.5)*3.1;
+      if(lower&&!vertical){
+        if(lower.room)tube(leadPath(geo,lower,u,y,z,out),1.46,i%2?0x292b32:0x33363c);
+        continue;
+      }
       tube(vertical?[[u,y,z],[u,y+16,z],[u+24,y+28,z-12],[u+56,y+19,geo.tray+19],[u+59,floor,geo.tray+12]]:
         [[u,y,z],[u,y+1,out],[u+6,y-23,out],[u+15,gpuY-thick*.6,out-3],...(through?
           [[u+20,returnY,z-10],[u+21,returnY,geo.tray+23],[u+21,returnY,geo.tray+3]]:
