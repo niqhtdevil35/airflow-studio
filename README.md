@@ -1,61 +1,54 @@
-# Airflow Studio 6.0
+# Airflow Studio
 
-Airflow Studio explores PC case airflow and fan configurations using a hardware catalogue, 3D views and numerical experiments. The repository includes an offline HTML application, a Windows application, profiles and OpenFOAM-related material.
+[![Studio checks](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml) · [Türkçe rehber](docs/TR.md) · [First experiment](docs/lab.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/niqhtdevil35/airflow-studio/discussions)
 
-![Airflow Studio application showing an example configuration](airflow-studio-demo.png)
+**Explore PC cooling offline, then check the numbers yourself.** Change a fan in a 3D build, inspect how the other fans respond, and replay the thermal calculation behind a published OpenFOAM case. The browser app runs locally with a Turkish interface. This guide includes the Turkish control names.
 
-## 🌬️ Explore airflow / Akışı keşfet
+[![Airflow Studio 6.0: a Jonsbo Z20 configuration with fan controls, illustrative airflow paths and thermal estimates](airflow-studio-demo.png)](airflow-studio-demo.png)
 
-Welcome! Airflow Studio is a playground for exploring PC case airflow. Start with a profile, try fan configurations and inspect the 3D view and numerical estimates.
+## Try it in your browser
 
-Airflow Studio, kasa içi hava akışını keşfetmek için bir çalışma alanıdır. Bir profille başlayın, fan düzenlerini deneyin ve 3D görünümü ve sayısal tahminleri inceleyin.
+1. **[Download the standalone HTML](https://raw.githubusercontent.com/niqhtdevil35/airflow-studio/main/pc_airflow_studio.html)** and save it as `pc_airflow_studio.html`. If you see source text, use **Save As**. Open the saved file in Chrome or Edge. No server, account or build step is required.
+2. Save your current layout. Download the [O11D + RTX 4090 reference JSON](O11D_RTX4090_Studio6.json) using **Download raw file**. Choose **Profiller → İçe aktar** (Profiles → Import) and select `O11D_RTX4090_Studio6.json`. The built-in **Örnek sistem** button loads an older profile with different results.
+3. Under **Fan düzeni** (Fan layout), select **Arka** (Rear). Keep **Egzoz** (Exhaust) and lower the fan from **1,450 to 950 RPM**. What happens to total exhaust? [Check your prediction](docs/lab.md).
 
-**🖥️ Visualize:** Explore an offline browser view; the Windows companion adds hardware queries and live sensor logging.
+For live hardware queries on Windows, see the [desktop companion](AirflowStudio.exe) and [integrity checks](CONTRIBUTING.md). The browser experiment works without the executable.
 
-**🧩 Experiment:** Import the included O11D/RTX 4090 example as a starting point and explore configurations.
+| Explore | What you can learn |
+|---|---|
+| [14 example builds](Airflow_Studio_6_Profiller/README.md) · [case gallery](Airflow_Studio_6_Kasalar.jpg) · [GPU gallery](Airflow_Studio_6_Ekran_Kartlari.jpg) | Compare layouts, keep power and room temperature fixed, and save a profile to repeat the comparison. |
+| [Hardware sources](pcCaseAirflow/studio/Database/README.md) · [geometry checks](pcCaseAirflow/validation/CAD6.md) | Trace 23,978 selectable records to their sources. Variants and templates are included. Only 14 case assemblies use STEP-derived geometry. |
+| [Simulation methods](pcCaseAirflow/validation/README.md) · [engineering report](Airflow_Studio_6_Dogrulama.pdf) | Distinguish quick estimates, dimensionless 3D previews, archived CFD results and physical measurements. |
 
-**🔬 Dig deeper:** Find the simulation project, tests, profiles and OpenFOAM-related material in this repository.
+## How can two converged simulations disagree by 8.42 °C?
 
-> Results and hardware visuals are exploratory, not a substitute for real-world measurements or compatibility checks. See the scope and limitations below.
->
-## Quick start / Hızlı başlangıç
+The same nine fan flows, inlet temperature and 510 W heat load were used on four grids. The coarsest and finest runs both passed the residual test. Their mean GPU **block** temperatures still differ by **8.42 °C**. A small residual tells us how well the equations were solved on a particular grid. Changing that grid can change how the model represents the cooler and surrounding air.
 
-Download the repository and open [pc_airflow_studio.html](pc_airflow_studio.html) locally in a browser. On Windows, [AirflowStudio.exe](AirflowStudio.exe) is needed for hardware queries and live sensor logging.
+[![Four thermal slices with a shared color scale. Grids 26, 36, 38 and 48 give GPU block averages of 49.36, 53.75, 53.37 and 57.78 degrees Celsius. Grid 36 fails the residual check.](docs/mesh-study.svg)](docs/lab.md)
 
-Depoyu indirip [pc_airflow_studio.html](pc_airflow_studio.html) dosyasını tarayıcıda açın. Windows donanım sorguları ve canlı sensör kaydı için [AirflowStudio.exe](AirflowStudio.exe) gerekir.
+**Reproduce the figure** from a checkout with Python 3.12 and the standard library:
 
-In the app, use Profiles → Import to load the [O11D/RTX 4090 example](O11D_RTX4090_Studio6.json). See the [Turkish getting-started and validation guide](Airflow_Studio_6.md) for details.
+```sh
+python examples/mesh_study.py --check
+```
 
-## Documentation and source
+The [script](examples/mesh_study.py) reads the archived slices and checks all six residual histories over the final 200 iterations. The [lab](docs/lab.md) shows how to recalculate temperatures from the saved fluxes without installing OpenFOAM. Editing a profile does not start a new CFD run.
 
-[pcCaseAirflow](pcCaseAirflow/) contains the simulation project, tests and a detailed [README](pcCaseAirflow/README.md). The [engineering validation report](Airflow_Studio_6_Dogrulama.pdf) and [profiles](Airflow_Studio_6_Profiler/) are also included.
+> **Scope of Studio 6.0:** Use the estimates to investigate a design. Check mechanical fit against manufacturer drawings and verify temperatures on hardware. The main scene uses illustrative streamlines. A block average and a GPU junction sensor measure different quantities.
 
-## Tests
+## Find your way through the source
 
-From the `pcCaseAirflow` directory, run `python -m unittest discover -s tests -v`.
+| Question | Start here |
+|---|---|
+| How does RPM affect the other fans? | [Runnable example](examples/rear-fan.mjs) → [fan curves and pressure balance](pcCaseAirflow/studio/engine.js) |
+| Where is the scene assembled? | [Layout](pcCaseAirflow/studio/design.js) → [Three.js view](pcCaseAirflow/studio/view.js) → [3D preview](pcCaseAirflow/studio/volume.js) |
+| When can a reference result be reused? | [Input comparison](pcCaseAirflow/studio/case-input.js) → [box model](pcCaseAirflow/case6.py) → [thermal replay](pcCaseAirflow/case6_heat.py) |
+| How do I verify a change? | [Contributor setup](CONTRIBUTING.md) → [CI workflow](.github/workflows/checks.yml) → [test suite](pcCaseAirflow/tests/) |
 
-On Windows, 18 tests passed on 2026-12-29 against `pcCaseAirflow` tree `659b41ec`. Passing tests alone does not establish CFD accuracy or complete UI coverage.
+## Help improve the next comparison
 
-## Scope and limitations
+Try the [two experiments](docs/lab.md) and tell us where the explanation breaks down. A small, reproducible report with the profile, changed setting, units and observed result is valuable. English and Turkish are welcome.
 
-Hardware visuals are approximate and do not verify physical fit, manufacturer fan support or temperatures. A modified draft does not start a new OpenFOAM solve. Consult the validation guide for assumptions and convergence limits.
+[Report a bug](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=bug.yml) · [Share a numerical comparison](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=experiment.yml) · [Contribution guide](CONTRIBUTING.md)
 
-## 🌱 Ideas to explore / Geliştirme fikirleri
-
-The project review points to three directions for future investigation. These are ideas, not completed features or validated fixes.
-
-**🧲 Fan placement:** Reproduce reported mounting and selection problems and make placement clearer.
-
-**🎨 Visual clarity:** Explore more legible flow lines and richer materials while keeping comparisons useful.
-
-**📐 Physical fidelity:** Study numerical assumptions, mesh sensitivity and result transfer with reproducible cases.
-
-Bu başlıklar tamamlanmış özellikler değil, birlikte araştırılabilecek fikirlerdir. Öneriler ve tekrarlanabilir hata raporları için [katkı rehberine](CONTRIBUTING.md) göz atın.
-
-## Contributing
-
-Report bugs or suggest changes in [Issues](https://github.com/nightdevil35/airflow-studio/issues), including the environment, steps to reproduce, expected and actual results. For a pull request, describe the change and how it was tested. See [CONTRIBUTING.md](CONTRIBUTING.md) for a practical guide to issues, pull requests and testing.
-
-## License
-
-Original project-authored source code is licensed under the [MIT License](LICENSE). Embedded third-party code, assets and dependencies retain their own terms. The HTML includes three.js; OpenFOAM is separate software with its own terms. Third-party provenance and notices have not been fully audited.
+**License:** [MIT](LICENSE) covers original project-authored source code only. Data, models and bundled components have separate terms. Redistribution rights for the STEP-derived models remain unverified. Read the [attribution and scope notes](NOTICE.md) before repackaging.

@@ -1,0 +1,60 @@
+name: Studio checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  studio:
+    name: Tests and archive replay (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check original release bytes before building
+        run: python pcCaseAirflow/release_check.py
+      - name: Install numerical dependencies
+        run: 'python -m pip install --only-binary=:all: -r examples/requirements.txt'
+      - name: Install Studio dependencies
+        run: npm ci --prefix pcCaseAirflow/studio --no-audit --no-fund
+      - name: Run Studio tests
+        run: npm test --prefix pcCaseAirflow/studio
+      - name: Run Python suite (also uses Node)
+        working-directory: pcCaseAirflow
+        run: python -m unittest discover -s tests -v
+      - name: Compare fan settings
+        run: node examples/rear-fan.mjs
+      - name: Verify residual histories and published figure
+        run: python examples/mesh_study.py --check
+      - name: Recompute thermal results from all archived fluxes
+        run: python examples/replay_all.py
+      - name: Check documentation links and tutorial values
+        run: python examples/check_docs.py
+      - name: Build offline HTML in the disposable checkout
+        run: npm run build --prefix pcCaseAirflow/studio

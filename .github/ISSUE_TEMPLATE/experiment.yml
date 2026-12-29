@@ -1,0 +1,29 @@
+name: Numerical result · Sayısal sonuç
+description: Submit a reproducible discrepancy, convergence study or measured comparison.
+body:
+  - type: dropdown
+    id: model
+    attributes:
+      label: Data source · Veri kaynağı
+      options:
+        - Quick model
+        - CPU or WebGPU preview
+        - OpenFOAM solve
+        - Thermal replay
+        - Physical measurement
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Fixed inputs and changed variable · Sabitler ve değişken
+      description: Version, profile, command, room temperature, power, fan model, direction, RPM and units. Omit identifying data.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Expected and observed values · Beklenen ve gözlenen değerler
+      description: Identify the quantity and location. Include grid, iterations, residual window and balances for CFD, or repeatability and sensor type for measurements.
+    validations:
+      required: true

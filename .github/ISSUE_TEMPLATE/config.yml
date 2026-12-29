@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas · Sorular ve fikirler
+    url: https://github.com/niqhtdevil35/airflow-studio/discussions
+    about: Ask how to use a feature or discuss a proposal before implementing it.
