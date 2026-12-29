@@ -2,6 +2,8 @@
 
 Airflow Studio explores PC case airflow and fan configurations using a hardware catalogue, 3D views and numerical experiments. The repository includes an offline HTML application, a Windows application, profiles and OpenFOAM-related material.
 
+![Airflow Studio application showing an example configuration](airflow-studio-demo.png)
+
 ## Quick start / Hızlı başlangıç
 
 Download the repository and open [pc_airflow_studio.html](pc_airflow_studio.html) locally in a browser. On Windows, [AirflowStudio.exe](AirflowStudio.exe) is needed for hardware queries and live sensor logging.
