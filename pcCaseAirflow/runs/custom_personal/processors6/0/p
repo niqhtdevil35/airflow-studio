@@ -1,0 +1,689 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       decomposedBlockData;
+    location    "0";
+    object      p;
+    data.format binary;
+    data.class  volScalarField;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+
+// processor0
+2711
+(FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       volScalarField;
+    location    "0";
+    object      p;
+}
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            zeroGradient;
+    }
+    vent_front
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    vent_slots
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK6;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*6.0*Un*mag(Un));
+ #};
+    }
+    vent_top
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_front_high
+    {
+        type            zeroGradient;
+    }
+    fan_front_low
+    {
+        type            zeroGradient;
+    }
+    fan_front_mid
+    {
+        type            zeroGradient;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            zeroGradient;
+    }
+    procBoundary0to1
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary0to2
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary0to3
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary0to4
+    {
+        type            processor;
+        value           uniform 0;
+    }
+}
+)
+
+// processor1
+2404
+(dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            zeroGradient;
+    }
+    vent_front
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    vent_slots
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK6;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*6.0*Un*mag(Un));
+ #};
+    }
+    vent_top
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_front_high
+    {
+        type            zeroGradient;
+    }
+    fan_front_low
+    {
+        type            zeroGradient;
+    }
+    fan_front_mid
+    {
+        type            zeroGradient;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            zeroGradient;
+    }
+    procBoundary1to0
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary1to2
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary1to4
+    {
+        type            processor;
+        value           uniform 0;
+    }
+}
+)
+
+// processor2
+2333
+(dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            zeroGradient;
+    }
+    vent_front
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    vent_slots
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK6;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*6.0*Un*mag(Un));
+ #};
+    }
+    vent_top
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_front_high
+    {
+        type            zeroGradient;
+    }
+    fan_front_low
+    {
+        type            zeroGradient;
+    }
+    fan_front_mid
+    {
+        type            zeroGradient;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            zeroGradient;
+    }
+    procBoundary2to0
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary2to1
+    {
+        type            processor;
+        value           uniform 0;
+    }
+}
+)
+
+// processor3
+2436
+(dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            zeroGradient;
+    }
+    vent_front
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    vent_slots
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK6;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*6.0*Un*mag(Un));
+ #};
+    }
+    vent_top
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_front_high
+    {
+        type            zeroGradient;
+    }
+    fan_front_low
+    {
+        type            zeroGradient;
+    }
+    fan_front_mid
+    {
+        type            zeroGradient;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            zeroGradient;
+    }
+    procBoundary3to0
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary3to4
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary3to5
+    {
+        type            processor;
+        value           uniform 0;
+    }
+}
+)
+
+// processor4
+2523
+(dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            zeroGradient;
+    }
+    vent_front
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    vent_slots
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK6;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*6.0*Un*mag(Un));
+ #};
+    }
+    vent_top
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_front_high
+    {
+        type            zeroGradient;
+    }
+    fan_front_low
+    {
+        type            zeroGradient;
+    }
+    fan_front_mid
+    {
+        type            zeroGradient;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            zeroGradient;
+    }
+    procBoundary4to0
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary4to1
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary4to3
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary4to5
+    {
+        type            processor;
+        value           uniform 0;
+    }
+}
+)
+
+// processor5
+2333
+(dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            zeroGradient;
+    }
+    vent_front
+    {
+        type            codedFixedValue;
+        value           uniform 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    vent_slots
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK6;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*6.0*Un*mag(Un));
+ #};
+    }
+    vent_top
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_front_high
+    {
+        type            zeroGradient;
+    }
+    fan_front_low
+    {
+        type            zeroGradient;
+    }
+    fan_front_mid
+    {
+        type            zeroGradient;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            ventLossK3;
+        code            #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #};
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            zeroGradient;
+    }
+    procBoundary5to3
+    {
+        type            processor;
+        value           uniform 0;
+    }
+    procBoundary5to4
+    {
+        type            processor;
+        value           uniform 0;
+    }
+}
+)

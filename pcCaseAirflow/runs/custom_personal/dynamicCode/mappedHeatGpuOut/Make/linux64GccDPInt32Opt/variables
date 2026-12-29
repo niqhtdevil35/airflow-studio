@@ -1,0 +1,1 @@
+LIB = $(PWD)/../platforms/$(WM_OPTIONS)/lib/libmappedHeatGpuOut_b3cbec76baa273e2c1851a93e38f243666bce812

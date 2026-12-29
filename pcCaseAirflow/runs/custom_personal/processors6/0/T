@@ -1,0 +1,623 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       decomposedBlockData;
+    location    "0";
+    object      T;
+    data.format binary;
+    data.class  volScalarField;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+
+// processor0
+2925
+(FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       volScalarField;
+    location    "0";
+    object      T;
+}
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 295.15;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            mappedHeatCpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("cpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 4.359118279069922); #};
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_high
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            codedFixedValue;
+        value           uniform 295.15;
+        name            mappedHeatGpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("gpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 6.227311827242747); #};
+    }
+    procBoundary0to1
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary0to2
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary0to3
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary0to4
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+}
+)
+
+// processor1
+2601
+(dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 295.15;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            mappedHeatCpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("cpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 4.359118279069922); #};
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    fan_front_high
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            codedFixedValue;
+        value           uniform 295.15;
+        name            mappedHeatGpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("gpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 6.227311827242747); #};
+    }
+    procBoundary1to0
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary1to2
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary1to4
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+}
+)
+
+// processor2
+2526
+(dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 295.15;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            codedFixedValue;
+        value           uniform 295.15;
+        name            mappedHeatCpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("cpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 4.359118279069922); #};
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    fan_front_high
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            codedFixedValue;
+        value           uniform 295.15;
+        name            mappedHeatGpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("gpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 6.227311827242747); #};
+    }
+    procBoundary2to0
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary2to1
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+}
+)
+
+// processor3
+2623
+(dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 295.15;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            mappedHeatCpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("cpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 4.359118279069922); #};
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_high
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            fixedValue;
+        value           uniform 295.15;
+    }
+    fan_front_mid
+    {
+        type            fixedValue;
+        value           uniform 295.15;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            codedFixedValue;
+        value           uniform 295.15;
+        name            mappedHeatGpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("gpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 6.227311827242747); #};
+    }
+    procBoundary3to0
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary3to4
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary3to5
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+}
+)
+
+// processor4
+2731
+(dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 295.15;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            mappedHeatCpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("cpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 4.359118279069922); #};
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    fan_front_high
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            codedFixedValue;
+        value           uniform 295.15;
+        name            mappedHeatGpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("gpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 6.227311827242747); #};
+    }
+    procBoundary4to0
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary4to1
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary4to3
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary4to5
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+}
+)
+
+// processor5
+2526
+(dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 295.15;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;
+    }
+    cpu_in
+    {
+        type            zeroGradient;
+    }
+    cpu_out
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            mappedHeatCpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("cpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 4.359118279069922); #};
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      uniform 295.15;
+        value           uniform 295.15;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_high
+    {
+        type            fixedValue;
+        value           uniform 295.15;
+    }
+    fan_front_low
+    {
+        type            fixedValue;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            fixedValue;
+        value           uniform 295.15;
+    }
+    fan_rear
+    {
+        type            zeroGradient;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_rear
+    {
+        type            zeroGradient;
+    }
+    gpu_in
+    {
+        type            zeroGradient;
+    }
+    gpu_out
+    {
+        type            codedFixedValue;
+        value           nonuniform List<scalar> 0;
+        name            mappedHeatGpuOut;
+        code            #{ const volScalarField& Tf=db().lookupObject<volScalarField>("T"); const label id=patch().boundaryMesh().findPatchID("gpu_in"); const scalarField& Ts=Tf.boundaryField()[id]; const scalarField& a=patch().boundaryMesh()[id].magSf(); operator==(gSum(a*Ts)/gSum(a) + 6.227311827242747); #};
+    }
+    procBoundary5to3
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+    procBoundary5to4
+    {
+        type            processor;
+        value           uniform 295.15;
+    }
+}
+)

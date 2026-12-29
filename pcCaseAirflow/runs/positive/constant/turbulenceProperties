@@ -1,0 +1,6 @@
+FoamFile
+{
+ version 2.0; format ascii; class dictionary; object turbulenceProperties;
+}
+simulationType RAS;
+RAS { model kOmegaSSTSAS; turbulence on; printCoeffs on; delta cubeRootVol; cubeRootVolCoeffs { deltaCoeff 1; } }

@@ -1,0 +1,23 @@
+FoamFile
+{
+ version 2.0; format ascii; class volScalarField; object nut;
+}
+dimensions [0 2 -1 0 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+walls { type nutkWallFunction; value uniform 0; }
+gpu_in { type calculated; value uniform 0; }
+gpu_out { type calculated; value uniform 0; }
+cpu_in { type calculated; value uniform 0; }
+cpu_out { type calculated; value uniform 0; }
+vent_front { type calculated; value uniform 0; }
+vent_top { type calculated; value uniform 0; }
+vent_slots { type calculated; value uniform 0; }
+fan_front_low { type calculated; value uniform 0; }
+fan_front_mid { type calculated; value uniform 0; }
+fan_front_high { type calculated; value uniform 0; }
+fan_rear { type calculated; value uniform 0; }
+fan_top_front { type calculated; value uniform 0; }
+fan_top_rear { type calculated; value uniform 0; }
+}

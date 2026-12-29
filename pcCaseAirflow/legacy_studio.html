@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Case Airflow CFD Studio - Gelişmiş Donanım, Fan & Termal Simülatör</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :disabled { opacity: .5; cursor: not-allowed !important; }
+    select, canvas { max-width: 100%; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    input[type=range] {
+      accent-color: #3b82f6;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-[#080d1a] text-slate-100 min-h-screen p-3 md:p-5 custom-scrollbar">
+  <div class="max-w-7xl mx-auto space-y-4">
+    
+    <!-- Top Header -->
+    <header class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 shadow-2xl backdrop-blur flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-black text-xl shadow-inner">
+          CFD
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">PC Case Airflow & Thermal Studio</h1>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">OpenFOAM v2312+</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">k-ω SST-SAS</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Ön tahmin ve temsili akış. OpenFOAM sonuçları results/ klasöründedir. Kasa seçimi sabit 440 × 460 × 210 mm ağı değiştirmez.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap text-xs">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-300">
+          <span class="text-slate-500">Çözücü:</span> pimpleFoam (382k Hücre)
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-slate-300">
+          <span class="text-slate-500">Paralel:</span> 6-Core MPI (AMD Ryzen)
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      
+      <!-- Left Panel: Hardware & Fan Controls (5 Cols) -->
+      <div class="lg:col-span-5 space-y-4">
+        
+        <!-- Hardware Selection Card -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs md:text-sm font-semibold text-white flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+              Donanım ve Kasa Seçimi
+            </h2>
+            <span class="text-[11px] text-blue-400 hover:text-blue-300 cursor-pointer" onclick="resetToBalancedProfile()">Varsayılanı Yükle</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+            <!-- Case Select -->
+            <div class="space-y-1">
+              <label class="text-[11px] text-slate-400">Kasa Modeli</label>
+              <select id="sel-case" onchange="onHardwareChange()" class="w-full bg-slate-800/90 border border-slate-700 rounded-lg p-2 text-slate-200 text-xs">
+                <option value="standard_mid_tower">Standart Mid-Tower (440x460x210mm)</option>
+                <option value="antec_flux_pro">Antec Flux Pro (530x545x245mm)</option>
+                <option value="lian_li_lancool_207">Lian Li Lancool 207 (455x455x219mm)</option>
+                <option value="lian_li_a3_matx">Lian Li A3-mATX (Kompakt)</option>
+                <option value="jonsbo_z20">Jonsbo Z20 (20L Küçük Kasa)</option>
+              </select>
+            </div>
+
+            <!-- CPU Select -->
+            <div class="space-y-1">
+              <label class="text-[11px] text-slate-400">İşlemci (CPU)</label>
+              <select id="sel-cpu" onchange="onHardwareChange()" class="w-full bg-slate-800/90 border border-slate-700 rounded-lg p-2 text-slate-200 text-xs">
+                <option value="ryzen_7_9800x3d">AMD Ryzen 7 9800X3D (85W Oyun / 120W TDP)</option>
+                <option value="ryzen_5_7600" selected>AMD Ryzen 5 7600 (65W Oyun / 105W PBO)</option>
+                <option value="intel_i9_14900k">Intel Core i9-14900K (140W Oyun / 253W TDP)</option>
+                <option value="custom_cpu">Özel CPU (Manuel Watt)</option>
+              </select>
+            </div>
+
+            <!-- Cooler Select -->
+            <div class="space-y-1 md:col-span-2">
+              <label class="text-[11px] text-slate-400">CPU Soğutucu & Montaj Modu</label>
+              <select id="sel-cooler" onchange="onHardwareChange()" class="w-full bg-slate-800/90 border border-slate-700 rounded-lg p-2 text-slate-200 text-xs">
+                <option value="asus_rog_ryujin_360">ASUS ROG Ryujin III 360 ARGB (360mm Üst Radyatör AIO, Rth=0.085)</option>
+                <option value="arctic_liquid_freezer_360">Arctic Liquid Freezer III 360 (Kalın 360mm Üst AIO, Rth=0.082)</option>
+                <option value="arctic_liquid_freezer_280">Arctic Liquid Freezer III 280 (280mm 2x140mm AIO, Rth=0.084)</option>
+                <option value="peerless_assassin_120" selected>Thermalright Peerless Assassin 120 SE (Çift Kule, Rth=0.115)</option>
+                <option value="noctua_nh_d15">Noctua NH-D15 (Çift Kule 140mm, Rth=0.110)</option>
+                <option value="enermax_ets_t50">Enermax ETS-T50 AXE ARGB (Kule Tipi, Rth=0.145)</option>
+                <option value="viewer_reversed">İzleyici Özel: Ters Kule + Doğrudan Alt Fan (Rth=0.120)</option>
+              </select>
+            </div>
+
+            <!-- GPU Select -->
+            <div class="space-y-1 md:col-span-2">
+              <label class="text-[11px] text-slate-400">Ekran Kartı (GPU)</label>
+              <select id="sel-gpu" onchange="onHardwareChange()" class="w-full bg-slate-800/90 border border-slate-700 rounded-lg p-2 text-slate-200 text-xs">
+                <option value="rtx_5090">NVIDIA GeForce RTX 5090 (450W Oyun / 575W TDP | 55 L/s Akış)</option>
+                <option value="rtx_4080_super" selected>NVIDIA GeForce RTX 4080 Super (250W Oyun / 300W TDP | 40 L/s)</option>
+                <option value="rtx_4070_ti">NVIDIA GeForce RTX 4070 Ti (220W Oyun / 285W TDP | 38 L/s)</option>
+                <option value="rx_vega_64">AMD Radeon RX Vega 64 (190W Undervolt / 260W TDP | 32 L/s)</option>
+                <option value="custom_gpu">Özel GPU (Manuel Watt / 40 L/s)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fan Models & RPM System (BÖLÜM 1) -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs md:text-sm font-semibold text-white flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
+              Fan Modeli, RPM ve CFM Kontrolü
+            </h2>
+            <span id="badge-pressure-status" class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">Pozitif Basınç</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <!-- Fan Model Select -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label class="text-[11px] text-slate-400">Kasa Fan Modeli</label>
+                <select id="sel-fan-model" onchange="onFanModelChange()" class="w-full bg-slate-800/90 border border-slate-700 rounded-lg p-2 text-slate-200 text-xs">
+                  <option value="standard_120">Standart 120mm (50 CFM @ 1500 RPM)</option>
+                  <option value="standard_140">Standart 140mm (65 CFM @ 1400 RPM)</option>
+                  <option value="nzxt_f120_core">NZXT F120 RGB Core (78.8 CFM @ 1800)</option>
+                  <option value="asus_rog_ryujin_120">ASUS ROG Ryujin ARGB (70.1 CFM @ 2200)</option>
+                  <option value="noctua_nf_a12x25">Noctua NF-A12x25 (60.1 CFM @ 2000)</option>
+                  <option value="lian_li_p28">Lian Li Uni Fan P28 (92.0 CFM @ 2600)</option>
+                  <option value="arctic_p12">Arctic P12 PWM (56.3 CFM @ 1800)</option>
+                  <option value="arctic_p14">Arctic P14 PWM (72.8 CFM @ 1700)</option>
+                </select>
+              </div>
+
+              <!-- RPM Slider -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-slate-400">Fan Hızı (RPM)</span>
+                  <span id="label-rpm" class="text-emerald-400 font-mono font-bold">1500 RPM</span>
+                </div>
+                <input type="range" id="input-rpm" min="500" max="2800" value="1500" step="50" oninput="updateSimulation()" class="w-full h-1.5 bg-slate-700 rounded-lg cursor-pointer">
+                <div class="flex justify-between text-[10px] text-slate-500">
+                  <span>500</span>
+                  <span id="label-fan-cfm-inst" class="text-blue-400 font-bold">50.0 CFM (%70: 16.5 L/s)</span>
+                  <span>2800</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fan Quantities -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <!-- Front Fans -->
+              <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-300 font-medium">Ön Panel</span>
+                  <span id="label-front-fans" class="text-blue-400 font-mono font-bold">3 Fan</span>
+                </div>
+                <input type="range" id="input-front-fans" min="0" max="3" value="3" step="1" oninput="updateSimulation()" class="w-full h-1.5 bg-slate-700 rounded-lg cursor-pointer">
+              </div>
+
+              <!-- Top Fans -->
+              <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-300 font-medium">Üst Panel</span>
+                  <span id="label-top-fans" class="text-rose-400 font-mono font-bold">1 Fan</span>
+                </div>
+                <input type="range" id="input-top-fans" min="0" max="3" value="1" step="1" oninput="updateSimulation()" class="w-full h-1.5 bg-slate-700 rounded-lg cursor-pointer">
+              </div>
+
+              <!-- Rear Fan -->
+              <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-300 font-medium">Arka Fan</span>
+                  <span id="label-rear-fan" class="text-rose-400 font-mono font-bold">Egzoz</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1 text-[10px]">
+                  <button type="button" onclick="setRearFan('none')" id="rf-none" class="py-1 rounded bg-slate-800 text-slate-400">Yok</button>
+                  <button type="button" onclick="setRearFan('exhaust')" id="rf-exhaust" class="py-1 rounded bg-rose-500/20 text-rose-300 border border-rose-500/50 font-bold">Egzoz</button>
+                  <button type="button" onclick="setRearFan('intake')" id="rf-intake" class="py-1 rounded bg-slate-800 text-slate-400">Giriş</button>
+                </div>
+              </div>
+
+              <!-- Bottom Fans -->
+              <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-300 font-medium">Alt Panel (Shroud)</span>
+                  <span id="label-bottom-fans" class="text-emerald-400 font-mono font-bold">0 Fan</span>
+                </div>
+                <input type="range" id="input-bottom-fans" min="0" max="2" value="0" step="1" oninput="updateSimulation()" class="w-full h-1.5 bg-slate-700 rounded-lg cursor-pointer">
+              </div>
+            </div>
+
+            <!-- Power Settings -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">GPU Güç (Watt)</span>
+                  <span id="label-gpu-power" class="text-amber-400 font-bold font-mono">300 W</span>
+                </div>
+                <input type="range" id="input-gpu-power" min="80" max="600" value="300" step="5" oninput="updateSimulation()" class="w-full h-1.5 bg-slate-700 rounded-lg cursor-pointer">
+              </div>
+
+              <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">CPU Güç (Watt)</span>
+                  <span id="label-cpu-power" class="text-amber-400 font-bold font-mono">105 W</span>
+                </div>
+                <input type="range" id="input-cpu-power" min="35" max="320" value="105" step="1" oninput="updateSimulation()" class="w-full h-1.5 bg-slate-700 rounded-lg cursor-pointer">
+              </div>
+            </div>
+
+            <!-- Room Temp -->
+            <div class="bg-slate-950/60 p-2 rounded-xl border border-slate-800 flex justify-between items-center">
+              <span class="text-slate-300">Oda Sıcaklığı (Ambient):</span>
+              <div class="flex items-center gap-2">
+                <input type="range" id="input-room-temp" min="16" max="35" value="22" step="0.5" oninput="updateSimulation()" class="w-24 h-1.5 bg-slate-700 rounded-lg cursor-pointer">
+                <span id="label-room-temp" class="font-mono text-blue-400 font-bold w-12 text-right">22.0°C</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Generated CLI Command -->
+          <div class="bg-slate-950 p-2 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-300 flex items-center justify-between gap-2 overflow-x-auto">
+            <span id="cli-preview" class="truncate text-emerald-400">python configure_pc.py --layout custom_personal</span>
+            <button onclick="copyCliCommand()" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] whitespace-nowrap">Kopyala</button>
+          </div>
+
+          <!-- Actions -->
+          <div class="pt-1 flex gap-2">
+            <button onclick="exportModelJson()" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-medium text-xs text-white shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              model.json İndir
+            </button>
+            <button onclick="copyAllrunCommand()" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              ./Allrun Kopyala
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Canvas Visualizer & Thermal Metrics (7 Cols) -->
+      <div class="lg:col-span-7 space-y-4">
+        
+        <!-- Canvas Visualizer Card (BÖLÜM 4: 3500 Particles & 0.20x Slow-Motion) -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-xs md:text-sm font-semibold text-white">Kasa İçi Akış ve Sıcaklık Tahmini</h2>
+              <span class="text-[10px] text-slate-400 font-mono">(Z=82mm Kesiti)</span>
+            </div>
+            
+            <!-- Slow-Motion & Density Controls -->
+            <div class="flex items-center gap-3 text-xs">
+              <div class="flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded-lg border border-slate-800">
+                <span class="text-[10px] text-slate-400">Hız:</span>
+                <input type="range" id="input-speed" min="0.05" max="0.80" value="0.20" step="0.05" oninput="onSpeedChange()" class="w-16 h-1 bg-slate-700 rounded cursor-pointer">
+                <span id="label-speed" class="font-mono text-emerald-400 text-[10px]">0.20x</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded-lg border border-slate-800">
+                <span class="text-[10px] text-slate-400">Parçacık:</span>
+                <input type="range" id="input-density" min="1000" max="6000" value="3500" step="500" oninput="onDensityChange()" class="w-16 h-1 bg-slate-700 rounded cursor-pointer">
+                <span id="label-density" class="font-mono text-blue-400 text-[10px]">3500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Container with Interactive HUD -->
+          <div class="relative w-full aspect-[4/3] bg-[#050811] rounded-xl overflow-hidden border border-slate-800 shadow-inner flex items-center justify-center">
+            <canvas id="cfdCanvas" width="700" height="500" class="w-full h-full object-contain"></canvas>
+            
+            <!-- Real-time Pressure Gauge Top Right -->
+            <div id="canvas-pressure-indicator" class="absolute top-3 right-3 bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs font-mono shadow-md flex items-center gap-2">
+              <span id="p-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="canvas-p-text" class="text-slate-200">+0.42 Pa (Pozitif)</span>
+            </div>
+
+            <!-- Temperature Legend Bottom Left -->
+            <div class="absolute bottom-3 left-3 bg-slate-900/85 backdrop-blur border border-slate-800 rounded-lg p-2 text-[10px] space-y-1 shadow-md">
+              <div class="font-semibold text-slate-300">Termal Renk Skalası</div>
+              <div class="w-32 h-2 rounded bg-gradient-to-r from-blue-500 via-emerald-400 via-amber-400 to-rose-600"></div>
+              <div class="flex justify-between text-slate-400 font-mono text-[9px]">
+                <span>22°C (Oda)</span>
+                <span>35°C</span>
+                <span>50°C+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Observation / Engineering Note -->
+          <div id="observation-box" class="p-2.5 rounded-xl bg-blue-950/30 border border-blue-900/40 text-xs text-blue-200 flex items-start gap-2">
+            <svg class="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="text-[11px] leading-relaxed">
+              <span class="font-bold text-white">Fan yerleşimi:</span>
+              <span id="observation-text" role="status"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Core Thermal & Hardware KPI Metrics (BÖLÜM 3) -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+          <!-- 1. GPU Air In / Out -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1 shadow-sm">
+            <div class="text-[10px] text-slate-400">GPU Giriş / Çıkış Havası</div>
+            <div class="text-lg font-bold font-mono text-emerald-400" id="kpi-gpu-air">29.9 / 36.1 °C</div>
+            <div class="text-[10px] text-slate-500 font-mono" id="kpi-gpu-air-delta">ΔT = +6.2°C kart egzozu</div>
+          </div>
+
+          <!-- 2. GPU Hardware Temp (Core & Hotspot) -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1 shadow-sm">
+            <div class="text-[10px] text-slate-400">GPU Çekirdek / Hotspot</div>
+            <div class="text-lg font-bold font-mono text-amber-400" id="kpi-gpu-core">51.1 / 63.8 °C</div>
+            <div class="text-[10px] text-slate-500 font-mono">Tahmini silikon sıcaklığı</div>
+          </div>
+
+          <!-- 3. CPU Cooler Air In / Out -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1 shadow-sm">
+            <div class="text-[10px] text-slate-400" id="kpi-cpu-air-title">CPU/Rad Giriş/Çıkış Hava</div>
+            <div class="text-lg font-bold font-mono text-cyan-400" id="kpi-cpu-air">26.2 / 27.6 °C</div>
+            <div class="text-[10px] text-slate-500 font-mono" id="kpi-cpu-air-delta">ΔT = +1.4°C radyatör</div>
+          </div>
+
+          <!-- 4. CPU Hardware Temp (Core & Coolant) -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1 shadow-sm">
+            <div class="text-[10px] text-slate-400" id="kpi-cpu-core-title">CPU Çekirdek / Sıvı (AIO)</div>
+            <div class="text-lg font-bold font-mono text-blue-400" id="kpi-cpu-core">41.1 °C / 31.2 °C</div>
+            <div class="text-[10px] text-slate-500 font-mono">Çekirdek & Coolant Temp</div>
+          </div>
+
+          <!-- 5. Case Static Pressure & Air Flow -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1 shadow-sm">
+            <div class="text-[10px] text-slate-400">Kasa Statik Basıncı</div>
+            <div class="text-lg font-bold font-mono text-slate-100" id="kpi-pressure">+0.42 Pa</div>
+            <div class="text-[10px] text-emerald-400 font-medium" id="kpi-pressure-type">Pozitif Basınç (Dışa)</div>
+          </div>
+
+          <!-- 6. Exhaust Temp & Dust Risk -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1 shadow-sm">
+            <div class="text-[10px] text-slate-400">Egzoz Hava & Toz Riski</div>
+            <div class="text-lg font-bold font-mono text-purple-400" id="kpi-exhaust">27.0 °C / %3.9</div>
+            <div class="text-[10px] text-slate-500 font-mono">Kasa çıkışı / Filtresiz sızıntı</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // State
+    const state = {
+      caseModel: 'standard_mid_tower',
+      cpuModel: 'ryzen_5_7600',
+      coolerModel: 'peerless_assassin_120',
+      gpuModel: 'rtx_4080_super',
+      fanModel: 'standard_120',
+      fanRpm: 1500,
+      frontFans: 3,
+      topFans: 1,
+      rearFan: 'exhaust',
+      bottomFans: 0,
+      gpuWatts: 300,
+      cpuWatts: 105,
+      roomTemp: 22.0,
+      flowSpeed: 0.20,
+      particleDensity: 3500
+    };
+
+    // Databases
+    const FAN_DB = {
+      standard_120: { name: 'Standart 120mm', size: 120, max_cfm: 50.0, max_rpm: 1500 },
+      standard_140: { name: 'Standart 140mm', size: 140, max_cfm: 65.0, max_rpm: 1400 },
+      nzxt_f120_core: { name: 'NZXT F120 Core', size: 120, max_cfm: 78.86, max_rpm: 1800 },
+      asus_rog_ryujin_120: { name: 'ASUS ROG Ryujin 120', size: 120, max_cfm: 70.07, max_rpm: 2200 },
+      noctua_nf_a12x25: { name: 'Noctua NF-A12x25', size: 120, max_cfm: 60.10, max_rpm: 2000 },
+      lian_li_p28: { name: 'Lian Li Uni Fan P28', size: 120, max_cfm: 92.00, max_rpm: 2600 },
+      arctic_p12: { name: 'Arctic P12 PWM', size: 120, max_cfm: 56.30, max_rpm: 1800 },
+      arctic_p14: { name: 'Arctic P14 PWM', size: 140, max_cfm: 72.80, max_rpm: 1700 }
+    };
+
+    const CPU_DB = {
+      ryzen_7_9800x3d: { name: 'Ryzen 7 9800X3D', watts: 120 },
+      ryzen_5_7600: { name: 'Ryzen 5 7600', watts: 105 },
+      intel_i9_14900k: { name: 'Core i9-14900K', watts: 253 },
+      custom_cpu: { name: 'Özel CPU', watts: 120 }
+    };
+
+    const GPU_DB = {
+      rtx_5090: { name: 'RTX 5090', watts: 575, flow: 0.055, r_th: 0.042 },
+      rtx_4080_super: { name: 'RTX 4080 Super', watts: 300, flow: 0.040, r_th: 0.065 },
+      rtx_4070_ti: { name: 'RTX 4070 Ti', watts: 285, flow: 0.038, r_th: 0.068 },
+      rx_vega_64: { name: 'RX Vega 64', watts: 260, flow: 0.032, r_th: 0.085 },
+      custom_gpu: { name: 'Özel GPU', watts: 300, flow: 0.040, r_th: 0.065 }
+    };
+
+    const COOLER_DB = {
+      asus_rog_ryujin_360: { name: 'ASUS Ryujin III 360', type: 'aio', fan: 'asus_rog_ryujin_120', fans: 3, r_th: 0.085, rpm: 2200 },
+      arctic_liquid_freezer_360: { name: 'Arctic Liquid Freezer III 360', type: 'aio', fan: 'arctic_p12', fans: 3, r_th: 0.082, rpm: 1800 },
+      arctic_liquid_freezer_280: { name: 'Arctic Liquid Freezer III 280', type: 'aio', fan: 'arctic_p14', fans: 2, r_th: 0.084, rpm: 1700 },
+      peerless_assassin_120: { name: 'Peerless Assassin 120', type: 'air', pos: 'center', fans: 2, r_th: 0.115, rpm: 1550 },
+      noctua_nh_d15: { name: 'Noctua NH-D15', type: 'air', pos: 'center', fans: 2, r_th: 0.110, rpm: 1500 },
+      enermax_ets_t50: { name: 'Enermax ETS-T50', type: 'air', pos: 'center', fans: 1, r_th: 0.145, rpm: 1600 },
+      viewer_reversed: { name: 'Ters Kule + Alt Fan', type: 'viewer', pos: 'viewer', fans: 1, r_th: 0.120, rpm: 1500 }
+    };
+
+    // Canvas & Particles
+    const canvas = document.getElementById('cfdCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    class SlowParticle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        // Pick spawn location
+        const intakes = [];
+        if (state.frontFans > 0) intakes.push('front');
+        if (state.bottomFans > 0) intakes.push('bottom');
+        if (state.rearFan === 'intake') intakes.push('rear');
+        if (state.coolerModel === 'viewer_reversed') intakes.push('top');
+        // Filter leakage if negative pressure
+        const isNeg = state.netFlow < 0;
+        if (isNeg) {
+          intakes.push('slot_leak');
+          intakes.push('filter_leak');
+        }
+        if (intakes.length === 0) intakes.push('front');
+
+        const src = intakes[Math.floor(Math.random() * intakes.length)];
+
+        if (src === 'front') {
+          this.x = 610 + Math.random() * 20;
+          this.y = 90 + Math.random() * 260;
+          this.vx = -(1.5 + Math.random() * 2.0);
+          this.vy = (Math.random() - 0.5) * 0.8;
+          this.temp = state.roomTemp;
+        } else if (src === 'bottom') {
+          this.x = 240 + Math.random() * 160;
+          this.y = 415;
+          this.vx = (Math.random() - 0.5) * 0.6;
+          this.vy = -(2.2 + Math.random() * 1.5);
+          this.temp = state.roomTemp;
+        } else if (src === 'rear') {
+          this.x = 90;
+          this.y = 110 + Math.random() * 50;
+          this.vx = 2.0 + Math.random() * 1.2;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.temp = state.roomTemp;
+        } else if (src === 'slot_leak') {
+          this.x = 90;
+          this.y = 295 + Math.random() * 50;
+          this.vx = 1.2 + Math.random() * 1.0;
+          this.vy = -(0.5 + Math.random() * 0.5);
+          this.temp = state.roomTemp + 1.0;
+        } else {
+          this.x = 300 + Math.random() * 200;
+          this.y = 65;
+          this.vx = (Math.random() - 0.5) * 1.0;
+          this.vy = 1.0 + Math.random() * 1.0;
+          this.temp = state.roomTemp;
+        }
+
+        this.life = 0;
+        this.maxLife = 200 + Math.random() * 250;
+        this.size = 1.2 + Math.random() * 1.6;
+      }
+      update() {
+        this.life++;
+        const dt = state.flowSpeed; // Slow-motion multiplier
+        this.x += this.vx * dt * 4.0;
+        this.y += this.vy * dt * 4.0;
+
+        // Interaction with GPU zone (x: 140-410, y: 220-295)
+        if (this.x > 140 && this.x < 410 && this.y > 210 && this.y < 310) {
+          const pFactor = state.gpuWatts / 300.0;
+          this.temp = Math.min(this.temp + 0.35 * pFactor * dt * 3.0, 56.0);
+          this.vy -= 0.12 * dt * 3.0; // thermal rise
+          if (this.x < 240) this.vx -= 0.08 * dt * 3.0;
+        }
+
+        // Interaction with CPU Cooler zone (x: 140-250, y: 100-195)
+        if (this.x > 140 && this.x < 250 && this.y > 100 && this.y < 195) {
+          const pFactor = state.cpuWatts / 120.0;
+          if (COOLER_DB[state.coolerModel].type !== 'aio') {
+            this.temp = Math.min(this.temp + 0.30 * pFactor * dt * 3.0, 58.0);
+            if (state.coolerModel.includes('viewer')) this.vx += 0.10 * dt * 3.0;
+            else this.vx -= 0.14 * dt * 3.0;
+          }
+        }
+
+        // Top exhaust fan suction
+        if (state.topFans > 0 && this.y < 160) {
+          this.vy -= 0.12 * state.topFans * dt * 2.5;
+        }
+
+        // Rear exhaust fan suction
+        if (state.rearFan === 'exhaust' && this.x < 180 && this.y > 80 && this.y < 250) {
+          this.vx -= 0.20 * dt * 3.0;
+        }
+
+        // Boundaries
+        if (this.x < 85 || this.x > 645 || this.y < 55 || this.y > 430 || this.life > this.maxLife) {
+          this.reset();
+        }
+      }
+      draw(ctx) {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = getThermalColor(this.temp);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = parseInt(state.particleDensity);
+      for (let i = 0; i < count; i++) {
+        const p = new SlowParticle();
+        p.life = Math.random() * p.maxLife; // Stagger
+        particles.push(p);
+      }
+    }
+
+    function getThermalColor(temp) {
+      // 22C (Blue) -> 28C (Cyan) -> 33C (Emerald) -> 39C (Amber) -> 48C+ (Red)
+      const t = Math.max(0, Math.min((temp - 22.0) / 26.0, 1.0));
+      if (t < 0.2) return 'rgba(59, 130, 246, 0.75)';   // Blue
+      if (t < 0.45) return 'rgba(6, 182, 212, 0.85)';  // Cyan
+      if (t < 0.65) return 'rgba(16, 185, 129, 0.9)';  // Emerald
+      if (t < 0.85) return 'rgba(245, 158, 11, 0.92)'; // Amber
+      return 'rgba(239, 68, 68, 0.95)';                // Red
+    }
+
+    function drawChassis() {
+      // Motion Trail Fade
+      ctx.fillStyle = 'rgba(5, 8, 17, 0.28)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const caseX = 90, caseY = 60, caseW = 540, caseH = 370;
+
+      // Chassis Outer Frame
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(caseX, caseY, caseW, caseH);
+
+      // PSU Shroud Compartment
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(caseX, caseY + caseH - 75, caseW, 75);
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(caseX, caseY + caseH - 75, caseW, 75);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '10px sans-serif';
+      ctx.fillText('PSU & KABLO ODASI (SHROUD)', caseX + 175, caseY + caseH - 32);
+
+      // ATX Motherboard
+      ctx.fillStyle = '#0f766e';
+      ctx.fillRect(135, 90, 16, 230);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '9px sans-serif';
+      ctx.fillText('ATX MB', 105, 85);
+
+      // Cooler Rendering
+      const isAio = state.coolerModel.includes('ryujin') || state.coolerModel.includes('freezer');
+      if (isAio) {
+        // AIO Pump block
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(150, 125, 48, 48);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(150, 125, 48, 48);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.font = 'bold 8px sans-serif';
+        ctx.fillText('AIO PUMP', 153, 152);
+
+        // AIO Braided Tubing
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(195, 140);
+        ctx.bezierCurveTo(270, 100, 330, 80, 360, 68);
+        ctx.stroke();
+
+        // Radiator at Top
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(190, 58, 280, 10);
+      } else {
+        // Tower Cooler
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(150, 110, 65, 70);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(150, 110, 65, 70);
+        const fanX = state.coolerModel.includes('viewer') ? 215 : 150;
+        ctx.fillStyle = '#3b82f6';
+        ctx.fillRect(fanX, 110, 12, 70);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText(state.coolerModel.includes('viewer') ? 'TERS KULE' : 'KULE', 157, 148);
+      }
+
+      // Graphics Card (GPU)
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(145, 230, 255, 44);
+      ctx.strokeStyle = '#818cf8';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(145, 230, 255, 44);
+      // Downward GPU Fans
+      ctx.fillStyle = '#6366f1';
+      ctx.fillRect(170, 268, 55, 6);
+      ctx.fillRect(245, 268, 55, 6);
+      ctx.fillRect(320, 268, 55, 6);
+
+      // PCIe Slots at Rear
+      const isNeg = state.netFlow < 0;
+      ctx.fillStyle = isNeg ? 'rgba(239, 68, 68, 0.45)' : 'rgba(59, 130, 246, 0.35)';
+      ctx.fillRect(90, 290, 12, 55);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '8px sans-serif';
+      ctx.fillText(isNeg ? 'PCIe İçe Toz' : 'PCIe Dışa Üfleme', 15, 320);
+
+      // Draw Fans
+      // 1. Front Fans
+      for (let i = 0; i < 3; i++) {
+        const fy = 95 + i * 82;
+        const isActive = 2 - i < state.frontFans;
+        ctx.fillStyle = isActive ? '#2563eb' : '#334155';
+        ctx.fillRect(618, fy, 12, 70);
+        if (isActive) drawArrow(ctx, 640, fy + 35, 605, fy + 35, '#60a5fa');
+      }
+
+      // 2. Rear Fan
+      if (state.rearFan !== 'none') {
+        const isEx = state.rearFan === 'exhaust';
+        ctx.fillStyle = isEx ? '#dc2626' : '#2563eb';
+        ctx.fillRect(90, 115, 12, 70);
+        if (isEx) drawArrow(ctx, 115, 150, 75, 150, '#f87171');
+        else drawArrow(ctx, 75, 150, 115, 150, '#60a5fa');
+      }
+
+      // 3. Top Fans
+      for (let i = 0; i < (state.topFans === 3 ? 3 : 2); i++) {
+        const fx = 180 + i * 95;
+        const reversed = state.coolerModel === 'viewer_reversed' && i === 0;
+        const isActive = i < state.topFans || state.coolerModel === 'viewer_reversed';
+        ctx.fillStyle = reversed ? '#2563eb' : isActive ? '#dc2626' : '#334155';
+        ctx.fillRect(fx, 58, 80, 12);
+        if (reversed) drawArrow(ctx, fx + 40, 45, fx + 40, 85, '#60a5fa');
+        else if (isActive) drawArrow(ctx, fx + 40, 85, fx + 40, 45, '#f87171');
+      }
+
+      // 4. Bottom Fans
+      for (let i = 0; i < 2; i++) {
+        const bx = 240 + i * 95;
+        const isActive = i < state.bottomFans;
+        if (isActive) {
+          ctx.fillStyle = '#059669';
+          ctx.fillRect(bx, 345, 80, 10);
+          drawArrow(ctx, bx + 40, 370, bx + 40, 330, '#34d399');
+        }
+      }
+
+      // Live HUD Badges on Chassis (BÖLÜM 4: HUD)
+      // GPU HUD Badge
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = '#818cf8';
+      ctx.lineWidth = 1;
+      ctx.fillRect(150, 232, 245, 18);
+      ctx.strokeRect(150, 232, 245, 18);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 9px sans-serif';
+      const gpuName = GPU_DB[state.gpuModel]?.name || 'GPU';
+      ctx.fillText(`${gpuName} (${state.gpuWatts}W) | Çekirdek: ${document.getElementById('kpi-gpu-core').innerText.split('/')[0]}C`, 155, 245);
+
+      // CPU HUD Badge
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1;
+      ctx.fillRect(145, 92, 220, 16);
+      ctx.strokeRect(145, 92, 220, 16);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 8.5px sans-serif';
+      const cpuName = CPU_DB[state.cpuModel]?.name || 'CPU';
+      ctx.fillText(`${cpuName} (${state.cpuWatts}W) | Core: ${document.getElementById('kpi-cpu-core').innerText.split('/')[0]}`, 150, 104);
+
+      // Render Particles
+      particles.forEach(p => {
+        p.update();
+        p.draw(ctx);
+      });
+    }
+
+    function drawArrow(ctx, fromx, fromy, tox, toy, color) {
+      const headlen = 6;
+      const dx = tox - fromx;
+      const dy = toy - fromy;
+      const angle = Math.atan2(dy, dx);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(fromx, fromy);
+      ctx.lineTo(tox, toy);
+      ctx.lineTo(tox - headlen * Math.cos(angle - Math.PI / 6), toy - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.moveTo(tox, toy);
+      ctx.lineTo(tox - headlen * Math.cos(angle + Math.PI / 6), toy - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.stroke();
+    }
+
+    function syncFanControls() {
+      const cooler = COOLER_DB[document.getElementById('sel-cooler').value];
+      const viewer = cooler.type === 'viewer', aio = cooler.type === 'aio';
+      const front = document.getElementById('input-front-fans');
+      const bottom = document.getElementById('input-bottom-fans');
+      const top = document.getElementById('input-top-fans');
+      front.disabled = viewer;
+      bottom.disabled = !(aio && cooler.fans === 3);
+      top.disabled = viewer || aio;
+      top.max = aio ? cooler.fans : 2;
+      if (aio) top.value = cooler.fans;
+      if (bottom.disabled) bottom.value = viewer ? 2 : 0;
+      if (viewer) { front.value = 0; top.value = 1; }
+      for (const mode of ['intake', 'exhaust', 'none']) document.getElementById('rf-' + mode).disabled = viewer;
+      document.getElementById('observation-text').innerText = viewer ? 'Ters kule profili sabittir: alt, arka ve üst arka giriş; üst ön egzoz.' :
+        aio ? `Üst radyatör ${cooler.fans} fan kullanır. ${bottom.disabled ? '280 mm ağında alt fan yoktur.' : 'En fazla iki alt fan eklenebilir.'}` :
+        'Kule ağında iki üst 140 mm fan yuvası vardır. Alt fanlar için ters kule veya 360 mm üst AIO seçin.';
+    }
+
+    function updateSimulation() {
+      syncFanControls();
+      // Read Inputs
+      state.caseModel = document.getElementById('sel-case').value;
+      state.cpuModel = document.getElementById('sel-cpu').value;
+      state.coolerModel = document.getElementById('sel-cooler').value;
+      state.gpuModel = document.getElementById('sel-gpu').value;
+      state.fanModel = document.getElementById('sel-fan-model').value;
+      state.fanRpm = parseFloat(document.getElementById('input-rpm').value);
+      state.frontFans = parseInt(document.getElementById('input-front-fans').value);
+      state.topFans = parseInt(document.getElementById('input-top-fans').value);
+      state.bottomFans = parseInt(document.getElementById('input-bottom-fans').value);
+      state.gpuWatts = parseFloat(document.getElementById('input-gpu-power').value);
+      state.cpuWatts = parseFloat(document.getElementById('input-cpu-power').value);
+      state.roomTemp = parseFloat(document.getElementById('input-room-temp').value);
+
+      // Fan calculations
+      const fInfo = FAN_DB[state.fanModel] || FAN_DB.standard_120;
+      const curCfm = fInfo.max_cfm * (state.fanRpm / fInfo.max_rpm);
+      const layout = buildModel().layouts.custom_personal;
+      const sumFlow = names => names.reduce((sum, name) => sum + layout.fanFlows_m3_s[name], 0);
+      const effLs = (curCfm * 0.00047194745 * 0.70 * 1000.0).toFixed(1);
+
+      document.getElementById('label-rpm').innerText = `${state.fanRpm.toFixed(0)} RPM`;
+      document.getElementById('label-fan-cfm-inst').innerText = `${curCfm.toFixed(1)} CFM (%70: ${effLs} L/s)`;
+
+      document.getElementById('label-front-fans').innerText = `${state.frontFans} Fan (${(state.frontFans * curCfm).toFixed(0)} CFM)`;
+      const topFlow = sumFlow(layout.exhaust.filter(name => name.startsWith('top_')));
+      document.getElementById('label-top-fans').innerText = layout.geometry === 'viewer' ? '1 giriş / 1 egzoz' : `${state.topFans} Fan (${(topFlow / 0.00047194745 / 0.70).toFixed(0)} CFM)`;
+      document.getElementById('label-bottom-fans').innerText = `${state.bottomFans} Fan (${(state.bottomFans * curCfm).toFixed(0)} CFM)`;
+      document.getElementById('label-gpu-power').innerText = `${state.gpuWatts.toFixed(0)} W`;
+      document.getElementById('label-cpu-power').innerText = `${state.cpuWatts.toFixed(0)} W`;
+      document.getElementById('label-room-temp').innerText = `${state.roomTemp.toFixed(1)}°C`;
+
+      // Flow & Pressure calculations
+      const totOutM3s = sumFlow(layout.exhaust);
+      state.netFlow = sumFlow(layout.intake) - totOutM3s;
+      const pressurePa = Number((state.netFlow >= 0 ? 0.42 * (state.netFlow / 0.020) ** 1.4 : -0.55 * (-state.netFlow / 0.018) ** 1.4).toFixed(3));
+
+      // Thermal Calculations (BÖLÜM 3)
+      const rho = 1.196, cp = 1007.0;
+      const rho_cp = rho * cp;
+      const gInfo = GPU_DB[state.gpuModel] || GPU_DB.rtx_4080_super;
+      const clrInfo = COOLER_DB[state.coolerModel] || COOLER_DB.peerless_assassin_120;
+      const isAio = clrInfo.type === 'aio';
+
+      // 1. GPU Air In/Out & Core
+      let gpuAirRise = 7.94 * (state.gpuWatts / 300.0);
+      if (state.bottomFans >= 2) gpuAirRise = 4.29 * (state.gpuWatts / 300.0);
+      else if (state.topFans >= 2 && state.frontFans >= 2) gpuAirRise = 5.44 * (state.gpuWatts / 300.0);
+      else if (state.frontFans <= 1 && state.netFlow < 0) gpuAirRise = 7.57 * (state.gpuWatts / 300.0);
+
+      const t_gpu_air_in = state.roomTemp + gpuAirRise;
+      const gpuFlow = gInfo.flow || 0.040;
+      const delta_gpu_air = state.gpuWatts / (rho_cp * gpuFlow);
+      const t_gpu_air_out = t_gpu_air_in + delta_gpu_air;
+      const t_gpu_core = t_gpu_air_in + (state.gpuWatts * (gInfo.r_th || 0.065) * Math.pow(0.040 / gpuFlow, 0.45));
+      const t_gpu_hotspot = t_gpu_core + (state.gpuWatts * 0.022);
+
+      // 2. CPU Air In/Out & Core
+      let t_cpu_air_in = state.roomTemp + 12.78 * (state.cpuWatts / 150.0) * (state.frontFans >= 3 ? 0.85 : 1.1);
+      const radFlow = isAio ? topFlow : 0.020;
+      if (clrInfo.type === 'viewer') t_cpu_air_in = state.roomTemp + 0.33 * (state.cpuWatts / 150.0);
+      else if (isAio) t_cpu_air_in = state.roomTemp + 2.2 * (state.gpuWatts / 300.0);
+
+      const delta_cooler_air = state.cpuWatts / (rho_cp * radFlow);
+      const t_cpu_air_out = t_cpu_air_in + delta_cooler_air;
+
+      let t_coolant = null;
+      let t_cpu_core = 0;
+      if (isAio) {
+        t_coolant = t_cpu_air_in + (state.cpuWatts / (18.5 * Math.pow(radFlow / 0.0495, 0.75)));
+        t_cpu_core = t_coolant + (state.cpuWatts * (clrInfo.r_th || 0.085) * Math.pow(2000.0 / clrInfo.rpm, 0.35));
+      } else {
+        t_cpu_core = t_cpu_air_in + (state.cpuWatts * (clrInfo.r_th || 0.115) * Math.pow(1500.0 / clrInfo.rpm, 0.45));
+      }
+
+      // 3. Case Exhaust Temp & Dust
+      const totHeat = state.cpuWatts + state.gpuWatts;
+      const t_exhaust = totOutM3s > 0 ? (state.roomTemp + (totHeat * 0.82) / (rho_cp * totOutM3s)) : t_gpu_air_out;
+
+      let dustPct = 6.8;
+      if (pressurePa < -0.1) dustPct = Math.min(8.3 + Math.abs(pressurePa) * 1.5, 14.3);
+      else if (pressurePa > 0.1) dustPct = state.bottomFans > 0 ? 3.9 : 6.1;
+
+      // Update UI Elements
+      document.getElementById('kpi-gpu-air').innerText = `${t_gpu_air_in.toFixed(1)} / ${t_gpu_air_out.toFixed(1)} °C`;
+      document.getElementById('kpi-gpu-air-delta').innerText = `ΔT = +${delta_gpu_air.toFixed(1)}°C egzoz havası`;
+      document.getElementById('kpi-gpu-core').innerText = `${t_gpu_core.toFixed(1)} / ${t_gpu_hotspot.toFixed(1)} °C`;
+
+      document.getElementById('kpi-cpu-air').innerText = `${t_cpu_air_in.toFixed(1)} / ${t_cpu_air_out.toFixed(1)} °C`;
+      document.getElementById('kpi-cpu-air-delta').innerText = `ΔT = +${delta_cooler_air.toFixed(1)}°C radyatör`;
+
+      if (isAio) {
+        document.getElementById('kpi-cpu-core-title').innerText = 'CPU Core / Sıvı (AIO Coolant)';
+        document.getElementById('kpi-cpu-core').innerText = `${t_cpu_core.toFixed(1)} °C / ${t_coolant.toFixed(1)} °C`;
+      } else {
+        document.getElementById('kpi-cpu-core-title').innerText = 'CPU Çekirdek Sıcaklığı';
+        document.getElementById('kpi-cpu-core').innerText = `${t_cpu_core.toFixed(1)} °C`;
+      }
+
+      document.getElementById('kpi-pressure').innerText = `${pressurePa > 0 ? '+' : ''}${pressurePa.toFixed(2)} Pa`;
+      document.getElementById('kpi-exhaust').innerText = `${t_exhaust.toFixed(1)} °C / %${dustPct.toFixed(1)}`;
+
+      const badge = document.getElementById('badge-pressure-status');
+      const pType = document.getElementById('kpi-pressure-type');
+      const canvasP = document.getElementById('canvas-p-text');
+      const pDot = document.getElementById('p-dot');
+
+      if (pressurePa > 0.1) {
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        badge.innerText = 'Pozitif Basınç';
+        pType.className = 'text-[10px] text-emerald-400 font-medium';
+        pType.innerText = 'Pozitif (Dışa Üfleme - Az Toz)';
+        canvasP.innerText = `+${pressurePa.toFixed(2)} Pa (Pozitif Basınç)`;
+        pDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      } else if (pressurePa < -0.1) {
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        badge.innerText = 'Negatif Basınç';
+        pType.className = 'text-[10px] text-rose-400 font-medium';
+        pType.innerText = 'Negatif (İçe Emiş - Toz Riski)';
+        canvasP.innerText = `${pressurePa.toFixed(2)} Pa (Negatif Basınç)`;
+        pDot.className = 'w-2 h-2 rounded-full bg-rose-400 animate-pulse';
+      } else {
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        badge.innerText = 'Dengeli / Nötr';
+        pType.className = 'text-[10px] text-amber-400 font-medium';
+        pType.innerText = 'Dengeli Basınç';
+        canvasP.innerText = `${pressurePa.toFixed(2)} Pa (Dengeli)`;
+        pDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      }
+
+      // Generate CLI command
+      const cli = `python configure_pc.py --case ${state.caseModel} --cpu ${state.cpuModel} --gpu ${state.gpuModel} --cooler ${state.coolerModel} --fan-model ${state.fanModel} --fan-rpm ${state.fanRpm} --front-fans ${state.frontFans} --top-fans ${state.topFans} --rear-fan ${state.rearFan} --bottom-fans ${state.bottomFans} --gpu-watts ${state.gpuWatts} --cpu-watts ${state.cpuWatts}`;
+      document.getElementById('cli-preview').innerText = `${cli} --room-temp ${state.roomTemp}`;
+    }
+
+    function onHardwareChange() {
+      const cpu = CPU_DB[document.getElementById('sel-cpu').value];
+      if (state.cpuModel !== document.getElementById('sel-cpu').value && cpu?.watts) {
+        document.getElementById('input-cpu-power').value = cpu.watts;
+      }
+      const gpu = GPU_DB[document.getElementById('sel-gpu').value];
+      if (state.gpuModel !== document.getElementById('sel-gpu').value && gpu?.watts) {
+        document.getElementById('input-gpu-power').value = gpu.watts;
+      }
+      const clr = COOLER_DB[document.getElementById('sel-cooler').value];
+      if (state.coolerModel === 'viewer_reversed' && clr.type !== 'viewer') {
+        document.getElementById('input-front-fans').value = 3;
+        setRearFan('exhaust');
+      }
+      if (clr) {
+        if (clr.type === 'aio') {
+          document.getElementById('input-top-fans').value = clr.fans || 3;
+        } else if (clr.type === 'viewer') {
+          document.getElementById('input-front-fans').value = 0;
+          document.getElementById('input-bottom-fans').value = 2;
+          setRearFan('intake');
+        }
+      }
+      updateSimulation();
+    }
+
+    function onFanModelChange() {
+      const f = FAN_DB[document.getElementById('sel-fan-model').value];
+      if (f) {
+        document.getElementById('input-rpm').max = f.max_rpm + 400;
+        document.getElementById('input-rpm').value = f.max_rpm;
+      }
+      updateSimulation();
+    }
+
+    function onSpeedChange() {
+      state.flowSpeed = parseFloat(document.getElementById('input-speed').value);
+      document.getElementById('label-speed').innerText = `${state.flowSpeed.toFixed(2)}x`;
+    }
+
+    function onDensityChange() {
+      state.particleDensity = parseInt(document.getElementById('input-density').value);
+      document.getElementById('label-density').innerText = state.particleDensity;
+      initParticles();
+    }
+
+    function setRearFan(mode) {
+      state.rearFan = mode;
+      ['none', 'exhaust', 'intake'].forEach(m => {
+        const btn = document.getElementById(`rf-${m}`);
+        if (m === mode) {
+          btn.className = m === 'exhaust' ? 'py-1 rounded bg-rose-500/20 text-rose-300 border border-rose-500/50 font-bold' : 'py-1 rounded bg-blue-500/20 text-blue-300 border border-blue-500/50 font-bold';
+        } else {
+          btn.className = 'py-1 rounded bg-slate-800 text-slate-400';
+        }
+      });
+      document.getElementById('label-rear-fan').innerText = mode === 'none' ? 'Yok' : (mode === 'exhaust' ? 'Egzoz' : 'Giriş');
+      updateSimulation();
+    }
+
+    function resetToBalancedProfile() {
+      document.getElementById('sel-case').value = 'standard_mid_tower';
+      document.getElementById('sel-cpu').value = 'ryzen_5_7600';
+      document.getElementById('sel-cooler').value = 'peerless_assassin_120';
+      document.getElementById('sel-gpu').value = 'rtx_4080_super';
+      document.getElementById('sel-fan-model').value = 'standard_120';
+      document.getElementById('input-rpm').value = 1500;
+      document.getElementById('input-front-fans').value = 3;
+      document.getElementById('input-top-fans').value = 1;
+      document.getElementById('input-bottom-fans').value = 0;
+      document.getElementById('input-gpu-power').value = 300;
+      document.getElementById('input-cpu-power').value = 105;
+      document.getElementById('input-room-temp').value = 22;
+      setRearFan('exhaust');
+      updateSimulation();
+    }
+
+    function buildModel() {
+      const cooler = COOLER_DB[state.coolerModel], gpu = GPU_DB[state.gpuModel];
+      const fInfo = FAN_DB[state.fanModel] || FAN_DB.standard_120;
+      const curCfm = fInfo.max_cfm * (state.fanRpm / fInfo.max_rpm);
+      const effM3s = Number((curCfm * 0.00047194745 * 0.70).toFixed(6));
+      const topFan = FAN_DB[cooler.fan || 'standard_140'];
+      const topRpm = cooler.type === 'aio' ? cooler.rpm : state.fanRpm;
+      const topM3s = Number((topFan.max_cfm * topRpm / topFan.max_rpm * 0.00047194745 * 0.70).toFixed(6));
+
+      const intakes = [];
+      const exhausts = [];
+      const fanFlows = {};
+
+      const all_front = ["front_low", "front_mid", "front_high"];
+      const all_bottom = ["bottom_front", "bottom_rear"];
+      const all_top = ["top_front", "top_mid", "top_rear"];
+
+      const isAio = state.coolerModel.includes('ryujin') || state.coolerModel.includes('freezer');
+      const isViewer = state.coolerModel.includes('viewer');
+
+      let geom = "";
+      let radiator = null;
+
+      if (isViewer) {
+        geom = "viewer";
+        intakes.push("bottom_front", "bottom_rear", "rear", "top_rear");
+        exhausts.push("top_front");
+        intakes.forEach(f => fanFlows[f] = effM3s);
+        exhausts.forEach(f => fanFlows[f] = effM3s);
+      } else if (isAio) {
+        geom = cooler.fans === 3 ? 'aio' : 'pump';
+        radiator = { position: 'top', fans: cooler.fans === 3 ? all_top : ['top_front', 'top_rear'] };
+        all_front.slice(0, state.frontFans).forEach(f => { intakes.push(f); fanFlows[f] = effM3s; });
+        all_bottom.slice(0, state.bottomFans).forEach(f => { intakes.push(f); fanFlows[f] = effM3s; });
+        if (state.rearFan === 'exhaust') { exhausts.push('rear'); fanFlows['rear'] = effM3s; }
+        else if (state.rearFan === 'intake') { intakes.push('rear'); fanFlows['rear'] = effM3s; }
+        radiator.fans.forEach(f => { exhausts.push(f); fanFlows[f] = topM3s; });
+      } else {
+        all_front.slice(0, state.frontFans).forEach(f => { intakes.push(f); fanFlows[f] = effM3s; });
+        all_bottom.slice(0, state.bottomFans).forEach(f => { intakes.push(f); fanFlows[f] = effM3s; });
+        if (state.rearFan === 'exhaust') { exhausts.push('rear'); fanFlows['rear'] = effM3s; }
+        else if (state.rearFan === 'intake') { intakes.push('rear'); fanFlows['rear'] = effM3s; }
+        ["top_rear", "top_front"].slice(0, state.topFans).forEach(f => { exhausts.push(f); fanFlows[f] = topM3s; });
+      }
+
+      const layoutData = {
+        geometry: geom, gpuFlow_m3_s: gpu.flow, gpu_Rth: gpu.r_th, cpu_Rth: cooler.r_th,
+        cooler_rpm: cooler.rpm, roomTemperature_K: Number((state.roomTemp + 273.15).toFixed(2)),
+        "intake": intakes,
+        "exhaust": exhausts,
+        "fanFlows_m3_s": fanFlows,
+        "gpuHeat_W": state.gpuWatts,
+        "cpuHeat_W": state.cpuWatts
+      };
+      if (geom) layoutData["geometry"] = geom;
+      if (radiator) layoutData["radiator"] = radiator;
+
+      const config = {
+        "roomTemperature_K": parseFloat((state.roomTemp + 273.15).toFixed(2)),
+        "ambientPressure_Pa": 101325.0,
+        "rhoReference_kg_m3": 1.196,
+        "cp_J_kgK": 1007.0,
+        "fan120Flow_m3_s": effM3s,
+        "fan140Flow_m3_s": topM3s,
+        "fanFlows_m3_s": fanFlows,
+        "gpuFlow_m3_s": gpu.flow,
+        "gpuHeat_W": state.gpuWatts,
+        "cpuFlow_m3_s": 0.02,
+        "cpuHeat_W": state.cpuWatts,
+        "filterLossCoefficient": 3.0,
+        "slotLossCoefficient": 6.0,
+        "endTime_s": 8.0,
+        "planeInterval_s": 0.02,
+        "maxDeltaT_s": 0.002,
+        "maxCo": 10.0,
+        "settledWindow_s": [6.0, 8.0],
+        "mpiRanksPerLayout": 6,
+        "layouts": {
+          "custom_personal": layoutData
+        }
+      };
+
+      return config;
+    }
+
+    function exportModelJson() {
+      const config = buildModel();
+      const dataStr = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(config, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "model.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function copyCliCommand() {
+      const cli = document.getElementById('cli-preview').innerText;
+      navigator.clipboard.writeText(cli).then(() => {
+        alert("Yapılandırma komutu kopyalandı:\n" + cli);
+      });
+    }
+
+    function copyAllrunCommand() {
+      const cmd = "./Allrun custom_personal";
+      navigator.clipboard.writeText(cmd).then(() => {
+        alert("Simülasyon başlatma komutu kopyalandı:\n" + cmd);
+      });
+    }
+
+    // Main Animation Loop
+    function animate() {
+      drawChassis();
+      requestAnimationFrame(animate);
+    }
+
+    // Startup
+    initParticles();
+    updateSimulation();
+    animate();
+  </script>
+</body>
+</html>

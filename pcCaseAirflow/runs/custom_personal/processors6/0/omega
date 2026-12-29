@@ -1,0 +1,683 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       decomposedBlockData;
+    location    "0";
+    object      omega;
+    data.format binary;
+    data.class  volScalarField;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+
+// processor0
+2840
+(FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 20;
+
+boundaryField
+{
+    walls
+    {
+        type            omegaWallFunction;
+        value           uniform 20;
+    }
+    cpu_in
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    cpu_out
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_high
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    gpu_in
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    gpu_out
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    procBoundary0to1
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary0to2
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary0to3
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary0to4
+    {
+        type            processor;
+        value           uniform 20;
+    }
+}
+)
+
+// processor1
+2440
+(dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 20;
+
+boundaryField
+{
+    walls
+    {
+        type            omegaWallFunction;
+        value           uniform 20;
+    }
+    cpu_in
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    cpu_out
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_front_high
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_top_rear
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    gpu_in
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    gpu_out
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    procBoundary1to0
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary1to2
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary1to4
+    {
+        type            processor;
+        value           uniform 20;
+    }
+}
+)
+
+// processor2
+2396
+(dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 20;
+
+boundaryField
+{
+    walls
+    {
+        type            omegaWallFunction;
+        value           uniform 20;
+    }
+    cpu_in
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    cpu_out
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_front_high
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_rear
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_rear
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    gpu_in
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    gpu_out
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    procBoundary2to0
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary2to1
+    {
+        type            processor;
+        value           uniform 20;
+    }
+}
+)
+
+// processor3
+2500
+(dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 20;
+
+boundaryField
+{
+    walls
+    {
+        type            omegaWallFunction;
+        value           uniform 20;
+    }
+    cpu_in
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    cpu_out
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_high
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_front_mid
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    gpu_in
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    gpu_out
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    procBoundary3to0
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary3to4
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary3to5
+    {
+        type            processor;
+        value           uniform 20;
+    }
+}
+)
+
+// processor4
+2664
+(dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 20;
+
+boundaryField
+{
+    walls
+    {
+        type            omegaWallFunction;
+        value           uniform 20;
+    }
+    cpu_in
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    cpu_out
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_front_high
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_low
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_top_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    gpu_in
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    gpu_out
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    procBoundary4to0
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary4to1
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary4to3
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary4to5
+    {
+        type            processor;
+        value           uniform 20;
+    }
+}
+)
+
+// processor5
+2456
+(dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 20;
+
+boundaryField
+{
+    walls
+    {
+        type            omegaWallFunction;
+        value           uniform 20;
+    }
+    cpu_in
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    cpu_out
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_front
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    vent_slots
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    vent_top
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_high
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_front_low
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_front_mid
+    {
+        type            inletOutlet;
+        inletValue      uniform 20;
+        value           uniform 20;
+    }
+    fan_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_front
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    fan_top_rear
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    gpu_in
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    gpu_out
+    {
+        type            inletOutlet;
+        inletValue      nonuniform List<scalar> 0;
+        value           nonuniform List<scalar> 0;
+    }
+    procBoundary5to3
+    {
+        type            processor;
+        value           uniform 20;
+    }
+    procBoundary5to4
+    {
+        type            processor;
+        value           uniform 20;
+    }
+}
+)

@@ -1,0 +1,32 @@
+{
+  "version": 4,
+  "parts": [],
+  "studio": {
+    "case": "v4_hulctk_cbihy",
+    "cpu": "ryzen_5_7600",
+    "gpu": "v4_1crfukz_6kjbvd",
+    "cooler": "v4_szwzuh_1tx2ehn",
+    "board": "v4_f1ejd5_1tsbnjd",
+    "psu": "v4_1q1wgyh_zfb6k9",
+    "ram": "v4_182orx0_1heumta",
+    "frontRad": false,
+    "detail": 2,
+    "room": 22,
+    "filter": 20,
+    "load": 1,
+    "cpuW": 65,
+    "gpuW": 250,
+    "fans": {
+      "rear":         {"model":"v4_104xgzk_13bi8ho", "dir":-1, "rad":false, "pwm":false, "rpm":1450},
+      "top_rear":     {"model":"v4_6iuwbt_1tpod0j", "dir":-1, "rad":true, "pwm":false, "rpm":1200},
+      "top_mid":      {"model":"v4_6iuwbt_1tpod0j", "dir":-1, "rad":true, "pwm":false, "rpm":1200},
+      "top_front":    {"model":"v4_6iuwbt_1tpod0j", "dir":-1, "rad":true, "pwm":false, "rpm":1200},
+      "bottom_rear":  {"model":"v4_104xgzk_13bi8ho", "dir":1, "rad":false, "pwm":false, "rpm":1300},
+      "bottom_front": {"model":"v4_104xgzk_13bi8ho", "dir":1, "rad":false, "pwm":false, "rpm":1300},
+      "side_high":    {"model":"v4_104xgzk_13bi8ho", "dir":1, "rad":false, "pwm":false, "rpm":1100},
+      "side_mid":     {"model":"v4_104xgzk_13bi8ho", "dir":1, "rad":false, "pwm":false, "rpm":1100},
+      "side_low":     {"model":"v4_104xgzk_13bi8ho", "dir":1, "rad":false, "pwm":false, "rpm":1100}
+    },
+    "design": {"type":"triple", "rgb":true}
+  }
+}

@@ -1,0 +1,8 @@
+# Region type : patch gpu_in
+# Faces        : 1020
+# Area         : 1.6485692e-02
+# Scale factor : 1.0000000e+00
+# Weight field : phi
+# Time         	weightedAverage(T)
+0.02           	2.9524983e+02
+0.04           	2.9552428e+02

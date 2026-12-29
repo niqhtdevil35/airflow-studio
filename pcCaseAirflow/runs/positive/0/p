@@ -1,0 +1,53 @@
+FoamFile
+{
+ version 2.0; format ascii; class volScalarField; object p;
+}
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+walls { type zeroGradient; }
+gpu_in { type zeroGradient; }
+gpu_out { type zeroGradient; }
+cpu_in { type zeroGradient; }
+cpu_out { type zeroGradient; }
+vent_front { type codedFixedValue; name ventLossK3; value uniform 0;
+ code
+ #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #}; }
+vent_top { type codedFixedValue; name ventLossK3; value uniform 0;
+ code
+ #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #}; }
+vent_slots { type codedFixedValue; name ventLossK6; value uniform 0;
+ code
+ #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*6.0*Un*mag(Un));
+ #}; }
+fan_front_low { type zeroGradient; }
+fan_front_mid { type zeroGradient; }
+fan_front_high { type zeroGradient; }
+fan_rear { type zeroGradient; }
+fan_top_front { type codedFixedValue; name ventLossK3; value uniform 0;
+ code
+ #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #}; }
+fan_top_rear { type codedFixedValue; name ventLossK3; value uniform 0;
+ code
+ #{
+   const fvPatchVectorField& Up = patch().lookupPatchField<volVectorField, vector>("U");
+   const scalarField Un(Up & patch().nf());
+   operator==(0.5*3.0*Un*mag(Un));
+ #}; }
+}

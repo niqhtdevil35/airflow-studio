@@ -1,0 +1,10 @@
+FoamFile
+{
+ version 2.0; format ascii; class dictionary; object createPatchDict;
+}
+pointSync false;
+patches
+(
+ { name gpu_in; patchInfo { type patch; } constructFrom patches; patches (gpu_in_1 gpu_in_2 gpu_in_3); }
+ { name gpu_out; patchInfo { type patch; } constructFrom patches; patches (gpu_out_board_side gpu_out_flow_through gpu_out_front_end gpu_out_glass_side); }
+);

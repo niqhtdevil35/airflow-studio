@@ -1,0 +1,138 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+19
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          39471;
+        startFace       1125572;
+    }
+    cpu_in
+    {
+        type            patch;
+        nFaces          900;
+        startFace       1165043;
+    }
+    cpu_out
+    {
+        type            patch;
+        nFaces          1147;
+        startFace       1165943;
+    }
+    gpu_in_1
+    {
+        type            patch;
+        nFaces          340;
+        startFace       1167090;
+    }
+    gpu_in_2
+    {
+        type            patch;
+        nFaces          340;
+        startFace       1167430;
+    }
+    gpu_in_3
+    {
+        type            patch;
+        nFaces          340;
+        startFace       1167770;
+    }
+    gpu_out_board_side
+    {
+        type            patch;
+        nFaces          197;
+        startFace       1168110;
+    }
+    gpu_out_flow_through
+    {
+        type            patch;
+        nFaces          692;
+        startFace       1168307;
+    }
+    gpu_out_front_end
+    {
+        type            patch;
+        nFaces          490;
+        startFace       1168999;
+    }
+    gpu_out_glass_side
+    {
+        type            patch;
+        nFaces          1050;
+        startFace       1169489;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          2254;
+        startFace       1170539;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          735;
+        startFace       1172793;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          843;
+        startFace       1173528;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          570;
+        startFace       1174371;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          570;
+        startFace       1174941;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          562;
+        startFace       1175511;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          568;
+        startFace       1176073;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          812;
+        startFace       1176641;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          812;
+        startFace       1177453;
+    }
+)
+
+// ************************************************************************* //

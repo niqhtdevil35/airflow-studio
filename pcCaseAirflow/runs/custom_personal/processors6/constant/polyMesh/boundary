@@ -1,0 +1,773 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       decomposedBlockData;
+    location    "constant/polyMesh";
+    object      boundary;
+    data.format binary;
+    data.class  polyBoundaryMesh;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+
+// processor0
+3020
+(FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+18
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          10151;
+        startFace       184988;
+    }
+    cpu_in
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195139;
+    }
+    cpu_out
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195139;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195139;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          294;
+        startFace       195139;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195433;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195433;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195433;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195433;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195433;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195433;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195433;
+    }
+    gpu_in
+    {
+        type            patch;
+        nFaces          870;
+        startFace       195433;
+    }
+    gpu_out
+    {
+        type            patch;
+        nFaces          271;
+        startFace       196303;
+    }
+    procBoundary0to1
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          1632;
+        startFace       196574;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        0;
+        neighbProcNo    1;
+    }
+    procBoundary0to2
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          47;
+        startFace       198206;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        0;
+        neighbProcNo    2;
+    }
+    procBoundary0to3
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          1175;
+        startFace       198253;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        0;
+        neighbProcNo    3;
+    }
+    procBoundary0to4
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          148;
+        startFace       199428;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        0;
+        neighbProcNo    4;
+    }
+))
+
+// processor1
+2545
+(17
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          9093;
+        startFace       182409;
+    }
+    cpu_in
+    {
+        type            patch;
+        nFaces          900;
+        startFace       191502;
+    }
+    cpu_out
+    {
+        type            patch;
+        nFaces          0;
+        startFace       192402;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          0;
+        startFace       192402;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          441;
+        startFace       192402;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          295;
+        startFace       192843;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          0;
+        startFace       193138;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          0;
+        startFace       193138;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          0;
+        startFace       193138;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       193138;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          484;
+        startFace       193138;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          22;
+        startFace       193622;
+    }
+    gpu_in
+    {
+        type            patch;
+        nFaces          132;
+        startFace       193644;
+    }
+    gpu_out
+    {
+        type            patch;
+        nFaces          724;
+        startFace       193776;
+    }
+    procBoundary1to0
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          1632;
+        startFace       194500;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        1;
+        neighbProcNo    0;
+    }
+    procBoundary1to2
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          1582;
+        startFace       196132;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        1;
+        neighbProcNo    2;
+    }
+    procBoundary1to4
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          2386;
+        startFace       197714;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        1;
+        neighbProcNo    4;
+    }
+))
+
+// processor2
+2253
+(16
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          9303;
+        startFace       186210;
+    }
+    cpu_in
+    {
+        type            patch;
+        nFaces          0;
+        startFace       195513;
+    }
+    cpu_out
+    {
+        type            patch;
+        nFaces          1147;
+        startFace       195513;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          0;
+        startFace       196660;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          0;
+        startFace       196660;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          339;
+        startFace       196660;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          0;
+        startFace       196999;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          0;
+        startFace       196999;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          0;
+        startFace       196999;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          568;
+        startFace       196999;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          0;
+        startFace       197567;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          790;
+        startFace       197567;
+    }
+    gpu_in
+    {
+        type            patch;
+        nFaces          0;
+        startFace       198357;
+    }
+    gpu_out
+    {
+        type            patch;
+        nFaces          38;
+        startFace       198357;
+    }
+    procBoundary2to0
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          47;
+        startFace       198395;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        2;
+        neighbProcNo    0;
+    }
+    procBoundary2to1
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          1582;
+        startFace       198442;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        2;
+        neighbProcNo    1;
+    }
+))
+
+// processor3
+2541
+(17
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          4220;
+        startFace       188601;
+    }
+    cpu_in
+    {
+        type            patch;
+        nFaces          0;
+        startFace       192821;
+    }
+    cpu_out
+    {
+        type            patch;
+        nFaces          0;
+        startFace       192821;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          1016;
+        startFace       192821;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          0;
+        startFace       193837;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          0;
+        startFace       193837;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          0;
+        startFace       193837;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          570;
+        startFace       193837;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          138;
+        startFace       194407;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       194545;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          0;
+        startFace       194545;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       194545;
+    }
+    gpu_in
+    {
+        type            patch;
+        nFaces          18;
+        startFace       194545;
+    }
+    gpu_out
+    {
+        type            patch;
+        nFaces          550;
+        startFace       194563;
+    }
+    procBoundary3to0
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          1175;
+        startFace       195113;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        3;
+        neighbProcNo    0;
+    }
+    procBoundary3to4
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          688;
+        startFace       196288;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        3;
+        neighbProcNo    4;
+    }
+    procBoundary3to5
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          1450;
+        startFace       196976;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        3;
+        neighbProcNo    5;
+    }
+))
+
+// processor4
+2823
+(18
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          3543;
+        startFace       185963;
+    }
+    cpu_in
+    {
+        type            patch;
+        nFaces          0;
+        startFace       189506;
+    }
+    cpu_out
+    {
+        type            patch;
+        nFaces          0;
+        startFace       189506;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          0;
+        startFace       189506;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          0;
+        startFace       189506;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          209;
+        startFace       189506;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          0;
+        startFace       189715;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          0;
+        startFace       189715;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          0;
+        startFace       189715;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       189715;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          328;
+        startFace       189715;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       190043;
+    }
+    gpu_in
+    {
+        type            patch;
+        nFaces          0;
+        startFace       190043;
+    }
+    gpu_out
+    {
+        type            patch;
+        nFaces          846;
+        startFace       190043;
+    }
+    procBoundary4to0
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          148;
+        startFace       190889;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        4;
+        neighbProcNo    0;
+    }
+    procBoundary4to1
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          2386;
+        startFace       191037;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        4;
+        neighbProcNo    1;
+    }
+    procBoundary4to3
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          688;
+        startFace       193423;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        4;
+        neighbProcNo    3;
+    }
+    procBoundary4to5
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          2564;
+        startFace       194111;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        4;
+        neighbProcNo    5;
+    }
+))
+
+// processor5
+2252
+(16
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          3161;
+        startFace       185729;
+    }
+    cpu_in
+    {
+        type            patch;
+        nFaces          0;
+        startFace       188890;
+    }
+    cpu_out
+    {
+        type            patch;
+        nFaces          0;
+        startFace       188890;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          1238;
+        startFace       188890;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          0;
+        startFace       190128;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          0;
+        startFace       190128;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          570;
+        startFace       190128;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          0;
+        startFace       190698;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          424;
+        startFace       190698;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       191122;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          0;
+        startFace       191122;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          0;
+        startFace       191122;
+    }
+    gpu_in
+    {
+        type            patch;
+        nFaces          0;
+        startFace       191122;
+    }
+    gpu_out
+    {
+        type            patch;
+        nFaces          0;
+        startFace       191122;
+    }
+    procBoundary5to3
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          1450;
+        startFace       191122;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        5;
+        neighbProcNo    3;
+    }
+    procBoundary5to4
+    {
+        type            processor;
+        inGroups        1(processor);
+        nFaces          2564;
+        startFace       192572;
+        matchTolerance  0.0001;
+        transform       unknown;
+        myProcNo        5;
+        neighbProcNo    4;
+    }
+))

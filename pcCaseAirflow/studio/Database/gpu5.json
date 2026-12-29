@@ -1,0 +1,1582 @@
+{
+ "v5_gpu_vcg206012dfppb1": {
+  "name": "PNY GeForce RTX 2060 12GB REVEL Dual Fan · VCG206012DFPPB1",
+  "chip": "GeForce RTX 2060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2060-12gb-dual-fan",
+  "values": {
+   "length": 234.95,
+   "breadth": 114.808,
+   "thick": 39.878,
+   "sku": "VCG206012DFPPB1",
+   "tdp_watts": 184,
+   "type": "dual"
+  },
+  "normalizedSHA256": "7ce058e64c392173d6e530fd0c98f4fae12e3627461f56f2af106eab949caa8d"
+ },
+ "v5_gpu_vcg206012dfmpb": {
+  "name": "PNY GeForce RTX 2060 12GB UPRISING Dual Fan · VCG206012DFMPB",
+  "chip": "GeForce RTX 2060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2060-12gb-dual-fan-m",
+  "values": {
+   "length": 254.762,
+   "breadth": 124.968,
+   "thick": 39.878,
+   "sku": "VCG206012DFMPB",
+   "tdp_watts": 184,
+   "type": "dual"
+  },
+  "normalizedSHA256": "18fe4127c5bd006edcefb6b8b3607a1d83afcf5bf2b82a120e6b774c40261852"
+ },
+ "v5_gpu_vcg20608sblmpb": {
+  "name": "PNY GeForce RTX 2060 SUPER 8GB Blower · VCG20608SBLMPB",
+  "chip": "GeForce RTX 2060 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2060-super-8gb-blower",
+  "values": {
+   "length": 280.924,
+   "breadth": 124.968,
+   "thick": 41.91,
+   "sku": "VCG20608SBLMPB",
+   "tdp_watts": 175,
+   "type": "blower"
+  },
+  "normalizedSHA256": "cb6cfae123983542dc5bb56e70da2855fe6fa67df07a680c1cfe0e93ba287451"
+ },
+ "v5_gpu_vcg20608sdfppb": {
+  "name": "PNY GeForce RTX 2060 SUPER 8GB Dual Fan · VCG20608SDFPPB",
+  "chip": "GeForce RTX 2060 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2060-super-8gb-dual-fan",
+  "values": {
+   "length": 234.95,
+   "breadth": 111.76,
+   "thick": 41.91,
+   "sku": "VCG20608SDFPPB",
+   "tdp_watts": 175,
+   "type": "dual"
+  },
+  "normalizedSHA256": "c287eeda3e3212eefa7f639de412ba8a2169f500a231669cba4a2224b0e9536b"
+ },
+ "v5_gpu_vcg20608sdfppb_o": {
+  "name": "PNY GeForce RTX 2060 SUPER 8GB XLR8 Gaming Overclocked Edition Dual Fan · VCG20608SDFPPB-O",
+  "chip": "GeForce RTX 2060 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2060-super-8gb-xlr8-gaming-overclocked-edition-dual-fan",
+  "values": {
+   "length": 234.95,
+   "breadth": 112.014,
+   "thick": 39.878,
+   "sku": "VCG20608SDFPPB-O",
+   "tdp_watts": 185,
+   "type": "dual"
+  },
+  "normalizedSHA256": "37df2163d2a269df9055cf79676c7289b40855979488695c66a5ab49d2211869"
+ },
+ "v5_gpu_vcg20708sblmpb": {
+  "name": "PNY GeForce RTX 2070 SUPER 8GB Blower · VCG20708SBLMPB",
+  "chip": "GeForce RTX 2070 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2070-super-8gb-blower",
+  "values": {
+   "length": 280.924,
+   "breadth": 124.968,
+   "thick": 41.91,
+   "sku": "VCG20708SBLMPB",
+   "tdp_watts": 215,
+   "type": "blower"
+  },
+  "normalizedSHA256": "8cfd5e6e74b5e65aac0d8a617334eb232f2fd4d0692f55c7dea708777836c5a9"
+ },
+ "v5_gpu_vcg20808sblmpb": {
+  "name": "PNY GeForce RTX 2080 SUPER 8GB Blower · VCG20808SBLMPB",
+  "chip": "GeForce RTX 2080 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2080-super-8gb-blower",
+  "values": {
+   "length": 266.7,
+   "breadth": 114.3,
+   "thick": 35.052,
+   "sku": "VCG20808SBLMPB",
+   "tdp_watts": 250,
+   "type": "blower"
+  },
+  "normalizedSHA256": "c67691ec5444dac00f4550352059b8b3ccd345a1b39e71f3229a0c98f8697429"
+ },
+ "v5_gpu_vcg2080t11blmpb": {
+  "name": "PNY GeForce RTX 2080 Ti 11GB Blower · VCG2080T11BLMPB",
+  "chip": "GeForce RTX 2080 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2080-ti-11gb-blower",
+  "values": {
+   "length": 266.7,
+   "breadth": 114.3,
+   "thick": 35.052,
+   "sku": "VCG2080T11BLMPB",
+   "tdp_watts": 250,
+   "type": "blower"
+  },
+  "normalizedSHA256": "47f4c0fed77bb12569a231c035cc32951cef03e578a5c2bfcfa83db106d47a5e"
+ },
+ "v5_gpu_vcg2080t11blppb": {
+  "name": "PNY GeForce RTX 2080 Ti 11GB Blower · VCG2080T11BLPPB",
+  "chip": "GeForce RTX 2080 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-2080-ti-11gb-blower2",
+  "values": {
+   "length": 268.986,
+   "breadth": 112.014,
+   "thick": 40.132,
+   "sku": "VCG2080T11BLPPB",
+   "tdp_watts": 250,
+   "type": "blower"
+  },
+  "normalizedSHA256": "af804d8184154c8db635a8b9bbb4a9c4c80a9acf4352dd1bd857d31dfd3ac71e"
+ },
+ "v5_gpu_vcg30506dfxpb1": {
+  "name": "PNY GeForce RTX 3050 6GB VERTO Dual Fan · VCG30506DFXPB1",
+  "chip": "GeForce RTX 3050",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3050-6gb-verto-dual-fan",
+  "values": {
+   "length": 186.182,
+   "breadth": 113.03,
+   "thick": 38.608,
+   "sku": "VCG30506DFXPB1",
+   "tdp_watts": 70,
+   "type": "dual"
+  },
+  "normalizedSHA256": "277e91c84143838ed6c58ef2bc74ca7b4f4b62f76232f2316a315d45fb0f98d2"
+ },
+ "v5_gpu_vcg30508dfxppb1": {
+  "name": "PNY GeForce RTX 3050 8GB XLR8 Gaming REVEL EPIC-X RGB Dual Fan Edition · VCG30508DFXPPB1",
+  "chip": "GeForce RTX 3050",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3050-8gb-revel-df",
+  "values": {
+   "length": 246.888,
+   "breadth": 119.888,
+   "thick": 39.878,
+   "sku": "VCG30508DFXPPB1",
+   "tdp_watts": 130,
+   "type": "dual"
+  },
+  "normalizedSHA256": "4cd6d42c8d4629a83d190158e941137e83f8c9dde71c37d4af396b25ceaa6a0d"
+ },
+ "v5_gpu_vcg30508sfxppb": {
+  "name": "PNY GeForce RTX 3050 8GB XLR8 Gaming REVEL EPIC-X RGB Single Fan Edition · VCG30508SFXPPB",
+  "chip": "GeForce RTX 3050",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3050-8gb-revel-sf",
+  "values": {
+   "length": 169.926,
+   "breadth": 124.968,
+   "thick": 39.878,
+   "sku": "VCG30508SFXPPB",
+   "tdp_watts": 130,
+   "type": "single"
+  },
+  "normalizedSHA256": "4f8d420bb7b137addf6f094319cdac016f9552ee5371428a7a0fe435afda8780"
+ },
+ "v5_gpu_vcg30508dfmpb": {
+  "name": "PNY GeForce RTX 3050 8GB UPRISING Dual Fan · VCG30508DFMPB",
+  "chip": "GeForce RTX 3050",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3050-8gb-uprising-df",
+  "values": {
+   "length": 258.826,
+   "breadth": 127.0,
+   "thick": 41.91,
+   "sku": "VCG30508DFMPB",
+   "tdp_watts": 130,
+   "type": "dual"
+  },
+  "normalizedSHA256": "2add4dd4ed68ffa13e5676bc913e57e6f63238aedbae4a3aa734cadfa14cc371"
+ },
+ "v5_gpu_vcg306012dfsxpb1": {
+  "name": "PNY GeForce RTX 3060 12GB Dual Fan Graphics Card · VCG306012DFSXPB1",
+  "chip": "GeForce RTX 3060",
+  "dimensionUnit": "mm",
+  "source": "https://www.pny.com/geforce-rtx-3060-12gb-models",
+  "values": {
+   "length": 247.5,
+   "breadth": 116.9,
+   "thick": 40.0,
+   "sku": "VCG306012DFSXPB1",
+   "tdp_watts": 170,
+   "type": "dual"
+  },
+  "normalizedSHA256": "516d8f182c6298f4165fbb791ba92b815501afcadb91f5e4b7001382b12c94d8"
+ },
+ "v5_gpu_vcg306012dfmpb": {
+  "name": "PNY GeForce RTX 3060 12GB UPRISING Dual Fan · VCG306012DFMPB",
+  "chip": "GeForce RTX 3060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3060-12gb-uprising-df",
+  "values": {
+   "length": 258.826,
+   "breadth": 127.0,
+   "thick": 41.91,
+   "sku": "VCG306012DFMPB",
+   "tdp_watts": 170,
+   "type": "dual"
+  },
+  "normalizedSHA256": "30d2471e0c0a2fae32bf0246f22e4666326e9d6b545b28e9b7ed7da3cf3b7a5f"
+ },
+ "v5_gpu_vcg306012dfxppb1": {
+  "name": "PNY GeForce RTX 3060 12GB XLR8 Gaming REVEL EPIC-X RGB Dual Fan Edition · VCG306012DFXPPB1",
+  "chip": "GeForce RTX 3060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3060-12gb-xlr8-gaming-revel-epic-x-rgb-df",
+  "values": {
+   "length": 246.888,
+   "breadth": 119.888,
+   "thick": 39.878,
+   "sku": "VCG306012DFXPPB1",
+   "tdp_watts": 170,
+   "type": "dual"
+  },
+  "normalizedSHA256": "16c23d405931bee6be8fb51f3509164fe466c1444d517d53d1fed858cb430de6"
+ },
+ "v5_gpu_vcg3060t8dfmpb": {
+  "name": "PNY GeForce RTX 3060 Ti 8GB UPRISING Dual Fan · VCG3060T8DFMPB",
+  "chip": "GeForce RTX 3060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3060-ti-8gb-uprising-df",
+  "values": {
+   "length": 250.952,
+   "breadth": 112.014,
+   "thick": 41.91,
+   "sku": "VCG3060T8DFMPB",
+   "tdp_watts": 200,
+   "type": "dual"
+  },
+  "normalizedSHA256": "c1672e3737d4b097f8f9599606b1176d635f44fb810cea791d666fd8a142a991"
+ },
+ "v5_gpu_vcg3060t8dfxppb": {
+  "name": "PNY GeForce RTX 3060 Ti 8GB XLR8 Gaming REVEL EPIC-X RGB Dual Fan Edition · VCG3060T8DFXPPB",
+  "chip": "GeForce RTX 3060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3060-ti-8gb-xlr8-gaming-revel-epic-x-rgb-df",
+  "values": {
+   "length": 246.888,
+   "breadth": 119.888,
+   "thick": 39.878,
+   "sku": "VCG3060T8DFXPPB",
+   "tdp_watts": 200,
+   "type": "dual"
+  },
+  "normalizedSHA256": "890e23c9d294630d617442be33529b467beac4bb13e27bc465be01f633ff0ad7"
+ },
+ "v5_gpu_vcg3060t8ldfxppb1": {
+  "name": "PNY GeForce RTX 3060 Ti 8GB XLR8 Gaming REVEL EPIC-X RGB Dual Fan Edition LHR · VCG3060T8LDFXPPB1",
+  "chip": "GeForce RTX 3060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3060-ti-revel-lhr",
+  "values": {
+   "length": 246.888,
+   "breadth": 119.888,
+   "thick": 39.878,
+   "sku": "VCG3060T8LDFXPPB1",
+   "tdp_watts": 200,
+   "type": "dual"
+  },
+  "normalizedSHA256": "6afd8146896f9e555207e8985166949165b5aad432c588cefe117bb84fc68103"
+ },
+ "v5_gpu_vcg3060t8ldfmpb": {
+  "name": "PNY GeForce RTX 3060 Ti 8GB UPRISING Dual Fan LHR · VCG3060T8LDFMPB",
+  "chip": "GeForce RTX 3060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3060-ti-uprising-lhr",
+  "values": {
+   "length": 250.952,
+   "breadth": 112.014,
+   "thick": 41.91,
+   "sku": "VCG3060T8LDFMPB",
+   "tdp_watts": 200,
+   "type": "dual"
+  },
+  "normalizedSHA256": "f096cda63484ba78ce30cccd9cdb3178691c17358a0290bb4850a5e8f650796a"
+ },
+ "v5_gpu_vcg30708ltfxppb1": {
+  "name": "PNY GeForce RTX 3070 8GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan LHR · VCG30708LTFXPPB1",
+  "chip": "GeForce RTX 3070",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3070-revel-lhr",
+  "values": {
+   "length": 293.878,
+   "breadth": 112.014,
+   "thick": 55.88,
+   "sku": "VCG30708LTFXPPB1",
+   "tdp_watts": 220,
+   "type": "triple"
+  },
+  "normalizedSHA256": "503c0b5b5a14320c37374b405cdfef327875edbb6c5f287225afa8a3697381f9"
+ },
+ "v5_gpu_vcg3070t8tfxppb1": {
+  "name": "PNY GeForce RTX 3070 Ti 8GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan · VCG3070T8TFXPPB1",
+  "chip": "GeForce RTX 3070 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3070-ti-revel",
+  "values": {
+   "length": 293.878,
+   "breadth": 112.014,
+   "thick": 55.88,
+   "sku": "VCG3070T8TFXPPB1",
+   "tdp_watts": 290,
+   "type": "triple"
+  },
+  "normalizedSHA256": "d660c3692234bf3d80a53a2b9682846b437fd9a864e4e890a4930fed0fd3a4d8"
+ },
+ "v5_gpu_vcg3070t8tfxmpb": {
+  "name": "PNY GeForce RTX 3070 Ti 8GB XLR8 Gaming UPRISING EPIC-X RGB Triple Fan · VCG3070T8TFXMPB",
+  "chip": "GeForce RTX 3070 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3070-ti-uprising",
+  "values": {
+   "length": 316.992,
+   "breadth": 115.062,
+   "thick": 59.944,
+   "sku": "VCG3070T8TFXMPB",
+   "tdp_watts": 290,
+   "type": "triple"
+  },
+  "normalizedSHA256": "80f1ac75cc1072b74ce92b570e1db5bb8f103f52e9b6d415896f0fd802cb264f"
+ },
+ "v5_gpu_vcg30708tfxppb": {
+  "name": "PNY GeForce RTX 3070 8GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan Edition · VCG30708TFXPPB",
+  "chip": "GeForce RTX 3070",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3070-xlr8-gaming-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 293.878,
+   "breadth": 112.014,
+   "thick": 55.88,
+   "sku": "VCG30708TFXPPB",
+   "tdp_watts": 220,
+   "type": "triple"
+  },
+  "normalizedSHA256": "4f87735d0e92f8ced1136fe92ad8641c42600dfed49f9fa2350541a655317c1e"
+ },
+ "v5_gpu_vcg308012ltfmpb": {
+  "name": "PNY GeForce RTX 3080 12GB UPRISING Triple Fan LHR · VCG308012LTFMPB",
+  "chip": "GeForce RTX 3080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3080-12gb-uprising-tf-lhr",
+  "values": {
+   "length": 316.992,
+   "breadth": 115.062,
+   "thick": 59.944,
+   "sku": "VCG308012LTFMPB",
+   "tdp_watts": 350,
+   "type": "triple"
+  },
+  "normalizedSHA256": "d78dab4fce79fa29231221ef8dc4688af87521925384498460e59d41faae5cfc"
+ },
+ "v5_gpu_vcg308012ltfxppb1": {
+  "name": "PNY GeForce RTX 3080 12GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan LHR · VCG308012LTFXPPB1",
+  "chip": "GeForce RTX 3080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3080-12gb-xlr8-gaming-revel-epic-x-rgb-tf",
+  "values": {
+   "length": 293.878,
+   "breadth": 112.014,
+   "thick": 55.88,
+   "sku": "VCG308012LTFXPPB1",
+   "tdp_watts": 350,
+   "type": "triple"
+  },
+  "normalizedSHA256": "72a8d57fed58926f49bec57c45f74df59adab8531b41076726a63663f6e6eeab"
+ },
+ "v5_gpu_vcg308010ltfxppb1": {
+  "name": "PNY GeForce RTX 3080 10GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan LHR · VCG308010LTFXPPB1",
+  "chip": "GeForce RTX 3080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3080-revel-lhr",
+  "values": {
+   "length": 293.878,
+   "breadth": 112.014,
+   "thick": 55.88,
+   "sku": "VCG308010LTFXPPB1",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "19695c5d5c941a6365e52cce2c51fb8ad308ebe7c081fcf71005dac1b06d2196"
+ },
+ "v5_gpu_vcg3080t12tfxppb1": {
+  "name": "PNY GeForce RTX 3080 Ti 12GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan · VCG3080T12TFXPPB1",
+  "chip": "GeForce RTX 3080 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3080-ti-revel",
+  "values": {
+   "length": 293.878,
+   "breadth": 112.014,
+   "thick": 55.88,
+   "sku": "VCG3080T12TFXPPB1",
+   "tdp_watts": 350,
+   "type": "triple"
+  },
+  "normalizedSHA256": "a5a70fe69be62bbe0c7f9d3734ec5553bd1c65813253a0f967979351e15e87ee"
+ },
+ "v5_gpu_vcg3080t12tfxmpb": {
+  "name": "PNY GeForce RTX 3080 Ti 12GB XLR8 Gaming UPRISING EPIC-X RGB Triple Fan · VCG3080T12TFXMPB",
+  "chip": "GeForce RTX 3080 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3080-ti-uprising",
+  "values": {
+   "length": 316.992,
+   "breadth": 115.062,
+   "thick": 59.944,
+   "sku": "VCG3080T12TFXMPB",
+   "tdp_watts": 350,
+   "type": "triple"
+  },
+  "normalizedSHA256": "80f726ddeb8ee9ae7d5ad52248f2e2d19c8b5617e035e5402a351df68f1f5fa2"
+ },
+ "v5_gpu_vcg308010ltfxmpb": {
+  "name": "PNY GeForce RTX 3080 10GB XLR8 Gaming UPRISING EPIC-X RGB Triple Fan LHR · VCG308010LTFXMPB",
+  "chip": "GeForce RTX 3080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3080-uprising-lhr",
+  "values": {
+   "length": 316.992,
+   "breadth": 115.062,
+   "thick": 59.944,
+   "sku": "VCG308010LTFXMPB",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "8c79437399bb5bfaa0e04da6772a46a977fb4ad466e4c74cff0c05891059c13c"
+ },
+ "v5_gpu_vcg308010tfxmpb": {
+  "name": "PNY GeForce RTX 3080 10GB XLR8 Gaming UPRISING EPIC-X RGB Triple Fan Edition · VCG308010TFXMPB",
+  "chip": "GeForce RTX 3080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3080-xlr8-gaming-epic-x-rgb-triple-fan-m",
+  "values": {
+   "length": 316.992,
+   "breadth": 115.062,
+   "thick": 59.944,
+   "sku": "VCG308010TFXMPB",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "6fb6bce79412959fe142598d3cbf47c6e3f9418f59f626af1b3e4c5493d1bf96"
+ },
+ "v5_gpu_vcg308010tfxppb": {
+  "name": "PNY GeForce RTX 3080 10GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan Edition · VCG308010TFXPPB",
+  "chip": "GeForce RTX 3080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3080-xlr8-gaming-epic-x-rgb-triple-fan-p",
+  "values": {
+   "length": 293.878,
+   "breadth": 112.014,
+   "thick": 55.88,
+   "sku": "VCG308010TFXPPB",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "8e12e2a2916205affed30e6862da2865d22cfc5d8a679e8bb10bb295c3228a50"
+ },
+ "v5_gpu_vcg3090t24tfxmpb": {
+  "name": "PNY GeForce RTX 3090 Ti 24GB XLR8 Gaming UPRISING EPIC-X RGB Triple Fan · VCG3090T24TFXMPB",
+  "chip": "GeForce RTX 3090 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3090ti-xlr8-gaming-uprising-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 319.786,
+   "breadth": 137.922,
+   "thick": 57.912,
+   "sku": "VCG3090T24TFXMPB",
+   "tdp_watts": 450,
+   "type": "triple"
+  },
+  "normalizedSHA256": "6b30125379896d94a93697b85f405c97e5cc6ad9da0b7027ef5dd0837a46c680"
+ },
+ "v5_gpu_vcg309024tfxmpb": {
+  "name": "PNY GeForce RTX 3090 24GB XLR8 Gaming UPRISING EPIC-X RGB Triple Fan Edition · VCG309024TFXMPB",
+  "chip": "GeForce RTX 3090",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3090-xlr8-gaming-epic-x-rgb-triple-fan-m",
+  "values": {
+   "length": 316.992,
+   "breadth": 115.062,
+   "thick": 59.944,
+   "sku": "VCG309024TFXMPB",
+   "tdp_watts": 350,
+   "type": "triple"
+  },
+  "normalizedSHA256": "5e1ddf9af8822a074a6aff1093a3950bf789f903fc7871bd2225fd2f38a0b561"
+ },
+ "v5_gpu_vcg309024tfxppb1": {
+  "name": "PNY GeForce RTX 3090 24GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan Edition · VCG309024TFXPPB1",
+  "chip": "GeForce RTX 3090",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-3090-xlr8-gaming-epic-x-rgb-triple-fan-p",
+  "values": {
+   "length": 293.878,
+   "breadth": 112.014,
+   "thick": 55.88,
+   "sku": "VCG309024TFXPPB1",
+   "tdp_watts": 350,
+   "type": "triple"
+  },
+  "normalizedSHA256": "dc13e1aeea904e98fde893254dc6c65c52fecfe5c38997c8f41357fd2ef69e75"
+ },
+ "v5_gpu_vcg40608dfxpb1_o": {
+  "name": "PNY GeForce RTX 4060 8GB XLR8 Gaming VERTOOverclocked Dual Fan DLSS 3 · VCG40608DFXPB1-O",
+  "chip": "GeForce RTX 4060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-4060-8gb-verto-dual-fan-oc",
+  "values": {
+   "length": 210.058,
+   "breadth": 114.808,
+   "thick": 39.878,
+   "sku": "VCG40608DFXPB1-O",
+   "tdp_watts": 115,
+   "type": "dual"
+  },
+  "normalizedSHA256": "704c5d8563c6121b4a4ea07b1f354c406ec340bbc39608e012d4eaf4da611e42"
+ },
+ "v5_gpu_vcg4060t16dfxpb1_e": {
+  "name": "PNY GeForce RTX 4060 Ti 16GB VERTO Overclocked Dual Fan DLSS 3 · VCG4060T16DFXPB1-E",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-4060-ti-16-gb-verto-dual-fan-oc",
+  "values": {
+   "length": 245.11,
+   "breadth": 112.522,
+   "thick": 39.878,
+   "sku": "VCG4060T16DFXPB1-E",
+   "tdp_watts": 165,
+   "type": "dual"
+  },
+  "normalizedSHA256": "394ee529bf052654b95902fba5317abc968ba70574a8176c8ddd21fe2ddbae89"
+ },
+ "v5_gpu_vcg4060t16dfxpb1_o": {
+  "name": "PNY GeForce RTX 4060 Ti 16GB XLR8 Gaming VERTO Overclocked Dual Fan DLSS 3 · VCG4060T16DFXPB1-O",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-4060-ti-16gb-xlr8-gaming-verto-oc-df",
+  "values": {
+   "length": 245.11,
+   "breadth": 112.522,
+   "thick": 39.878,
+   "sku": "VCG4060T16DFXPB1-O",
+   "tdp_watts": 165,
+   "type": "dual"
+  },
+  "normalizedSHA256": "1dbf86bc8182034e186bd6a2565c85f8d94a4ef9a19e4e1006fdf555a2405754"
+ },
+ "v5_gpu_vcg4060t8dfxpb1_o": {
+  "name": "PNY GeForce RTX 4060 Ti 8GB VERTO Overclocked Dual Fan DLSS 3 · VCG4060T8DFXPB1-O",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-4060-ti-8gb-verto-dual-fan-oc",
+  "values": {
+   "length": 245.11,
+   "breadth": 112.522,
+   "thick": 39.878,
+   "sku": "VCG4060T8DFXPB1-O",
+   "tdp_watts": 160,
+   "type": "dual"
+  },
+  "normalizedSHA256": "ff54ea6240ab23017a1c81bbcb5b7251b5923440ff4ec55c0138836338a394ed"
+ },
+ "v5_gpu_vcg407012dfxpb1": {
+  "name": "PNY GeForce RTX 4070 12GB VERTO Dual Fan DLSS 3 · VCG407012DFXPB1",
+  "chip": "GeForce RTX 4070",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-4070-12gb-verto-dual-fan",
+  "values": {
+   "length": 247.396,
+   "breadth": 120.396,
+   "thick": 40.894,
+   "sku": "VCG407012DFXPB1",
+   "tdp_watts": 200,
+   "type": "dual"
+  },
+  "normalizedSHA256": "e2f97a75b85b3f0eff6bd3d298603ee02b225b94e20de89ede2a3ceb4a6ece84"
+ },
+ "v5_gpu_vcg50508dfxpb1": {
+  "name": "PNY GeForce RTX 5050 Dual Fan Graphics Card · VCG50508DFXPB1",
+  "chip": "GeForce RTX 5050",
+  "dimensionUnit": "mm",
+  "source": "https://www.pny.com/geforce-rtx-5050-models",
+  "values": {
+   "length": 200.0,
+   "breadth": 120.0,
+   "thick": 40.0,
+   "sku": "VCG50508DFXPB1",
+   "tdp_watts": 130,
+   "type": "dual"
+  },
+  "normalizedSHA256": "3edd2b496aa34336c00c1efe3824db802054fc7d7c24e46cb08b587f51f894e1"
+ },
+ "v5_gpu_vcg50608tfxxpb1_o": {
+  "name": "PNY GeForce RTX 5060 ARGB EPIC-X RGB Overclocked Triple Fan GPU · VCG50608TFXXPB1-O",
+  "chip": "GeForce RTX 5060",
+  "dimensionUnit": "mm",
+  "source": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+  "values": {
+   "length": 280.0,
+   "breadth": 120.0,
+   "thick": 40.0,
+   "sku": "VCG50608TFXXPB1-O",
+   "tdp_watts": 145,
+   "type": "triple"
+  },
+  "normalizedSHA256": "84ec86ea60d58461778f672f8b4a769ebcf39c58163f7bcfc2100e85bbdf1f1d"
+ },
+ "v5_gpu_vcg5060t16tfxxpb1_o": {
+  "name": "PNY GeForce RTX 5060 Ti 16GB EPIC-X RGB Overclocked Triple Fan GPU · VCG5060T16TFXXPB1-O",
+  "chip": "GeForce RTX 5060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
+  "values": {
+   "length": 298.958,
+   "breadth": 119.888,
+   "thick": 39.878,
+   "sku": "VCG5060T16TFXXPB1-O",
+   "tdp_watts": 180,
+   "type": "triple"
+  },
+  "normalizedSHA256": "4758c5bcc142e328bbb91e9e524dec669d72a9f961982ff8127a5a6b710acacb"
+ },
+ "v5_gpu_vcg5060t8tfxxpb1_o": {
+  "name": "PNY GeForce RTX 5060 Ti 8GB EPIC-X RGB Overclocked Triple Fan GPU · VCG5060T8TFXXPB1-O",
+  "chip": "GeForce RTX 5060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+  "values": {
+   "length": 298.958,
+   "breadth": 119.888,
+   "thick": 39.878,
+   "sku": "VCG5060T8TFXXPB1-O",
+   "tdp_watts": 180,
+   "type": "triple"
+  },
+  "normalizedSHA256": "bd05ca43e16a688c3df5b6db56217898dc7a779ed88b887847cce04dac898989"
+ },
+ "v5_gpu_vcg507012tfxxpb1_o": {
+  "name": "PNY GeForce RTX 5070 ARGB EPIC-X RGB Overclocked Triple Fan GPU · VCG507012TFXXPB1-O",
+  "chip": "GeForce RTX 5070",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-5070-models",
+  "values": {
+   "length": 299.72,
+   "breadth": 120.142,
+   "thick": 48.26,
+   "sku": "VCG507012TFXXPB1-O",
+   "tdp_watts": 250,
+   "type": "triple"
+  },
+  "normalizedSHA256": "2c57b5737915ad02467292c302c48e7e2619d10b26447284b448db5022b65051"
+ },
+ "v5_gpu_vcg507012dfsxpb1_o": {
+  "name": "PNY GeForce RTX 5070 Dual-Fan Slim Overclocked Graphics Card · VCG507012DFSXPB1-O",
+  "chip": "GeForce RTX 5070",
+  "dimensionUnit": "mm",
+  "source": "https://www.pny.com/geforce-rtx-5070-slim-models",
+  "values": {
+   "length": 290.0,
+   "breadth": 128.0,
+   "thick": 40.0,
+   "sku": "VCG507012DFSXPB1-O",
+   "tdp_watts": 250,
+   "type": "dual"
+  },
+  "normalizedSHA256": "6f90227f2a997fb7fcad7711f223276fb2030bca50ebc22ff8e7e87f76189700"
+ },
+ "v5_gpu_vcg5070t16tfxxpb1_o": {
+  "name": "PNY GeForce RTX 5070 Ti ARGB EPIC-X RGB Overclocked Triple Fan GPU · VCG5070T16TFXXPB1-O",
+  "chip": "GeForce RTX 5070 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-5070-ti-models",
+  "values": {
+   "length": 299.72,
+   "breadth": 120.142,
+   "thick": 59.69,
+   "sku": "VCG5070T16TFXXPB1-O",
+   "tdp_watts": 300,
+   "type": "triple"
+  },
+  "normalizedSHA256": "f918634971928ff9287ae72d4e85750d8ac407b6addb6bf8ae2fb87ce27188fa"
+ },
+ "v5_gpu_vcg5070t16dfsxpb1_o": {
+  "name": "PNY GeForce RTX 5070 Ti Dual-Fan Slim Overclocked Graphics Card · VCG5070T16DFSXPB1-O",
+  "chip": "GeForce RTX 5070 Ti",
+  "dimensionUnit": "mm",
+  "source": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
+  "values": {
+   "length": 290.0,
+   "breadth": 150.0,
+   "thick": 40.0,
+   "sku": "VCG5070T16DFSXPB1-O",
+   "tdp_watts": 300,
+   "type": "dual"
+  },
+  "normalizedSHA256": "e94f934fb12b1549a02550b8a2ceb51e70f8cc1b04d369ef3dd025166cf5cc56"
+ },
+ "v5_gpu_vcg5071t16tfxxpb1_o": {
+  "name": "PNY GeForce RTX 5070 Ti EPIC-X RGB Overclocked Triple Fan Plus GPU · VCG5071T16TFXXPB1-O",
+  "chip": "GeForce RTX 5070 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-5070-ti-triple-fan-plus-models",
+  "values": {
+   "length": 328.422,
+   "breadth": 137.668,
+   "thick": 59.69,
+   "sku": "VCG5071T16TFXXPB1-O",
+   "tdp_watts": 300,
+   "type": "triple"
+  },
+  "normalizedSHA256": "3e272da1635f2c4c89f55f59644ae6a8073561db2f455b3c73b9bb028e6d25eb"
+ },
+ "v5_gpu_vcg508016tfxxpb1_o": {
+  "name": "PNY GeForce RTX 5080 ARGB EPIC-X RGB Overclocked Triple Fan GPU · VCG508016TFXXPB1-O",
+  "chip": "GeForce RTX 5080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-5080-models",
+  "values": {
+   "length": 328.676,
+   "breadth": 137.668,
+   "thick": 59.69,
+   "sku": "VCG508016TFXXPB1-O",
+   "tdp_watts": 360,
+   "type": "triple"
+  },
+  "normalizedSHA256": "86d238d16652580ff33178c2f635c569924f925d4322fa0d2e108926d663b5cc"
+ },
+ "v5_gpu_vcg508016dfsxpb1_o": {
+  "name": "PNY GeForce RTX 5080 Dual-Fan Slim Overclocked Graphics Card · VCG508016DFSXPB1-O",
+  "chip": "GeForce RTX 5080",
+  "dimensionUnit": "mm",
+  "source": "https://www.pny.com/geforce-rtx-5080-slim-models",
+  "values": {
+   "length": 300.0,
+   "breadth": 150.0,
+   "thick": 40.0,
+   "sku": "VCG508016DFSXPB1-O",
+   "tdp_watts": 360,
+   "type": "dual"
+  },
+  "normalizedSHA256": "3710871bf26dd724dfc8ead66a536ecfb9921d3b67df352f13c9c159550e5486"
+ },
+ "v5_gpu_vcg509032tfxxpb1_o": {
+  "name": "PNY GeForce RTX 5090 ARGB EPIC-X RGB Overclocked Triple Fan GPU · VCG509032TFXXPB1-O",
+  "chip": "GeForce RTX 5090",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/geforce-rtx-5090-models",
+  "values": {
+   "length": 328.676,
+   "breadth": 137.668,
+   "thick": 71.12,
+   "sku": "VCG509032TFXXPB1-O",
+   "tdp_watts": 600,
+   "type": "triple"
+  },
+  "normalizedSHA256": "de5271b1dc22459b44172fdd82e2e5259cd1a2ad3db3d12ad6d6af310efe9b7e"
+ },
+ "v5_gpu_vcg20606blmpb": {
+  "name": "PNY GeForce RTX 2060 6GB Blower · VCG20606BLMPB",
+  "chip": "GeForce RTX 2060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-2060-6gb-blower",
+  "values": {
+   "length": 280.924,
+   "breadth": 124.968,
+   "thick": 41.91,
+   "sku": "VCG20606BLMPB",
+   "tdp_watts": 160,
+   "type": "blower"
+  },
+  "normalizedSHA256": "603dfb2c730a320bb21d39382ef2ab39e2b70320f90776c1fdfc7ff458ae0fbd"
+ },
+ "v5_gpu_vcg20708sdf2mpb": {
+  "name": "PNY GeForce RTX 2070 SUPER 8GB Dual Fan · VCG20708SDF2MPB",
+  "chip": "GeForce RTX 2070 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-2070-super-8gb-df",
+  "values": {
+   "length": 234.95,
+   "breadth": 112.014,
+   "thick": 39.878,
+   "sku": "VCG20708SDF2MPB",
+   "tdp_watts": 215,
+   "type": "dual"
+  },
+  "normalizedSHA256": "cc9e53e771d485f9e694bd601918486c0eb57c69f2c679eb6e65ad7216f3c2cc"
+ },
+ "v5_gpu_vcg20708sdfppb": {
+  "name": "PNY GeForce RTX 2070 SUPER 8GB Dual Fan · VCG20708SDFPPB",
+  "chip": "GeForce RTX 2070 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-2070-super-8gb-dual-fan",
+  "values": {
+   "length": 234.95,
+   "breadth": 112.014,
+   "thick": 39.878,
+   "sku": "VCG20708SDFPPB",
+   "tdp_watts": 215,
+   "type": "dual"
+  },
+  "normalizedSHA256": "70cd03a88cdbb4f635f60ad5eafd2479138bb06e1cad21c781b51b47aff8c842"
+ },
+ "v5_gpu_vcg30508dfbpb1": {
+  "name": "PNY GeForce RTX 3050 8GB VERTO Dual Fan · VCG30508DFBPB1",
+  "chip": "GeForce RTX 3050",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3050-8gb-verto-dual-fan",
+  "values": {
+   "length": 228.346,
+   "breadth": 114.046,
+   "thick": 43.434,
+   "sku": "VCG30508DFBPB1",
+   "tdp_watts": 130,
+   "type": "dual"
+  },
+  "normalizedSHA256": "7d8fd456a9ad1332dc1f94e6f3f8da42ff3abb901e10f85daa46cf9d790b2904"
+ },
+ "v5_gpu_vcg306012dfbpb1": {
+  "name": "PNY GeForce RTX 3060 12GB VERTO Dual Fan · VCG306012DFBPB1",
+  "chip": "GeForce RTX 3060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx3060-12gb-verto-dual-fan",
+  "values": {
+   "length": 247.396,
+   "breadth": 118.364,
+   "thick": 40.64,
+   "sku": "VCG306012DFBPB1",
+   "tdp_watts": 170,
+   "type": "dual"
+  },
+  "normalizedSHA256": "593c71d5cb7e312d707e6249d4e53bf2f3dee90068bce92f0e87a351a988cf23"
+ },
+ "v5_gpu_vcg306012sfxppb1": {
+  "name": "PNY GeForce RTX 3060 12GB XLR8 Gaming REVEL EPIC-X RGB Single Fan Edition · VCG306012SFXPPB1",
+  "chip": "GeForce RTX 3060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3060-12gb-xlr8-gaming-revel-epic-x-rgb-sf",
+  "values": {
+   "length": 169.926,
+   "breadth": 124.968,
+   "thick": 39.878,
+   "sku": "VCG306012SFXPPB1",
+   "tdp_watts": 170,
+   "type": "single"
+  },
+  "normalizedSHA256": "2121b60eff3d18beab6f1be7fceb0e1e8a6cfa3e39ce80ed972838a48b3687aa"
+ },
+ "v5_gpu_vcg30608dfbpb1": {
+  "name": "PNY GeForce RTX 3060 8GB VERTO Dual Fan · VCG30608DFBPB1",
+  "chip": "GeForce RTX 3060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3060-8gb-verto-dual-fan",
+  "values": {
+   "length": 247.396,
+   "breadth": 118.364,
+   "thick": 40.64,
+   "sku": "VCG30608DFBPB1",
+   "tdp_watts": 170,
+   "type": "dual"
+  },
+  "normalizedSHA256": "f8db5a76568685d55dc61dd4c09a2ce758a3f2f5e2c79d2014aabbe5a329397a"
+ },
+ "v5_gpu_vcg3061t8ldfbpb1": {
+  "name": "PNY GeForce RTX 3060 Ti 8GB GDDR6X VERTO️ Dual Fan · VCG3061T8LDFBPB1",
+  "chip": "GeForce RTX 3060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3060-ti-8gb-verto-dual-fan",
+  "values": {
+   "length": 249.682,
+   "breadth": 117.348,
+   "thick": 47.498,
+   "sku": "VCG3061T8LDFBPB1",
+   "tdp_watts": 225,
+   "type": "dual"
+  },
+  "normalizedSHA256": "97b8d546ed6c1a7d85244133e38ad3a391a32a1bd96c37ce15366ff5f2ba0d0f"
+ },
+ "v5_gpu_vcg3060t8ldfbpb1": {
+  "name": "PNY GeForce RTX 3060 Ti 8GB VERTO Dual Fan LHR · VCG3060T8LDFBPB1",
+  "chip": "GeForce RTX 3060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3060-ti-8gb-verto-dual-fan-lhr",
+  "values": {
+   "length": 247.396,
+   "breadth": 118.364,
+   "thick": 40.64,
+   "sku": "VCG3060T8LDFBPB1",
+   "tdp_watts": 200,
+   "type": "dual"
+  },
+  "normalizedSHA256": "07957805569c506d9f8e017eb3e87ab8e18bcfa67a221fc9a403c928ade4398f"
+ },
+ "v5_gpu_vcg30708dfmpb": {
+  "name": "PNY GeForce RTX 3070 8GB UPRISING Dual Fan · VCG30708DFMPB",
+  "chip": "GeForce RTX 3070",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3070-8gb-df",
+  "values": {
+   "length": 264.922,
+   "breadth": 139.954,
+   "thick": 56.896,
+   "sku": "VCG30708DFMPB",
+   "tdp_watts": 220,
+   "type": "dual"
+  },
+  "normalizedSHA256": "fbad3841e326874e7cc2f16d997fc4cd20ca0dfa68d4a72a2a53d99c6f256d46"
+ },
+ "v5_gpu_vcg3070t8tfbpb1": {
+  "name": "PNY GeForce RTX 3070 Ti 8GB VERTO Triple Fan · VCG3070T8TFBPB1",
+  "chip": "GeForce RTX 3070 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3070-ti-8gb-verto-triple-fan",
+  "values": {
+   "length": 305.308,
+   "breadth": 120.142,
+   "thick": 57.404,
+   "sku": "VCG3070T8TFBPB1",
+   "tdp_watts": 290,
+   "type": "triple"
+  },
+  "normalizedSHA256": "f49fd0bb9170a7da05e83ef5b90146e949d433cb451c63157689c0484eb359f6"
+ },
+ "v5_gpu_vcg308012ltfxmpb_o": {
+  "name": "PNY GeForce RTX 3080 12GB XLR8 Gaming UPRISING EPIC-X RGB Overclocked Triple Fan LHR · VCG308012LTFXMPB-O",
+  "chip": "GeForce RTX 3080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3080-12gb-xlr8-gaming-uprising-epic-x-rgb-overclocked-triple-fan-lhr",
+  "values": {
+   "length": 316.992,
+   "breadth": 115.062,
+   "thick": 59.944,
+   "sku": "VCG308012LTFXMPB-O",
+   "tdp_watts": 350,
+   "type": "triple"
+  },
+  "normalizedSHA256": "2ac6768d8fecc992fb2be09d78b0ea74bbe537185ac1bfdcef9c0189e3bbbcd9"
+ },
+ "v5_gpu_vcg3090t24tfxmpb_o": {
+  "name": "PNY GeForce RTX 3090 Ti 24GB XLR8 Gaming UPRISING EPIC-X RGB Overclocked Triple Fan · VCG3090T24TFXMPB-O",
+  "chip": "GeForce RTX 3090 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-3090-ti-24gb-xlr8-gaming-uprising-epic-x-rgb-overclocked-triple-fan",
+  "values": {
+   "length": 319.786,
+   "breadth": 137.922,
+   "thick": 57.912,
+   "sku": "VCG3090T24TFXMPB-O",
+   "tdp_watts": 450,
+   "type": "triple"
+  },
+  "normalizedSHA256": "0a12c73c0a85c235054feca4adbdc8139647fcfb4d31794b1110548ebce216c8"
+ },
+ "v5_gpu_vcg40608dfxpb1": {
+  "name": "PNY GeForce RTX 4060 8GB VERTO Dual Fan DLSS 3 · VCG40608DFXPB1",
+  "chip": "GeForce RTX 4060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-8gb-verto-dual-fan",
+  "values": {
+   "length": 210.058,
+   "breadth": 115.062,
+   "thick": 39.878,
+   "sku": "VCG40608DFXPB1",
+   "tdp_watts": 115,
+   "type": "dual"
+  },
+  "normalizedSHA256": "2c83ecdfd12914e347500323ebd5cd0093c4650b73322c18f4f36c4c36eede95"
+ },
+ "v5_gpu_vcg40608tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4060 8GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG40608TFXXPB1-O",
+  "chip": "GeForce RTX 4060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-8gb-xlr8-gaming-verto-epic-x-rgb-overclocked-triple-fan",
+  "values": {
+   "length": 260.096,
+   "breadth": 112.014,
+   "thick": 39.878,
+   "sku": "VCG40608TFXXPB1-O",
+   "tdp_watts": 115,
+   "type": "triple"
+  },
+  "normalizedSHA256": "ee2a8da0d5c10e5aa059551bb2a6139350fd48fe3fc05f2be5a0b56d8537d4ce"
+ },
+ "v5_gpu_vcg40608tfxxpb1": {
+  "name": "PNY GeForce RTX 4060 8GB XLR8 Gaming VERTO EPIC-X RGB Triple Fan DLSS 3 · VCG40608TFXXPB1",
+  "chip": "GeForce RTX 4060",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-8gb-xlr8-gaming-verto-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 260.096,
+   "breadth": 112.014,
+   "thick": 39.878,
+   "sku": "VCG40608TFXXPB1",
+   "tdp_watts": 115,
+   "type": "triple"
+  },
+  "normalizedSHA256": "c4ad531c8eb59c052556e2f094180320015c9121ead76150d721ce6134d61e9a"
+ },
+ "v5_gpu_vcg4060t16dfxpb1": {
+  "name": "PNY GeForce RTX 4060 Ti 16GB VERTODual Fan DLSS 3 · VCG4060T16DFXPB1",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-ti-16gb-verto-dual-fan",
+  "values": {
+   "length": 245.11,
+   "breadth": 112.522,
+   "thick": 39.878,
+   "sku": "VCG4060T16DFXPB1",
+   "tdp_watts": 165,
+   "type": "dual"
+  },
+  "normalizedSHA256": "299bae22463d8f12fa90beda847e0193f4763be12196b184099c254897c55f62"
+ },
+ "v5_gpu_vcg4060t16tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4060 Ti 16GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG4060T16TFXXPB1-O",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-ti-16gb-xlr8-gaming-verto-epic-x-rgb-over-clocked-triple-fan",
+  "values": {
+   "length": 305.054,
+   "breadth": 118.618,
+   "thick": 39.878,
+   "sku": "VCG4060T16TFXXPB1-O",
+   "tdp_watts": 165,
+   "type": "triple"
+  },
+  "normalizedSHA256": "30a36caf5e965f33c7118f622db2f0efdd74ad968587a67734f3d98920ecb0af"
+ },
+ "v5_gpu_vcg4060t16tfxxpb1": {
+  "name": "PNY GeForce RTX 4060 Ti 16GB XLR8 Gaming VERTO EPIC-X RGB Triple Fan DLSS 3 · VCG4060T16TFXXPB1",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-ti-16gb-xlr8-gaming-verto-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 305.054,
+   "breadth": 118.618,
+   "thick": 39.878,
+   "sku": "VCG4060T16TFXXPB1",
+   "tdp_watts": 165,
+   "type": "triple"
+  },
+  "normalizedSHA256": "030d5000a80dea3a1725aa48277dfe9b56b684b160e27870cb96455e163a7461"
+ },
+ "v5_gpu_vcg4060t8dfxpb1": {
+  "name": "PNY GeForce RTX 4060 Ti 8GB VERTO Dual Fan DLSS 3 · VCG4060T8DFXPB1",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-ti-8gb-verto-dual-fan",
+  "values": {
+   "length": 245.11,
+   "breadth": 112.522,
+   "thick": 39.878,
+   "sku": "VCG4060T8DFXPB1",
+   "tdp_watts": 160,
+   "type": "dual"
+  },
+  "normalizedSHA256": "2b4d011a01d46a25f5669bd4711781e3143d87f158eb13d810ed67a054ed52ff"
+ },
+ "v5_gpu_vcg4060t8tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4060 Ti 8GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG4060T8TFXXPB1-O",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-ti-8gb-xlr8-gaming-verto-epic-x-rgb-overclocked-triple-fan",
+  "values": {
+   "length": 305.054,
+   "breadth": 118.618,
+   "thick": 39.878,
+   "sku": "VCG4060T8TFXXPB1-O",
+   "tdp_watts": 160,
+   "type": "triple"
+  },
+  "normalizedSHA256": "8790f4319ec56fbcd8da104b73a9d3a388dd1a5b58bbf721a0308205c2f54935"
+ },
+ "v5_gpu_vcg4060t8tfxxpb1": {
+  "name": "PNY GeForce RTX 4060 Ti 8GB XLR8 Gaming VERTO EPIC-X RGB Triple Fan DLSS 3 · VCG4060T8TFXXPB1",
+  "chip": "GeForce RTX 4060 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4060-ti-8gb-xlr8-gaming-verto-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 305.054,
+   "breadth": 118.618,
+   "thick": 39.878,
+   "sku": "VCG4060T8TFXXPB1",
+   "tdp_watts": 160,
+   "type": "triple"
+  },
+  "normalizedSHA256": "1f4928e4efc6eebaaad3836ffde490e7818891d3cd8767949c5de110ab9433a1"
+ },
+ "v5_gpu_vcg407012tfxxpb1": {
+  "name": "PNY GeForce RTX 4070 12GB XLR8 Gaming VERTO EPIC-X RGB Triple Fan DLSS 3 · VCG407012TFXXPB1",
+  "chip": "GeForce RTX 4070",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-12gb-xlr8-gaming-verto-epic-x-rgb",
+  "values": {
+   "length": 305.054,
+   "breadth": 119.38,
+   "thick": 39.878,
+   "sku": "VCG407012TFXXPB1",
+   "tdp_watts": 200,
+   "type": "triple"
+  },
+  "normalizedSHA256": "ff9906c3db80a04f93435249985a45757d67a095ce76221c95ddc4ea48dc4c4a"
+ },
+ "v5_gpu_vcg407012tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4070 12GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG407012TFXXPB1-O",
+  "chip": "GeForce RTX 4070",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-12gb-xlr8-gaming-verto-epic-x-rgb-oc",
+  "values": {
+   "length": 305.054,
+   "breadth": 119.38,
+   "thick": 39.878,
+   "sku": "VCG407012TFXXPB1-O",
+   "tdp_watts": 200,
+   "type": "triple"
+  },
+  "normalizedSHA256": "076e88d69cb12475074daac274e646a8ec47fafde65f84104f8e79aeeb519091"
+ },
+ "v5_gpu_vcg4070s12dfxpb1_o": {
+  "name": "PNY GeForce RTX 4070 SUPER 12GB VERTO Overclocked Dual Fan DLSS 3 · VCG4070S12DFXPB1-O",
+  "chip": "GeForce RTX 4070 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-super-12-gb-verto-oc-edition-dual-fan",
+  "values": {
+   "length": 247.396,
+   "breadth": 120.396,
+   "thick": 40.894,
+   "sku": "VCG4070S12DFXPB1-O",
+   "tdp_watts": 220,
+   "type": "dual"
+  },
+  "normalizedSHA256": "38c4d98bd46ecb367c7c9fa19ba8cd9497c0354b3f184fd93a01a58856db7f33"
+ },
+ "v5_gpu_vcg4070s12tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4070 SUPER 12GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG4070S12TFXXPB1-O",
+  "chip": "GeForce RTX 4070 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-super-12-gb-xlr8-gaming-verto-epic-x-rgb-oc-triple-fan",
+  "values": {
+   "length": 305.054,
+   "breadth": 119.38,
+   "thick": 39.878,
+   "sku": "VCG4070S12TFXXPB1-O",
+   "tdp_watts": 220,
+   "type": "triple"
+  },
+  "normalizedSHA256": "b092b0993c39e1576618dda2a417f413bfc898583b4c5cc3d0a44f0db5250ee1"
+ },
+ "v5_gpu_vcg4070t12tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4070 Ti 12GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG4070T12TFXXPB1-O",
+  "chip": "GeForce RTX 4070 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-ti-12gb-verto-epic-x-oc-triple-fan",
+  "values": {
+   "length": 331.724,
+   "breadth": 136.906,
+   "thick": 66.548,
+   "sku": "VCG4070T12TFXXPB1-O",
+   "tdp_watts": 285,
+   "type": "triple"
+  },
+  "normalizedSHA256": "757864dd522beaed97377ded8deb3144004d9963604ec7c926d1184056906841"
+ },
+ "v5_gpu_vcg4070t12tfxpb1": {
+  "name": "PNY GeForce RTX 4070 Ti 12GB VERTO Triple Fan DLSS 3 · VCG4070T12TFXPB1",
+  "chip": "GeForce RTX 4070 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-ti-12gb-verto-triple-fan",
+  "values": {
+   "length": 305.054,
+   "breadth": 119.38,
+   "thick": 60.96,
+   "sku": "VCG4070T12TFXPB1",
+   "tdp_watts": 285,
+   "type": "triple"
+  },
+  "normalizedSHA256": "13c7a3b542251fed71bb834778906f6d385f35ff3a5aaf7f92ea8a1994dafa94"
+ },
+ "v5_gpu_vcg4070t12tfxxpb1": {
+  "name": "PNY GeForce RTX 4070 Ti 12GB XLR8 Gaming VERTO EPIC-X RGB Triple Fan DLSS 3 · VCG4070T12TFXXPB1",
+  "chip": "GeForce RTX 4070 Ti",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-ti-12gb-xlr8-gaming-verto-epic-x-triple-fan",
+  "values": {
+   "length": 331.724,
+   "breadth": 136.906,
+   "thick": 66.548,
+   "sku": "VCG4070T12TFXXPB1",
+   "tdp_watts": 285,
+   "type": "triple"
+  },
+  "normalizedSHA256": "2de1101d6aaf172cd47659204f99c7874fd01b2e7e9a33b1d9580ac0ba09bc81"
+ },
+ "v5_gpu_vcg4070ts16tfxpb1_o": {
+  "name": "PNY GeForce RTX 4070 Ti SUPER 16GB VERTO Overclocked Triple Fan DLSS 3 · VCG4070TS16TFXPB1-O",
+  "chip": "GeForce RTX 4070 Ti SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-ti-super-16gb-verto-triple-fan-oc-edition",
+  "values": {
+   "length": 305.054,
+   "breadth": 119.38,
+   "thick": 60.96,
+   "sku": "VCG4070TS16TFXPB1-O",
+   "tdp_watts": 285,
+   "type": "triple"
+  },
+  "normalizedSHA256": "b948b51ac747b4cda5bc7276d5ec20873537b2efe9057efe08c3eb7d29da3a4c"
+ },
+ "v5_gpu_vcg4070ts16tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4070 Ti SUPER 16GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG4070TS16TFXXPB1-O",
+  "chip": "GeForce RTX 4070 Ti SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4070-ti-super-16-gb-xlr8-gaming-verto-triple-fan-epic-x-rgb-oc-edition",
+  "values": {
+   "length": 332.74,
+   "breadth": 136.398,
+   "thick": 66.548,
+   "sku": "VCG4070TS16TFXXPB1-O",
+   "tdp_watts": 285,
+   "type": "triple"
+  },
+  "normalizedSHA256": "b40c00a37db187da94b886d644d5286c2a99e24ec374fa40c64017c9fe022e32"
+ },
+ "v5_gpu_vcg408016tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4080 16GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG408016TFXXPB1-O",
+  "chip": "GeForce RTX 4080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4080-16gb-epic-x-argb-triple-fan-oc",
+  "values": {
+   "length": 331.724,
+   "breadth": 136.906,
+   "thick": 71.12,
+   "sku": "VCG408016TFXXPB1-O",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "b99a1fbc6fb68f9de46e42823e374a7abedebb0581cfb9bd0498afa5319cf5b3"
+ },
+ "v5_gpu_vcg408016tfxpb1": {
+  "name": "PNY GeForce RTX 4080 16GB VERTO Triple Fan DLSS 3 · VCG408016TFXPB1",
+  "chip": "GeForce RTX 4080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4080-16gb-verto-triple-fan-led",
+  "values": {
+   "length": 340.36,
+   "breadth": 143.002,
+   "thick": 59.436,
+   "sku": "VCG408016TFXPB1",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "8ce6d5107f79d32013d600713cd0d857a8ef9420b4fb1b5aa5b90c5d76eec457"
+ },
+ "v5_gpu_vcg408116tfxppb": {
+  "name": "PNY GeForce RTX 4080 16GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan DLSS 3 · VCG408116TFXPPB",
+  "chip": "GeForce RTX 4080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4080-16gb-xlr8-gaming-revel-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 328.93,
+   "breadth": 132.842,
+   "thick": 63.5,
+   "sku": "VCG408116TFXPPB",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "2208204dbe45ee074b3e8d0655a4e332112641cb61cd57e0c4445ccf4626f07b"
+ },
+ "v5_gpu_vcg408016tfxmpb": {
+  "name": "PNY GeForce RTX 4080 16GB XLR8 Gaming UPRISING EPIC-X RGB Triple Fan DLSS 3 · VCG408016TFXMPB",
+  "chip": "GeForce RTX 4080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4080-16-gb-xlr8-gaming-uprising-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 350.774,
+   "breadth": 144.78,
+   "thick": 62.992,
+   "sku": "VCG408016TFXMPB",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "8a3d2edbc60802e911c70a703cbab69642a677de930de1d25b2e2b636bf71209"
+ },
+ "v5_gpu_vcg408016tfxxpb1": {
+  "name": "PNY GeForce RTX 4080 16GB XLR8 Gaming VERTO EPIC-X RGB Triple Fan DLSS 3 · VCG408016TFXXPB1",
+  "chip": "GeForce RTX 4080",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4080-16gb-xlr8-gaming-verto-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 331.724,
+   "breadth": 136.906,
+   "thick": 71.12,
+   "sku": "VCG408016TFXXPB1",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "0519dbdb3873ea4a7f048e7601876d9567d33d5fbd9b364ce933bfba278c85a5"
+ },
+ "v5_gpu_vcg4080s16tfxpb1_o": {
+  "name": "PNY GeForce RTX 4080 SUPER 16GB VERTO Overclocked Triple Fan DLSS 3 · VCG4080S16TFXPB1-O",
+  "chip": "GeForce RTX 4080 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4080-super-16-gb-verto-triple-fan-oc-edition",
+  "values": {
+   "length": 340.36,
+   "breadth": 144.018,
+   "thick": 61.468,
+   "sku": "VCG4080S16TFXPB1-O",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "c25dacf8f224aeec8e32e437f96858b8286392b1c291874d85a1e967e4e3a23b"
+ },
+ "v5_gpu_vcg4080s16tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4080 SUPER 16GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG4080S16TFXXPB1-O",
+  "chip": "GeForce RTX 4080 SUPER",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4080-super-16-gb-xlr8-gaming-verto-epic-x-rgb-triple-fan-oc",
+  "values": {
+   "length": 331.724,
+   "breadth": 137.668,
+   "thick": 71.12,
+   "sku": "VCG4080S16TFXXPB1-O",
+   "tdp_watts": 320,
+   "type": "triple"
+  },
+  "normalizedSHA256": "a44292e3e84188beec0a40b7c9b06aa4b87be8d4e807278bca7a93e75f05a494"
+ },
+ "v5_gpu_vcg409024tfxpb1": {
+  "name": "PNY GeForce RTX 4090 24GB VERTO Triple Fan DLSS 3 · VCG409024TFXPB1",
+  "chip": "GeForce RTX 4090",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4090-24gb-verto-triple-fan-led",
+  "values": {
+   "length": 336.804,
+   "breadth": 143.002,
+   "thick": 59.182,
+   "sku": "VCG409024TFXPB1",
+   "tdp_watts": 450,
+   "type": "triple"
+  },
+  "normalizedSHA256": "d14f60dae5949b5b4428dc3f5f151cdb61209f3a74a23435abfd31030c9cf0ed"
+ },
+ "v5_gpu_vcg409024tfxppb": {
+  "name": "PNY GeForce RTX 4090 24GB XLR8 Gaming REVEL EPIC-X RGB Triple Fan DLSS 3 · VCG409024TFXPPB",
+  "chip": "GeForce RTX 4090",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4090-24gb-xlr8-gaming-revel-epic-x-triple-fan",
+  "values": {
+   "length": 329.438,
+   "breadth": 141.478,
+   "thick": 69.596,
+   "sku": "VCG409024TFXPPB",
+   "tdp_watts": 450,
+   "type": "triple"
+  },
+  "normalizedSHA256": "0c5027b190511d3e586c63eb5732bf1c2e443d058518d71b057531933fd9d103"
+ },
+ "v5_gpu_vcg409024tfxmpb": {
+  "name": "PNY GeForce RTX 4090 24GB XLR8 Gaming UPRISING EPIC-X RGB Triple Fan DLSS 3 · VCG409024TFXMPB",
+  "chip": "GeForce RTX 4090",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4090-24gb-xlr8-gaming-uprising-epic-x-rgb-triple-fan",
+  "values": {
+   "length": 350.774,
+   "breadth": 144.78,
+   "thick": 62.992,
+   "sku": "VCG409024TFXMPB",
+   "tdp_watts": 450,
+   "type": "triple"
+  },
+  "normalizedSHA256": "2e8b33f209d40be79f1be14d3985af2cdc93e28957b16248dcefff84d7a26271"
+ },
+ "v5_gpu_vcg409024tfxxpb1": {
+  "name": "PNY GeForce RTX 4090 24GB XLR8 Gaming VERTO EPIC-X RGB Triple Fan DLSS 3 · VCG409024TFXXPB1",
+  "chip": "GeForce RTX 4090",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4090-24gb-xlr8-rgb-triple-fan",
+  "values": {
+   "length": 331.724,
+   "breadth": 136.906,
+   "thick": 71.12,
+   "sku": "VCG409024TFXXPB1",
+   "tdp_watts": 450,
+   "type": "triple"
+  },
+  "normalizedSHA256": "463ec059f85ea379b735c561acc70da536b7b782e28ed21c460c2f35063fe1c6"
+ },
+ "v5_gpu_vcg409024tfxxpb1_o": {
+  "name": "PNY GeForce RTX 4090 24GB XLR8 Gaming VERTO EPIC-X RGB Overclocked Triple Fan DLSS 3 · VCG409024TFXXPB1-O",
+  "chip": "GeForce RTX 4090",
+  "dimensionUnit": "in",
+  "source": "https://www.pny.com/pny-geforce-rtx-4090-24gb-xlr8-rgb-triple-fan-oc",
+  "values": {
+   "length": 331.724,
+   "breadth": 136.906,
+   "thick": 71.12,
+   "sku": "VCG409024TFXXPB1-O",
+   "tdp_watts": 450,
+   "type": "triple"
+  },
+  "normalizedSHA256": "57364f37e9d939c6aa3709295c17e1ac4069299890c2209efe569dec296eb20b"
+ },
+ "v5_gpu_21293_01_40g": {
+  "name": "Sapphire Radeon RX 5700 XT 8G GDDR6 · 21293-01-40G",
+  "chip": "Radeon RX 5700 XT",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/21293-01-40g-radeon-rx-5700-xt-8g-gddr6",
+  "values": {
+   "length": 272.0,
+   "breadth": 111.0,
+   "thick": 36.0,
+   "sku": "21293-01-40G",
+   "tdp_watts": 225,
+   "type": "blower"
+  },
+  "normalizedSHA256": "ee0f3749c268c62f7a5ad3e96998e0dce2e9707df8f3e9dae86b6f3b2f218118"
+ },
+ "v5_gpu_11293_03_40g": {
+  "name": "Sapphire NITRO+ RX 5700 XT · 11293-03-40G",
+  "chip": "Radeon RX 5700 XT",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-5700-xt-8g-gddr6",
+  "values": {
+   "length": 306.0,
+   "breadth": 135.0,
+   "thick": 49.0,
+   "sku": "11293-03-40G",
+   "tdp_watts": 265,
+   "type": "triple",
+   "recommended": 650
+  },
+  "normalizedSHA256": "ec454e5a7b7ff0270de14d5138c966d54e1d6281c563c1dacc466f5b1d2e124d"
+ },
+ "v5_gpu_11293_05_40g": {
+  "name": "Sapphire NITRO+ RX 5700 XT SE · 11293-05-40G",
+  "chip": "Radeon RX 5700 XT",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-5700-xt-se-8g-gddr6",
+  "values": {
+   "length": 306.0,
+   "breadth": 135.0,
+   "thick": 49.0,
+   "sku": "11293-05-40G",
+   "tdp_watts": 285,
+   "type": "triple",
+   "recommended": 650
+  },
+  "normalizedSHA256": "224b249360cad84a24dd773ae65921b0daca207c36f95d108a768092df825a0d"
+ },
+ "v5_gpu_11295_01_20g": {
+  "name": "Sapphire PULSE RX 5500 XT · 11295-01-20G",
+  "chip": "Radeon RX 5500 XT",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-5500-xt-8g-gddr6",
+  "values": {
+   "length": 233.0,
+   "breadth": 121.8,
+   "thick": 39.6,
+   "sku": "11295-01-20G",
+   "tdp_watts": 135,
+   "type": "dual",
+   "recommended": 500
+  },
+  "normalizedSHA256": "99200b9888a19630ca021d0e2b6528978193e6a67b9e1ae65632abaf21a2ba95"
+ },
+ "v5_gpu_11294_01_20g": {
+  "name": "Sapphire PULSE RX 5700 · 11294-01-20G",
+  "chip": "Radeon RX 5700",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-5700-8g-gddr6",
+  "values": {
+   "length": 254.0,
+   "breadth": 135.0,
+   "thick": 46.5,
+   "sku": "11294-01-20G",
+   "tdp_watts": 187,
+   "type": "dual",
+   "recommended": 650
+  },
+  "normalizedSHA256": "31aefb09202fa3e567a21186417d44a9b29b40e99acef738366ca13bc0e5231c"
+ },
+ "v5_gpu_11293_01_20g": {
+  "name": "Sapphire PULSE RX 5700 XT · 11293-01-20G",
+  "chip": "Radeon RX 5700 XT",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-5700-xt-8g-gddr6",
+  "values": {
+   "length": 254.0,
+   "breadth": 135.0,
+   "thick": 46.5,
+   "sku": "11293-01-20G",
+   "tdp_watts": 241,
+   "type": "dual",
+   "recommended": 650
+  },
+  "normalizedSHA256": "26fcf016e2c0356a7757216c83e826cd9dd6b7f65ca6f2bbb78e06894556687d"
+ },
+ "v5_gpu_11268_15": {
+  "name": "Sapphire PULSE Radeon RX 550 4GB GDDR5 · 11268-15",
+  "chip": "Radeon RX 550",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/pulse-rx-550-4g-g5-1",
+  "values": {
+   "length": 158.0,
+   "breadth": 112.0,
+   "thick": 28.0,
+   "sku": "11268-15",
+   "tdp_watts": 65,
+   "type": "single"
+  },
+  "normalizedSHA256": "4de8ae5d3c2d8709d74d38ce6e40a930f0aeff40704a6451fd7c10d1f42af14e"
+ },
+ "v5_gpu_11267_19": {
+  "name": "Sapphire PULSE Radeon RX 560 2GB GDDR5 14 CU · 11267-19",
+  "chip": "Radeon RX 560",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/pulse-rx-560-2g-g5-14-cu",
+  "values": {
+   "length": 210.0,
+   "breadth": 111.5,
+   "thick": 36.0,
+   "sku": "11267-19",
+   "tdp_watts": 90,
+   "type": "single"
+  },
+  "normalizedSHA256": "8a0f620c252913e064294845fe130ce040cdbc0aec552ef586a106981a51d525"
+ },
+ "v5_gpu_11267_20": {
+  "name": "Sapphire PULSE Radeon RX 560 4GB GDDR5 14 CU · 11267-20",
+  "chip": "Radeon RX 560",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/pulse-rx-560-4g-g5-14-cu-1-dual-fan",
+  "values": {
+   "length": 216.0,
+   "breadth": 111.5,
+   "thick": 38.0,
+   "sku": "11267-20",
+   "tdp_watts": 90,
+   "type": "dual"
+  },
+  "normalizedSHA256": "47dae2d88de79bde583082f8b0b48651fff1d9560a38062b1bc5faba96b215be"
+ },
+ "v5_gpu_11267_00": {
+  "name": "Sapphire PULSE Radeon RX 560 4GB GDDR5 16 CU · 11267-00",
+  "chip": "Radeon RX 560",
+  "dimensionUnit": "mm",
+  "source": "https://www.sapphiretech.com/en/consumer/pulse-rx-560-4g-g5-16-cu",
+  "values": {
+   "length": 210.0,
+   "breadth": 111.5,
+   "thick": 36.0,
+   "sku": "11267-00",
+   "tdp_watts": 90,
+   "type": "single"
+  },
+  "normalizedSHA256": "c9d7ba48a5881fe42596c5ad39a337cc2b04b48f5e434cbc30cbca269edb416a"
+ }
+}

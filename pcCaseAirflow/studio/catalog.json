@@ -1,0 +1,229 @@
+{
+  "case": {
+    "antec_flux_pro": {
+      "name": "Antec Flux Pro",
+      "depth": 530,
+      "height": 545,
+      "width": 245
+    },
+    "lian_li_lancool_207": {
+      "name": "Lian Li Lancool 207",
+      "depth": 455,
+      "height": 455,
+      "width": 219
+    },
+    "lian_li_a3_matx": {
+      "name": "Lian Li A3-mATX",
+      "depth": 443,
+      "height": 321,
+      "width": 194
+    },
+    "jonsbo_z20": {
+      "name": "Jonsbo Z20",
+      "depth": 370,
+      "height": 295,
+      "width": 186
+    },
+    "standard_mid_tower": {
+      "name": "Standart Mid-Tower",
+      "depth": 440,
+      "height": 460,
+      "width": 210
+    }
+  },
+  "cpu": {
+    "custom_cpu": {
+      "name": "Özel CPU",
+      "game_watts": 120,
+      "tdp_watts": 120,
+      "tj_max": "?"
+    },
+    "ryzen_7_9800x3d": {
+      "name": "AMD Ryzen 7 9800X3D",
+      "game_watts": 85,
+      "tdp_watts": 120,
+      "tj_max": 95
+    },
+    "ryzen_5_7600": {
+      "name": "AMD Ryzen 5 7600",
+      "game_watts": 65,
+      "tdp_watts": 105,
+      "tj_max": 95
+    },
+    "intel_i9_14900k": {
+      "name": "Intel Core i9-14900K",
+      "game_watts": 140,
+      "tdp_watts": 253,
+      "tj_max": 100
+    },
+    "intel_i9_14900hx": {
+      "name": "Intel Core i9-14900HX",
+      "game_watts": 115,
+      "tdp_watts": 175,
+      "tj_max": 100
+    }
+  },
+  "gpu": {
+    "custom_gpu": {
+      "name": "Özel GPU",
+      "game_watts": 300,
+      "tdp_watts": 300,
+      "flow": 0.04,
+      "r_th": 0.065
+    },
+    "rtx_5090": {
+      "name": "NVIDIA GeForce RTX 5090",
+      "game_watts": 450,
+      "tdp_watts": 575,
+      "flow": 0.055,
+      "r_th": 0.042
+    },
+    "rtx_4080_super": {
+      "name": "NVIDIA GeForce RTX 4080 Super",
+      "game_watts": 250,
+      "tdp_watts": 300,
+      "flow": 0.04,
+      "r_th": 0.065
+    },
+    "rtx_4070_ti": {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "game_watts": 220,
+      "tdp_watts": 285,
+      "flow": 0.038,
+      "r_th": 0.068
+    },
+    "rx_vega_64": {
+      "name": "AMD Radeon RX Vega 64",
+      "game_watts": 190,
+      "tdp_watts": 260,
+      "flow": 0.032,
+      "r_th": 0.085
+    },
+    "rtx_4090": {
+      "name": "NVIDIA GeForce RTX 4090",
+      "game_watts": 380,
+      "tdp_watts": 450,
+      "flow": 0.048,
+      "r_th": 0.048
+    },
+    "rtx_4070": {
+      "name": "NVIDIA GeForce RTX 4070",
+      "game_watts": 160,
+      "tdp_watts": 200,
+      "flow": 0.035,
+      "r_th": 0.08
+    }
+  },
+  "fan": {
+    "standard_120": {
+      "name": "Standart 120mm Fan",
+      "size": 120,
+      "max_cfm": 50,
+      "max_rpm": 1500
+    },
+    "standard_140": {
+      "name": "Standart 140mm Fan",
+      "size": 140,
+      "max_cfm": 65,
+      "max_rpm": 1400
+    },
+    "nzxt_f120_core": {
+      "name": "NZXT F120 RGB Core",
+      "size": 120,
+      "max_cfm": 78.86,
+      "max_rpm": 1800
+    },
+    "asus_rog_ryujin_120": {
+      "name": "ASUS ROG Ryujin ARGB 120mm",
+      "size": 120,
+      "max_cfm": 70.07,
+      "max_rpm": 2200
+    },
+    "noctua_nf_a12x25": {
+      "name": "Noctua NF-A12x25 PWM",
+      "size": 120,
+      "max_cfm": 60.1,
+      "max_rpm": 2000
+    },
+    "lian_li_p28": {
+      "name": "Lian Li Uni Fan P28",
+      "size": 120,
+      "max_cfm": 92,
+      "max_rpm": 2600
+    },
+    "arctic_p12": {
+      "name": "Arctic P12 PWM PST",
+      "size": 120,
+      "max_cfm": 56.3,
+      "max_rpm": 1800
+    },
+    "arctic_p14": {
+      "name": "Arctic P14 PWM PST",
+      "size": 140,
+      "max_cfm": 72.8,
+      "max_rpm": 1700
+    }
+  },
+  "cooler": {
+    "viewer_reversed": {
+      "name": "Ters Kule + Alt Fan",
+      "type": "viewer",
+      "default_rpm": 1500,
+      "r_th": 0.12
+    },
+    "asus_rog_ryujin_360": {
+      "name": "ASUS ROG Ryujin III 360 ARGB",
+      "type": "aio",
+      "default_pos": "top",
+      "radiator_size": 360,
+      "fan_count": 3,
+      "fan_model": "asus_rog_ryujin_120",
+      "default_rpm": 2200,
+      "r_th": 0.085
+    },
+    "arctic_liquid_freezer_360": {
+      "name": "Arctic Liquid Freezer III 360",
+      "type": "aio",
+      "default_pos": "top",
+      "radiator_size": 360,
+      "fan_count": 3,
+      "fan_model": "arctic_p12",
+      "default_rpm": 1800,
+      "r_th": 0.082
+    },
+    "arctic_liquid_freezer_280": {
+      "name": "Arctic Liquid Freezer III 280",
+      "type": "aio",
+      "default_pos": "top",
+      "radiator_size": 280,
+      "fan_count": 2,
+      "fan_model": "arctic_p14",
+      "default_rpm": 1700,
+      "r_th": 0.084
+    },
+    "enermax_ets_t50": {
+      "name": "Enermax ETS-T50 AXE ARGB (Kule)",
+      "type": "air",
+      "fan_count": 1,
+      "fan_model": "standard_120",
+      "default_rpm": 1600,
+      "r_th": 0.145
+    },
+    "peerless_assassin_120": {
+      "name": "Thermalright Peerless Assassin 120 SE (Çift Kule)",
+      "type": "air",
+      "fan_count": 2,
+      "fan_model": "standard_120",
+      "default_rpm": 1550,
+      "r_th": 0.115
+    },
+    "noctua_nh_d15": {
+      "name": "Noctua NH-D15 (Çift Kule)",
+      "type": "air",
+      "fan_count": 2,
+      "fan_model": "standard_140",
+      "default_rpm": 1500,
+      "r_th": 0.11
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "blades": 5,
+  "root": 45,
+  "end": 22,
+  "sweep": 41,
+  "chord": 40,
+  "skin": 1,
+  "camber": 7,
+  "hub": 42,
+  "tip": 0.8,
+  "rim": 4,
+  "bolt": 105,
+  "reverse": 0,
+  "pressure": 42.6589275,
+  "max_cfm": 81.04,
+  "size": 120,
+  "thick": 25,
+  "rpm": 1450,
+  "inlet": 1.4355107159537748
+}

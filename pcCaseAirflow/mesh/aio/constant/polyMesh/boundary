@@ -1,0 +1,144 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+20
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          36392;
+        startFace       1181469;
+    }
+    gpu_in_1
+    {
+        type            patch;
+        nFaces          340;
+        startFace       1217861;
+    }
+    gpu_in_2
+    {
+        type            patch;
+        nFaces          340;
+        startFace       1218201;
+    }
+    gpu_in_3
+    {
+        type            patch;
+        nFaces          340;
+        startFace       1218541;
+    }
+    gpu_out_board_side
+    {
+        type            patch;
+        nFaces          197;
+        startFace       1218881;
+    }
+    gpu_out_flow_through
+    {
+        type            patch;
+        nFaces          692;
+        startFace       1219078;
+    }
+    gpu_out_front_end
+    {
+        type            patch;
+        nFaces          490;
+        startFace       1219770;
+    }
+    gpu_out_glass_side
+    {
+        type            patch;
+        nFaces          1050;
+        startFace       1220260;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          2254;
+        startFace       1221310;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          735;
+        startFace       1223564;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          1386;
+        startFace       1224299;
+    }
+    fan_bottom_front
+    {
+        type            patch;
+        nFaces          560;
+        startFace       1225685;
+    }
+    fan_bottom_rear
+    {
+        type            patch;
+        nFaces          560;
+        startFace       1226245;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          570;
+        startFace       1226805;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          570;
+        startFace       1227375;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          562;
+        startFace       1227945;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          568;
+        startFace       1228507;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          568;
+        startFace       1229075;
+    }
+    fan_top_mid
+    {
+        type            patch;
+        nFaces          568;
+        startFace       1229643;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          566;
+        startFace       1230211;
+    }
+)
+
+// ************************************************************************* //

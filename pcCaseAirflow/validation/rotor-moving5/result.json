@@ -1,0 +1,15 @@
+{
+  "solver": "pimpleFoam",
+  "time_or_iteration": 0.04616,
+  "cells": 17165,
+  "mesh_ok": true,
+  "inlet_m3_s": 0.01269153635764,
+  "outlet_m3_s": 0.012691536347028,
+  "relative_imbalance": 8.361478176510673e-10,
+  "static_rise_Pa": 0.6601998015937932,
+  "pressure_residual": 3.03620063e-05,
+  "non_manifold_points": 255,
+  "turns": 1.0001333333333333,
+  "point_error_m": 3.069581402575557e-11,
+  "max_Co": 0.0472097933
+}

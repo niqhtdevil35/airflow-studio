@@ -1,0 +1,5949 @@
+{
+ "v4_1sdmdd_1oh6rtf": {
+  "name": "Thermalright TL-C12C-S X3",
+  "source": "https://www.thermalright.com/product/tl-c12c-s-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1550.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "ca17ef14afa57d2483b30a39c0fe48e4f80bbdea96fb510f92548ef5dc9336a3"
+ },
+ "v4_hibqjj_1fzsgp7": {
+  "name": "Thermalright TL-C12C X3",
+  "source": "https://www.thermalright.com/product/tl-c12c-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1550.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "c5f9d87b006cbd6ef86aff65cc26701d2072bf365aba69c879ba98a5d5e7f4d3"
+ },
+ "v4_16fij8j_1mud5p7": {
+  "name": "ARCTIC P12 PST",
+  "source": "https://www.arctic.de/en/P12-PWM-PST/ACFAN00120A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1800.0,
+   "max_cfm": 56.3,
+   "pressure": 21.57463
+  },
+  "normalizedSHA256": "cdf209a6373aaf84e125b49e2cddd678bc910d5314958331691df673f4578809"
+ },
+ "v4_1n63h4m_bt9lzo": {
+  "name": "Thermalright TL-C12CW-S X3",
+  "source": "https://www.thermalright.com/product/tl-c12cw-s-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1550.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "c4daf6ed207274b5c99205890fa3ace944794ac8d0d91505b5fde219bb6475a7"
+ },
+ "v4_eyfgn_1d041vh": {
+  "name": "Thermalright TL-C12C-S X5",
+  "source": "https://www.thermalright.com/product/tl-c12c-s-x5/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1550.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "adb7efa659c5309bbfa1f9ffa68bd0ba79cc852d7e237ea6847dd6e49a52bf22"
+ },
+ "v4_1dq6r9_65atlh": {
+  "name": "Thermalright TL-M12R-S",
+  "source": "https://www.thermalright.com/product/tl-m12r-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 34.43,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "d88e788a3f21e86480492cab1f29629848ef43f8f424ea4588e66f4047d64405"
+ },
+ "v4_99a43w_a9ddfa": {
+  "name": "Thermalright TL-S12 X3",
+  "source": "https://www.thermalright.com/product/tl-s12-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "e2ac336b3c91a22e291e0bd4716153796af5a8c4acd5e484668b145af85fa394"
+ },
+ "v4_1sduswp_16atkyr": {
+  "name": "ARCTIC P12 Pro",
+  "source": "https://www.arctic.de/en/P12-Pro/ACFAN00305A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 3000.0,
+   "max_cfm": 77.0,
+   "pressure": 67.665885
+  },
+  "normalizedSHA256": "4e8c5cfe7df56ebdcd7e748e9d50daa309d77c97671985a019870b9404019e2e"
+ },
+ "v4_1ulug7_8strez": {
+  "name": "Thermalright TL-M12-S",
+  "source": "https://www.thermalright.com/product/tl-m12-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "f477bbdd4a1d136c0d88364f0e9f4a5a31a6d852f8529a0204d7f17334e0d141"
+ },
+ "v4_duztnd_1t9rsb9": {
+  "name": "Thermalright TL-C12C X5",
+  "source": "https://www.thermalright.com/product/tl-c12c-x5/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1550.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "4f001f9a394ec25963bb9ad5ffdbff028a2c2d382a40ee67507c2ebf6fffeaeb"
+ },
+ "v4_o31xxm_1wlo6ey": {
+  "name": "Thermalright TL-C14C-S",
+  "source": "https://www.thermalright.com/product/tl-c14c-s/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 26.4,
+   "max_cfm": 75.8,
+   "pressure": 18.926834
+  },
+  "normalizedSHA256": "ebbd5849b907caa67052fe8542799efcf456cfa2188c29cd8a2994221fbb2978"
+ },
+ "v4_1ojio1c_1r28mai": {
+  "name": "Thermalright TL-C12CW-S X5",
+  "source": "https://www.thermalright.com/product/tl-c12cw-s-x5/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1550.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "cd1bb1b190ac438ffa0e36ec95011175b57a3279c5aead8696e9fce80a4c2678"
+ },
+ "v4_1dw4gql_uewvnx": {
+  "name": "Thermalright TL-C12RB-S V2",
+  "source": "https://www.thermalright.com/product/tl-c12rb-s-v2/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 25.6,
+   "max_cfm": 58.0,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "9e548b4a9a611865a31247be87e7e858ff726be5901262338c2086124b103fe5"
+ },
+ "v4_39lxsk_vbhsvq": {
+  "name": "Thermalright TL-C14C",
+  "source": "https://www.thermalright.com/product/tl-c14c/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 26.4,
+   "max_cfm": 75.8,
+   "pressure": 18.926834
+  },
+  "normalizedSHA256": "843d1a198e4f5bdae0e76d17073a2691c2d803ad28729d9489fcf3702f62a8b1"
+ },
+ "v4_1wvjpyo_6piesq": {
+  "name": "Thermalright TL-C12W-S V3 X3",
+  "source": "https://www.thermalright.com/product/tl-c12w-s-v3-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.6,
+   "max_rpm": 1500.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "8761fc29ee0ffed92db81c064ede9d732448ce31bb6bf47ad4076339f89434c7"
+ },
+ "v4_ovldh5_ykapin": {
+  "name": "Thermalright TL-M12",
+  "source": "https://www.thermalright.com/product/tl-m12/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "11167e4e7f8aa3e8c342c44dad08fc0826401302a540e8821bdbb99704349098"
+ },
+ "v4_1n0puwb_1vjdsgd": {
+  "name": "Thermalright TL-M12R",
+  "source": "https://www.thermalright.com/product/tl-m12r/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 42.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "42800471ac4bc1f548875a1bb4f0eff6f6bc375622a1cb8ccce3c53e29f589e9"
+ },
+ "v4_4olx25_s7zhy3": {
+  "name": "Thermalright TL-C12CW-S",
+  "source": "https://www.thermalright.com/product/tl-c12cw-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1550.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "e0561b2ffded65766117cc558bac412d6e6e662a1cd72135b95a5d8851f4053d"
+ },
+ "v4_rt1dya_fd73kw": {
+  "name": "ARCTIC P12 Pro A-RGB",
+  "source": "https://www.arctic.de/en/P12-Pro-A-RGB/ACFAN00309A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 3000.0,
+   "max_cfm": 77.0,
+   "pressure": 67.665885
+  },
+  "normalizedSHA256": "ae5f649ad282420e1490b46ccbfa1cc87f2cdfa114794edeb4a3c200490b1189"
+ },
+ "v4_csvrwp_t6ty1x": {
+  "name": "Thermalright TL-S12RW X3",
+  "source": "https://www.thermalright.com/product/tl-s12rw-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "cf19dfe390604082adfd9ba357486bfaa199492d40b322522d7079c0ed93e7bc"
+ },
+ "v4_597bny_1j3pl8i": {
+  "name": "Thermalright TL-C12B-S V3",
+  "source": "https://www.thermalright.com/product/tl-c12b-s-v3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.6,
+   "max_rpm": 1500.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "cfb1dcd8c6974e43438243b8e129fd750f84ce7c8ca719aa57158b4b0369b898"
+ },
+ "v4_wdec3p_fd1euv": {
+  "name": "Thermalright TL-C12B-S V3 X3",
+  "source": "https://www.thermalright.com/product/tl-c12b-s-v3-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.6,
+   "max_rpm": 1500.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "632706ad06258b1d5fc5ba52d8e4164ca9e6834b505f2f2ed45aab25d9669a2e"
+ },
+ "v4_5diufk_69ta2o": {
+  "name": "Thermalright TL-M12W-S",
+  "source": "https://www.thermalright.com/product/tl-m12w-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "5e15b4cead4912480a5344757d2f66965782baa7a42e02b05118a6b538dd1ac3"
+ },
+ "v4_sd8krs_36ddmi": {
+  "name": "Thermalright TL-C12RW-S V2",
+  "source": "https://www.thermalright.com/product/tl-c12rw-s-v2/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 25.6,
+   "max_cfm": 58.0,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "67a694865f2691521ea7e49f4d68db8665acaaef669688ff4e787c61057c996d"
+ },
+ "v4_g2dvvx_8ls7ub": {
+  "name": "Thermalright TL-K12R",
+  "source": "https://www.thermalright.com/product/tl-k12r/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 2150.0,
+   "noise": 27.0,
+   "max_cfm": 69.0,
+   "pressure": 28.145086
+  },
+  "normalizedSHA256": "a15fbc273e94a595282e83e7e860c5c8aa39c77d3d0e18fea7cedeb0b504a726"
+ },
+ "v4_16j6ls3_1j2vm3j": {
+  "name": "Thermalright TL-C12CW",
+  "source": "https://www.thermalright.com/product/tl-c12cw/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1550.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "10578c70855c3a43d70f780b7a3c2649f34d9d4100a47f44490f324d2663f600"
+ },
+ "v4_30ryfv_ors6t3": {
+  "name": "Thermalright TL-S12W X3",
+  "source": "https://www.thermalright.com/product/tl-s12w-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "38b300cdd4ea240ea4e01c7e55eafc9040a3082b55fc13ca6bae6b209a346e92"
+ },
+ "v4_1ls8xtr_6b3fal": {
+  "name": "Thermalright TL-K12",
+  "source": "https://www.thermalright.com/product/tl-k12/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 2150.0,
+   "noise": 27.0,
+   "max_cfm": 69.0,
+   "pressure": 28.145086
+  },
+  "normalizedSHA256": "532c75ad9e99e3cd132babc30f5f9c30102dda2ab35a94c6bd3903f06d69bfd1"
+ },
+ "v4_1p7os9z_1p2hax1": {
+  "name": "Thermalright TL-S12",
+  "source": "https://www.thermalright.com/product/tl-s12/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "f2376bef0331044cd3fb6124428648b5e9616d6f38e3ea60b541b67d68f83dd1"
+ },
+ "v4_1c5aj79_1i81vvf": {
+  "name": "Thermalright TL-S12R",
+  "source": "https://www.thermalright.com/product/tl-s12r/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "b4074abf22f5cdae1e9b57937969ffa0f028e2ab424266b08102405b31721c9d"
+ },
+ "v4_16snxh1_14z4ywl": {
+  "name": "ARCTIC F12 PST",
+  "source": "https://www.arctic.de/en/F12-PWM-PST/ACFAN00200A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1350.0,
+   "max_cfm": 53.0,
+   "pressure": 9.80665
+  },
+  "normalizedSHA256": "04a1350298868d7561cc9f77637bbe046968b2de069940b9a67c38fe4dbb1001"
+ },
+ "v4_1y7ujjx_bqumfb": {
+  "name": "ARCTIC P12 Silent",
+  "source": "https://www.arctic.de/en/P12-Silent/ACFAN00130A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1050.0,
+   "max_cfm": 24.1,
+   "pressure": 4.903325
+  },
+  "normalizedSHA256": "57adaaa1db9c967a3b3bf06999a9d34f970ec7c9b403f0a915edbf4e6e09453a"
+ },
+ "v4_1e4irbk_1vr1iv6": {
+  "name": "Thermalright TL-S12W",
+  "source": "https://www.thermalright.com/product/tl-s12w/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "59ac306e84f7210b2b6341612c8587f3b1924170f1d238b6a7704367edb0e8e2"
+ },
+ "v4_192iop4_1j4wwf8": {
+  "name": "Thermalright TL-E12B-S V3",
+  "source": "https://www.thermalright.com/product/tl-e12b-s-v3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 2000.0,
+   "noise": 27.7,
+   "max_cfm": 72.37,
+   "pressure": 28.145086
+  },
+  "normalizedSHA256": "83390b165c2176c26d534d8812cfe65e0031ddc83bcc09d10fa66a27d95f2180"
+ },
+ "v4_1g8ayql_1edk563": {
+  "name": "Thermalright TL-E12W-S V3",
+  "source": "https://www.thermalright.com/product/tl-e12w-s-v3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 2000.0,
+   "noise": 27.7,
+   "max_cfm": 72.37,
+   "pressure": 28.145086
+  },
+  "normalizedSHA256": "87da46c9cba7b85cbcd432dc671e9ae3979012fb686d09ae17b5843041fc057c"
+ },
+ "v4_cw2poj_1tecurf": {
+  "name": "Thermalright TL-C14CW",
+  "source": "https://www.thermalright.com/product/tl-c14cw/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 26.4,
+   "max_cfm": 75.8,
+   "pressure": 18.926834
+  },
+  "normalizedSHA256": "9c4f11f965b52680b62940b4dd9ba93f38beca2e1b23b75c8c096eee3e48b492"
+ },
+ "v4_1k971v3_8q8bbp": {
+  "name": "ARCTIC P12 PST CO",
+  "source": "https://www.arctic.de/en/P12-PWM-PST-CO/ACFAN00121A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1800.0,
+   "max_cfm": 56.3,
+   "pressure": 21.57463
+  },
+  "normalizedSHA256": "5bf82ce3713f21dda5b0cd7827a8d966271f9b87a4ff42c86cf8a0cb7729b53e"
+ },
+ "v4_zlkbol_727w7p": {
+  "name": "Thermalright TL-B12 EXTREM",
+  "source": "https://www.thermalright.com/product/tl-b12-extrem/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.6,
+   "max_rpm": 3150.0,
+   "noise": 40.5,
+   "max_cfm": 112.0,
+   "pressure": 49.03325
+  },
+  "normalizedSHA256": "5da3985acdd6665d36ae69c4295e466fddfb6b8448376f479f34aa5b7fa7c53c"
+ },
+ "v4_1kuwtga_k5gtq0": {
+  "name": "Thermalright TL-K12RW",
+  "source": "https://www.thermalright.com/product/tl-k12rw/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 2150.0,
+   "noise": 27.0,
+   "max_cfm": 69.0,
+   "pressure": 28.145086
+  },
+  "normalizedSHA256": "7c8ebc628261d9ce22cbed2d77b6ae54bcb9c6149d9c8bc409abe39152f99605"
+ },
+ "v4_1g431c2_ov0lrs": {
+  "name": "ARCTIC F12",
+  "source": "https://www.arctic.de/en/F12/ACFAN00201A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1350.0,
+   "max_cfm": 53.0,
+   "pressure": 9.80665
+  },
+  "normalizedSHA256": "6c8f2ee1eb5f7b99d889ace448dfb0d20a16ad4ef847637c710c10f29071a58f"
+ },
+ "v4_15cqtli_19wnz3w": {
+  "name": "Thermalright TL-E12B V3",
+  "source": "https://www.thermalright.com/product/tl-e12b-v3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 2000.0,
+   "noise": 27.7,
+   "max_cfm": 72.37,
+   "pressure": 28.145086
+  },
+  "normalizedSHA256": "1a89eb23038ffc2ae6272140757f60fd3f74cbabcc0e381ec054dc9b78e69bf2"
+ },
+ "v4_19apx6r_1bvy5bz": {
+  "name": "Thermalright TL-M12Q X3",
+  "source": "https://www.thermalright.com/product/tl-m12q-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 2000.0,
+   "noise": 28.2,
+   "max_cfm": 68.9,
+   "pressure": 21.672696
+  },
+  "normalizedSHA256": "74839c3126895b59533f02739a1529b91150233f4c27913125757504fcb0ea45"
+ },
+ "v4_ezr6pb_n289nd": {
+  "name": "ARCTIC P14 PST CO",
+  "source": "https://www.arctic.de/en/P14-PWM-PST-CO/ACFAN00126A",
+  "values": {
+   "size": 140.0,
+   "frameWidth": 140.0,
+   "thick": 27.0,
+   "max_rpm": 1700.0,
+   "max_cfm": 72.8,
+   "pressure": 23.53596
+  },
+  "normalizedSHA256": "5317ca110e234d4846221d93c2791636f4788f7aae26685ff7f6fdb412d8f66d"
+ },
+ "v4_i0lkb1_1wgggan": {
+  "name": "Thermalright TL-P12W-S",
+  "source": "https://www.thermalright.com/product/tl-p12w-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 22.1,
+   "max_cfm": 52.86,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "979a972ef4e5fdb5625aa617b4ae939d7cfc6db4a8cf651b09eb72405a69ae27"
+ },
+ "v4_1wnf1ui_1juif4q": {
+  "name": "Thermalright TL-P12-S",
+  "source": "https://www.thermalright.com/product/tl-p12-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 22.1,
+   "max_cfm": 52.86,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "202821a52606e3b5cf44e5bda5cce0f35756bbfca6d83da003dcdc48ae3661bd"
+ },
+ "v4_1co5ar5_1ugqcaf": {
+  "name": "Thermalright TL-M12QR X3",
+  "source": "https://www.thermalright.com/product/tl-m12qr-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "be2a8f194ab3c05be9cf17bf6972012d2a2b9105d7de2f9d9f1a057079215642"
+ },
+ "v4_ptx2di_1lgpljw": {
+  "name": "Thermalright TL-M12QRW X3",
+  "source": "https://www.thermalright.com/product/tl-m12qrw-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "bdc274c103456d60d85a2ab126dbe016aee4255b010635b0373db74b8644ac54"
+ },
+ "v4_15crrqs_8xd4gk": {
+  "name": "Thermalright TL-M12QW X3",
+  "source": "https://www.thermalright.com/product/tl-m12qw-x3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124.0,
+   "thick": 25.0,
+   "max_rpm": 2000.0,
+   "noise": 28.2,
+   "max_cfm": 68.9,
+   "pressure": 21.672696
+  },
+  "normalizedSHA256": "52d8a481d6f7a566ae51349e456a0c445b1ccde329914e27da85d8ed4a7ececf"
+ },
+ "v4_20gkp0_a5dgi2": {
+  "name": "Thermalright TL-P12",
+  "source": "https://www.thermalright.com/product/tl-p12/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 22.1,
+   "max_cfm": 52.86,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "ad3c2406f5e56fab891f4725f5a1ca60a3cfa02549c1c21d5d28ded886845d1e"
+ },
+ "v4_184dyh6_htjujo": {
+  "name": "Thermalright TL-C12015W-S",
+  "source": "https://www.thermalright.com/product/tl-c12015w-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 15.0,
+   "max_rpm": 1500.0,
+   "noise": 24.1,
+   "max_cfm": 52.0,
+   "pressure": 12.160246
+  },
+  "normalizedSHA256": "64301bd761e39333714017becb8eae698560f1dfa175f5f058f99d03016fe2d9"
+ },
+ "v4_s1ebti_i1evkg": {
+  "name": "Thermalright TL-B14",
+  "source": "https://www.thermalright.com/product/tl-b14/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 27.6,
+   "max_cfm": 82.5,
+   "pressure": 23.045627
+  },
+  "normalizedSHA256": "22e75c8de4978d10a89f83978875e3497f1f451776ff1677c32bc3216f600fa3"
+ },
+ "v4_1xaftrz_1q52int": {
+  "name": "ARCTIC BioniX P120",
+  "source": "https://www.arctic.de/en/BioniX-P120/ACFAN00115A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 27.0,
+   "max_rpm": 2100.0,
+   "max_cfm": 67.56,
+   "pressure": 26.968287
+  },
+  "normalizedSHA256": "6377d45941e528401600497269a986045c194fbaca722967d0ea865a27c7fe57"
+ },
+ "v4_ps06sp_n6vmwn": {
+  "name": "ARCTIC BioniX F120",
+  "source": "https://www.arctic.de/en/BioniX-F120/ACFAN00092A",
+  "values": {
+   "size": 120.0,
+   "frameWidth": 120.0,
+   "thick": 27.0,
+   "max_rpm": 1800.0,
+   "max_cfm": 69.0,
+   "pressure": 20.593965
+  },
+  "normalizedSHA256": "de0be67f1fa6158ed8a541bc10f4759f611264b8bc9b384453ecf56ddc23c835"
+ },
+ "v4_wc9cql_chtufz": {
+  "name": "Thermalright TL-H12-X28-S",
+  "source": "https://www.thermalright.com/product/tl-h12-x28-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 28.0,
+   "max_rpm": 2150.0,
+   "noise": 29.4,
+   "max_cfm": 80.45,
+   "pressure": 25.987622
+  },
+  "normalizedSHA256": "868a3f4f344dab0cf6aeb641ab6150107745bbcf74ed48b55b829567e4f2467f"
+ },
+ "v4_1v39pqz_132b15t": {
+  "name": "Thermalright TL-C12W-S V3",
+  "source": "https://www.thermalright.com/product/tl-c12w-s-v3/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.6,
+   "max_rpm": 1500.0,
+   "noise": 25.6,
+   "max_cfm": 66.17,
+   "pressure": 15.004174
+  },
+  "normalizedSHA256": "e1213c1ff79072b78e5eed199938588d08596a80906d9f00a563aa6b28f9a031"
+ },
+ "v4_1qmwdcz_1ehgbej": {
+  "name": "Thermalright TL-H12-X28",
+  "source": "https://www.thermalright.com/product/tl-h12-x28/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 28.0,
+   "max_rpm": 2150.0,
+   "noise": 29.4,
+   "max_cfm": 80.45,
+   "pressure": 25.987622
+  },
+  "normalizedSHA256": "9a5e68fda2336bde2ec6b861b5ca3b8bbe91168e6922a843f67dd3747b1d207d"
+ },
+ "v4_1ock5w9_s05jdr": {
+  "name": "Thermalright TL-H120-15B-S",
+  "source": "https://www.thermalright.com/product/tl-h12015b-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 15.0,
+   "max_rpm": 1900.0,
+   "noise": 28.4,
+   "max_cfm": 56.36,
+   "pressure": 15.494507
+  },
+  "normalizedSHA256": "9749bb0c2b1be2205dd06fff5526939f9048ded3df2fc81e13e564f3cd23fdc3"
+ },
+ "v4_pep86k_1mvzqaa": {
+  "name": "Thermalright TL-H120-15W-S",
+  "source": "https://www.thermalright.com/product/tl-h12015w-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 15.0,
+   "max_rpm": 1900.0,
+   "noise": 28.4,
+   "max_cfm": 56.36,
+   "pressure": 15.494507
+  },
+  "normalizedSHA256": "c8c763dcf4cc268557ca847ddc1d39dcf5541b904c2aa6be30be80282e4eedb7"
+ },
+ "v4_ewp0xm_wdi314": {
+  "name": "Thermalright TL-C12 PRO",
+  "source": "https://www.thermalright.com/product/tl-c12-pro/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1850.0,
+   "noise": 29.6,
+   "max_cfm": 82.0,
+   "pressure": 20.593965
+  },
+  "normalizedSHA256": "12b586c20ac6ae90975f5eadd64f19d0ffa5ed3817d0845301d742a4df9d3b2e"
+ },
+ "v4_qq9r3z_dni05h": {
+  "name": "ARCTIC BioniX P140",
+  "source": "https://www.arctic.de/en/BioniX-P140/ACFAN00127A",
+  "values": {
+   "size": 140.0,
+   "frameWidth": 140.0,
+   "thick": 28.0,
+   "max_rpm": 1950.0,
+   "max_cfm": 77.6,
+   "pressure": 27.948953
+  },
+  "normalizedSHA256": "71917ec7ffa953554bdcf4a01909304336010f402e586e1fb6e7565e3fd55a86"
+ },
+ "v4_1wc69gp_16s0ker": {
+  "name": "ARCTIC BioniX F140",
+  "source": "https://www.arctic.de/en/BioniX-F140/ACFAN00095A",
+  "values": {
+   "size": 140.0,
+   "frameWidth": 140.0,
+   "thick": 28.0,
+   "max_rpm": 1800.0,
+   "max_cfm": 104.0,
+   "pressure": 23.045627
+  },
+  "normalizedSHA256": "a1dfdff4f1cd3fccbc614d7bd532dacf5678e475eb0dcb78bf2ec80f7ad82338"
+ },
+ "v4_ir55h8_9mvnlq": {
+  "name": "Thermalright TL-C12CW-X28",
+  "source": "https://www.thermalright.com/product/tl-c12cw-x28/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 28.0,
+   "max_rpm": 1550.0,
+   "noise": 25.4,
+   "max_cfm": 73.3,
+   "pressure": 18.240369
+  },
+  "normalizedSHA256": "d00b5a29cbc131439c6f4c41b0d0425b3ff1078968c1f8fa9997fa616a6c3c40"
+ },
+ "v4_15hvrzx_1mcp6mz": {
+  "name": "ARCTIC P14 Silent",
+  "source": "https://www.arctic.de/en/P14-Silent/ACFAN00139A",
+  "values": {
+   "size": 140.0,
+   "frameWidth": 140.0,
+   "thick": 27.0,
+   "max_rpm": 950.0,
+   "max_cfm": 29.8,
+   "pressure": 5.88399
+  },
+  "normalizedSHA256": "a1743f8cc3b50317536bb27a80ede21d8c2527649dd6ed98ceecdf68e6ca8f55"
+ },
+ "v4_yj5hkb_14d5t9b": {
+  "name": "Thermalright TL-C12C-X28",
+  "source": "https://www.thermalright.com/product/tl-c12c-x28/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 28.0,
+   "max_rpm": 1550.0,
+   "noise": 25.4,
+   "max_cfm": 73.3,
+   "pressure": 18.240369
+  },
+  "normalizedSHA256": "a8b91c7567f482dd9a0be30993be80592737aab69781e85976a2fece9323c3b8"
+ },
+ "v4_151ixc7_10krk91": {
+  "name": "Thermalright TL-B14B EXTREM",
+  "source": "https://www.thermalright.com/product/tl-b14b-extrem/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140.0,
+   "thick": 25.0,
+   "max_rpm": 2000.0,
+   "noise": 31.4,
+   "max_cfm": 110.4,
+   "pressure": 29.616083
+  },
+  "normalizedSHA256": "7c3e493beed49a840ee9c8fa5ef1028713d2ac4e21cb726b6873ff816542b66a"
+ },
+ "v4_1a1wy7t_1r7rny5": {
+  "name": "Thermalright TL-S12-S",
+  "source": "https://www.thermalright.com/product/tl-s12-s/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1500.0,
+   "noise": 23.2,
+   "max_cfm": 47.6,
+   "pressure": 12.846711
+  },
+  "normalizedSHA256": "34c0c7ff70d23e08e78923a688e81f941f0bd133841a93a7a92be9e7ef6ad7e5"
+ },
+ "v4_fx0umq_1bdh2wy": {
+  "name": "Thermalright TL-B14W EXTREM",
+  "source": "https://www.thermalright.com/product/tl-b14w-extrem/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140.0,
+   "thick": 25.0,
+   "max_rpm": 2000.0,
+   "noise": 31.4,
+   "max_cfm": 110.4,
+   "pressure": 29.616083
+  },
+  "normalizedSHA256": "b8d3f698e7a7ccd5a585ab5d141947cd7e0028c02bdb45851aab8c68878ce406"
+ },
+ "v4_rp0lgg_d4nfy2": {
+  "name": "Thermalright TL-E12B EXTREM",
+  "source": "https://www.thermalright.com/product/tl-e12b-extrem/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120.0,
+   "thick": 25.0,
+   "max_rpm": 1850.0,
+   "noise": 27.7,
+   "max_cfm": 78.0,
+   "pressure": 22.947561
+  },
+  "normalizedSHA256": "1d147c818e29613da41406f9b21eb0a05c76646eb4aec3deed5512dfb38af8d3"
+ },
+ "v4_11u70ol_16o87kh": {
+  "name": "ARCTIC F14 TC",
+  "source": "https://www.arctic.de/en/F14-TC/ACFAN00081A",
+  "values": {
+   "size": 140.0,
+   "frameWidth": 140.0,
+   "thick": 27.0,
+   "max_rpm": 1350.0,
+   "max_cfm": 74.0,
+   "pressure": 15.69064
+  },
+  "normalizedSHA256": "043f3819fb02b735804e443cce54c026712f2dedc72483b3f1781d31897031fa"
+ },
+ "v4_ss1oz8_9xdo6i": {
+  "name": "ARCTIC Liquid Freezer III Pro 360",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-360/ACFRE00180A",
+  "values": {
+   "radLength": 398.0,
+   "radWidth": 120.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 360,
+   "bore": 6,
+   "outer": 12.4,
+   "pumpMin": 800,
+   "pumpMax": 2800,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "d9b8f18177b2534b4cac83427c6ddcb4465f264ff4ba35ee6f67ee0c4a7044da"
+ },
+ "v4_1hmk0n_1q6yo3p": {
+  "name": "Thermalright Phantom Spirit 120 SE ARGB",
+  "source": "https://www.thermalright.com/product/phantom-spirit-120-se-argb/",
+  "values": {
+   "span": 125.0,
+   "stackDepth": 110.0,
+   "depth": 154.0,
+   "pipeDia": 6.0,
+   "pipes": 7.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "662b61df57e89245c3e41d552b02af2ee610ae6a19fffb8884b3366246a085ff"
+ },
+ "v4_1wg7q4l_fl41b1": {
+  "name": "Thermalright Aqua Elite V3",
+  "source": "https://www.thermalright.com/product/aqua-elite-360-v3/",
+  "values": {
+   "pumpSize": [
+    62.0,
+    62.0,
+    53.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "ece8a16efdcdbc91835f51f8657bd9a40673a522046e6c145eef8b09efc33d41"
+ },
+ "v4_1wg7qyu_jb979g": {
+  "name": "Thermalright Aqua Elite V3",
+  "source": "https://www.thermalright.com/product/aqua-elite-240-v3/",
+  "values": {
+   "pumpSize": [
+    62.0,
+    62.0,
+    53.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "bbed40bdc99c3c6f295d5960bee5908b085f0fdbb6f33da0cfda53278fb72139"
+ },
+ "v4_1v6przz_1qv1p2d": {
+  "name": "Thermalright Peerless Assassin 120 SE ARGB",
+  "source": "https://www.thermalright.com/product/peerless-assassin-120-se-argb/",
+  "values": {
+   "span": 125.0,
+   "stackDepth": 110.0,
+   "depth": 155.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1550.0
+  },
+  "normalizedSHA256": "909b43a9d95758bdbc9015e79e014bf17376258c721b2bbbb1714fa15f4124f9"
+ },
+ "v4_1qpcqjx_pnj8ol": {
+  "name": "Thermalright Frozen Notte ARGB",
+  "source": "https://www.thermalright.com/product/frozen-notte-360-black-argb/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    54.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 5300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "6f18da0a54084f3c9a5038901e81346cc2936e9793dc8f79b409fd53ed0e8fb4"
+ },
+ "v4_6smoag_rf13e2": {
+  "name": "Thermalright Peerless Assassin 120 SE WHITE ARGB",
+  "source": "https://www.thermalright.com/product/peerless-assassin-120-se-white-argb/",
+  "values": {
+   "span": 125.0,
+   "stackDepth": 110.0,
+   "depth": 155.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1550.0
+  },
+  "normalizedSHA256": "dc3f753c63c245a7641e06930e48b6c3ca9a438f7baf3b240dba98048a3f0ec2"
+ },
+ "v4_1s14vr6_1qhz5e2": {
+  "name": "ARCTIC Liquid Freezer III Pro",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-240/ACFRE00178A",
+  "values": {
+   "radLength": 277.0,
+   "radWidth": 120.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 240,
+   "bore": 6,
+   "outer": 12.4,
+   "pumpMin": 800,
+   "pumpMax": 2800,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "ff0b6422002e997ef2a0743edb64494fcab4abf24a8ea1eb893952c8f321d5bd"
+ },
+ "v4_agt7xy_d7cj76": {
+  "name": "Thermalright AXP90-X47",
+  "source": "https://www.thermalright.com/product/axp90-x47/",
+  "values": {
+   "span": 95.0,
+   "stackDepth": 94.5,
+   "depth": 47.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "sinkHeight": 32.0,
+   "fanDepth": 15.0,
+   "flat": true,
+   "foil": 0.3,
+   "publishedGap": 1.6,
+   "default_rpm": 2700.0
+  },
+  "normalizedSHA256": "7a1c643933887721ec60c5af690580fbb90a1a1a1f6d262552420ddd794635f1"
+ },
+ "v4_1jp3yh9_w4jhqj": {
+  "name": "Thermalright Assassin Spirit 120 EVO",
+  "source": "https://www.thermalright.com/product/assassin-spirit-120-evo/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 48.0,
+   "depth": 156.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 2000.0
+  },
+  "normalizedSHA256": "f1cf63fa9526f5638673f8473249337580a00a3fffde7253247eecae42bfc4ca"
+ },
+ "v4_nqr2dt_11m05kp": {
+  "name": "Thermalright Assassin Spirit 120 EVO DARK",
+  "source": "https://www.thermalright.com/product/assassin-spirit-120-evo-dark/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 48.0,
+   "depth": 156.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 1850.0
+  },
+  "normalizedSHA256": "1390ba286edbe29d8f7784eb89818c6f8407c9aac85d12b6a5caf951c0d44835"
+ },
+ "v4_kyq3f6_1htmc0o": {
+  "name": "Thermalright Assassin X 120 R Digital ARGB",
+  "source": "https://www.thermalright.com/product/assassin-x-120-r-digital-black-argb/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 46.0,
+   "depth": 151.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 2000.0
+  },
+  "normalizedSHA256": "aad8fa887029f5b008752a995a8889d82391bae8c6630168d139fca56b4d4ac6"
+ },
+ "v4_1k23lko_1pyz8gu": {
+  "name": "Thermalright Peerless Assassin 120 White",
+  "source": "https://www.thermalright.com/product/peerless-assassin-120-white/",
+  "values": {
+   "span": 135.0,
+   "stackDepth": 125.0,
+   "depth": 157.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "foil": 0.4,
+   "publishedGap": 1.8,
+   "default_rpm": 1550.0
+  },
+  "normalizedSHA256": "f79a977572c01db72bafbe62d7fc02f28eb33d5d6ac4fdbded037f63ae2f1162"
+ },
+ "v4_lxc3rg_hmpey0": {
+  "name": "Thermalright Peerless Assassin 120 SE V3",
+  "source": "https://www.thermalright.com/product/peerless-assassin-120-se-v3/",
+  "values": {
+   "span": 125.0,
+   "stackDepth": 110.0,
+   "depth": 155.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 2000.0
+  },
+  "normalizedSHA256": "5770c12b8f9e863966ab7c8ab02777f0d4b6bba0ea5dc9e655efa1b15fb74bde"
+ },
+ "v4_1qpco4u_tdoen0": {
+  "name": "Thermalright Frozen Notte ARGB",
+  "source": "https://www.thermalright.com/product/frozen-notte-240-black-argb/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    54.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 5300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "3cc3a60a3d0d678a8bbe73c6781dc81a7e78740a54297ec6c4d360157a704437"
+ },
+ "v4_1drvn00_eylje8": {
+  "name": "Thermalright Frozen Warframe ARGB",
+  "source": "https://www.thermalright.com/product/frozen-warframe-360-black-argb/",
+  "values": {
+   "pumpSize": [
+    69.2,
+    69.2,
+    60.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "63c3fbcb05e2fe0766dcf34aa876a550717f8d69168df54dfd7795f77ec00430"
+ },
+ "v4_kbes74_16rccgk": {
+  "name": "Thermalright AXP90-X53 FULL",
+  "source": "https://www.thermalright.com/product/axp90-x53-full/",
+  "values": {
+   "span": 95.0,
+   "stackDepth": 94.5,
+   "depth": 53.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "sinkHeight": 38.0,
+   "fanDepth": 15.0,
+   "flat": true,
+   "default_rpm": 2700.0
+  },
+  "normalizedSHA256": "fc78a7c62b10d0cc82894a319b90eef9658bb8e60a42b9094d84e5b3d1d09fbc"
+ },
+ "v4_1047dzn_u4ds8r": {
+  "name": "Thermalright Peerless Assassin 120 Digital ARGB",
+  "source": "https://www.thermalright.com/product/peerless-assassin-120-digital-argb-black/",
+  "values": {
+   "span": 125.0,
+   "stackDepth": 110.0,
+   "depth": 162.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1850.0
+  },
+  "normalizedSHA256": "59ddb49a11023c5cea86d8723ae7907d7f60c4a793a1f417cf79809ee1d963b2"
+ },
+ "v4_1ix75y1_1kxxu61": {
+  "name": "Thermalright Peerless Assassin 140",
+  "source": "https://www.thermalright.com/product/peerless-assassin-140-black/",
+  "values": {
+   "span": 140.0,
+   "stackDepth": 132.0,
+   "depth": 158.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "41d0f11edc3bd1e38d8945aff0f6cd92e42f246318b85d0fdb0a894ba66cbf73"
+ },
+ "v4_ezfnjw_1dg3ylm": {
+  "name": "Thermalright Frozen Prism ARGB",
+  "source": "https://www.thermalright.com/product/frozen-prism-360-black-argb/",
+  "values": {
+   "pumpSize": [
+    61.7,
+    61.7,
+    53.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 3300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "a04fd2385ad79cf4f0a8189890feaa1d8daf7e6c68fbbbbc82a39cdb922d07d9"
+ },
+ "v4_7bwgtm_40kquq": {
+  "name": "Thermalright Frozen Prism",
+  "source": "https://www.thermalright.com/product/frozen-prism-360-black/",
+  "values": {
+   "pumpSize": [
+    61.7,
+    61.7,
+    53.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 3300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "29d721c88d049f78b0693c59b429763b22bbc7cbaf3685ca5f41874b0c1ae2b0"
+ },
+ "v4_1pu2w3y_authgm": {
+  "name": "Thermalright AXP120-X67",
+  "source": "https://www.thermalright.com/product/axp120-x67/",
+  "values": {
+   "span": 123.5,
+   "stackDepth": 120.0,
+   "depth": 67.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "sinkHeight": 52.0,
+   "fanDepth": 15.0,
+   "flat": true,
+   "default_rpm": 1800.0
+  },
+  "normalizedSHA256": "07193a3929dac9a1ed98d202f5bab735f10dbe82f80a56c27fb3f85d66af81e0"
+ },
+ "v4_1wg7og3_wk9k1f": {
+  "name": "Thermalright Aqua Elite V3",
+  "source": "https://www.thermalright.com/product/aqua-elite-120-v3/",
+  "values": {
+   "pumpSize": [
+    61.7,
+    61.7,
+    53.8
+   ],
+   "radiator_size": 120,
+   "ratedPump": 3300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "828512ca95736eb7a772731066a605cdea7dd6fd22f4d55ca34a91e90b9fd79d"
+ },
+ "v4_c345ti_g2mr8s": {
+  "name": "Thermalright Burst Assassin 120 SE ARGB",
+  "source": "https://www.thermalright.com/product/burst-assassin-120-se-argb/",
+  "values": {
+   "span": 124.0,
+   "stackDepth": 52.0,
+   "depth": 148.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1550.0
+  },
+  "normalizedSHA256": "0a29eb6370570a2cca425446b0471cee10a159c4d967dfc27050fca6e4ac9b8b"
+ },
+ "v4_1asang3_zlrv7p": {
+  "name": "Thermalright Peerless Assassin 90 SE",
+  "source": "https://www.thermalright.com/product/peerless-assassin-90-se/",
+  "values": {
+   "span": 94.0,
+   "stackDepth": 94.0,
+   "depth": 110.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 2200.0
+  },
+  "normalizedSHA256": "f80cac1b18197ebe0767f9c7d998a6aef830db25198766c22976e0c1144fac73"
+ },
+ "v4_fmkm4f_1e9zjwb": {
+  "name": "Thermalright Frozen Edge",
+  "source": "https://www.thermalright.com/product/frozen-edge-240-black/",
+  "values": {
+   "pumpSize": [
+    62.0,
+    62.0,
+    53.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 3300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "fdcff8e083b305f45362a5e01da47fb0194b9d31506b24ec5b0e81f987773a6f"
+ },
+ "v4_agqtjn_8xvig7": {
+  "name": "Thermalright AXP90-X53",
+  "source": "https://www.thermalright.com/product/axp90-x53/",
+  "values": {
+   "span": 95.0,
+   "stackDepth": 94.5,
+   "depth": 53.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "sinkHeight": 38.0,
+   "fanDepth": 15.0,
+   "flat": true,
+   "foil": 0.3,
+   "publishedGap": 1.6,
+   "default_rpm": 2700.0
+  },
+  "normalizedSHA256": "66eb1cf2ea3c5351eaa367cb54f934742d00086bd4602f19118db04a7d6e9b76"
+ },
+ "v4_agva34_mwfb9y": {
+  "name": "Thermalright AXP90-X36",
+  "source": "https://www.thermalright.com/product/axp90-x36/",
+  "values": {
+   "span": 95.0,
+   "stackDepth": 94.5,
+   "depth": 36.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "sinkHeight": 21.0,
+   "fanDepth": 15.0,
+   "flat": true,
+   "foil": 0.3,
+   "publishedGap": 1.6,
+   "default_rpm": 2700.0
+  },
+  "normalizedSHA256": "e7915098efe38b63e5a78141b3e2d054b018b76eff2c746c48c97b4af106620b"
+ },
+ "v4_9j1cie_alkzxk": {
+  "name": "Thermalright Assassin X 90 SE ARGB",
+  "source": "https://www.thermalright.com/product/assassin-x-90-se-argb/",
+  "values": {
+   "span": 94.0,
+   "stackDepth": 52.0,
+   "depth": 118.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 2200.0
+  },
+  "normalizedSHA256": "3a1d5deccb710400942b8b6856b68162bd99577d4bf6414c05e505ce73b46a67"
+ },
+ "v4_8b27y8_10bbxy2": {
+  "name": "Thermalright Burst Assassin 120 SE",
+  "source": "https://www.thermalright.com/product/burst-assassin-120-se/",
+  "values": {
+   "span": 124.0,
+   "stackDepth": 52.0,
+   "depth": 148.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1550.0
+  },
+  "normalizedSHA256": "8e2793a359afb1f14c3215c99332598aae357013029ec0abe3b5f5f4875ab6a5"
+ },
+ "v4_nbdy8s_vcgf1g": {
+  "name": "Thermalright Assassin Spirit 120 EVO WHITE ARGB",
+  "source": "https://www.thermalright.com/product/assassin-spirit-120-evo-white-argb/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 48.0,
+   "depth": 156.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 2000.0
+  },
+  "normalizedSHA256": "7e896206edf91d338b21cb7e39022d1a8e7487dae671a8e7960ee7bf9c620417"
+ },
+ "v4_fmkjlo_i560o2": {
+  "name": "Thermalright Frozen Edge",
+  "source": "https://www.thermalright.com/product/frozen-edge-360-black/",
+  "values": {
+   "pumpSize": [
+    62.0,
+    62.0,
+    53.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 3300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "27b326d1d93ef8dea61302344d36c3588b37c9fd1d2ef245aedc348a6b6e9db8"
+ },
+ "v4_10mlkj1_og9l7l": {
+  "name": "Thermalright Royal Knight 120",
+  "source": "https://www.thermalright.com/product/royal-knight-120/",
+  "values": {
+   "span": 122.0,
+   "stackDepth": 114.0,
+   "depth": 156.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 2150.0
+  },
+  "normalizedSHA256": "5f94b3a8c8fe3ce33e339c9108f2e0dc74cd275c3f3b43ba12b94904c4689b80"
+ },
+ "v4_ogapbt_8jns01": {
+  "name": "ARCTIC Liquid Freezer III Pro A-RGB",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-240-A-RGB/ACFRE00182A",
+  "values": {
+   "radLength": 277.0,
+   "radWidth": 120.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 240,
+   "bore": 6,
+   "outer": 12.4,
+   "pumpMin": 800,
+   "pumpMax": 2800,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "22c3b029833b391559d5b47f36d891864844806f7297382551278739d925e569"
+ },
+ "v4_1s14qv6_9ttrx2": {
+  "name": "ARCTIC Liquid Freezer III Pro",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-420/ACFRE00181A",
+  "values": {
+   "radLength": 458.0,
+   "radWidth": 138.0,
+   "radDepth": 38.0,
+   "hose": 500.0,
+   "radiator_size": 420,
+   "bore": 6,
+   "outer": 12.4,
+   "pumpMin": 800,
+   "pumpMax": 2800,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "0b1b2a2b30708ed3b902bbc84242e8e9289451cd766b32b69083313495cfe504"
+ },
+ "v4_h3egvf_1rm32zx": {
+  "name": "Thermalright Frozen Warframe PRO",
+  "source": "https://www.thermalright.com/product/frozen-warframe-pro-360-black/",
+  "values": {
+   "pumpSize": [
+    69.0,
+    69.0,
+    60.0
+   ],
+   "radiator_size": 360,
+   "radLength": 397.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "69304551c09031e2288fd9f28b1846f105c67a277dc6c7e7e6e925e7b237928f"
+ },
+ "v4_g9cl1s_1424tlq": {
+  "name": "ARCTIC Liquid Freezer II 360",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-II-360/ACFRE00068B",
+  "values": {
+   "radLength": 398.0,
+   "radWidth": 120.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 360
+  },
+  "normalizedSHA256": "ce65436bc8609a2dba83d40551ac6c43a4e1d2de0652c0b63963e2ac0777c584"
+ },
+ "v4_1uy0xul_1qyydzf": {
+  "name": "Thermalright Frozen Warframe PRO ARGB",
+  "source": "https://www.thermalright.com/product/frozen-warframe-pro-360-black-argb/",
+  "values": {
+   "pumpSize": [
+    69.0,
+    69.0,
+    60.0
+   ],
+   "radiator_size": 360,
+   "radLength": 397.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "1bef52f5c71fa2ded4cdd0521b69a729ea0ab27d80cff30740b666cdb861c852"
+ },
+ "v4_1uumny4_fazqxs": {
+  "name": "Thermalright Core Vision ARGB",
+  "source": "https://www.thermalright.com/product/core-vision-360-black-argb/",
+  "values": {
+   "pumpSize": [
+    76.0,
+    76.0,
+    66.0
+   ],
+   "radiator_size": 360,
+   "radLength": 397.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "bb8f821ff2e0129551b82ae736997fbc7a738f34f7803931f1457c040331f0cf"
+ },
+ "v4_1w6f3b9_1mtf577": {
+  "name": "Thermalright Peerless Assassin 120 Digital",
+  "source": "https://www.thermalright.com/product/peerless-assassin-120-digital-black/",
+  "values": {
+   "span": 125.0,
+   "stackDepth": 110.0,
+   "depth": 162.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1850.0
+  },
+  "normalizedSHA256": "354456a578ad1d09a6656375158011b56dfd85a99aa495e616040e8da3272617"
+ },
+ "v4_11hkzy_p4aj26": {
+  "name": "Thermalright Frozen Warframe ULTRA ARGB",
+  "source": "https://www.thermalright.com/product/frozen-warframe-360-ultra-black-argb/",
+  "values": {
+   "pumpSize": [
+    69.0,
+    69.0,
+    60.0
+   ],
+   "radiator_size": 360,
+   "radLength": 397.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "de0a41ac503ef79b8487005b2ab00474020040ffbf7b5e1ab2991c9635f4ad76"
+ },
+ "v4_hjgi4u_vlu5ls": {
+  "name": "Thermalright Peerless Assassin 120 White ARGB",
+  "source": "https://www.thermalright.com/product/peerless-assassin-120-white-argb/",
+  "values": {
+   "span": 135.0,
+   "stackDepth": 125.0,
+   "depth": 157.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "foil": 0.4,
+   "publishedGap": 1.8,
+   "default_rpm": 1550.0
+  },
+  "normalizedSHA256": "ec32534eb52408f321d076b21ff24763f8523ea1e7476a4195f9242fee5da6fb"
+ },
+ "v4_1cm2xoy_1j8263o": {
+  "name": "Thermalright Assassin X 120 PLUS V2",
+  "source": "https://www.thermalright.com/product/assassin-x-120-plus-v2/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 46.0,
+   "depth": 154.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "2cbb8de4319021f1294e4ae97abfedace75d11c0cf7dd4f93c39c144f802e1c2"
+ },
+ "v4_bymqr4_1mole54": {
+  "name": "ARCTIC Liquid Freezer II 240",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-II-240/ACFRE00046B",
+  "values": {
+   "radLength": 277.0,
+   "radWidth": 120.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 240
+  },
+  "normalizedSHA256": "0d8c7d708f0e8451677da2b4c455cd7c3a4f66ce571cab12bfc073ab009d2688"
+ },
+ "v4_lxc2z1_1cbda03": {
+  "name": "Thermalright Peerless Assassin 120 SE V2",
+  "source": "https://www.thermalright.com/product/peerless-assassin-120-se-v2/",
+  "values": {
+   "span": 125.0,
+   "stackDepth": 110.0,
+   "depth": 155.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1850.0
+  },
+  "normalizedSHA256": "11ac751d141d1afb1f6970d36081caf0225a32af18e9fb94ec4e18dc5f641566"
+ },
+ "v4_156xtxn_n2troj": {
+  "name": "ARCTIC Liquid Freezer II 280 A-RGB",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-II-280-A-RGB/ACFRE00106A",
+  "values": {
+   "radLength": 317.0,
+   "radWidth": 138.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 280
+  },
+  "normalizedSHA256": "0f26d08ee3b10f4538eb748d752186b0a8e14a308ca5b42e6af9babc87c48cf6"
+ },
+ "v4_1nhhevq_4f0dbm": {
+  "name": "Thermalright Burst Assassin 120 EVO DARK",
+  "source": "https://www.thermalright.com/product/burst-assassin-120-evo-dark/",
+  "values": {
+   "span": 124.0,
+   "stackDepth": 52.0,
+   "depth": 156.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "8b56705cbc82755c076275126d284b8fbadedf163f32423763940fc29a2c24df"
+ },
+ "v4_ezfq2n_1bsl9f": {
+  "name": "Thermalright Frozen Prism ARGB",
+  "source": "https://www.thermalright.com/product/frozen-prism-240-black-argb/",
+  "values": {
+   "pumpSize": [
+    61.7,
+    61.7,
+    53.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 3300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "8c003410af8f31c70923f3f1a090a3bff094acff34152afd083fd5b51825d2d8"
+ },
+ "v4_uhvykr_ul1hpz": {
+  "name": "ARCTIC Liquid Freezer II 420 A-RGB",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-II-420-A-RGB/ACFRE00109A",
+  "values": {
+   "radLength": 458.0,
+   "radWidth": 138.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 420
+  },
+  "normalizedSHA256": "9b2e6332726e4507f8995b83b740248a3249c21b567eaf14978809928cb6065d"
+ },
+ "v4_1drvpir_dhjg6t": {
+  "name": "Thermalright Frozen Warframe ARGB",
+  "source": "https://www.thermalright.com/product/frozen-warframe-240-black-argb/",
+  "values": {
+   "pumpSize": [
+    69.2,
+    69.2,
+    60.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "2756e6c225d91b01850a448624ece6365636230d97a211f1bac44ac08f0aa7cc"
+ },
+ "v4_i86whe_5luy7g": {
+  "name": "Thermalright Aqua Elite ARGB V2",
+  "source": "https://www.thermalright.com/product/aqua-elite-360-black-argb-v2/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    48.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2600.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "9027b5a842c82b02dc8b9182783838f92aef5ab5b79971ee548ea6ab22571460"
+ },
+ "v4_1u2n882_10p5qqu": {
+  "name": "Thermalright Silver Soul 110",
+  "source": "https://www.thermalright.com/product/silver-soul-110-black/",
+  "values": {
+   "span": 94.0,
+   "stackDepth": 94.0,
+   "depth": 110.0,
+   "pipeDia": 6.0,
+   "pipes": 5.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 2500.0
+  },
+  "normalizedSHA256": "ef320833caebf4ae8bfa3744cb1103849de8cfbba5f87df61c2e2de070773eff"
+ },
+ "v4_q7o29c_1ltn11c": {
+  "name": "ARCTIC Liquid Freezer II 280",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-II-280/ACFRE00066B",
+  "values": {
+   "radLength": 317.0,
+   "radWidth": 138.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 280
+  },
+  "normalizedSHA256": "a289f381592e3a6718df6ba9485ae386165e68a43879d623dd848ce45120de69"
+ },
+ "v4_to2ga1_143trgp": {
+  "name": "Thermalright Frozen Notte ARGB V2",
+  "source": "https://www.thermalright.com/product/frozen-notte-360-black-argb-v2/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    54.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 5300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "aa80c918f20a308b185a18b5ecd20118efb03f3034581fb2556fc533a5c67c01"
+ },
+ "v4_1qzb45f_1wevz31": {
+  "name": "Thermalright Assassin Spirit 120 Vision ARGB",
+  "source": "https://www.thermalright.com/product/assassin-spirit-120-vision-black-argb/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 48.0,
+   "depth": 154.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "8bf977215cb5236030cc4d93a80b4769d68aae4a018cf037f44b3f2d6528a754"
+ },
+ "v4_3c8uqd_1plyysn": {
+  "name": "Thermalright Royal Pretor 130",
+  "source": "https://www.thermalright.com/product/royal-pretor-130/",
+  "values": {
+   "span": 130.0,
+   "stackDepth": 112.0,
+   "depth": 158.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 2150.0
+  },
+  "normalizedSHA256": "67cf7adf2a8c12a492d3bc3454fb1cee7a033f51c82f013f0181631303ba6756"
+ },
+ "v4_13yz2rq_168eqzu": {
+  "name": "Thermalright SI-100",
+  "source": "https://www.thermalright.com/product/si-100/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 108.0,
+   "depth": 99.8,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "sinkHeight": 74.8,
+   "fanDepth": 25.0,
+   "flat": true,
+   "default_rpm": 2000.0
+  },
+  "normalizedSHA256": "1657eb6519356992843134539aa68a77e078a4bceaa74902c998cb4bc879cd85"
+ },
+ "v4_1s14w26_kbaxye": {
+  "name": "ARCTIC Liquid Freezer III Pro",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-280/ACFRE00179A",
+  "values": {
+   "radLength": 317.0,
+   "radWidth": 138.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 280,
+   "bore": 6,
+   "outer": 12.4,
+   "pumpMin": 800,
+   "pumpMax": 2800,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "3a830e05b0047cd7b2cf7204e1f52932dd9412824c61578d6c6d857c54ab04ca"
+ },
+ "v4_7bwj8p_zt0por": {
+  "name": "Thermalright Frozen Prism",
+  "source": "https://www.thermalright.com/product/frozen-prism-240-black/",
+  "values": {
+   "pumpSize": [
+    61.7,
+    61.7,
+    53.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 3300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "3cf0ce6eda04c67e77dcacdd2b1520e9965d6599370184a16bafd658d0d35390"
+ },
+ "v4_vwmsxc_1mcxma8": {
+  "name": "ARCTIC Liquid Freezer II 420",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-II-420/ACFRE00092A",
+  "values": {
+   "radLength": 458.0,
+   "radWidth": 138.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 420
+  },
+  "normalizedSHA256": "4bdc92d98e62cc00606dade900486f48d5d22fc3828ec2513ffcb2cdcbb8ff67"
+ },
+ "v4_19egrhz_t0jg3": {
+  "name": "Thermalright SI-100 WHITE ARGB",
+  "source": "https://www.thermalright.com/product/si-100-white-argb/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 108.0,
+   "depth": 99.8,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "sinkHeight": 74.8,
+   "fanDepth": 25.0,
+   "flat": true,
+   "default_rpm": 2000.0
+  },
+  "normalizedSHA256": "82f05efe901bd3630b7f5731305941ce350838459aaf0b37af20c6935afce477"
+ },
+ "v4_to2duy_8bdsmo": {
+  "name": "Thermalright Frozen Notte ARGB V2",
+  "source": "https://www.thermalright.com/product/frozen-notte-240-black-argb-v2/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    54.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 5300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "59b3468edd2b1cd79839291f2bfb4705556951ee67812c5f9889e8960d7a3bde"
+ },
+ "v4_1pop3ki_ah48a2": {
+  "name": "Thermalright Burst Assassin 120 Vision",
+  "source": "https://www.thermalright.com/product/burst-assassin-120-vision-black/",
+  "values": {
+   "span": 124.0,
+   "stackDepth": 52.0,
+   "depth": 156.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "f36ac2caf15ba8b462c998f42d830366270ca8b637c7a292d8421e5acec0c417"
+ },
+ "v4_i86ywh_13lswzl": {
+  "name": "Thermalright Aqua Elite ARGB V2",
+  "source": "https://www.thermalright.com/product/aqua-elite-240-black-argb-v2/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    48.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 2600.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "ffb3533b14b13b57abc99357741ba43310fde88161185b3e39bbb3a5cc5d8160"
+ },
+ "v4_i9rfz9_bd139t": {
+  "name": "Thermalright Assassin King 90",
+  "source": "https://www.thermalright.com/product/assassin-king-90/",
+  "values": {
+   "span": 94.0,
+   "stackDepth": 52.0,
+   "depth": 125.0,
+   "pipeDia": 6.0,
+   "pipes": 5.0,
+   "default_rpm": 2500.0
+  },
+  "normalizedSHA256": "47b877ef42387a1541eb094eafca1fd7e5936a1a8d85aa60ec3eb3f1b922cbb2"
+ },
+ "v4_tgemoz_vmrbd7": {
+  "name": "Thermalright Elite Vision 360 ARGB",
+  "source": "https://www.thermalright.com/product/elite-vision-360-black-argb/",
+  "values": {
+   "pumpSize": [
+    66.0,
+    66.0,
+    63.0
+   ],
+   "radiator_size": 360,
+   "radLength": 397.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "718bafa904d57e7af415ce6e040f585978abb305d09936b5b42c723022187493"
+ },
+ "v4_oganp5_537jpt": {
+  "name": "ARCTIC Liquid Freezer III Pro A-RGB",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-420-A-RGB/ACFRE00185A",
+  "values": {
+   "radLength": 458.0,
+   "radWidth": 138.0,
+   "radDepth": 38.0,
+   "hose": 500.0,
+   "radiator_size": 420,
+   "bore": 6,
+   "outer": 12.4,
+   "pumpMin": 800,
+   "pumpMax": 2800,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "f464573fce24ece9ba072767468d29b45d23185eb4b9079dd2c85b3785433c2e"
+ },
+ "v4_1ko9eqg_5gf4ac": {
+  "name": "Thermalright Assassin King 120 MINI V2",
+  "source": "https://www.thermalright.com/product/assassin-king-120-mini-v2/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 46.0,
+   "depth": 135.0,
+   "pipeDia": 6.0,
+   "pipes": 5.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "96045a83411a59eb4b4e694293925cee80a474dbf9a6ff7cd055ee0018906ffe"
+ },
+ "v4_c2q7i1_h2wpdv": {
+  "name": "Thermalright Frost Commander 140",
+  "source": "https://www.thermalright.com/product/frost-commander-140/",
+  "values": {
+   "span": 140.0,
+   "stackDepth": 121.0,
+   "depth": 158.0,
+   "pipeDia": 8.0,
+   "pipes": 5.0,
+   "foil": 0.4,
+   "publishedGap": 1.8,
+   "default_rpm": 1850.0
+  },
+  "normalizedSHA256": "503651b4ec31aa2fc70b63b0f278055acee1f284cc7bb5659f89e4869af196f7"
+ },
+ "v4_tvm3io_1d5x9z2": {
+  "name": "ARCTIC Liquid Freezer II 120",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-II-120/ACFRE00067A",
+  "values": {
+   "radLength": 157.0,
+   "radWidth": 120.0,
+   "radDepth": 38.0,
+   "hose": 350.0,
+   "radiator_size": 120
+  },
+  "normalizedSHA256": "e1159d862b8449107cf28548376d71302937e9cef345e5e495ff125af58b0da4"
+ },
+ "v4_hfmeqw_183ezn8": {
+  "name": "Thermalright Assassin King 120 Mini WHITE ARGB V3",
+  "source": "https://www.thermalright.com/product/assassin-king-120-mini-white-argb-v3/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 46.0,
+   "depth": 135.0,
+   "pipeDia": 6.0,
+   "pipes": 5.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "18495f73f67843d56f7e3b6ab9fdbe7466f1909cf8337123a0a9162cbf364164"
+ },
+ "v4_15gtf1q_10vteec": {
+  "name": "Thermalright Frozen Vision 360",
+  "source": "https://www.thermalright.com/product/frozen-vision-360-black/",
+  "values": {
+   "pumpSize": [
+    67.5,
+    67.0,
+    58.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "be4a35d4b6df2b7be1dfeb56af1718fc329d9d28d17f515cf9b1231548c12f00"
+ },
+ "v4_1drvkmr_12k6a51": {
+  "name": "Thermalright Frozen Warframe ARGB",
+  "source": "https://www.thermalright.com/product/frozen-warframe-420-black-argb/",
+  "values": {
+   "pumpSize": [
+    69.2,
+    69.2,
+    60.0
+   ],
+   "radiator_size": 420,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "d5692b8eb39d14cffc035eb8ffcc98a1d574ed7b6cf1300dc4ad60ab7e31cf38"
+ },
+ "v4_1vx9lwl_19iwi25": {
+  "name": "Thermalright Frozen Warframe",
+  "source": "https://www.thermalright.com/product/frozen-warframe-240-black/",
+  "values": {
+   "pumpSize": [
+    69.2,
+    69.2,
+    60.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "b45e955f5226718c1c86496123ace90667c95083d8bd3c722b8220b0e1ff3388"
+ },
+ "v4_yuzkxr_144z749": {
+  "name": "Thermalright Assassin King 120",
+  "source": "https://www.thermalright.com/product/assassin-king-120/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 46.0,
+   "depth": 154.0,
+   "pipeDia": 6.0,
+   "pipes": 5.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "b6475775131ab96e662da67899d895cc6b1ec6e6acbbab7ff757d5759ecca52f"
+ },
+ "v4_ogap85_1a9qwql": {
+  "name": "ARCTIC Liquid Freezer III Pro A-RGB",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-280-A-RGB/ACFRE00183A",
+  "values": {
+   "radLength": 317.0,
+   "radWidth": 138.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 280,
+   "bore": 6,
+   "outer": 12.4,
+   "pumpMin": 800,
+   "pumpMax": 2800,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "417ba7c925af9abaef542b7830e67bd34a5f9886eceab69223f6316382ba8f22"
+ },
+ "v4_1yy8zf8_1v9fzcq": {
+  "name": "Thermalright Frost Tower 120",
+  "source": "https://www.thermalright.com/product/frost-tower-120/",
+  "values": {
+   "span": 125.0,
+   "stackDepth": 109.0,
+   "depth": 154.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "foil": 0.4,
+   "publishedGap": 1.8,
+   "default_rpm": 1850.0
+  },
+  "normalizedSHA256": "58604ccc7d737150305d62855c8c9397253d14164239fd1c9dc617b57b226d77"
+ },
+ "v4_1u2lr1h_bnhkjv": {
+  "name": "Thermalright Silver Soul 135",
+  "source": "https://www.thermalright.com/product/silver-soul-135/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 94.0,
+   "depth": 135.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 1850.0
+  },
+  "normalizedSHA256": "cfc07d5051b5fc28928ff8c3e7ca0c65e244ebfeae67201866f7af87d643f7c5"
+ },
+ "v4_za8wie_jv7fza": {
+  "name": "Thermalright Aqua Elite ARGB",
+  "source": "https://www.thermalright.com/product/aqua-elite-360-argb/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    48.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2600.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "ceb51b9fbf1ba2c9f8cd84bc6459d951308d89dc0dd47fb0f056889b1a5262e6"
+ },
+ "v4_1vx9jhi_bkheh4": {
+  "name": "Thermalright Frozen Warframe",
+  "source": "https://www.thermalright.com/product/frozen-warframe-360-black/",
+  "values": {
+   "pumpSize": [
+    69.2,
+    69.2,
+    60.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "2da0d97f567e4cc20fd8e603c8d817299e770fa6d8128c3208a7227292a5c345"
+ },
+ "v4_1i7kkem_o18fp2": {
+  "name": "Thermalright Frozen Vision 240",
+  "source": "https://www.thermalright.com/product/frozen-vision-240-black/",
+  "values": {
+   "pumpSize": [
+    67.5,
+    67.0,
+    58.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "e61a5790027dcd922eb402a341bea850813515eadcd64d557d5ef803f9202318"
+ },
+ "v4_12ouinf_1xli8lp": {
+  "name": "Thermalright Frozen Magic Scenic V2",
+  "source": "https://www.thermalright.com/product/frozen-magic-360-scenic-v2/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 360,
+   "ratedPump": 5300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "18b9e453fe6b3042792f02b6866bf7c1e6e1f9de8781ebc1ab4976da9a8e0c87"
+ },
+ "v4_za8vo5_1g00z7j": {
+  "name": "Thermalright Aqua Elite ARGB",
+  "source": "https://www.thermalright.com/product/aqua-elite-240-argb/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    48.0
+   ],
+   "radiator_size": 240,
+   "radLength": 277.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "ratedPump": 2600.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "419145b6c3db3e6adb58c7bad69a7ca7d1cdb06aa447e36b2cd35f467d15eddb"
+ },
+ "v4_gqln9_b9o0l7": {
+  "name": "Thermalright Core Matrix",
+  "source": "https://www.thermalright.com/product/core-matrix-360-black/",
+  "values": {
+   "pumpSize": [
+    66.0,
+    66.0,
+    60.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "1415a355b1b16df0d013deb3249a70a2788cffbea4c677b3b5643ae85056593a"
+ },
+ "v4_irttag_1ae0kt8": {
+  "name": "Thermalright Assassin X 120 V2",
+  "source": "https://www.thermalright.com/product/assassin-x-120-v2/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 46.0,
+   "depth": 154.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "1d1f3b276dab0956925e04a64828b942f2f88f14cae47152b259aaf89b241ea6"
+ },
+ "v4_eg8lc8_1ild7cc": {
+  "name": "Thermalright Frozen Magic ARGB",
+  "source": "https://www.thermalright.com/product/frozen-magic-360-argb/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "66abe5cf9304a42cb861a7eb6408e393677429f3512a62e701b684e095783012"
+ },
+ "v4_eg8kln_hk745d": {
+  "name": "Thermalright Frozen Magic ARGB",
+  "source": "https://www.thermalright.com/product/frozen-magic-240-argb/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 240,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "60e0c051a6fedff550a34780323e84d4fc41da781fdbf958a2d56dd300809520"
+ },
+ "v4_d2c7tp_1mgw1ij": {
+  "name": "Thermalright AXP-100 Full Copper",
+  "source": "https://www.thermalright.com/product/axp-100-full-copper/",
+  "values": {
+   "span": 121.0,
+   "stackDepth": 108.0,
+   "depth": 58.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "sinkHeight": 44.0,
+   "fanDepth": 14.0,
+   "flat": true,
+   "foil": 0.5,
+   "publishedGap": 1.9
+  },
+  "normalizedSHA256": "7afd4c76a5334ba3fd1265744fa5d4aae82467ecf2ac3ee88299515f8170d78e"
+ },
+ "v4_1m84gek_14mjhsw": {
+  "name": "Thermalright Frost Spirit 140",
+  "source": "https://www.thermalright.com/product/frost-spirit-140/",
+  "values": {
+   "span": 140.0,
+   "stackDepth": 121.0,
+   "depth": 158.0,
+   "pipeDia": 8.0,
+   "pipes": 4.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "54dcbb40511e5d6918992994ecca25717b813da164f34c0a4ee12ae8e53755db"
+ },
+ "v4_12oug10_z96pfc": {
+  "name": "Thermalright Frozen Magic Scenic V2",
+  "source": "https://www.thermalright.com/product/frozen-magic-280-scenic-v2/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 280,
+   "ratedPump": 5300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "6b33f406ba6a0a479e7448652047e00cc6163e6cdec8dfbeb5b98f4619384ef2"
+ },
+ "v4_gqmhi_cfveli": {
+  "name": "Thermalright Core Matrix",
+  "source": "https://www.thermalright.com/product/core-matrix-240-black/",
+  "values": {
+   "pumpSize": [
+    66.0,
+    66.0,
+    60.0
+   ],
+   "radiator_size": 240,
+   "ratedPump": 3000.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "882401dddc6575a09293b7abff851419b27f1dc671e8689b9ceaee0c20c4d736"
+ },
+ "v4_16978gw_50ib86": {
+  "name": "Thermalright Assassin X 90 SE",
+  "source": "https://www.thermalright.com/product/assassin-x-90-se/",
+  "values": {
+   "span": 94.0,
+   "stackDepth": 52.0,
+   "depth": 118.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "default_rpm": 2400.0
+  },
+  "normalizedSHA256": "39f36726b41a61ed10856b3d2113f8fc4865cfeb55d86d55d0b3afe88e135118"
+ },
+ "v4_10vexth_5liqm9": {
+  "name": "Thermalright AXP-100",
+  "source": "https://www.thermalright.com/product/axp-100/",
+  "values": {
+   "span": 121.0,
+   "stackDepth": 105.0,
+   "depth": 58.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "sinkHeight": 44.0,
+   "fanDepth": 14.0,
+   "flat": true,
+   "foil": 0.5,
+   "publishedGap": 1.9
+  },
+  "normalizedSHA256": "9b9ab34fc646651449e7aa0b9dac5f55d1e6e444bfa2a776feaec31815a52563"
+ },
+ "v4_mr13bf_a83a5z": {
+  "name": "Thermalright Frozen Magic 240",
+  "source": "https://www.thermalright.com/product/frozen-magic-240/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 240,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "657dd1d92cff90d156b0ff73ff717e0f727fe83fe47ef16ea9f0f5007abb527f"
+ },
+ "v4_im0g0s_1kctui0": {
+  "name": "Thermalright Silver Arrow 130",
+  "source": "https://www.thermalright.com/product/silver-arrow-130/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 101.0,
+   "depth": 130.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "foil": 0.4,
+   "publishedGap": 2.0
+  },
+  "normalizedSHA256": "e1cf78640c76e20602280bfcd67b402e0ce3ccea3a3fa3aafebc82fb5f0c4f2a"
+ },
+ "v4_ilsiy3_mfwpxp": {
+  "name": "Thermalright Frozen Magic 360",
+  "source": "https://www.thermalright.com/product/frozen-magic-360/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "e0773dabc0113d6c1d98e40ceeae73f934fdd700d0cb9fbb8c4fc0ad465435fd"
+ },
+ "v4_1113467_1ly30k3": {
+  "name": "Thermalright AXP-90R",
+  "source": "https://www.thermalright.com/product/axp-90r/",
+  "values": {
+   "span": 97.0,
+   "stackDepth": 92.0,
+   "depth": 47.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "sinkHeight": 32.0,
+   "fanDepth": 15.0,
+   "flat": true,
+   "foil": 0.3,
+   "publishedGap": 1.6,
+   "default_rpm": 2700.0
+  },
+  "normalizedSHA256": "a2a763922c87bc2152e12d46c3612d924c1b463109c1293fff9f309fc0f0573f"
+ },
+ "v4_1renn72_u3v8qo": {
+  "name": "Thermalright Frozen Horizon ARGB",
+  "source": "https://www.thermalright.com/product/frozen-horizon-360-black-argb/",
+  "values": {
+   "pumpSize": [
+    73.0,
+    73.0,
+    53.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "1a5c4ba14804f19dbd520f4c4d05e5fccbf9d3e3ce7fb8814e675f7a1db9ae5b"
+ },
+ "v4_12oug4o_1y5s6s": {
+  "name": "Thermalright Frozen Magic Scenic V2",
+  "source": "https://www.thermalright.com/product/frozen-magic-240-scenic-v2/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 240,
+   "ratedPump": 5300.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "5cc28f54cd558ba3673abb1ab83f53898d85554d8d87a53a0d163cb9c8cd2977"
+ },
+ "v4_1h47md5_1abebl3": {
+  "name": "Thermalright TRUE Spirit 140 POWER",
+  "source": "https://www.thermalright.com/product/true-spirit-140-power/",
+  "values": {
+   "span": 155.0,
+   "stackDepth": 53.4,
+   "depth": 171.2,
+   "pipeDia": 8.0,
+   "pipes": 6.0
+  },
+  "normalizedSHA256": "b87f952f71d5a7ab46d6955f5c837a0ce91d6fea75a445589e3e6b917d381a2b"
+ },
+ "v4_2rf4uv_1323o2t": {
+  "name": "Thermalright TRUE Spirit 120M(BW) Rev.A",
+  "source": "https://www.thermalright.com/product/true-spirit-120m-bw-rev-a/",
+  "values": {
+   "span": 132.0,
+   "stackDepth": 57.0,
+   "depth": 145.0,
+   "pipeDia": 6.0,
+   "pipes": 4.0,
+   "foil": 0.4,
+   "publishedGap": 1.8
+  },
+  "normalizedSHA256": "21f9694a8e8600391678402692a1ede8e41fd06a8cab94f4c9b1eed3a2567cca"
+ },
+ "v4_6wljss_1bn2y74": {
+  "name": "Thermalright SilverArrow TR4",
+  "source": "https://www.thermalright.com/product/silver-arrow-tr4/",
+  "values": {
+   "span": 154.0,
+   "stackDepth": 103.0,
+   "depth": 163.0,
+   "pipeDia": 6.0,
+   "pipes": 8.0
+  },
+  "normalizedSHA256": "2632be5ed418bfebebd835245dc6d74c99890c737da982be10bbd50ef9edeec1"
+ },
+ "v4_1oo4i57_1wytpcd": {
+  "name": "Thermalright TA120 EX",
+  "source": "https://www.thermalright.com/product/ta-120-ex/",
+  "values": {
+   "span": 124.0,
+   "stackDepth": 45.0,
+   "depth": 154.0,
+   "pipeDia": 6.0,
+   "pipes": 5.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 1850.0
+  },
+  "normalizedSHA256": "94d08dda1a1d47c2aa0d3479e1db5e9b786f1122be397bac092917f842a28803"
+ },
+ "v4_cx45fk_13znl6s": {
+  "name": "Thermalright Frozen Magic EX",
+  "source": "https://www.thermalright.com/product/frozen-magic-ex-240/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 240,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "0fb8b239c851428d77d9c4b8127733ad99623573c9724244a8cc23fc5a6d15f0"
+ },
+ "v4_8sj7uj_c7l4ux": {
+  "name": "Thermalright Silver Arrow IB-E Extreme",
+  "source": "https://www.thermalright.com/product/silver-arrow-ib-e-extreme/",
+  "values": {
+   "span": 154.0,
+   "stackDepth": 103.0,
+   "depth": 163.0,
+   "pipeDia": 6.0,
+   "pipes": 8.0
+  },
+  "normalizedSHA256": "3403591d80b870ff2b65bace9fe01c35424d1c7c0c26ad34ac94fba9900a8af5"
+ },
+ "v4_ltj1yn_1obuztf": {
+  "name": "Thermalright AXP-100RH",
+  "source": "https://www.thermalright.com/product/axp-100rh/",
+  "values": {
+   "span": 121.0,
+   "stackDepth": 105.0,
+   "depth": 65.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "sinkHeight": 51.0,
+   "fanDepth": 14.0,
+   "flat": true,
+   "foil": 0.5,
+   "publishedGap": 1.9
+  },
+  "normalizedSHA256": "0b1a112da7aa06846199c87d3742b225446225be8aa7f3d50c8dd2d8a73227a5"
+ },
+ "v4_2vhvfp_5q6kof": {
+  "name": "Thermalright Assassin King 120 Plus",
+  "source": "https://www.thermalright.com/product/assassin-king-120-plus/",
+  "values": {
+   "span": 120.0,
+   "stackDepth": 46.0,
+   "depth": 154.0,
+   "pipeDia": 6.0,
+   "pipes": 5.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "8b86f08cc11c046f614cad418b8d7eee361467cb05083746530a4aeaaf3625e8"
+ },
+ "v4_y9vi8b_1f4nsw9": {
+  "name": "Thermalright Ultra120EX REV.4",
+  "source": "https://www.thermalright.com/product/ultra-120ex-rev-4/",
+  "values": {
+   "span": 132.0,
+   "stackDepth": 64.0,
+   "depth": 157.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 2150.0
+  },
+  "normalizedSHA256": "4f2c3f39fdf4b2104421b52a050c1fe26ea910c6045069d3c9fdaa322aa18bb4"
+ },
+ "v4_cx46dh_1h8nxyr": {
+  "name": "Thermalright Frozen Magic EX",
+  "source": "https://www.thermalright.com/product/frozen-magic-ex-120/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 120,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "4aba21f888469d259e24ac7971ba626e8cb1e72ced9c9941d784cd1a9cee5e13"
+ },
+ "v4_cx44oz_109if8d": {
+  "name": "Thermalright Frozen Magic EX",
+  "source": "https://www.thermalright.com/product/frozen-magic-ex-360/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "1b9bc65cdaecd1cc24aaaec9d0a7de598b45f921631d5981ba11126faa1f47f3"
+ },
+ "v4_p7chax_d18jn5": {
+  "name": "Thermalright TRUE Spirit 90M Rev.A",
+  "source": "https://www.thermalright.com/product/true-spirit-90m-rev-a/",
+  "values": {
+   "span": 102.0,
+   "stackDepth": 55.0,
+   "depth": 125.0,
+   "pipeDia": 6.0,
+   "pipes": 3.0,
+   "foil": 0.3,
+   "publishedGap": 1.6
+  },
+  "normalizedSHA256": "e2192da27446ff867c5486b82d08ce32b70a701268ba20c9469055d1b682ac20"
+ },
+ "v4_1vurr2l_14tubs5": {
+  "name": "Thermalright SILVER ARROW IB-E",
+  "source": "https://www.thermalright.com/product/silverarrow-ib-e/",
+  "values": {
+   "span": 154.0,
+   "stackDepth": 103.0,
+   "depth": 163.0,
+   "pipeDia": 6.0,
+   "pipes": 8.0
+  },
+  "normalizedSHA256": "b86f61ba31a6efadc1ad18f6f34215a0e173b4f856f268c8237dec6aae281936"
+ },
+ "v4_96vsia_i8kv38": {
+  "name": "Thermalright TRUE Spirit 140 (BW)",
+  "source": "https://www.thermalright.com/product/true-spirit-140-bw/",
+  "values": {
+   "span": 155.0,
+   "stackDepth": 53.4,
+   "depth": 170.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "foil": 0.4,
+   "publishedGap": 2.0
+  },
+  "normalizedSHA256": "df3acf3f4a49c7d48956542b025af938bbcb2c915e3f6512c66b0fcd0a024487"
+ },
+ "v4_99r8cn_q8oep5": {
+  "name": "Thermalright AXP-100R",
+  "source": "https://www.thermalright.com/product/axp-100r/",
+  "values": {
+   "span": 121.0,
+   "stackDepth": 105.0,
+   "depth": 58.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "sinkHeight": 44.0,
+   "fanDepth": 14.0,
+   "flat": true,
+   "foil": 0.5,
+   "publishedGap": 1.9
+  },
+  "normalizedSHA256": "80e0d8807148466672a04db65b4c3099a63ec0ff742af6a1427eb44b0093cf74"
+ },
+ "v4_1bikffv_tku9d5": {
+  "name": "Thermalright Frozen Magic 120",
+  "source": "https://www.thermalright.com/product/frozen-magic-120/",
+  "values": {
+   "pumpSize": [
+    72.0,
+    72.0,
+    52.5
+   ],
+   "radiator_size": 120,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "6aaff63d98e0f917de9c94683fa859e20b017c560c0baae6807d9c9aa0328d0c"
+ },
+ "v4_bigj13_fwf6a5": {
+  "name": "Thermalright Frozen Fusion",
+  "source": "https://www.thermalright.com/product/frozen-fusion-360-black/",
+  "values": {
+   "pumpSize": [
+    66.0,
+    66.0,
+    50.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "ec2909c418e89a9e21bb37925528db8c723b39240bcabc0e20d3ba7fa68f157f"
+ },
+ "v4_1mkvfmp_g1jywb": {
+  "name": "Thermalright Frozen Fusion ARGB",
+  "source": "https://www.thermalright.com/product/frozen-fusion-360-black-argb/",
+  "values": {
+   "pumpSize": [
+    66.0,
+    66.0,
+    50.0
+   ],
+   "radiator_size": 360,
+   "ratedPump": 2800.0,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "bcfb6b3f359e93910d9b7ff40192a32ef7f0c24863b9a2be10866e5572a93dd8"
+ },
+ "v4_1hst464_17kun8u": {
+  "name": "Thermalright AXP-100H MUSCLE",
+  "source": "https://www.thermalright.com/product/axp-100h-muscle/",
+  "values": {
+   "span": 119.0,
+   "stackDepth": 105.0,
+   "depth": 65.0,
+   "pipeDia": 6.0,
+   "pipes": 6.0,
+   "sinkHeight": 51.0,
+   "fanDepth": 14.0,
+   "flat": true
+  },
+  "normalizedSHA256": "3b047cc4c9ece454d3b6f3789afaa2c16af832d050abb435ec2058801b16ad22"
+ },
+ "v4_1rp8t7_1nrysez": {
+  "name": "Thermalright Frost Spirit 140 RGB",
+  "source": "https://www.thermalright.com/product/frost-spirit-140-rgb/",
+  "values": {
+   "span": 140.0,
+   "stackDepth": 121.0,
+   "depth": 158.0,
+   "pipeDia": 8.0,
+   "pipes": 4.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 1500.0
+  },
+  "normalizedSHA256": "7c9278448b287bac7fa38d41e7e826ee535732046e8e93301aae88742594a2e5"
+ },
+ "v4_3mpdgd_1v7nq7j": {
+  "name": "Thermalright TA140 EX",
+  "source": "https://www.thermalright.com/product/ta140-ex/",
+  "values": {
+   "span": 145.0,
+   "stackDepth": 45.0,
+   "depth": 156.0,
+   "pipeDia": 6.0,
+   "pipes": 5.0,
+   "foil": 0.4,
+   "publishedGap": 1.6,
+   "default_rpm": 1800.0
+  },
+  "normalizedSHA256": "5c1637595562d4a29675105f884597ec6d90e1765a6ffbc381f42e272afc3dc1"
+ },
+ "v4_1si72d7_12mtrb1": {
+  "name": "Fractal Design Pop XL Air",
+  "source": "https://www.fractal-design.com/products/cases/pop-series/pop-xl-air/pop-xl-air-rgb-white-tg-clear-tint/",
+  "values": {
+   "maxGPU": 455.0,
+   "maxCPU": 185.0,
+   "depth": 522.0,
+   "width": 230.0,
+   "height": 520.0
+  },
+  "normalizedSHA256": "bc9f4d6ad905d08d2ebd595a9bbe4d95824523bf3c381e0983221dce04a680d5"
+ },
+ "v4_1tnbtf3_18a1vo7": {
+  "name": "Fractal Design Pop Air",
+  "source": "https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-rgb-magenta-core-tg-clear-tint/",
+  "values": {
+   "maxGPU": 405.0,
+   "maxCPU": 170.0,
+   "depth": 473.5,
+   "width": 215.0,
+   "height": 454.0
+  },
+  "normalizedSHA256": "48d59f7dd8c8939a570bb0aae562ebbd0ca4213d17e48a4908efe968fd1f9b93"
+ },
+ "v4_1uus4z0_git9ne": {
+  "name": "Fractal Design Pop Mini Air",
+  "source": "https://www.fractal-design.com/products/cases/pop-series/pop-mini-air/pop-mini-air-rgb-black-tg-clear-tint/",
+  "values": {
+   "maxGPU": 365.0,
+   "maxCPU": 170.0,
+   "depth": 432.0,
+   "width": 215.0,
+   "height": 393.0
+  },
+  "normalizedSHA256": "ee5eedc7d00412d98b6add224852e885a1d5f229a3e9441cf86f4788a50a268b"
+ },
+ "v4_1dowik1_l8t1el": {
+  "name": "Fractal Design Focus G",
+  "source": "https://www.fractal-design.com/products/cases/focus-series/focus-g/focus-g-black-window/",
+  "values": {
+   "maxGPU": 380.0,
+   "maxCPU": 165.0,
+   "depth": 464.0,
+   "width": 205.0,
+   "height": 444.0
+  },
+  "normalizedSHA256": "b12f9da4897b61638f26160e4ed11935484a9da61a14e967394d34184a8221ef"
+ },
+ "v4_1dotzes_1linhry": {
+  "name": "Fractal Design Focus 2",
+  "source": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/",
+  "values": {
+   "maxGPU": 405.0,
+   "maxCPU": 170.0,
+   "depth": 471.5,
+   "width": 215.0,
+   "height": 450.5
+  },
+  "normalizedSHA256": "9416ce5f9c934af9cc8dfaa47064349335a49175c8f96884863c29960d37ddc4"
+ },
+ "v4_pcwapk_1h136o4": {
+  "name": "Fractal Design Pop Air RGB",
+  "source": "https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-rgb-black-tg-clear-tint/",
+  "values": {
+   "maxGPU": 405.0,
+   "maxCPU": 170.0,
+   "depth": 473.5,
+   "width": 215.0,
+   "height": 454.0
+  },
+  "normalizedSHA256": "261b5457cfc1589d47cf156b434a23e2458175675a254c9c3a8b753b12d2ce0e"
+ },
+ "v4_11uy6s8_1biwwvg": {
+  "name": "Fractal Design Define R5",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-r5/define-r5-black/",
+  "values": {
+   "maxGPU": 440.0,
+   "maxCPU": 180.0,
+   "depth": 531.0,
+   "width": 232.0,
+   "height": 462.0
+  },
+  "normalizedSHA256": "f3c470f211109a9ce0b9d1d4f85e9f9e6b52fdd4643d2839675b01fe210c0a55"
+ },
+ "v4_mr1h75_4bej29": {
+  "name": "Lian Li O11 Dynamic Mini",
+  "source": "https://lian-li.com/product/o11-dynamic-mini/",
+  "values": {
+   "glassMM": 4,
+   "depth": 420.0,
+   "width": 269.5,
+   "height": 380.0
+  },
+  "normalizedSHA256": "95269d9f7179511aacefb14006b68188d5672baf3c25de00ace215624bb710d8"
+ },
+ "v4_yc3j70_hxzyx2": {
+  "name": "Lian Li PC-O11 Dynamic",
+  "source": "https://lian-li.com/product/pc-o11-dynamic/",
+  "values": {
+   "depth": 445.0,
+   "width": 272.0,
+   "height": 446.0
+  },
+  "normalizedSHA256": "e39fb47f944648095d664c1dc031f3df688fec821a4d459c78b220680b8e7d0f"
+ },
+ "v4_1pl7qel_1dssg8f": {
+  "name": "Fractal Design Meshify 2",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-2/meshify-2-black/",
+  "values": {
+   "maxGPU": 470.0,
+   "maxCPU": 185.0,
+   "depth": 542.0,
+   "width": 240.0,
+   "height": 474.0
+  },
+  "normalizedSHA256": "5ca9df3dfe6c0827e208fc2c94e9a50447a76f59f7551fda38a868b79995d6cf"
+ },
+ "v4_c2f1eu_k1dbsw": {
+  "name": "Fractal Design Node 804",
+  "source": "https://www.fractal-design.com/products/cases/node-series/node-804/node-804/",
+  "values": {
+   "maxGPU": 320.0,
+   "maxCPU": 160.0,
+   "depth": 389.0,
+   "width": 344.0,
+   "height": 307.0
+  },
+  "normalizedSHA256": "2ae77536b3f3b089ca9136dc9138c60165940d6841067cef565c69b8fb71d59f"
+ },
+ "v4_1pl7koc_ifdgdw": {
+  "name": "Fractal Design Meshify 3",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3/meshify-3-ambience-pro-rgb-white-tg-clear-tint/",
+  "values": {
+   "maxGPU": 349.0,
+   "maxCPU": 173.0,
+   "depth": 433.0,
+   "width": 229.0,
+   "height": 507.0
+  },
+  "normalizedSHA256": "06ef7d7f1b2c8a3f76bd83ece6bd1e9c51bbcb7c53ab6f55b92d72a156de06c7"
+ },
+ "v4_ehvhrf_173wfah": {
+  "name": "Lian Li Lancool 207 Digital",
+  "source": "https://lian-li.com/product/lancool-207-digital/",
+  "values": {
+   "glassMM": 4,
+   "depth": 455.6,
+   "width": 219.0,
+   "height": 456.0
+  },
+  "normalizedSHA256": "2cd7e92437735a559b1a16e68c7d76899269820e30e81315ce96660d9b42bbdd"
+ },
+ "v4_5g96w8_dszks2": {
+  "name": "Fractal Design Define 7",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-7/black/",
+  "values": {
+   "maxGPU": 470.0,
+   "maxCPU": 185.0,
+   "depth": 547.0,
+   "width": 240.0,
+   "height": 475.0
+  },
+  "normalizedSHA256": "7aee7243e812a1fa146348871b3d523d401d74867a26f5959837a7a33a4f13d2"
+ },
+ "v4_a83c6x_10hmo89": {
+  "name": "Fractal Design Meshify 2 XL",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-2-xl/meshify-2-xl-black-light-tg/",
+  "values": {
+   "maxGPU": 530.0,
+   "maxCPU": 185.0,
+   "depth": 600.0,
+   "width": 240.0,
+   "height": 566.0
+  },
+  "normalizedSHA256": "3911d4246dfc0303e93d7782af5bfa5a95836a1d932830deda23498b8982d1f3"
+ },
+ "v4_77l1r0_17a5raq": {
+  "name": "Fractal Design Define 7 XL",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-7-xl/define-7-xl-black-solid/",
+  "values": {
+   "maxGPU": 530.0,
+   "maxCPU": 185.0,
+   "depth": 604.0,
+   "width": 240.0,
+   "height": 566.0
+  },
+  "normalizedSHA256": "0398869082cf65a3d62dcd7e0ac95013a1f6764463de7edad99e0dcf48824b8d"
+ },
+ "v4_w0t8yw_mlezei": {
+  "name": "Fractal Design Pop XL Silent",
+  "source": "https://www.fractal-design.com/products/cases/pop-series/pop-xl-silent/pop-xl-silent-black-solid/",
+  "values": {
+   "maxGPU": 430.0,
+   "maxCPU": 185.0,
+   "depth": 522.0,
+   "width": 230.0,
+   "height": 520.0
+  },
+  "normalizedSHA256": "6b130070dcc26afb3cadd092fe01edda55bdb234a3a14c24d8521dd00e3fceda"
+ },
+ "v4_xvwf5q_1352sge": {
+  "name": "Lian Li O11 Air Mini",
+  "source": "https://lian-li.com/product/o11-air-mini/",
+  "values": {
+   "glassMM": 4,
+   "depth": 400.0,
+   "width": 288.0,
+   "height": 384.0
+  },
+  "normalizedSHA256": "1fa8caf8fd664c0f69f9c8623ce8162ac7904fc78567f2e4ab4fb6824427020a"
+ },
+ "v4_1xgmbx2_iq3dh8": {
+  "name": "Lian Li Vector V100",
+  "source": "https://lian-li.com/product/vector-v100/",
+  "values": {
+   "glassMM": 4,
+   "depth": 446.0,
+   "width": 235.5,
+   "height": 484.65
+  },
+  "normalizedSHA256": "09d637d230e07eb6f79416701ed8cc302eaafb9d9be203914828e5c699e4f849"
+ },
+ "v4_fhnkbj_15vnufj": {
+  "name": "Fractal Design Pop Mini Silent",
+  "source": "https://www.fractal-design.com/products/cases/pop-series/pop-mini-silent/pop-mini-silent-black-solid/",
+  "values": {
+   "maxGPU": 340.0,
+   "maxCPU": 170.0,
+   "depth": 432.0,
+   "width": 215.0,
+   "height": 393.0
+  },
+  "normalizedSHA256": "110306db9631e0cbc6f76836b6f64662a9e56237bef5b383b18d8a934a9bc462"
+ },
+ "v4_4zl5rw_ujusn8": {
+  "name": "Fractal Design Meshify 3 Ambience Pro RGB",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3/meshify-3-ambience-pro-rgb-white-tg-clear-tint/",
+  "values": {
+   "maxGPU": 349.0,
+   "maxCPU": 173.0,
+   "depth": 433.0,
+   "width": 229.0,
+   "height": 507.0
+  },
+  "normalizedSHA256": "06ef7d7f1b2c8a3f76bd83ece6bd1e9c51bbcb7c53ab6f55b92d72a156de06c7"
+ },
+ "v4_1e5m9ux_hgn5yt": {
+  "name": "Fractal Design Core 1000 USB 3.0",
+  "source": "https://www.fractal-design.com/products/cases/core-series/core-1000/core-1000-usb-3-0/",
+  "values": {
+   "maxGPU": 350.0,
+   "maxCPU": 148.0,
+   "depth": 420.0,
+   "width": 175.0,
+   "height": 365.0
+  },
+  "normalizedSHA256": "30367df8120622c81e39214a3ae7f9ac1a6b7eaa7680dc2094e55f8ed82825d3"
+ },
+ "v4_110dtub_vn2wml": {
+  "name": "Fractal Design Focus 2 RGB",
+  "source": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-rgb-white-tg-clear-tint/",
+  "values": {
+   "maxGPU": 405.0,
+   "maxCPU": 170.0,
+   "depth": 471.5,
+   "width": 215.0,
+   "height": 450.5
+  },
+  "normalizedSHA256": "61b7d807b1bb89185303373dba73b1709aa2a9d8cb8d35abfd24bee7ce2bfce5"
+ },
+ "v4_1m19fig_812f6w": {
+  "name": "Fractal Design Meshify 3 XL Ambience Pro RGB",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-ambience-pro-rgb-white-tg-clear-tint/",
+  "values": {
+   "maxGPU": 512.0,
+   "maxCPU": 182.0,
+   "depth": 575.0,
+   "width": 245.0,
+   "height": 515.0
+  },
+  "normalizedSHA256": "c6c104df763f89e2fe1feb3ca656d2103fcf4f0214f350986f8832aa618cfeea"
+ },
+ "v4_1eew9ep_1o0eeef": {
+  "name": "Fractal Design Core 1100",
+  "source": "https://www.fractal-design.com/products/cases/core-series/core-1100/core-1100/",
+  "values": {
+   "maxGPU": 350.0,
+   "maxCPU": 148.0,
+   "depth": 410.0,
+   "width": 175.0,
+   "height": 368.0
+  },
+  "normalizedSHA256": "12d349958ff3aa3287c0a961f38c63acd387e072d95e6935f23d70c8f21ee86c"
+ },
+ "v4_12hjft_1a9l7el": {
+  "name": "Fractal Design Torrent RGB",
+  "source": "https://www.fractal-design.com/products/cases/torrent-series/torrent/torrent-rgb-white-tg-clear-tint/",
+  "values": {
+   "maxGPU": 461.0,
+   "maxCPU": 188.0,
+   "depth": 544.0,
+   "width": 242.0,
+   "height": 530.0
+  },
+  "normalizedSHA256": "800ba43d17533a798e91fcf527bee40a1c5f9d8ee2337f9ba676693d7ee9c96e"
+ },
+ "v4_1nkzftb_rkb52z": {
+  "name": "Fractal Design Define 7 Compact",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-7-compact/define-7-compact-black-solid/",
+  "values": {
+   "maxGPU": 341.0,
+   "maxCPU": 169.0,
+   "depth": 427.0,
+   "width": 210.0,
+   "height": 474.0
+  },
+  "normalizedSHA256": "2a6d2bddb8dbe6a98d799bce6d86eed0845c1e536c678daeb83f7b857e52f637"
+ },
+ "v4_8blntk_1o7qw40": {
+  "name": "Fractal Design Meshify 3 XL",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-white-rgb-tg-clear-tint/",
+  "values": {
+   "maxGPU": 512.0,
+   "maxCPU": 182.0,
+   "depth": 575.0,
+   "width": 245.0,
+   "height": 515.0
+  },
+  "normalizedSHA256": "b9d7aac82c3cc76759647cd3bd0b82ca0968044c8b95f114b87d3dbfc2551539"
+ },
+ "v4_7pz37b_1i1i47t": {
+  "name": "Lian Li Lancool II Mesh",
+  "source": "https://lian-li.com/product/lancool-ii-mesh/",
+  "values": {
+   "glassMM": 4,
+   "depth": 478.0,
+   "width": 229.0,
+   "height": 494.0
+  },
+  "normalizedSHA256": "9998e12b04971f3e9300697707353753c7883d9fd2e9417f1a61d02c39fa97a7"
+ },
+ "v4_dldgsc_ije3z0": {
+  "name": "Fractal Design Pop Silent",
+  "source": "https://www.fractal-design.com/products/cases/pop-series/pop-silent/pop-silent-black-solid/",
+  "values": {
+   "maxGPU": 380.0,
+   "maxCPU": 170.0,
+   "depth": 473.5,
+   "width": 215.0,
+   "height": 454.0
+  },
+  "normalizedSHA256": "3c89f19561e55eafbb30215f6f2de3004d5046375afab847a303a1c079b6b66d"
+ },
+ "v4_x9ozb4_1iuws96": {
+  "name": "Fractal Design Define 7 XL Dark",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-7-xl/define-7-xl-black-dark-tg/",
+  "values": {
+   "maxGPU": 530.0,
+   "maxCPU": 185.0,
+   "depth": 604.0,
+   "width": 240.0,
+   "height": 566.0
+  },
+  "normalizedSHA256": "4e0f54122669660616f6232940109b19394399d111a0615a4fb8baf3ec1f1244"
+ },
+ "v4_7negi2_inw2m": {
+  "name": "Fractal Design Meshify 2 Compact",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-2-compact/meshify-2-compact-black-dark-tg/",
+  "values": {
+   "maxGPU": 341.0,
+   "maxCPU": 169.0,
+   "depth": 424.0,
+   "width": 210.0,
+   "height": 475.0
+  },
+  "normalizedSHA256": "bec3b9d3b80a9942de34f994e5035e4f1ad7ede43ecca2576157ef7370b114ee"
+ },
+ "v4_v7czbf_1jraz41": {
+  "name": "Fractal Design Define 7 Mini",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-7-mini/define-7-mini-black-solid/",
+  "values": {
+   "maxGPU": 331.0,
+   "maxCPU": 167.0,
+   "depth": 399.0,
+   "width": 205.0,
+   "height": 406.0
+  },
+  "normalizedSHA256": "bdc7cfbf77bbab32cc9b553d625b1884d5d3ea59006e96cec3ddf32062b2b701"
+ },
+ "v4_131d2kj_52jsbb": {
+  "name": "Fractal Design Meshify 2 Nano",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-2-nano/meshify-2-nano-white-tg-clear-tint/",
+  "values": {
+   "maxCPU": 167.0,
+   "depth": 396.0,
+   "width": 205.0,
+   "height": 361.0
+  },
+  "normalizedSHA256": "f513a7ee0a7cb5d4cafde4dcc4097393c086db5f1607d29c3838737ec4680650"
+ },
+ "v4_19oqlmn_137kdj7": {
+  "name": "Lian Li SUP01",
+  "source": "https://lian-li.com/product/sup-01/",
+  "values": {
+   "glassMM": 4,
+   "depth": 403.45,
+   "width": 212.0,
+   "height": 534.0
+  },
+  "normalizedSHA256": "746e05821a8e0c6827a8f6fcf6588f1e5a3dce4c3e2825c6bedf93aaca466c46"
+ },
+ "v4_bkaeqz_1rkd605": {
+  "name": "Fractal Design Epoch",
+  "source": "https://www.fractal-design.com/products/cases/epoch-series/epoch/epoch-black-tg-rgb-light-tint/",
+  "values": {
+   "maxGPU": 372.0,
+   "maxCPU": 170.0,
+   "depth": 447.0,
+   "width": 215.0,
+   "height": 469.0
+  },
+  "normalizedSHA256": "edacadaa447c1e87558f04b10accadf8744ace4be0675f34902a8a013c7f3b29"
+ },
+ "v4_10tasms_adxtvu": {
+  "name": "Fractal Design Define 7 Dark",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-7/define-7-black-dark-tg/",
+  "values": {
+   "maxGPU": 470.0,
+   "maxCPU": 185.0,
+   "depth": 547.0,
+   "width": 240.0,
+   "height": 475.0
+  },
+  "normalizedSHA256": "0348bd6c1d19cf6be0e5d22d20e93bd168ebaa4036dc8ba0ed18bffb26b343ab"
+ },
+ "v4_3xktfz_ys08q3": {
+  "name": "Fractal Design Meshify 3 XL RGB",
+  "source": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-white-rgb-tg-clear-tint/",
+  "values": {
+   "maxGPU": 512.0,
+   "maxCPU": 182.0,
+   "depth": 575.0,
+   "width": 245.0,
+   "height": 515.0
+  },
+  "normalizedSHA256": "b9d7aac82c3cc76759647cd3bd0b82ca0968044c8b95f114b87d3dbfc2551539"
+ },
+ "v4_126rwz4_offw7a": {
+  "name": "Lian Li LANCOOL 206",
+  "source": "https://lian-li.com/product/lancool-206/",
+  "values": {
+   "glassMM": 4,
+   "depth": 462.0,
+   "width": 220.0,
+   "height": 488.2
+  },
+  "normalizedSHA256": "4c1b77a9787a3080f6bbd377a60f72c2337a51bc45727d4cacc9733acad47af1"
+ },
+ "v4_esa664_imn1c6": {
+  "name": "Fractal Design Epoch RGB",
+  "source": "https://www.fractal-design.com/products/cases/epoch-series/epoch/epoch-black-tg-rgb-light-tint/",
+  "values": {
+   "maxGPU": 372.0,
+   "maxCPU": 170.0,
+   "depth": 447.0,
+   "width": 215.0,
+   "height": 469.0
+  },
+  "normalizedSHA256": "edacadaa447c1e87558f04b10accadf8744ace4be0675f34902a8a013c7f3b29"
+ },
+ "v4_m24pzb_1r01x5v": {
+  "name": "Lian Li V3000 PLUS",
+  "source": "https://lian-li.com/product/v3000-plus/",
+  "values": {
+   "depth": 678.5,
+   "width": 279.0,
+   "height": 674.0
+  },
+  "normalizedSHA256": "aca798d9e17ea2e6907c9673e6c6e86b1cc68a14d66a7b235e883af9567e8e31"
+ },
+ "v4_zfgeg6_2piyl4": {
+  "name": "Fractal Design Define 7 Nano",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-7-nano/define-7-nano-black-tg-light-tint/",
+  "values": {
+   "maxGPU": 331.0,
+   "maxCPU": 167.0,
+   "depth": 399.0,
+   "width": 205.0,
+   "height": 361.0
+  },
+  "normalizedSHA256": "511faae75c5e47289ce2a278c24de64261b9edeb90faf034d60ef96c513f1440"
+ },
+ "v4_97g01u_175j6u2": {
+  "name": "Fractal Design Define 7 XL Light",
+  "source": "https://www.fractal-design.com/products/cases/define-series/define-7-xl/define-7-xl-black-light-tg/",
+  "values": {
+   "maxGPU": 530.0,
+   "maxCPU": 185.0,
+   "depth": 604.0,
+   "width": 240.0,
+   "height": 566.0
+  },
+  "normalizedSHA256": "aa8b4ec45e3b6a87b496887ff165ac9420bbd1634845b77a1ade96b5351bd58b"
+ },
+ "v4_90cq1t_15rc9bd": {
+  "name": "Antec C8",
+  "source": "https://www.antec.com/product/case/c8",
+  "values": {
+   "depth": 464.0,
+   "width": 303.0,
+   "height": 476.0,
+   "maxGPU": 440,
+   "maxCPU": 175,
+   "top120": 3,
+   "side120": 3,
+   "bottom120": 3,
+   "maxPSU": 210,
+   "top140": 3,
+   "side140": 2,
+   "bottom140": 3,
+   "roof": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "front": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "normalizedSHA256": "368e99ef7c28624edf3b38906868126942894000a9ef8202278bbca71bf38845"
+ },
+ "v4_1ih4s91_1vrzxkb": {
+  "name": "Thermaltake Versa H18",
+  "source": "https://thermaltake.com/products/versa-h18",
+  "values": {
+   "depth": 439.0,
+   "width": 205.0,
+   "height": 398.0
+  },
+  "normalizedSHA256": "145ca52ca844da53f1d38c3999c0107ece4519856c73bb9e2d0e1a3599806819"
+ },
+ "v4_dut6uo_uqn2zy": {
+  "name": "Antec FLUX PRO",
+  "source": "https://www.antec.com/product/case/flux-pro",
+  "values": {
+   "depth": 530.0,
+   "width": 245.0,
+   "height": 545.0,
+   "maxGPU": 455,
+   "maxCPU": 190,
+   "front120": 3,
+   "top120": 3,
+   "bottom120": 2,
+   "top140": 3,
+   "bottom140": 2
+  },
+  "normalizedSHA256": "eb603b93b7a4d02007c3de2936c1f95d364ee7789d3470a08670ecd4b9b8a5d0"
+ },
+ "v4_c3zh5p_v262l": {
+  "name": "Antec FLUX",
+  "source": "https://www.antec.com/product/case/flux",
+  "values": {
+   "depth": 484.0,
+   "width": 239.0,
+   "height": 502.0,
+   "maxGPU": 408,
+   "maxCPU": 180,
+   "front120": 3,
+   "top120": 3,
+   "top140": 2
+  },
+  "normalizedSHA256": "0c3e133d2fac55f9bca2c391917a438bb0a3da4bab1228d7308aa493cde8a9b7"
+ },
+ "v4_14kt648_1sw8qk2": {
+  "name": "Thermaltake V100 Perforated",
+  "source": "https://thermaltake.com/products/v100-perforated",
+  "values": {
+   "axisAssumed": true,
+   "depth": 470.0,
+   "width": 190.0,
+   "height": 410.0
+  },
+  "normalizedSHA256": "f82dece712bfc607552ad7f31e6388bd105ce8944b4f829f80c5dbd7e7985696"
+ },
+ "v4_rxgc2a_1toj4fu": {
+  "name": "Antec C8 Wood",
+  "source": "https://www.antec.com/product/case/c8-wood",
+  "values": {
+   "depth": 464.0,
+   "width": 303.0,
+   "height": 476.0,
+   "maxGPU": 440,
+   "maxCPU": 175,
+   "top120": 3,
+   "side120": 3,
+   "bottom120": 3,
+   "maxPSU": 210,
+   "top140": 3,
+   "side140": 2,
+   "bottom140": 3,
+   "roof": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "front": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "normalizedSHA256": "925e12e6c0a8f9a82628b5dbe5f7a1184b314fc5d71f02e134f5213f243b866b"
+ },
+ "v4_1ih4umi_1cbv5xe": {
+  "name": "Thermaltake Versa H17",
+  "source": "https://thermaltake.com/products/versa-h17",
+  "values": {
+   "depth": 438.0,
+   "width": 205.0,
+   "height": 398.0
+  },
+  "normalizedSHA256": "ee63c7c5cc553ff8313b82fda06c824058fbfee7439b83d3605fc0819b5d47e1"
+ },
+ "v4_1ih77fz_1k3ufe3": {
+  "name": "Thermaltake Versa H21",
+  "source": "https://thermaltake.com/products/versa-h21",
+  "values": {
+   "axisAssumed": true,
+   "depth": 480.0,
+   "width": 209.0,
+   "height": 429.0
+  },
+  "normalizedSHA256": "862a89d1d3f1c8a349ccc2b300f81678803b1297e2379899c6cbbd8d015dfc7c"
+ },
+ "v4_b9fekh_1eorh69": {
+  "name": "Antec AX20",
+  "source": "https://www.antec.com/product/case/ax20",
+  "values": {
+   "depth": 358.0,
+   "width": 207.0,
+   "height": 451.0,
+   "maxGPU": 270,
+   "maxCPU": 155,
+   "front120": 3,
+   "top120": 2
+  },
+  "normalizedSHA256": "c63b1264bec50d1183645261b092aa8a2a3eaedb0e3f8db9606fc7d637eb8ff7"
+ },
+ "v4_10scbz9_1shuwbr": {
+  "name": "Antec C8 Curve Wood",
+  "source": "https://www.antec.com/product/case/c8-curve-wood",
+  "values": {
+   "depth": 464.0,
+   "width": 303.0,
+   "height": 476.0,
+   "maxGPU": 440,
+   "maxCPU": 175,
+   "top120": 3,
+   "side120": 3,
+   "bottom120": 3,
+   "maxPSU": 210,
+   "top140": 3,
+   "side140": 2,
+   "bottom140": 3,
+   "roof": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "front": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "normalizedSHA256": "bdb3aeed71cd4fb50c68aea67903416260c376c16d94373fca091d7681c8c4eb"
+ },
+ "v4_1mx6gih_es0j91": {
+  "name": "Thermaltake Core V21",
+  "source": "https://thermaltake.com/products/core-v21",
+  "values": {
+   "axisAssumed": true,
+   "depth": 424.0,
+   "width": 320.0,
+   "height": 336.0
+  },
+  "normalizedSHA256": "31691b7a0cd74586a819b74a0e30bacc8af05ab3ca867ff42be7c27263429a2b"
+ },
+ "v4_1dceqag_16xadv0": {
+  "name": "Antec CX200M RGB ELITE",
+  "source": "https://www.antec.com/product/case/cx200m-rgb-elite",
+  "values": {
+   "depth": 350.0,
+   "width": 210.0,
+   "height": 392.0,
+   "maxGPU": 330,
+   "maxCPU": 164
+  },
+  "normalizedSHA256": "03222398e8badaf073a255a10e71a56136dbbaef47637d1e6bfabc29bd732bf4"
+ },
+ "v4_d3dgxt_1b87fan": {
+  "name": "Antec Performance 1 FT",
+  "source": "https://www.antec.com/product/case/performance-1-ft",
+  "values": {
+   "depth": 522.0,
+   "width": 230.0,
+   "height": 522.0,
+   "maxGPU": 400,
+   "maxCPU": 175,
+   "front120": 3,
+   "top120": 3,
+   "top140": 3
+  },
+  "normalizedSHA256": "dcd1bf867214feeb8dd26bc37270179324394e327b5a4a6b2b0b54a3e67c4c62"
+ },
+ "v4_fxfk1j_5kbrlt": {
+  "name": "Antec C8 ARGB",
+  "source": "https://www.antec.com/product/case/c8-argb",
+  "values": {
+   "depth": 464.0,
+   "width": 303.0,
+   "height": 476.0,
+   "maxGPU": 440,
+   "maxCPU": 175,
+   "top120": 3,
+   "side120": 3,
+   "bottom120": 3,
+   "maxPSU": 210,
+   "top140": 3,
+   "side140": 2,
+   "bottom140": 3,
+   "roof": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "front": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "normalizedSHA256": "7f2579b608e72e144472392abbe8bb867a4fa74bebc275aa7a868a6e72632f14"
+ },
+ "v4_rsdpu6_eh5pyo": {
+  "name": "Antec CX500M RGB",
+  "source": "https://www.antec.com/product/case/cx500m-rgb",
+  "values": {
+   "depth": 436.0,
+   "width": 210.0,
+   "height": 446.0,
+   "maxGPU": 415,
+   "maxCPU": 165
+  },
+  "normalizedSHA256": "1d7696a763ef0e07a0a3917e9fd4a9ee1f78f6c5e14c1631fd4c4c676e2a3e05"
+ },
+ "v4_fhjfmz_17r67yz": {
+  "name": "Antec FLUX SE",
+  "source": "https://www.antec.com/product/case/flux-se",
+  "values": {
+   "depth": 484.0,
+   "width": 239.0,
+   "height": 502.0,
+   "maxGPU": 408,
+   "maxCPU": 180,
+   "front120": 3,
+   "top120": 3,
+   "top140": 2
+  },
+  "normalizedSHA256": "d32efe3ab88a662cfcb46f7fd9d91bf0a29e88d3ed15ec23b7da241dd32cc0e1"
+ },
+ "v4_1t8udr_1qv1c6r": {
+  "name": "Antec CX500M ARGB",
+  "source": "https://www.antec.com/product/case/cx500m-argb",
+  "values": {
+   "depth": 436.0,
+   "width": 210.0,
+   "height": 446.0,
+   "maxGPU": 415,
+   "maxCPU": 165
+  },
+  "normalizedSHA256": "c227374cf2815ecf6c7b3ed0b407e135a6a8f7f3d93774957d26d4c7bbedfdc1"
+ },
+ "v4_d8u5kz_5soxqh": {
+  "name": "Thermaltake Level 20",
+  "source": "https://thermaltake.com/products/level20",
+  "values": {
+   "axisAssumed": true,
+   "depth": 688.0,
+   "width": 280.0,
+   "height": 732.0
+  },
+  "normalizedSHA256": "3bf4aadcabdef59e640d2b6fcb7f384765edbb68f7d7bfdece636fff6af043aa"
+ },
+ "v4_6a2ej5_1v2n5y3": {
+  "name": "Thermaltake Core P3 TG Pro",
+  "source": "https://thermaltake.com/products/core-p3-tg-pro",
+  "values": {
+   "axisAssumed": true,
+   "depth": 500.0,
+   "width": 268.0,
+   "height": 535.0
+  },
+  "normalizedSHA256": "e50d83c66e35a3dfcbba057f53094188b86cde36adc8a7b9a231b7dc96daf652"
+ },
+ "v4_f7cd0w_1c2x8ee": {
+  "name": "Antec CX700 RGB ELITE",
+  "source": "https://www.antec.com/product/case/cx700-rgb-elite",
+  "values": {
+   "depth": 436.0,
+   "width": 210.0,
+   "height": 486.0,
+   "maxCPU": 160
+  },
+  "normalizedSHA256": "6bc9866a16e64ad803e2003a275184a363ae39b58ea84ab1c1fd0b1aa7e55bbe"
+ },
+ "v4_1c23c6g_10hmisc": {
+  "name": "Antec DF700 FLUX",
+  "source": "https://www.antec.com/product/case/df700-flux",
+  "values": {
+   "depth": 467.0,
+   "width": 220.0,
+   "height": 486.0,
+   "maxGPU": 405,
+   "maxCPU": 175,
+   "maxPSU": 205
+  },
+  "normalizedSHA256": "1d63ee43b9f91f8103659588a289826768691f82d48b9c06f7b1e1370cfbbf82"
+ },
+ "v4_1w1mh3s_tzvlr2": {
+  "name": "Antec C7 ARGB",
+  "source": "https://www.antec.com/product/case/c7-argb",
+  "values": {
+   "depth": 485.0,
+   "width": 241.0,
+   "height": 504.0,
+   "maxCPU": 180,
+   "top120": 3,
+   "side120": 3,
+   "top140": 2,
+   "shroud120": 3,
+   "maxGPU": 450,
+   "aioThreshold": 52,
+   "maxGPUThickAio": 280,
+   "roof": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "front": [
+    120,
+    240,
+    360
+   ]
+  },
+  "normalizedSHA256": "4161cb99f2d1113e51d78b441f4bb34aef3bd5049784172c2484239e96310bfa"
+ },
+ "v4_jhlevt_1ijsnw3": {
+  "name": "Antec NX360",
+  "source": "https://www.antec.com/product/case/nx360",
+  "values": {
+   "depth": 378.0,
+   "width": 210.0,
+   "height": 472.0,
+   "maxGPU": 290,
+   "maxCPU": 160
+  },
+  "normalizedSHA256": "d4af9c2931b9ef2795fd251223f7d5627ca0b3d8eef21c7160ab2c08a611e9e2"
+ },
+ "v4_14j4227_125zweb": {
+  "name": "Thermaltake Core P3",
+  "source": "https://thermaltake.com/products/core-p3",
+  "values": {
+   "axisAssumed": true,
+   "depth": 470.0,
+   "width": 333.0,
+   "height": 512.0
+  },
+  "normalizedSHA256": "03536bcaa24085cc0ea322bd60a5e745dc1948248e5501dcbfe6efbbd0ccf833"
+ },
+ "v4_1ih74a3_z6ts47": {
+  "name": "Thermaltake Versa H25",
+  "source": "https://thermaltake.com/products/versa-h25",
+  "values": {
+   "axisAssumed": true,
+   "depth": 478.0,
+   "width": 209.0,
+   "height": 429.0
+  },
+  "normalizedSHA256": "af847fd20e62381dd4cb029472aa5bf0ac8ae653188ef515a8473fafe4c26e96"
+ },
+ "v4_1a5g1ys_v8z9om": {
+  "name": "Thermaltake Core P3 TG Pro Snow",
+  "source": "https://thermaltake.com/products/core-p3-tg-pro-snow",
+  "values": {
+   "axisAssumed": true,
+   "depth": 500.0,
+   "width": 268.0,
+   "height": 535.0
+  },
+  "normalizedSHA256": "87a98d0729606969dcf8621b0193cc7c0d9fb556f9f209021a03781c7517c772"
+ },
+ "v4_1y67e0b_77i7x9": {
+  "name": "Antec P20C",
+  "source": "https://www.antec.com/product/case/p20c",
+  "values": {
+   "depth": 469.0,
+   "width": 220.0,
+   "height": 490.0,
+   "maxGPU": 375,
+   "maxCPU": 170
+  },
+  "normalizedSHA256": "39e1e1e9cbe489b32b2bac7e1f565afde73ab6a1873723722f1c502ebef66e3b"
+ },
+ "v4_15oxgax_yrej4b": {
+  "name": "Thermaltake H200 TG RGB",
+  "source": "https://thermaltake.com/products/h200-tg-rgb",
+  "values": {
+   "axisAssumed": true,
+   "depth": 416.0,
+   "width": 210.0,
+   "height": 454.0
+  },
+  "normalizedSHA256": "b4f183c3648ab5f9604c12ca07e99c8a43c4b9fd6daacd4ee086a6c37d3b8995"
+ },
+ "v4_ji9xh1_10f99gh": {
+  "name": "Antec NX292",
+  "source": "https://www.antec.com/product/case/nx292",
+  "values": {
+   "depth": 406.0,
+   "width": 206.0,
+   "height": 450.0,
+   "maxGPU": 320,
+   "maxCPU": 155,
+   "front120": 3,
+   "top120": 2,
+   "top140": 2
+  },
+  "normalizedSHA256": "fb5f87e9fe91f29d1301a83bc84d3807933ef2b3bc5dff570b91784eaf080cb6"
+ },
+ "v4_1arsu5o_qa7tcs": {
+  "name": "Antec CX600M Trio ARGB",
+  "source": "https://www.antec.com/product/case/cx600m-trio-argb",
+  "values": {
+   "depth": 436.0,
+   "width": 290.0,
+   "height": 370.0,
+   "maxGPU": 410,
+   "maxCPU": 160
+  },
+  "normalizedSHA256": "760b73442d09db7db9086c1d30caab999ade623227f684c29bc2db25dbdb54c8"
+ },
+ "v4_16p58b2_1v0y8rk": {
+  "name": "Antec P20CE",
+  "source": "https://www.antec.com/product/case/p20ce",
+  "values": {
+   "depth": 469.0,
+   "width": 220.0,
+   "height": 490.0,
+   "maxGPU": 375,
+   "maxCPU": 170
+  },
+  "normalizedSHA256": "26169ae31e87fef0f0765a49985a216857c95e8b0f809d879422ce3fbb07bc1e"
+ },
+ "v4_b9ntnu_17isoxu": {
+  "name": "Antec AX90",
+  "source": "https://www.antec.com/product/case/ax90",
+  "values": {
+   "depth": 473.0,
+   "width": 210.0,
+   "height": 486.0,
+   "maxGPU": 385,
+   "maxCPU": 160,
+   "front120": 3,
+   "top120": 3,
+   "side120": 2,
+   "top140": 2,
+   "front140": 3,
+   "shroud120": 2,
+   "roof": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ],
+   "front": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "normalizedSHA256": "8457a39aeffc5cd982044c387b5d1e50966b235fc21f3e87e5b3af9fc09f552a"
+ },
+ "v4_1y6y5uw_g0x678": {
+  "name": "Antec P10C",
+  "source": "https://www.antec.com/product/case/p10c",
+  "values": {
+   "depth": 477.0,
+   "width": 220.0,
+   "height": 486.0,
+   "maxGPU": 405,
+   "maxCPU": 175,
+   "maxPSU": 205
+  },
+  "normalizedSHA256": "734ba3834abe7ffb2d989e7750d06f270d7ff2c20be660fc0d1b062aa058ade0"
+ },
+ "v4_1ggwnfb_nmwbyv": {
+  "name": "Antec Performance 1 FT ARGB",
+  "source": "https://www.antec.com/product/case/performance-1-ft-argb",
+  "values": {
+   "depth": 522.0,
+   "width": 230.0,
+   "height": 522.0,
+   "maxGPU": 400,
+   "maxCPU": 175,
+   "front120": 3,
+   "top120": 3,
+   "top140": 3
+  },
+  "normalizedSHA256": "fc5caf9b78c7d34113077d51097f598c537b20941c1889fd3b08b79f443896b9"
+ },
+ "v4_jgb3rx_1peqfsf": {
+  "name": "Antec NX100",
+  "source": "https://www.antec.com/product/case/nx100",
+  "values": {
+   "depth": 430.0,
+   "width": 190.0,
+   "height": 462.0,
+   "maxGPU": 350,
+   "maxCPU": 155
+  },
+  "normalizedSHA256": "db5c5f0a7caff86c16f547eb1821c390283b48f26485e1ec7ded53e2690e796c"
+ },
+ "v4_pmzdtp_1au2dt1": {
+  "name": "Antec P20C ARGB",
+  "source": "https://www.antec.com/product/case/p20c-argb",
+  "values": {
+   "depth": 469.0,
+   "width": 220.0,
+   "height": 490.0,
+   "maxGPU": 375,
+   "maxCPU": 170
+  },
+  "normalizedSHA256": "97f5d857463abc5bdf66b1c7acf27121c3db07c66fa6ec96856b569eb5c10534"
+ },
+ "v4_fd92ky_zc4nl4": {
+  "name": "Antec TORQUE",
+  "source": "https://www.antec.com/product/case/torque",
+  "values": {
+   "depth": 621.0,
+   "width": 285.0,
+   "height": 644.0,
+   "maxGPU": 450,
+   "maxCPU": 215
+  },
+  "normalizedSHA256": "af6468c80d5cd4f906658b8f07f0deb250e5bfb01e07bd8bdc95f7807ba2ad0d"
+ },
+ "v4_1ih752i_4i5x24": {
+  "name": "Thermaltake Versa H24",
+  "source": "https://thermaltake.com/products/versa-h24",
+  "values": {
+   "axisAssumed": true,
+   "depth": 478.0,
+   "width": 209.0,
+   "height": 429.0
+  },
+  "normalizedSHA256": "cd157103bd43826d5df3894c19d77818f494efff97ee1eb587c3b5466cfdd46d"
+ },
+ "v4_1ih73ak_fqmsvi": {
+  "name": "Thermaltake Versa H22",
+  "source": "https://thermaltake.com/products/versa-h22",
+  "values": {
+   "axisAssumed": true,
+   "depth": 480.0,
+   "width": 209.0,
+   "height": 429.0
+  },
+  "normalizedSHA256": "d0385f760ae27b3e2608ebe6b6bfd8457cad6850e3a1f490fa818d55961651f6"
+ },
+ "v4_1cl1gxm_1gcecys": {
+  "name": "Antec Performance 1 SILENT",
+  "source": "https://www.antec.com/product/case/performance-1-silent",
+  "values": {
+   "depth": 522.0,
+   "width": 230.0,
+   "height": 522.0,
+   "maxGPU": 400,
+   "maxCPU": 175,
+   "front120": 3,
+   "top120": 3,
+   "top140": 3
+  },
+  "normalizedSHA256": "74d3f4c14fabfe0214c5ca6575c872484c1b85536aec48385b0078df545f056a"
+ },
+ "v4_1ifpdux_eg3qrx": {
+  "name": "Thermaltake Versa N21",
+  "source": "https://thermaltake.com/products/versa-n21",
+  "values": {
+   "axisAssumed": true,
+   "depth": 463.0,
+   "width": 217.0,
+   "height": 513.0
+  },
+  "normalizedSHA256": "1868d6842472658a303930e7e99a53318cc06e63c97a00d80604d05bdba98551"
+ },
+ "v4_je5cyg_ep77dc": {
+  "name": "Antec NX400",
+  "source": "https://www.antec.com/product/case/nx400",
+  "values": {
+   "depth": 425.0,
+   "width": 230.0,
+   "height": 465.0,
+   "front120": 3,
+   "top120": 2,
+   "top140": 2
+  },
+  "normalizedSHA256": "15510a4bd8e357cdad75e5c24d2d49588832fa1a146b1fda673b41d77e18a36d"
+ },
+ "v4_1mxbny4_ecfy38": {
+  "name": "Thermaltake Core V71",
+  "source": "https://thermaltake.com/products/core-v71",
+  "values": {
+   "axisAssumed": true,
+   "depth": 560.0,
+   "width": 230.0,
+   "height": 583.0
+  },
+  "normalizedSHA256": "313eb77db86260c1c2c047a643858a804e6955a42d63914d1c5f5c24f7fdd8e2"
+ },
+ "v4_1yivkxt_k3yzxv": {
+  "name": "Thermaltake V3 Black Edition",
+  "source": "https://thermaltake.com/products/v3-black-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 473.0,
+   "width": 190.0,
+   "height": 430.0
+  },
+  "normalizedSHA256": "3302e55bcb28557d90cb7b3f91e7f8261fa28e6eb5b4df7013eb2ec5166c720d"
+ },
+ "v4_jig7un_1d5hhpf": {
+  "name": "Antec NX210",
+  "source": "https://www.antec.com/product/case/nx210",
+  "values": {
+   "depth": 395.0,
+   "width": 210.0,
+   "height": 445.0,
+   "front120": 3
+  },
+  "normalizedSHA256": "3c123a17d83217121fe36dc02435d0ca7090b016fcf89ad1871cb1055f7c342c"
+ },
+ "v4_jhqr9a_1q2j7jo": {
+  "name": "Antec NX310",
+  "source": "https://www.antec.com/product/case/nx310",
+  "values": {
+   "depth": 430.0,
+   "width": 215.0,
+   "height": 460.0,
+   "front120": 3,
+   "top120": 2,
+   "maxGPU": 320,
+   "maxCPU": 165,
+   "maxPSU": 170,
+   "top140": 2
+  },
+  "normalizedSHA256": "9679f2b3377a44a6aeca1f33a74e805d8a84ecd5f5502f97c92df75d7105b679"
+ },
+ "v4_2zzqs_1571lp6": {
+  "name": "Antec NX500M",
+  "source": "https://www.antec.com/product/case/nx500m",
+  "values": {
+   "depth": 384.0,
+   "width": 200.0,
+   "height": 451.0,
+   "maxCPU": 155
+  },
+  "normalizedSHA256": "bf1b51f2b59cd56037487c740d02dd822148241734876085cc8ad2c6c7046312"
+ },
+ "v4_jfkaca_va5kim": {
+  "name": "Antec NX600",
+  "source": "https://www.antec.com/product/case/nx600",
+  "values": {
+   "depth": 430.0,
+   "width": 220.0,
+   "height": 495.0,
+   "front120": 3,
+   "top120": 2,
+   "top140": 2
+  },
+  "normalizedSHA256": "1f80721484f060e1bb53ef861902c4aae0d6f286f7c0b364374b31de9ae91f23"
+ },
+ "v4_1kltzf4_1t33658": {
+  "name": "Thermaltake V100",
+  "source": "https://thermaltake.com/products/v100",
+  "values": {
+   "axisAssumed": true,
+   "depth": 470.0,
+   "width": 190.0,
+   "height": 410.0
+  },
+  "normalizedSHA256": "4a3283019c408ee20b3a72cc0abc3d4da438f7a1ff2ea142cdebea97cc839c7d"
+ },
+ "v4_gbpmbq_b0w5bm": {
+  "name": "Thermaltake V4 Black Edition",
+  "source": "https://thermaltake.com/products/v4-black-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 475.0,
+   "width": 190.0,
+   "height": 430.0
+  },
+  "normalizedSHA256": "420e7890456fb43c3c62eaadc697b5f19ba91ae43242ded5ec248c4c53a43465"
+ },
+ "v4_2vhx08_cafoo": {
+  "name": "Antec DP503",
+  "source": "https://www.antec.com/product/case/dp503",
+  "values": {
+   "depth": 483.0,
+   "width": 220.0,
+   "height": 492.0,
+   "maxGPU": 375,
+   "maxCPU": 170
+  },
+  "normalizedSHA256": "3183e2e34be90e28e1b48217795fc42d88f85f65b4ab54ed7a7a2337a32ae187"
+ },
+ "v4_14j40h5_6uwx9x": {
+  "name": "Thermaltake Core P5",
+  "source": "https://thermaltake.com/products/core-p5",
+  "values": {
+   "axisAssumed": true,
+   "depth": 570.0,
+   "width": 333.0,
+   "height": 608.0
+  },
+  "normalizedSHA256": "f2c9e886c96d1d1bb3163fd9bf30f947cddb7c7c62efa33b18954f5aca3992bc"
+ },
+ "v4_yeop8m_143tkqi": {
+  "name": "Thermaltake Level 20 GT ARGB",
+  "source": "https://thermaltake.com/products/level-20-gt-argb",
+  "values": {
+   "axisAssumed": true,
+   "depth": 592.0,
+   "width": 294.0,
+   "height": 580.0
+  },
+  "normalizedSHA256": "c27d555449e27056d17e3edba99b72f8662a8c4e2957d90e11876d2f48a94c50"
+ },
+ "v4_17e63rg_wckm20": {
+  "name": "Thermaltake H200 TG Snow RGB",
+  "source": "https://thermaltake.com/products/h200-tg-snow-rgb",
+  "values": {
+   "axisAssumed": true,
+   "depth": 416.0,
+   "width": 210.0,
+   "height": 454.0
+  },
+  "normalizedSHA256": "6a36a6ffac21a42ad51500642919cdb095b1cb783f56756009396c76908ae4f8"
+ },
+ "v4_1154vsg_5ku04c": {
+  "name": "Thermaltake Versa C22 RGB",
+  "source": "https://thermaltake.com/products/versa-c22-rgb",
+  "values": {
+   "axisAssumed": true,
+   "depth": 490.0,
+   "width": 198.0,
+   "height": 538.0
+  },
+  "normalizedSHA256": "54d398f3be5aca2ab0a70d252f84eeb13d34a03b88465f404c23e70bd41d834d"
+ },
+ "v4_1qlyz4u_1rg3880": {
+  "name": "Thermaltake Core P3 Snow Edition",
+  "source": "https://thermaltake.com/products/core-p3-snow-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 470.0,
+   "width": 333.0,
+   "height": 512.0
+  },
+  "normalizedSHA256": "19da547d3f9d0c303461289d7bdd1eb5527b62740cb1775f0ddb433d3a815f33"
+ },
+ "v4_jbbowk_1seopwk": {
+  "name": "Antec NX800",
+  "source": "https://www.antec.com/product/case/nx800",
+  "values": {
+   "depth": 470.0,
+   "width": 230.0,
+   "height": 500.0,
+   "maxGPU": 350,
+   "maxCPU": 180,
+   "front120": 3,
+   "top120": 2,
+   "maxPSU": 200,
+   "top140": 2
+  },
+  "normalizedSHA256": "3104ccd1c0c7fe65bae4e1f383f54fa77ed1309296f77bc26fcf5990fba48e72"
+ },
+ "v4_1dmqei4_9pbcg": {
+  "name": "Thermaltake Core G21 Tempered Glass Edition",
+  "source": "https://thermaltake.com/products/core-g21-tempered-glass-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 471.0,
+   "width": 208.0,
+   "height": 476.0
+  },
+  "normalizedSHA256": "57c7462fc9ecd13801d1a7c3d04a5dc873804910d40bddceca4d4fdc842d1fa8"
+ },
+ "v4_2be6ql_16nzbnx": {
+  "name": "Thermaltake View 21 Tempered Glass Edition",
+  "source": "https://thermaltake.com/products/view-21-tempered-glass-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 492.0,
+   "width": 224.0,
+   "height": 471.0
+  },
+  "normalizedSHA256": "12f87b0dce52253dcc88420f100d963f635fde21181810c5b30e01c098c8dd50"
+ },
+ "v4_neggfx_1egxf21": {
+  "name": "Thermaltake Level 20 GT RGB Plus",
+  "source": "https://thermaltake.com/products/level-20-gt-rgb-plus",
+  "values": {
+   "axisAssumed": true,
+   "depth": 592.0,
+   "width": 294.0,
+   "height": 580.0
+  },
+  "normalizedSHA256": "8e30b0357aded2c9fc705cf4477c2d011fecd525f3d934a402d5fa3d0b5b3d25"
+ },
+ "v4_1bgu1at_7pufgf": {
+  "name": "Antec GX202",
+  "source": "https://www.antec.com/product/case/gx202",
+  "values": {
+   "depth": 450.0,
+   "width": 205.0,
+   "height": 435.0,
+   "maxGPU": 375,
+   "maxCPU": 160,
+   "front120": 2,
+   "maxPSU": 200
+  },
+  "normalizedSHA256": "a242fb27266f8f3f4ca9ced0f3d4b8ad7b4cbf8e62de934a85192921eaa91158"
+ },
+ "v4_m4c1lh_1lkx0r7": {
+  "name": "Thermaltake Level 20 GT ARGB Black Edition",
+  "source": "https://thermaltake.com/products/level-20-gt-argb-black-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 592.0,
+   "width": 294.0,
+   "height": 580.0
+  },
+  "normalizedSHA256": "5e6a18ac818adbfa3425b34ab5006d92f6cc568ef6e0f36e5030449b5e22760c"
+ },
+ "v4_1ih6fre_flvine": {
+  "name": "Thermaltake Versa H35",
+  "source": "https://thermaltake.com/products/versa-h35",
+  "values": {
+   "axisAssumed": true,
+   "depth": 506.0,
+   "width": 208.0,
+   "height": 470.0
+  },
+  "normalizedSHA256": "320ab4fa4fea28585f2ba97d6a123b2432d428b458ec5bbc7b17aba9c039e08f"
+ },
+ "v4_1mx8l88_w029yo": {
+  "name": "Thermaltake Core V31",
+  "source": "https://thermaltake.com/products/core-v31",
+  "values": {
+   "axisAssumed": true,
+   "depth": 506.0,
+   "width": 208.0,
+   "height": 470.0
+  },
+  "normalizedSHA256": "3c2ee3264e7a419ad112dbe31ddd153cf1babe0a0d0ccb3b00906e77313895af"
+ },
+ "v4_1inhgn2_10smspa": {
+  "name": "Thermaltake Chaser A71",
+  "source": "https://thermaltake.com/products/chaser-a71",
+  "values": {
+   "axisAssumed": true,
+   "depth": 565.0,
+   "width": 221.0,
+   "height": 537.0
+  },
+  "normalizedSHA256": "2321c740d4cf50c48be0dccbf70f3c9f6ed30ced69e328865cb26a74899a58b9"
+ },
+ "v4_1ih790t_1b3ad4h": {
+  "name": "Thermaltake Versa H23",
+  "source": "https://thermaltake.com/products/versa-h23",
+  "values": {
+   "axisAssumed": true,
+   "depth": 491.0,
+   "width": 209.0,
+   "height": 429.0
+  },
+  "normalizedSHA256": "14ec7d5adb2ab26caf287f4ea79d405ecf66d954aad3e3ee9cec9d9fd57ac1c2"
+ },
+ "v4_17aow8t_1yen4cv": {
+  "name": "Thermaltake H100 TG",
+  "source": "https://thermaltake.com/products/h100-tg",
+  "values": {
+   "axisAssumed": true,
+   "depth": 416.0,
+   "width": 210.0,
+   "height": 454.0
+  },
+  "normalizedSHA256": "a0cbc6d4906e7e267c8826dd3953302b76652a127bee56ee2d57baaa3d1db51e"
+ },
+ "v4_jdhfq1_1433wcj": {
+  "name": "Antec NX500",
+  "source": "https://www.antec.com/product/case/nx500",
+  "values": {
+   "depth": 440.0,
+   "width": 220.0,
+   "height": 490.0,
+   "front120": 3,
+   "top120": 2,
+   "top140": 2
+  },
+  "normalizedSHA256": "31f9b8855c6b82b5aba169d57164c3b05dfd64df6007f585ba07f17ca2bd624a"
+ },
+ "v4_1mxd7b2_aa28ai": {
+  "name": "Thermaltake Core V51",
+  "source": "https://thermaltake.com/products/core-v51",
+  "values": {
+   "axisAssumed": true,
+   "depth": 560.0,
+   "width": 236.0,
+   "height": 540.0
+  },
+  "normalizedSHA256": "dfb3cf49f6296a96fe6b5160d5a10f27282bf2abf709f947db6691d0cbcc0d6c"
+ },
+ "v4_dblpi8_udcb44": {
+  "name": "Antec AX27 RGB ELITE",
+  "source": "https://www.antec.com/product/case/ax27-rgb-elite",
+  "values": {
+   "depth": 345.0,
+   "width": 207.0,
+   "height": 451.0,
+   "maxCPU": 155,
+   "front120": 3,
+   "top120": 2
+  },
+  "normalizedSHA256": "2a77bf968bf092d7b9e11009c9d88941c0d1c275e0251f5d332118747c9e0bfa"
+ },
+ "v4_cmakpu_dqojic": {
+  "name": "Thermaltake Armor Revo Gene Snow Edition",
+  "source": "https://thermaltake.com/products/armor-revo-gene-snow-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 550.0,
+   "width": 252.0,
+   "height": 510.0
+  },
+  "normalizedSHA256": "130f363409b4301114a00a544775d6da8d2e5aafa5236e0a419642e7f3016445"
+ },
+ "v4_sp0hkq_1flouvq": {
+  "name": "Antec Striker",
+  "source": "https://www.antec.com/product/case/striker",
+  "values": {
+   "depth": 420.0,
+   "width": 230.0,
+   "height": 410.0,
+   "maxGPU": 330
+  },
+  "normalizedSHA256": "375a0a99746235bfb7eadc837f4ace241af0d44feae1c153a5885cd71a2e753d"
+ },
+ "v4_jhohlp_1bw154n": {
+  "name": "Antec NX320",
+  "source": "https://www.antec.com/product/case/nx320",
+  "values": {
+   "depth": 422.0,
+   "width": 215.0,
+   "height": 446.0,
+   "maxGPU": 355,
+   "maxCPU": 160,
+   "front120": 3,
+   "top120": 2,
+   "top140": 2
+  },
+  "normalizedSHA256": "d2a628ad1468d8644c5e3ec07d8533d75cfb5b87dde51f22c1c986a938fff643"
+ },
+ "v4_64qtpk_1fhfs4o": {
+  "name": "Antec NX360 Elite",
+  "source": "https://www.antec.com/product/case/nx360-elite",
+  "values": {
+   "depth": 378.0,
+   "width": 210.0,
+   "height": 472.0,
+   "maxGPU": 290,
+   "maxCPU": 160
+  },
+  "normalizedSHA256": "6750bc97170114ba95b6fa37ed1387b5adea6571929c92df4564f02d99438fb3"
+ },
+ "v4_1myivjp_fa78rn": {
+  "name": "Thermaltake Core P90",
+  "source": "https://thermaltake.com/products/core-p90-tempered-glass-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 615.0,
+   "width": 470.0,
+   "height": 470.0
+  },
+  "normalizedSHA256": "534b61965714be5e892098cc5af6923e540acd09726e341158ea01ab9ca432df"
+ },
+ "v4_1ifpg8e_edtxnk": {
+  "name": "Thermaltake Versa N26",
+  "source": "https://thermaltake.com/products/versa-n26",
+  "values": {
+   "axisAssumed": true,
+   "depth": 463.0,
+   "width": 197.0,
+   "height": 490.0
+  },
+  "normalizedSHA256": "20728718f7ddcad6f0822ada8cb5427731ba4827cbc03ad031c2e0d4cb1071a5"
+ },
+ "v4_1dl3fp5_1d5e6an": {
+  "name": "Thermaltake Suppressor F51",
+  "source": "https://thermaltake.com/products/suppressor-f51-tempered-glass-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 577.0,
+   "width": 230.0,
+   "height": 525.0
+  },
+  "normalizedSHA256": "c4895aa70883d6ff089a731584b77c21a50d02fe44ec1ce9c0c1417b95c4300f"
+ },
+ "v4_1rwgnrt_1wxmn7p": {
+  "name": "Antec P7 NEO",
+  "source": "https://www.antec.com/product/case/p7-neo",
+  "values": {
+   "depth": 440.0,
+   "width": 219.0,
+   "height": 480.0,
+   "maxGPU": 350,
+   "maxCPU": 165,
+   "maxPSU": 170
+  },
+  "normalizedSHA256": "be9130afae4097288045f87f1ddbe8a6add852039755de35df5b5346757378e1"
+ },
+ "v4_1jmliw1_3bl5sn": {
+  "name": "Antec AX26 RGB ELITE",
+  "source": "https://www.antec.com/product/case/ax26-rgb-elite",
+  "values": {
+   "depth": 345.0,
+   "width": 207.0,
+   "height": 451.0,
+   "maxCPU": 155,
+   "front120": 3,
+   "top120": 2
+  },
+  "normalizedSHA256": "3eb95b82cd4fe312b95f7500f95e3a6b4443520d43fa145e8298715928c67094"
+ },
+ "v4_1dcd56c_134idp6": {
+  "name": "Antec AX67 ARGB",
+  "source": "https://www.antec.com/product/case/ax67-argb",
+  "values": {
+   "depth": 405.0,
+   "width": 200.0,
+   "height": 449.0,
+   "maxCPU": 160,
+   "front120": 3,
+   "top120": 2
+  },
+  "normalizedSHA256": "a84ef3a49005ff58643e563a5aa52b4cd907c8bdefb539c2fa1a9ff4b92ddb42"
+ },
+ "v4_1plyx7e_2sve0g": {
+  "name": "Thermaltake View 22",
+  "source": "https://thermaltake.com/products/view-22-tempered-glass-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 491.0,
+   "width": 223.0,
+   "height": 467.0
+  },
+  "normalizedSHA256": "af2859d5e17ec9ec98d0a0e6c9585869c25fc25ed93c2c38926dabf63bbb4a43"
+ },
+ "v4_n86prk_qu2si0": {
+  "name": "Thermaltake Level 20 GT",
+  "source": "https://thermaltake.com/products/level-20-gt",
+  "values": {
+   "axisAssumed": true,
+   "depth": 592.0,
+   "width": 294.0,
+   "height": 580.0
+  },
+  "normalizedSHA256": "a98ec1e34c2cc2d0ee3814dc96d75f7f8d5e9f5319cde3cfb4c1e08b56805fdf"
+ },
+ "v4_2o7mtp_1lpj2nh": {
+  "name": "Antec NX1000",
+  "source": "https://www.antec.com/product/case/nx1000",
+  "values": {
+   "depth": 480.0,
+   "width": 245.0,
+   "height": 490.0,
+   "front120": 3,
+   "top120": 2,
+   "top140": 2
+  },
+  "normalizedSHA256": "b848ac9ebc57b21071edb179b8eaf5ef7dbe7753126c3e698bf2d9f8b82578d9"
+ },
+ "v4_je6wbe_wov47u": {
+  "name": "Antec NX420",
+  "source": "https://www.antec.com/product/case/nx420",
+  "values": {
+   "depth": 416.0,
+   "width": 221.0,
+   "height": 463.0,
+   "front120": 3,
+   "top120": 2,
+   "maxGPU": 330,
+   "maxCPU": 175,
+   "top140": 2
+  },
+  "normalizedSHA256": "7e48c147c70bf81497d47a86aaa2ad9c60dd8d0b15972ef373add33348c00dc6"
+ },
+ "v4_195rim_vj2rya": {
+  "name": "Thermaltake Element G",
+  "source": "https://thermaltake.com/products/element-g",
+  "values": {
+   "axisAssumed": true,
+   "depth": 521.0,
+   "width": 230.0,
+   "height": 480.0
+  },
+  "normalizedSHA256": "a0f9e3e77d11538e0d15d04a1c80ae12363e1e876ced586b0791c7de3f05f1af"
+ },
+ "v4_1inedx6_1lh65rm": {
+  "name": "Thermaltake Chaser A31",
+  "source": "https://thermaltake.com/products/chaser-a31",
+  "values": {
+   "axisAssumed": true,
+   "depth": 495.0,
+   "width": 212.0,
+   "height": 501.0
+  },
+  "normalizedSHA256": "da908486b263a8d5797843cd826cf2a56564b375ddc8517a401ce842df285c61"
+ },
+ "v4_dhbzvs_ic4ekq": {
+  "name": "Thermaltake Urban S71",
+  "source": "https://thermaltake.com/products/urban-s71",
+  "values": {
+   "axisAssumed": true,
+   "depth": 584.0,
+   "width": 213.0,
+   "height": 534.0
+  },
+  "normalizedSHA256": "0520f9ff76c0864f70c77677b693de49a0f4b900cdd8db3a09666cf4a0e70e52"
+ },
+ "v4_b9kq5j_7fi1d": {
+  "name": "Antec AX51",
+  "source": "https://www.antec.com/product/case/ax51",
+  "values": {
+   "depth": 410.0,
+   "width": 207.0,
+   "height": 474.0,
+   "front120": 3,
+   "top120": 2,
+   "maxGPU": 290,
+   "maxCPU": 155
+  },
+  "normalizedSHA256": "e37c086633691126f222b396c7bab6f89715d5fb337c3b3cf77f039d8bf82ca6"
+ },
+ "v4_dhcxvx_5jxd2r": {
+  "name": "Thermaltake Urban S21",
+  "source": "https://thermaltake.com/products/urban-s21",
+  "values": {
+   "axisAssumed": true,
+   "depth": 497.0,
+   "width": 185.0,
+   "height": 438.0
+  },
+  "normalizedSHA256": "26754384d4f8e8007570507d82737e3b574c2950d2b0b989754f564c07571088"
+ },
+ "v4_1ih6eyz_1a9ry3x": {
+  "name": "Thermaltake Versa H34",
+  "source": "https://thermaltake.com/products/versa-h34",
+  "values": {
+   "axisAssumed": true,
+   "depth": 506.0,
+   "width": 208.0,
+   "height": 470.0
+  },
+  "normalizedSHA256": "ec1c68da66ff049215d3609743c489e5e68f0da8ace0eac943d01bc1cf136a26"
+ },
+ "v4_za8r35_1x7kuqh": {
+  "name": "Thermaltake Versa C22 RGB Snow Edition",
+  "source": "https://thermaltake.com/products/versa-c22-rgb-snow-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 490.0,
+   "width": 198.0,
+   "height": 538.0
+  },
+  "normalizedSHA256": "9e1e0dca4515084d8543292bc28dee3e9b8363547e67b317beb13aee4bf31e27"
+ },
+ "v4_uva1d_shj9gz": {
+  "name": "Thermaltake Level 10 GTS Snow Edition",
+  "source": "https://thermaltake.com/products/level-10-gts-snow-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 510.0,
+   "width": 233.0,
+   "height": 462.0
+  },
+  "normalizedSHA256": "02908b17de0aa8bb0273fa002620ae11991e345dd3bc4bdfa70e56d5182e0256"
+ },
+ "v4_dhf2lo_ozvxc6": {
+  "name": "Thermaltake Urban S31",
+  "source": "https://thermaltake.com/products/urban-s31",
+  "values": {
+   "axisAssumed": true,
+   "depth": 520.0,
+   "width": 206.0,
+   "height": 500.0
+  },
+  "normalizedSHA256": "2a42bbd238cfbf2d0b119b3fac0a75bcab89954cc8a21529f9ec3d1808ce1963"
+ },
+ "v4_dhpzuj_1j40iah": {
+  "name": "Thermaltake Urban SD1",
+  "source": "https://thermaltake.com/products/urban-sd1",
+  "values": {
+   "axisAssumed": true,
+   "depth": 456.0,
+   "width": 280.0,
+   "height": 239.0
+  },
+  "normalizedSHA256": "8dede04008d71984934922d88efcfe4f24d130c45857bcf432a22643356303a9"
+ },
+ "v4_1squld7_jfiysv": {
+  "name": "Thermaltake Armor Revo Snow Edition",
+  "source": "https://thermaltake.com/products/armor-revo-snow-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 552.0,
+   "width": 254.0,
+   "height": 586.0
+  },
+  "normalizedSHA256": "69d1c2197c52daee312377512e2fc88bcef99ce1e046839a507919014be0a1e1"
+ },
+ "v4_1hwzpzn_125qt33": {
+  "name": "Thermaltake Armor Revo Gene",
+  "source": "https://thermaltake.com/products/armor-revo-gene",
+  "values": {
+   "axisAssumed": true,
+   "depth": 550.0,
+   "width": 252.0,
+   "height": 510.0
+  },
+  "normalizedSHA256": "0654b1f5a09be86ff74363f2f0fe89ed2e0544d404c4010459571b7bba8379b9"
+ },
+ "v4_1ekc7xb_1xtkhl7": {
+  "name": "Thermaltake ARMOR A30i",
+  "source": "https://thermaltake.com/products/armor-a30i",
+  "values": {
+   "axisAssumed": true,
+   "depth": 456.0,
+   "width": 291.0,
+   "height": 266.0
+  },
+  "normalizedSHA256": "02c070918c4e4ba4d8151b19021b40a03692c5f1ae879cf216d9b69523c55e14"
+ },
+ "v4_1inc2or_1217li7": {
+  "name": "Thermaltake Chaser A21",
+  "source": "https://thermaltake.com/products/chaser-a21",
+  "values": {
+   "axisAssumed": true,
+   "depth": 497.0,
+   "width": 195.0,
+   "height": 427.0
+  },
+  "normalizedSHA256": "51b1fa51dbeab9b8991a65a4c6b8924a17040f6c8d2fce803e9c9c13f2dfa4e6"
+ },
+ "v4_1mxb2sf_1qjyusn": {
+  "name": "Thermaltake Core V41",
+  "source": "https://thermaltake.com/products/core-v41",
+  "values": {
+   "axisAssumed": true,
+   "depth": 491.0,
+   "width": 232.0,
+   "height": 526.0
+  },
+  "normalizedSHA256": "b7c0ed71396c2b793d8d9e343983a16824cbcceb4f6aaaffc154f55b6b510adb"
+ },
+ "v4_wsnghd_1nmlktn": {
+  "name": "Thermaltake Core V51 Riing Edition",
+  "source": "https://thermaltake.com/products/core-v51-riing-edition",
+  "values": {
+   "axisAssumed": true,
+   "depth": 560.0,
+   "width": 236.0,
+   "height": 540.0
+  },
+  "normalizedSHA256": "3479b7104b1f9006505c87c2332937cf4fa3b692b5a5bb190c2b269d3b0145a2"
+ },
+ "v4_168yofb_svjel9": {
+  "name": "Thermaltake Core P5 TG Ti",
+  "source": "https://thermaltake.com/products/core-p5-tg-ti",
+  "values": {
+   "axisAssumed": true,
+   "depth": 570.0,
+   "width": 333.0,
+   "height": 608.0
+  },
+  "normalizedSHA256": "442b36ccf71864e675622ff513677ba6166ee305c82c13d0fe973d35e3009fb9"
+ },
+ "v4_dhbeq3_56gdnt": {
+  "name": "Thermaltake Urban S41",
+  "source": "https://thermaltake.com/products/urban-s41",
+  "values": {
+   "axisAssumed": true,
+   "depth": 520.0,
+   "width": 220.0,
+   "height": 516.0
+  },
+  "normalizedSHA256": "e096c6bb5a450e4a1f3f9df74e4f91ee431ecc8ec4af7e3af964a1cd9db5f793"
+ },
+ "v4_1vmombt_abcexl": {
+  "name": "Antec P82 Silent",
+  "source": "https://www.antec.com/product/case/p82-silent",
+  "values": {
+   "depth": 454.0,
+   "width": 215.0,
+   "height": 480.0,
+   "maxGPU": 380,
+   "maxCPU": 178,
+   "maxPSU": 220
+  },
+  "normalizedSHA256": "dc05c0e034b4ca76cfcf228386d96b9b1b6990675a145c316d3295b50555cd21"
+ },
+ "v4_1f2u5vp_1iq06a3": {
+  "name": "Lian Li UNI FAN TL Wireless",
+  "source": "https://lian-li.com/product/uni-fan-tl-wireless/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124,
+   "thick": 28,
+   "max_rpm": 2600,
+   "max_cfm": 90.1,
+   "pressure": 38.9324,
+   "noise": 33,
+   "reverse": false
+  },
+  "normalizedSHA256": "56c54a0335b9bbdac6d1e9419b5cda30eb241cad850ffbca238029f6c5152189"
+ },
+ "v4_weeg6_1ewfcl0": {
+  "name": "Lian Li UNI FAN SL V2",
+  "source": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 28,
+   "max_rpm": 2000,
+   "max_cfm": 64.5,
+   "pressure": 25.399223,
+   "noise": 29.2,
+   "reverse": false
+  },
+  "normalizedSHA256": "328edf00c6747734659ed7121a59dbab0a85fd7ae5122c3ae80f231cdb9f72f9"
+ },
+ "v4_vgxcfm_qbmhys": {
+  "name": "Lian Li UNI FAN CL Wireless",
+  "source": "https://lian-li.com/product/uni-fan-cl-wireless/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124,
+   "thick": 28,
+   "max_rpm": 2150,
+   "max_cfm": 77.34,
+   "pressure": 24.712758,
+   "noise": 29.8,
+   "reverse": false
+  },
+  "normalizedSHA256": "fab67576b695f847375b6252193210a57cbc59d3f12718f5834847533ae5c8f0"
+ },
+ "v4_weg4g_kauxum": {
+  "name": "Lian Li UNI FAN SL V2",
+  "source": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 25,
+   "max_rpm": 1600,
+   "max_cfm": 77.6,
+   "pressure": 20.495898,
+   "noise": 29,
+   "reverse": false
+  },
+  "normalizedSHA256": "328edf00c6747734659ed7121a59dbab0a85fd7ae5122c3ae80f231cdb9f72f9"
+ },
+ "v4_1o9ki1k_1pb1g38": {
+  "name": "Lian Li UNI FAN TL 120 Reverse Blade",
+  "source": "https://lian-li.com/product/uni-fan-tl/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124,
+   "thick": 28,
+   "max_rpm": 2300,
+   "max_cfm": 83.4,
+   "pressure": 26.085689,
+   "noise": 34,
+   "reverse": true
+  },
+  "normalizedSHA256": "96fbd87c342b18bf7ad274d4d8f7b14dae01265d0041b328607a3e9694f048cb"
+ },
+ "v4_dil0za_1jk0aic": {
+  "name": "Lian Li UNI FAN TL 120",
+  "source": "https://lian-li.com/product/uni-fan-tl/",
+  "values": {
+   "size": 120,
+   "frameWidth": 124,
+   "thick": 28,
+   "max_rpm": 2600,
+   "max_cfm": 90.1,
+   "pressure": 38.9324,
+   "noise": 33,
+   "reverse": false
+  },
+  "normalizedSHA256": "96fbd87c342b18bf7ad274d4d8f7b14dae01265d0041b328607a3e9694f048cb"
+ },
+ "v4_lq5alj_f9y56d": {
+  "name": "Lian Li UNI FAN AL120 V2",
+  "source": "https://lian-li.com/product/uni-fan-al-v2/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 28,
+   "max_rpm": 2000,
+   "max_cfm": 77.3,
+   "pressure": 29.12575,
+   "noise": 28.7,
+   "reverse": false
+  },
+  "normalizedSHA256": "538bdbc6570f63f22899c991ad293a7dcc2b2cf7e21cb3661a1b685372bd1e45"
+ },
+ "v4_if58bc_12j4roc": {
+  "name": "Lian Li UNI SL120",
+  "source": "https://lian-li.com/product/uni-fan-sl/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 25,
+   "max_rpm": 1900,
+   "max_cfm": 58.54,
+   "pressure": 24.908891,
+   "noise": 31,
+   "reverse": false
+  },
+  "normalizedSHA256": "5a3c6dc331d7a4b5d6612dda34ac67f2f922c44c50cffcc44bc7f9f7bda67d69"
+ },
+ "v4_h89zb8_19qjg2g": {
+  "name": "Lian Li Uni Fan SL",
+  "source": "https://lian-li.com/product/uni-fan-sl/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 25,
+   "max_rpm": 1500,
+   "max_cfm": 70.5,
+   "pressure": 16.377105,
+   "noise": 30,
+   "reverse": false
+  },
+  "normalizedSHA256": "5a3c6dc331d7a4b5d6612dda34ac67f2f922c44c50cffcc44bc7f9f7bda67d69"
+ },
+ "v4_lsm3on_1g345rp": {
+  "name": "Lian Li UNI FAN AL140 V2",
+  "source": "https://lian-li.com/product/uni-fan-al-v2/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 25,
+   "max_rpm": 1600,
+   "max_cfm": 81.6,
+   "pressure": 27.45862,
+   "noise": 26.8,
+   "reverse": false
+  },
+  "normalizedSHA256": "538bdbc6570f63f22899c991ad293a7dcc2b2cf7e21cb3661a1b685372bd1e45"
+ },
+ "v4_wrc8wl_2y1xnr": {
+  "name": "Lian Li UNI FAN SL V2 120",
+  "source": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 28,
+   "max_rpm": 2000,
+   "max_cfm": 64.5,
+   "pressure": 25.399223,
+   "noise": 29.2,
+   "reverse": false
+  },
+  "normalizedSHA256": "328edf00c6747734659ed7121a59dbab0a85fd7ae5122c3ae80f231cdb9f72f9"
+ },
+ "v4_ewv1wj_1gjwso9": {
+  "name": "Lian Li UNI FAN AL120",
+  "source": "https://lian-li.com/product/uni-fan-al/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 25,
+   "max_rpm": 1900,
+   "max_cfm": 64.5,
+   "pressure": 25.693423,
+   "noise": 28.3,
+   "reverse": false
+  },
+  "normalizedSHA256": "65d134ae68684f39286c4b7cea0773f8c09b5c5a1be2ea6cab8c20b59c0da4ba"
+ },
+ "v4_era0sw_8gb0gg": {
+  "name": "Lian Li Uni Fan AL",
+  "source": "https://lian-li.com/product/uni-fan-al/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 25,
+   "max_rpm": 1900,
+   "max_cfm": 64.5,
+   "pressure": 25.693423,
+   "noise": 28.3,
+   "reverse": false
+  },
+  "normalizedSHA256": "65d134ae68684f39286c4b7cea0773f8c09b5c5a1be2ea6cab8c20b59c0da4ba"
+ },
+ "v4_1xip16w_i47yp6": {
+  "name": "Phanteks M25G2-120 D-RGB",
+  "source": "https://phanteks.com/product/m25g2-120-black-d-rgb/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 2000,
+   "max_cfm": 72.72,
+   "pressure": 24.614691,
+   "noise": 35.13,
+   "reverse": false
+  },
+  "normalizedSHA256": "a863353c9fedaf2e4592d6d15d34086e8cc33f49341791c04ee8c06dcc2c660b"
+ },
+ "v4_7dd008_bdj374": {
+  "name": "Phanteks M25G2-120 D-RGB Reverse",
+  "source": "https://phanteks.com/product/m25g2-120-black-d-rgb/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 2000,
+   "max_cfm": 73.69,
+   "pressure": 19.515233,
+   "noise": 39.28,
+   "reverse": true
+  },
+  "normalizedSHA256": "a863353c9fedaf2e4592d6d15d34086e8cc33f49341791c04ee8c06dcc2c660b"
+ },
+ "v4_r05nu2_156jlms": {
+  "name": "Phanteks D30-120 Reversed",
+  "source": "https://phanteks.com/product/d30-120-black/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 30,
+   "blades": 7,
+   "max_rpm": 2000,
+   "max_cfm": 61.5,
+   "pressure": 26.674088,
+   "noise": 31.8,
+   "reverse": true
+  },
+  "normalizedSHA256": "ebbc484554eb7a8f0dc9706c8583ca47dd49d194a7e15d9f0de9f2a38eb30abd"
+ },
+ "v4_5f2qja_1e6x568": {
+  "name": "Phanteks M25G2-120",
+  "source": "https://phanteks.com/product/m25g2-120-black/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 2000,
+   "max_cfm": 72.72,
+   "pressure": 24.614691,
+   "noise": 35.13,
+   "reverse": false
+  },
+  "normalizedSHA256": "18dae4e49e4c092ce6cef55e2914f8add72186fa4925ceb08b20a50539a58eb7"
+ },
+ "v4_1cxuvse_va5gxo": {
+  "name": "Phanteks D30-120",
+  "source": "https://phanteks.com/product/d30-120-black/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 30,
+   "blades": 7,
+   "max_rpm": 2000,
+   "max_cfm": 64.3,
+   "pressure": 29.518016,
+   "noise": 30.2,
+   "reverse": false
+  },
+  "normalizedSHA256": "ebbc484554eb7a8f0dc9706c8583ca47dd49d194a7e15d9f0de9f2a38eb30abd"
+ },
+ "v4_12q1e4o_1swrb48": {
+  "name": "Phanteks M25G2-140 D-RGB Reverse",
+  "source": "https://phanteks.com/product/m25g2-140-black-d-rgb/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 1800,
+   "max_cfm": 100.07,
+   "pressure": 20.005566,
+   "noise": 40.95,
+   "reverse": true
+  },
+  "normalizedSHA256": "9b6f48f02a331a59a04dc5699364bc92cd670d3889d7e2b778fe08ef340f8958"
+ },
+ "v4_1vdqh6f_16qeg5d": {
+  "name": "Phanteks M25-120 PWM D-RGB",
+  "source": "https://phanteks.com/product/m25-120-black-d-rgb/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 2000,
+   "max_cfm": 84.26,
+   "pressure": 26.183755,
+   "noise": 35.7,
+   "reverse": false
+  },
+  "normalizedSHA256": "29cc9acb04bb7b86f233a39ebb440613bcd2af389b1dfaa9aed263f3eee94531"
+ },
+ "v4_1jhs3t4_1cxdxj2": {
+  "name": "Phanteks M25G2-140 D-RGB",
+  "source": "https://phanteks.com/product/m25g2-140-black-d-rgb/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 1800,
+   "max_cfm": 101.78,
+   "pressure": 21.868829,
+   "noise": 36.4,
+   "reverse": false
+  },
+  "normalizedSHA256": "9b6f48f02a331a59a04dc5699364bc92cd670d3889d7e2b778fe08ef340f8958"
+ },
+ "v4_aig1pe_bb34yo": {
+  "name": "Phanteks PH-F140D30R",
+  "source": "https://phanteks.com/product/d30-140-black/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 30,
+   "blades": 7,
+   "max_rpm": 1800,
+   "max_cfm": 71.76,
+   "pressure": 30.204482,
+   "noise": 32.1,
+   "reverse": true
+  },
+  "normalizedSHA256": "af8dfad9f7fae97e444a5dcab04b1f3cd4bb17cc35d9f99b92dfd1c3f947af6c"
+ },
+ "v4_xw0pue_1587kuc": {
+  "name": "Phanteks M25G2-140",
+  "source": "https://phanteks.com/product/m25g2-140-black/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 1800,
+   "max_cfm": 101.78,
+   "pressure": 21.868829,
+   "noise": 36.4,
+   "reverse": false
+  },
+  "normalizedSHA256": "568b87a11a76bad7e14dbe3fd48f19438741beb1a794ba541e394ff4dcf255d1"
+ },
+ "v4_1dw1mrb_1wrqobt": {
+  "name": "Phanteks M25-140 PWM D-RGB",
+  "source": "https://phanteks.com/product/m25-140-black-d-rgb/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 1800,
+   "max_cfm": 104.62,
+   "pressure": 27.45862,
+   "noise": 36.57,
+   "reverse": false
+  },
+  "normalizedSHA256": "fe8f456db0cbfdda475a544b7076b46a9a51760c1a09338008131eb520b1d584"
+ },
+ "v4_15vnb68_1a7zi88": {
+  "name": "Phanteks PH-F140D30",
+  "source": "https://phanteks.com/product/d30-140-black/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 30,
+   "blades": 7,
+   "max_rpm": 1800,
+   "max_cfm": 71.93,
+   "pressure": 32.558078,
+   "noise": 29.5,
+   "reverse": false
+  },
+  "normalizedSHA256": "af8dfad9f7fae97e444a5dcab04b1f3cd4bb17cc35d9f99b92dfd1c3f947af6c"
+ },
+ "v4_xm9yg9_3k8o7b": {
+  "name": "Phanteks M25-120 PWM",
+  "source": "https://phanteks.com/product/m25-120-black/",
+  "values": {
+   "size": 120,
+   "frameWidth": 120,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 2000,
+   "max_cfm": 84.26,
+   "pressure": 26.183755,
+   "noise": 35.7,
+   "reverse": false
+  },
+  "normalizedSHA256": "defc3f40b702bd9c42a6db4063f1d6757421dbb5ea10079ad46ef88ea12be091"
+ },
+ "v4_71dt49_1rptu5b": {
+  "name": "Phanteks M25-140 PWM",
+  "source": "https://phanteks.com/product/m25-140-black/",
+  "values": {
+   "size": 140,
+   "frameWidth": 140,
+   "thick": 25,
+   "blades": 9,
+   "max_rpm": 1800,
+   "max_cfm": 104.62,
+   "pressure": 27.45862,
+   "noise": 36.57,
+   "reverse": false
+  },
+  "normalizedSHA256": "5be589318ae3c5c7a70d3f8a6fbde6a703952b94b8aca0109ea8abb12e6e9539"
+ },
+ "v4_1lc8v9r_1e60qt1": {
+  "name": "ARCTIC Liquid Freezer III Pro A-RGB 360",
+  "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-360-A-RGB/ACFRE00184A",
+  "values": {
+   "radLength": 398.0,
+   "radWidth": 120.0,
+   "radDepth": 38.0,
+   "hose": 450.0,
+   "radiator_size": 360,
+   "bore": 6,
+   "outer": 12.4,
+   "pumpMin": 800,
+   "pumpMax": 2800,
+   "metal": "Al"
+  },
+  "normalizedSHA256": "d9a76ed2d94ad12d2a60d99b1b7072e473d2293ba1651bb8ac08d398f20a60c1"
+ },
+ "v4_1rpjdup_1uivzb7": {
+  "name": "Lian Li Galahad II Trinity SL-INF",
+  "source": "https://lian-li.com/product/galahad-ii-trinity/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397.5,
+   "radWidth": 119.2,
+   "radDepth": 27,
+   "hose": 385,
+   "pumpSize": [
+    74,
+    74,
+    69
+   ],
+   "ratedPump": 3200
+  },
+  "normalizedSHA256": "613fbcb5a3a9e688dfc82c4fe051fcac0b943405c7dbc31b1286386780dc33ed"
+ },
+ "v4_17cgc1g_1ffoazc": {
+  "name": "Lian Li Hydroshift LCD 360S",
+  "source": "https://lian-li.com/product/hydroshift-aio/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 403,
+   "radWidth": 124.5,
+   "radDepth": 27,
+   "hose": 475,
+   "pumpSize": [
+    72,
+    72,
+    59
+   ],
+   "pumpMax": 3800
+  },
+  "normalizedSHA256": "ad42d83db37eacd18a557f46cf000d79509cd8ae16cc7278a1d254c0d7dff63a"
+ },
+ "v4_1ujbv9r_1kiwp23": {
+  "name": "Lian Li Galahad II LCD SL-INF",
+  "source": "https://lian-li.com/product/galahad-ii-lcd/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 399.5,
+   "radWidth": 120,
+   "radDepth": 30,
+   "hose": 385,
+   "pumpSize": [
+    72.15,
+    73.05,
+    61.98
+   ],
+   "pumpMax": 3600
+  },
+  "normalizedSHA256": "dbd2b290916fb0800f62d41d3a553f71ed242badf8f608ec7e0c6285fec4c056"
+ },
+ "v4_1ldulno_151d2hq": {
+  "name": "Lian Li Hydroshift II LCD-C TL",
+  "source": "https://lian-li.com/product/hydroshift-ii/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 400,
+   "radWidth": 122,
+   "radDepth": 24,
+   "pumpMin": 2000,
+   "pumpMax": 2500,
+   "hosePair": [
+    450,
+    475
+   ]
+  },
+  "normalizedSHA256": "bd5cf7a1ddfcb393847aa40d576a4a7c1dba496b0f42d91df9eb45881f64e15d"
+ },
+ "v4_1qbmx1w_phnbj6": {
+  "name": "Lian Li Galahad II Lite RGB",
+  "source": "https://lian-li.com/product/ga-ii-lite/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397,
+   "radWidth": 120,
+   "radDepth": 27,
+   "hose": 400,
+   "pumpSize": [
+    74,
+    74,
+    67
+   ]
+  },
+  "normalizedSHA256": "69744359d0b7cfe728b68e64031d833876c2b4e86febed571f69f0c6f813dbf7"
+ },
+ "v4_5qu9nd_wp0zxb": {
+  "name": "Phanteks Glacier One 360M25 G2",
+  "source": "https://phanteks.com/product/glacier-one-360m25g2-black/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "pumpSize": [
+    85.5,
+    80.9,
+    69.17
+   ]
+  },
+  "normalizedSHA256": "95abe7a8d80132b377fbebf346596a5a0869c6263203ac7f9dec3bcf5f7c975c"
+ },
+ "v4_1a6m70o_1jong9i": {
+  "name": "Lian Li HydroShift LCD 360TL RGB",
+  "source": "https://lian-li.com/product/hydroshift-aio/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 403,
+   "radWidth": 124.5,
+   "radDepth": 31,
+   "hose": 475,
+   "pumpSize": [
+    73.2,
+    73.2,
+    58.6
+   ],
+   "pumpMax": 3200
+  },
+  "normalizedSHA256": "ad42d83db37eacd18a557f46cf000d79509cd8ae16cc7278a1d254c0d7dff63a"
+ },
+ "v4_16zwy6q_1fdqaau": {
+  "name": "Thermaltake TH360 V2 ARGB Sync",
+  "source": "https://thermaltake.com/products/th360-v2-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 396.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "07f82f3d9c035cc01dc51ace4f51754ba9e02ffd176a0e7bfc0bcf663e722cea"
+ },
+ "v4_100n2q9_ai719v": {
+  "name": "Lian Li GALAHAD AIO 360 RGB UNI FAN SL120 EDITION",
+  "source": "https://lian-li.com/product/galahad-aio-uni-fan-sl-edition-240-360/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397.5,
+   "radWidth": 123.5,
+   "radDepth": 27,
+   "pumpSize": [
+    87.1,
+    74,
+    62
+   ]
+  },
+  "normalizedSHA256": "66e61c9e41a70afb61f0f1ad5e1e5fb0c0e8ea7e4cdbb5ac6fd8a508da2335e3"
+ },
+ "v4_6xushu_1dwl890": {
+  "name": "Lian Li HydroShift LCD 360R RGB",
+  "source": "https://lian-li.com/product/hydroshift-aio/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 403,
+   "radWidth": 124.5,
+   "radDepth": 31,
+   "hose": 475,
+   "pumpSize": [
+    73.2,
+    73.2,
+    58.6
+   ],
+   "pumpMax": 3200
+  },
+  "normalizedSHA256": "ad42d83db37eacd18a557f46cf000d79509cd8ae16cc7278a1d254c0d7dff63a"
+ },
+ "v4_r5cieq_x4may6": {
+  "name": "Lian Li Galahad II Trinity",
+  "source": "https://lian-li.com/product/galahad-ii-trinity/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397.5,
+   "radWidth": 119.2,
+   "radDepth": 27,
+   "hose": 385,
+   "pumpSize": [
+    74,
+    74,
+    69
+   ],
+   "ratedPump": 3200
+  },
+  "normalizedSHA256": "613fbcb5a3a9e688dfc82c4fe051fcac0b943405c7dbc31b1286386780dc33ed"
+ },
+ "v4_qq3khf_9tl88z": {
+  "name": "Lian Li Hydroshift II LCD-C CL",
+  "source": "https://lian-li.com/product/hydroshift-ii/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 400,
+   "radWidth": 122,
+   "radDepth": 24,
+   "pumpMin": 2000,
+   "pumpMax": 2500,
+   "hosePair": [
+    450,
+    475
+   ]
+  },
+  "normalizedSHA256": "bd5cf7a1ddfcb393847aa40d576a4a7c1dba496b0f42d91df9eb45881f64e15d"
+ },
+ "v4_ptj1x7_g7iob9": {
+  "name": "Lian Li Galahad II Lite Performance",
+  "source": "https://lian-li.com/product/ga-ii-lite/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397,
+   "radWidth": 120,
+   "radDepth": 27,
+   "hose": 400,
+   "pumpSize": [
+    74,
+    74,
+    67
+   ]
+  },
+  "normalizedSHA256": "69744359d0b7cfe728b68e64031d833876c2b4e86febed571f69f0c6f813dbf7"
+ },
+ "v4_999nvu_1tqyhvs": {
+  "name": "Lian Li Galahad II Trinity Performance",
+  "source": "https://lian-li.com/product/galahad-ii-trinity-performance/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 396,
+   "radWidth": 130,
+   "radDepth": 32,
+   "hose": 385,
+   "pumpSize": [
+    74,
+    74,
+    79
+   ],
+   "ratedPump": 4200
+  },
+  "normalizedSHA256": "0d400ea4be6305153a4ceff9edf01ae3316cd892cceb8321cf6680cc258244e3"
+ },
+ "v4_m3k74i_k07u36": {
+  "name": "Thermaltake TH240 V2 ARGB Sync",
+  "source": "https://thermaltake.com/products/th240-v2-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 276.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "1ee061c471fed793f758eaa7a7fc52bbba1d504b495dcae46e4063682d3e7b7f"
+ },
+ "v4_1vomr21_cvwfqd": {
+  "name": "Fractal Design Lumen S24 RGB V2",
+  "source": "https://www.fractal-design.com/products/water-cooling/lumen-series/lumen-s24/lumen-s24-v2-rgb/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 272.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "hose": 400.0
+  },
+  "normalizedSHA256": "fa6eee3b7b142484053fc89ca023a1a9dfb2b4acb4d84d3f0e9cd38b028c530a"
+ },
+ "v4_r5cktt_1sx29s7": {
+  "name": "Lian Li Galahad II Trinity",
+  "source": "https://lian-li.com/product/galahad-ii-trinity/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 277.5,
+   "radWidth": 119.2,
+   "radDepth": 27,
+   "hose": 385,
+   "pumpSize": [
+    74,
+    74,
+    69
+   ],
+   "ratedPump": 3200
+  },
+  "normalizedSHA256": "613fbcb5a3a9e688dfc82c4fe051fcac0b943405c7dbc31b1286386780dc33ed"
+ },
+ "v4_6f0g3i_1ulxw62": {
+  "name": "Phanteks Glacier One D30 X2",
+  "source": "https://phanteks.com/product/glacier-one-360d30-x2-black/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "pumpSize": [
+    85.5,
+    80.9,
+    65.9
+   ]
+  },
+  "normalizedSHA256": "cfbb30bd73e324b9edd0fa27a31c9e9abbfb6337e014a74e16a1a578e9482dca"
+ },
+ "v4_1ib85zm_q9ne1k": {
+  "name": "Lian Li GALAHAD AIO 360 RGB",
+  "source": "https://lian-li.com/product/galahad-240-360/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397.5,
+   "radWidth": 123.5,
+   "radDepth": 27,
+   "pumpSize": [
+    87.1,
+    74,
+    62
+   ]
+  },
+  "normalizedSHA256": "60d5970d6f48e3eda202167dbc98a6b00111db6901b3f62cb308803cf962eda3"
+ },
+ "v4_1w5m8zd_qc3ad": {
+  "name": "Fractal Design Lumen S28 RGB V2",
+  "source": "https://www.fractal-design.com/products/water-cooling/lumen-series/lumen-s28/lumen-s28-v2-rgb/",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 313.0,
+   "radWidth": 140.0,
+   "radDepth": 27.0,
+   "hose": 400.0
+  },
+  "normalizedSHA256": "1e6d267e8567d16b65e4f9bedcd2376dbe03480699ec6b0ea31876f6d12d75db"
+ },
+ "v4_ptizeg_1j3t724": {
+  "name": "Lian Li Galahad II Lite Performance",
+  "source": "https://lian-li.com/product/ga-ii-lite/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 276,
+   "radWidth": 120,
+   "radDepth": 27,
+   "hose": 400,
+   "pumpSize": [
+    74,
+    74,
+    67
+   ]
+  },
+  "normalizedSHA256": "69744359d0b7cfe728b68e64031d833876c2b4e86febed571f69f0c6f813dbf7"
+ },
+ "v4_h82vmh_11oye4z": {
+  "name": "Fractal Design Lumen S36 RGB V2",
+  "source": "https://www.fractal-design.com/products/water-cooling/lumen-series/lumen-s36/lumen-s36-v2-rgb/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 392.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "hose": 400.0
+  },
+  "normalizedSHA256": "9eb264151cea7610f4417da1cc129453acbeba0a4739f8d38336dca9f12e7a2b"
+ },
+ "v4_14g0h7g_6gcepi": {
+  "name": "Lian Li Galahad II LCD",
+  "source": "https://lian-li.com/product/galahad-ii-lcd/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 399.5,
+   "radWidth": 120,
+   "radDepth": 30,
+   "hose": 385,
+   "pumpSize": [
+    72.15,
+    73.05,
+    61.98
+   ],
+   "pumpMax": 3600
+  },
+  "normalizedSHA256": "dbd2b290916fb0800f62d41d3a553f71ed242badf8f608ec7e0c6285fec4c056"
+ },
+ "v4_1t5jru9_ctfxx1": {
+  "name": "Lian Li GALAHAD AIO 240 RGB UNI FAN SL120 EDITION",
+  "source": "https://lian-li.com/product/galahad-aio-uni-fan-sl-edition-240-360/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 273,
+   "radWidth": 123.5,
+   "radDepth": 27,
+   "pumpSize": [
+    87.1,
+    74,
+    62
+   ]
+  },
+  "normalizedSHA256": "66e61c9e41a70afb61f0f1ad5e1e5fb0c0e8ea7e4cdbb5ac6fd8a508da2335e3"
+ },
+ "v4_1rpjbfm_1527qby": {
+  "name": "Lian Li Galahad II Trinity SL-INF",
+  "source": "https://lian-li.com/product/galahad-ii-trinity/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 277.5,
+   "radWidth": 119.2,
+   "radDepth": 27,
+   "hose": 385,
+   "pumpSize": [
+    74,
+    74,
+    69
+   ],
+   "ratedPump": 3200
+  },
+  "normalizedSHA256": "613fbcb5a3a9e688dfc82c4fe051fcac0b943405c7dbc31b1286386780dc33ed"
+ },
+ "v4_wl198y_1c79v4i": {
+  "name": "Thermaltake TH280 V2 ARGB Sync",
+  "source": "https://thermaltake.com/products/th280-v2-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 317.0,
+   "radWidth": 139.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "e196c33c61478cea3ac8672769bb3c553c20ce8835d4a76db279ce7a5dba9acc"
+ },
+ "v4_1tnzd3m_uhost2": {
+  "name": "Thermaltake TH120 V2 ARGB Sync",
+  "source": "https://thermaltake.com/products/th120-v2-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 120,
+   "radLength": 157.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "3c352af6a273d75504e37eac0c4f06916f921cb3250e6aee1311976d6f1de3cc"
+ },
+ "v4_14g0g5v_10185zn": {
+  "name": "Lian Li Galahad II LCD",
+  "source": "https://lian-li.com/product/galahad-ii-lcd/",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 319.5,
+   "radWidth": 140,
+   "radDepth": 30,
+   "hose": 385,
+   "pumpSize": [
+    72.15,
+    73.05,
+    61.98
+   ],
+   "pumpMax": 3600
+  },
+  "normalizedSHA256": "dbd2b290916fb0800f62d41d3a553f71ed242badf8f608ec7e0c6285fec4c056"
+ },
+ "v4_vnmxlt_1oronv5": {
+  "name": "Phanteks GLACIER ONE 420D30",
+  "source": "https://phanteks.com/product/glacier-one-420d30-black/",
+  "values": {
+   "radiator_size": 420,
+   "radLength": 456.0,
+   "radWidth": 138.5,
+   "radDepth": 27.0,
+   "pumpSize": [
+    76.0,
+    64.0,
+    51.4
+   ]
+  },
+  "normalizedSHA256": "d6761b3acb4baca52031099aed8cf630a0e09ccaf48d8c64609bcd9ca813bf39"
+ },
+ "v4_10njpb5_o6gsfx": {
+  "name": "Phanteks GLACIER ONE 360D30",
+  "source": "https://phanteks.com/product/glacier-one-360d30-black/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 397.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "pumpSize": [
+    76.0,
+    64.0,
+    51.4
+   ]
+  },
+  "normalizedSHA256": "d8c1e02c969e330f19ea447c92402afcb983fc010987b23e1aea9d6441e5a9df"
+ },
+ "v4_1qbmwbb_1lmgurf": {
+  "name": "Lian Li Galahad II Lite RGB",
+  "source": "https://lian-li.com/product/ga-ii-lite/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 276,
+   "radWidth": 120,
+   "radDepth": 27,
+   "hose": 400,
+   "pumpSize": [
+    74,
+    74,
+    67
+   ]
+  },
+  "normalizedSHA256": "69744359d0b7cfe728b68e64031d833876c2b4e86febed571f69f0c6f813dbf7"
+ },
+ "v4_1pq7y4u_1gdbey0": {
+  "name": "Fractal Design Lumen S36 V2",
+  "source": "https://www.fractal-design.com/products/water-cooling/lumen-series/lumen-s36/lumen-s36-v2/",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 392.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "hose": 400.0
+  },
+  "normalizedSHA256": "ec5a66ce812d3db7d76cee404ac971f2546dc2b4a8a391110f04a1fb5967e447"
+ },
+ "v4_ulvm0t_1e4qt8b": {
+  "name": "Thermaltake TOUGHLIQUID Ultra",
+  "source": "https://thermaltake.com/products/toughliquid-ultra-360-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 395.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "d1bbbed8b57f252b7be54e6becbbc2a5b1d1eb57c15cef3ccebf6258eb478765"
+ },
+ "v4_m2a6xe_w3m726": {
+  "name": "Thermaltake TH420 V2 ARGB Sync",
+  "source": "https://thermaltake.com/products/th420-v2-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 420,
+   "radLength": 456.0,
+   "radWidth": 139.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "741cc96009cc98cdf6a821c956bb65237ccbe1666c61627830fae109af9962df"
+ },
+ "v4_11mpbu6_1vdbn0m": {
+  "name": "Fractal Design Lumen S24 V2",
+  "source": "https://www.fractal-design.com/products/water-cooling/lumen-series/lumen-s24/lumen-s24-v2/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 272.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "hose": 400.0
+  },
+  "normalizedSHA256": "9f823a5e2bd30e52879d25fe3b05545864d9bcc6913cea9edc7b6f17ca2c33f8"
+ },
+ "v4_c33fh2_g1tjdy": {
+  "name": "Thermaltake TH120 ARGB Sync",
+  "source": "https://thermaltake.com/products/th120-argb-sync-aio-liquid-cooler",
+  "values": {
+   "radiator_size": 120,
+   "radLength": 153.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "52c22c3f28f38593628e2f7aff7d4a0c79b1199dd09ef9519f8cc3c156255e74"
+ },
+ "v4_xw7fe6_ip8s0e": {
+  "name": "Fractal Design Lumen S28 V2",
+  "source": "https://www.fractal-design.com/products/water-cooling/lumen-series/lumen-s28/lumen-s28-v2/",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 313.0,
+   "radWidth": 140.0,
+   "radDepth": 27.0,
+   "hose": 400.0
+  },
+  "normalizedSHA256": "e31fd6915d890928b7c6b8b482249e3feac4835b46978840e297f768ddf32b41"
+ },
+ "v4_19ltewi_1ts5v1u": {
+  "name": "Lian Li GALAHAD AIO 240 RGB",
+  "source": "https://lian-li.com/product/galahad-240-360/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 273,
+   "radWidth": 123.5,
+   "radDepth": 27,
+   "pumpSize": [
+    87.1,
+    74,
+    62
+   ]
+  },
+  "normalizedSHA256": "60d5970d6f48e3eda202167dbc98a6b00111db6901b3f62cb308803cf962eda3"
+ },
+ "v4_1t1x5nj_joe2bx": {
+  "name": "Thermaltake Floe DX RGB 360 TT Premium Edition",
+  "source": "https://thermaltake.com/products/floe-dx-rgb-360-tt-premium-edition",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 393.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "714e8207708a4713990de7301d0d71f180da4a1fd8660e951873b036230b6e73"
+ },
+ "v4_vfx75d_1mz2uy9": {
+  "name": "Thermaltake TH420 V2 Ultra EX ARGB Sync",
+  "source": "https://thermaltake.com/products/th420-v2-ultra-ex-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 420,
+   "radLength": 456.0,
+   "radWidth": 139.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "bbd7076f7cc72aa93ed90425c25703c70971ae50b5c44e7400e3ff46bc969c20"
+ },
+ "v4_gh3qwi_2o5z96": {
+  "name": "Thermaltake Water 3.0 120 ARGB Sync",
+  "source": "https://thermaltake.com/products/water-3-0-120-argb-sync",
+  "values": {
+   "radiator_size": 120,
+   "radLength": 151.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "ab398ce08c476c690f31b4059cc5f6d3730269c72b0908c835c40a7d1b2219ad"
+ },
+ "v4_8588eq_1sjnwis": {
+  "name": "Thermaltake Water 3.0 240 ARGB Sync",
+  "source": "https://thermaltake.com/products/water-3-0-240-argb-sync",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 270.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "ce8c0af654a27b09f9eb0f08401ac3e565405aac6fc9904d364950d71fd5d3ec"
+ },
+ "v4_n748wh_6epbu3": {
+  "name": "Thermaltake TH360 V2 Ultra EX ARGB Sync",
+  "source": "https://thermaltake.com/products/th360-v2-ultra-ex-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 396.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "70b668f123f1005642a13cae4e92ea634a954002d5f6bb77523f00bfb3262394"
+ },
+ "v4_g3jcuv_1s2mqsn": {
+  "name": "Thermaltake TOUGHLIQUID 360 EX Pro ARGB Sync",
+  "source": "https://thermaltake.com/products/toughliquid-360-ex-pro-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 396.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "ebeb4f4f641d081f18db6e2c15706486ec60b2c3234fd4868a41de65904098b5"
+ },
+ "v4_rjrpwm_1520afo": {
+  "name": "Thermaltake Water 3.0 360 ARGB Sync Edition",
+  "source": "https://thermaltake.com/products/water-3-0-360-argb-sync",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 394.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "77214698d4fda5a7ae3431f50799f216ce2190d80338ace586d3dce6e699634c"
+ },
+ "v4_10icryv_ukbrov": {
+  "name": "Thermaltake TOUGHLIQUID 420 EX Pro ARGB Sync",
+  "source": "https://thermaltake.com/products/toughliquid-420-ex-pro-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 420,
+   "radLength": 456.0,
+   "radWidth": 139.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "13e585966898d7bdee469d3986e77177fc71109353363883eec57d680bf1e58f"
+ },
+ "v4_u29rjq_1pmkyv0": {
+  "name": "Thermaltake TH420 ARGB Sync",
+  "source": "https://thermaltake.com/products/th420-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 420,
+   "radLength": 456.0,
+   "radWidth": 140.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "cb02efff5c6f5abb0881448e3350cb95b56520aa094af9d887b1f214518e35a4"
+ },
+ "v4_ulvl8e_ejh1pu": {
+  "name": "Thermaltake TOUGHLIQUID Ultra",
+  "source": "https://thermaltake.com/products/toughliquid-ultra-420-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 420,
+   "radLength": 456.0,
+   "radWidth": 140.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "269b11e0766fd3e87829b5957f8f0cacbd78f94c1857b017af2dd73d10ece793"
+ },
+ "v4_17ujq9i_1n45rkw": {
+  "name": "Thermaltake TH240 ARGB Sync",
+  "source": "https://thermaltake.com/products/th240-argb-sync-aio-liquid-cooler",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 273.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "1da0c5ad39cad2f70651b946ddd91a15666730001e9b750c1e0e99096de2509e"
+ },
+ "v4_ulvjlq_1fay78m": {
+  "name": "Thermaltake TOUGHLIQUID Ultra",
+  "source": "https://thermaltake.com/products/toughliquid-ultra-240-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 273.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "316c8c9575d6f6d2f201cc0182764c837064347f7f7117a4d613300708d2d281"
+ },
+ "v4_v5uf4n_wmg07f": {
+  "name": "Thermaltake TOUGHLIQUID 240 EX Pro ARGB Sync",
+  "source": "https://thermaltake.com/products/toughliquid-240-ex-pro-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 276.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "db0d04cd0e99b23b8b9e8d12750bf445f84dc7a54c6b4dc7b025a5ce68d1c436"
+ },
+ "v4_1mykq52_9o5jm": {
+  "name": "Thermaltake TH360 ARGB Sync",
+  "source": "https://thermaltake.com/products/th360-argb-sync-aio-liquid-cooler",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 395.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "01d7f8dc730ef83fb9c4bf64df59e79de35f4516b01a61a76d453bb3d7a94e15"
+ },
+ "v4_ulvjaq_mgicp6": {
+  "name": "Thermaltake TOUGHLIQUID Ultra",
+  "source": "https://thermaltake.com/products/toughliquid-ultra-280-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 314.0,
+   "radWidth": 140.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "26967d45ac615892918b08e7808876d6f5ed6160ed9e144ae3d719f8c8ec66b3"
+ },
+ "v4_xkncqe_x5su3m": {
+  "name": "Thermaltake TOUGHLIQUID ARGB",
+  "source": "https://thermaltake.com/products/toughliquid-240-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 273.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "72360ce923237fdb3c01eb66b335ea7089e6e0009ed7b8375d8ca36335b4f4cc"
+ },
+ "v4_povkpt_1hx20xx": {
+  "name": "Phanteks GLACIER ONE 240D30",
+  "source": "https://phanteks.com/product/glacierone-240d30-black/",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 277.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0,
+   "pumpSize": [
+    76.0,
+    64.0,
+    51.4
+   ]
+  },
+  "normalizedSHA256": "96aed5223f9d0aa9aeb2c69442c5316f7654f08f4be83ec7ea740fbacb3dfad0"
+ },
+ "v4_ywib14_15aea44": {
+  "name": "Thermaltake Floe Riing RGB 360 TT Premium Edition",
+  "source": "https://thermaltake.com/products/floe-riing-rgb-360-tt-premium-edition",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 393.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "a2c6d1e7e9458991e21673cc5cb1b52e39a315fe23e516ee5228a6afc57c69c2"
+ },
+ "v4_1q8jspk_8wlk2o": {
+  "name": "Thermaltake Floe Riing RGB 240 TT Premium Edition",
+  "source": "https://thermaltake.com/products/floe-riing-rgb-240-tt-premium-edition",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 270.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "36545fba17885a76003057e289fdf7498fcec1aed3cc8a645813670827d83ea7"
+ },
+ "v4_vhxpt_10wtj0h": {
+  "name": "Thermaltake TH240 V2 Ultra EX ARGB Sync",
+  "source": "https://thermaltake.com/products/th240-v2-ultra-ex-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 276.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "2eec5e76bc351f30561abd0befde86dfd83b42b80eacedd8741f4323cd2e3907"
+ },
+ "v4_11pvnz3_sbkmsh": {
+  "name": "Thermaltake Floe DX RGB 240 TT Premium Edition",
+  "source": "https://thermaltake.com/products/floe-dx-rgb-240-tt-premium-edition",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 270.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "a9efdccd774fc3a56d8ec9975aa68b907e6567cafc48888a87b9b3002f9399ad"
+ },
+ "v4_1l3404v_cqmosb": {
+  "name": "Thermaltake Water 3.0 Ultimate",
+  "source": "https://thermaltake.com/products/water-3-0-ultimate",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 393.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "2669892fd094dd96144da73e54584dd0fd09c01f918f7e3c956469e1a1228ba3"
+ },
+ "v4_w54fsf_19d307n": {
+  "name": "Thermaltake Water 3.0 Riing RGB 280",
+  "source": "https://thermaltake.com/products/water-3-0-riing-rgb-280",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 313.0,
+   "radWidth": 139.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "0b6d1a858e9a864f876bd73146603f00ac5588336d68d45a080c929e49ca252c"
+ },
+ "v4_1vv24q9_1h3as6x": {
+  "name": "Thermaltake TH280 V2 Ultra EX ARGB Sync",
+  "source": "https://thermaltake.com/products/th280-v2-ultra-ex-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 317.0,
+   "radWidth": 139.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "dad75a7bfc5b05462b6a5c04ac1f376f9e97b0be1cb752bef309488b6ec5d2eb"
+ },
+ "v4_7j272n_np6vox": {
+  "name": "Thermaltake Water 3.0 Riing RGB 360",
+  "source": "https://thermaltake.com/products/water-3-0-riing-rgb-360",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 392.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "eb6de33197ac75d4f24bf9e6921cabc827a33aa1c4b7d3636fc12dbfabd14202"
+ },
+ "v4_1503u23_1dt70m7": {
+  "name": "Thermaltake Water 3.0 Riing Red 280",
+  "source": "https://thermaltake.com/products/water-3-0-riing-red-280",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 313.0,
+   "radWidth": 139.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "1c0dd7d52a65e98823fe80f23981e14199a5a9f8bf06b49cabcb5233c4719313"
+ },
+ "v4_xkncu2_zevwum": {
+  "name": "Thermaltake TOUGHLIQUID ARGB",
+  "source": "https://thermaltake.com/products/toughliquid-280-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 280,
+   "radLength": 314.0,
+   "radWidth": 140.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "aef141307790649e3bf4b3844daf8f5ac3b86b1a6116e60885d987fec88b8be7"
+ },
+ "v4_xknf5h_w14baf": {
+  "name": "Thermaltake TOUGHLIQUID ARGB",
+  "source": "https://thermaltake.com/products/toughliquid-360-argb-sync-all-in-one-liquid-cooler",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 395.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "36605f40e72f128575bd7c252f9494859921c022d63790fa31412f54ba64f568"
+ },
+ "v4_1ae5ran_1awmdmj": {
+  "name": "Thermaltake Water 3.0 Riing RGB 240",
+  "source": "https://thermaltake.com/products/water-3-0-riing-rgb-240",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 270.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "d2cb6961096ec8d543653d8e4343f463b3e9de71ba22983c4fbd4d9241e7c34e"
+ },
+ "v4_1084sog_1jqwb5a": {
+  "name": "Thermaltake Water 3.0 Extreme S",
+  "source": "https://thermaltake.com/products/water-3-0-extreme-s",
+  "values": {
+   "radiator_size": 240,
+   "radLength": 270.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "e8736af963a1e96a985fe617b27adc07e4347613d2b4e6a9c46bfced9897c397"
+ },
+ "v4_iyp8c1_5q3ucl": {
+  "name": "Thermaltake Floe Riing RGB 360 TR4 Edition",
+  "source": "https://thermaltake.com/products/floe-riing-rgb-360-tr4-edition",
+  "values": {
+   "radiator_size": 360,
+   "radLength": 393.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "0589ac4b0e1cfa244191823e5b02936aab9084dae8f8f132586bf3b3927890b0"
+ },
+ "v4_1nnw34b_10wiri9": {
+  "name": "Thermaltake Water 3.0 Riing Red 140",
+  "source": "https://thermaltake.com/products/water-3-0-riing-red-140",
+  "values": {
+   "radiator_size": 140,
+   "radLength": 172.0,
+   "radWidth": 140.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "cbbacb74aee49c42245c20452592ab216ebdaf8a3c83b3146a83fe7629300a9e"
+ },
+ "v4_1mb40cf_jvkv6h": {
+  "name": "Thermaltake Water 3.0 Performer C + LNC",
+  "source": "https://thermaltake.com/products/water-3-0-performer-c-lnc",
+  "values": {
+   "radiator_size": 120,
+   "radLength": 151.0,
+   "radWidth": 120.0,
+   "radDepth": 27.0
+  },
+  "normalizedSHA256": "0d719f08f5e2c460415f475f9b31d26c0e3354ad146f8350bde9e4ff37feb322"
+ }
+}

@@ -1,0 +1,191 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _b8cf4d35-20260127 OPENFOAM=2412 patch=260127 version=2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : decomposePar -fileHandler collated
+Date   : Oct 25 2026
+Time   : 15:39:40
+Host   : DESKTOP-UKKR35C
+PID    : 8066
+I/O    : collated [unthreaded] (maxThreadFileBufferSize = 0).
+         With non-blocking transfer, buffer-size = 1e+09
+Case   : /mnt/pcCaseAirflow/runs/custom_personal
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStamp (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+
+
+Decomposing mesh
+
+Create mesh
+
+Calculating distribution of cells
+Decomposition method scotch [6] (region region0)
+
+Finished decomposition in 1.17 s
+
+Calculating original mesh data
+
+Distributing cells to processors
+
+Distributing faces to processors
+
+Distributing points to processors
+
+Constructing processor meshes
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+
+Processor 0
+    Number of cells = 63911
+    Number of points = 71918
+    Number of faces shared with processor 1 = 1632
+    Number of faces shared with processor 2 = 47
+    Number of faces shared with processor 3 = 1175
+    Number of faces shared with processor 4 = 148
+    Number of processor patches = 4
+    Number of processor faces = 3002
+    Number of boundary faces = 11586
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+
+Processor 1
+    Number of cells = 63402
+    Number of points = 73566
+    Number of faces shared with processor 0 = 1632
+    Number of faces shared with processor 2 = 1582
+    Number of faces shared with processor 4 = 2386
+    Number of processor patches = 3
+    Number of processor faces = 5600
+    Number of boundary faces = 12091
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+
+Processor 2
+    Number of cells = 64171
+    Number of points = 71874
+    Number of faces shared with processor 0 = 47
+    Number of faces shared with processor 1 = 1582
+    Number of processor patches = 2
+    Number of processor faces = 1629
+    Number of boundary faces = 12185
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+
+Processor 3
+    Number of cells = 64317
+    Number of points = 69931
+    Number of faces shared with processor 0 = 1175
+    Number of faces shared with processor 4 = 688
+    Number of faces shared with processor 5 = 1450
+    Number of processor patches = 3
+    Number of processor faces = 3313
+    Number of boundary faces = 6512
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+
+Processor 4
+    Number of cells = 63596
+    Number of points = 69630
+    Number of faces shared with processor 0 = 148
+    Number of faces shared with processor 1 = 2386
+    Number of faces shared with processor 3 = 688
+    Number of faces shared with processor 5 = 2564
+    Number of processor patches = 4
+    Number of processor faces = 5786
+    Number of boundary faces = 4926
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+
+Processor 5
+    Number of cells = 63291
+    Number of points = 68690
+    Number of faces shared with processor 3 = 1450
+    Number of faces shared with processor 4 = 2564
+    Number of processor patches = 2
+    Number of processor faces = 4014
+    Number of boundary faces = 5393
+
+Number of processor faces = 11672
+Max number of cells = 64317 (0.8398486% above average 63781.33)
+Max number of processor patches = 4 (33.33333% above average 3)
+Max number of faces between processors = 5786 (48.71487% above average 3890.667)
+
+Time = 0
+Using dynamicCode for patch gpu_out on field T at line 11 in "/mnt/pcCaseAirflow/runs/custom_personal/0/T/boundaryField/gpu_out"
+Using dynamicCode for patch cpu_out on field T at line 13 in "/mnt/pcCaseAirflow/runs/custom_personal/0/T/boundaryField/cpu_out"
+Using dynamicCode for patch vent_front on field p at line 14 in "/mnt/pcCaseAirflow/runs/custom_personal/0/p/boundaryField/vent_front"
+Using dynamicCode for patch vent_slots on field p at line 28 in "/mnt/pcCaseAirflow/runs/custom_personal/0/p/boundaryField/vent_slots"
+
+Processor 0: field transfer
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+Processor 1: field transfer
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+Processor 2: field transfer
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+Processor 3: field transfer
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+Processor 4: field transfer
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+Processor 5: field transfer
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+
+End
+

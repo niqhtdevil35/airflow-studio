@@ -1,0 +1,42 @@
+# Local dependencies, temporary output and editor state
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.tmp
+*.swp
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# OpenFOAM regenerates these WSL links from the adjacent C and H files.
+**/dynamicCode/*/lnInclude/
+
+# Local settings and private credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+.ssh/
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.json
+*.local.json
+*.local.env

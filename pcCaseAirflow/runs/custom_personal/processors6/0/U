@@ -1,0 +1,653 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       decomposedBlockData;
+    location    "0";
+    object      U;
+    data.format binary;
+    data.class  volVectorField;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+
+// processor0
+2767
+(FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    walls
+    {
+        type            noSlip;
+    }
+    cpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.02;
+        value           nonuniform List<vector> 0;
+    }
+    cpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.02;
+        value           nonuniform List<vector> 0;
+    }
+    vent_front
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    vent_slots
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    vent_top
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_high
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_low
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_mid
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_front
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.023007;
+        value           nonuniform List<vector> 0;
+    }
+    gpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.04;
+        value           uniform (0 0 0);
+    }
+    gpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.04;
+        value           uniform (0 0 0);
+    }
+    procBoundary0to1
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary0to2
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary0to3
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary0to4
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+}
+)
+
+// processor1
+2446
+(dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    walls
+    {
+        type            noSlip;
+    }
+    cpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.02;
+        value           uniform (0 0 0);
+    }
+    cpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.02;
+        value           nonuniform List<vector> 0;
+    }
+    vent_front
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    vent_slots
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    vent_top
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    fan_front_high
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_low
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_mid
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_front
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    fan_top_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.023007;
+        value           uniform (0 0 0);
+    }
+    gpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.04;
+        value           uniform (0 0 0);
+    }
+    gpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.04;
+        value           uniform (0 0 0);
+    }
+    procBoundary1to0
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary1to2
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary1to4
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+}
+)
+
+// processor2
+2357
+(dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    walls
+    {
+        type            noSlip;
+    }
+    cpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.02;
+        value           nonuniform List<vector> 0;
+    }
+    cpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.02;
+        value           uniform (0 0 0);
+    }
+    vent_front
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    vent_slots
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    vent_top
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    fan_front_high
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_low
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_mid
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.016518;
+        value           uniform (0 0 0);
+    }
+    fan_top_front
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.023007;
+        value           uniform (0 0 0);
+    }
+    gpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.04;
+        value           nonuniform List<vector> 0;
+    }
+    gpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.04;
+        value           uniform (0 0 0);
+    }
+    procBoundary2to0
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary2to1
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+}
+)
+
+// processor3
+2466
+(dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    walls
+    {
+        type            noSlip;
+    }
+    cpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.02;
+        value           nonuniform List<vector> 0;
+    }
+    cpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.02;
+        value           nonuniform List<vector> 0;
+    }
+    vent_front
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    vent_slots
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    vent_top
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_high
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_low
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           uniform (0 0 0);
+    }
+    fan_front_mid
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           uniform (0 0 0);
+    }
+    fan_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_front
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.023007;
+        value           nonuniform List<vector> 0;
+    }
+    gpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.04;
+        value           uniform (0 0 0);
+    }
+    gpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.04;
+        value           uniform (0 0 0);
+    }
+    procBoundary3to0
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary3to4
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary3to5
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+}
+)
+
+// processor4
+2595
+(dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    walls
+    {
+        type            noSlip;
+    }
+    cpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.02;
+        value           nonuniform List<vector> 0;
+    }
+    cpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.02;
+        value           nonuniform List<vector> 0;
+    }
+    vent_front
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    vent_slots
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    vent_top
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    fan_front_high
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_low
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_mid
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_front
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    fan_top_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.023007;
+        value           nonuniform List<vector> 0;
+    }
+    gpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.04;
+        value           nonuniform List<vector> 0;
+    }
+    gpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.04;
+        value           uniform (0 0 0);
+    }
+    procBoundary4to0
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary4to1
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary4to3
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary4to5
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+}
+)
+
+// processor5
+2377
+(dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    walls
+    {
+        type            noSlip;
+    }
+    cpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.02;
+        value           nonuniform List<vector> 0;
+    }
+    cpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.02;
+        value           nonuniform List<vector> 0;
+    }
+    vent_front
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    vent_slots
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    vent_top
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_high
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           uniform (0 0 0);
+    }
+    fan_front_low
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_front_mid
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.016518;
+        value           uniform (0 0 0);
+    }
+    fan_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.016518;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_front
+    {
+        type            pressureInletOutletVelocity;
+        value           nonuniform List<vector> 0;
+    }
+    fan_top_rear
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.023007;
+        value           nonuniform List<vector> 0;
+    }
+    gpu_in
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant -0.04;
+        value           nonuniform List<vector> 0;
+    }
+    gpu_out
+    {
+        type            flowRateInletVelocity;
+        volumetricFlowRate constant 0.04;
+        value           nonuniform List<vector> 0;
+    }
+    procBoundary5to3
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+    procBoundary5to4
+    {
+        type            processor;
+        value           uniform (0 0 0);
+    }
+}
+)

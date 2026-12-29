@@ -1,0 +1,23 @@
+FoamFile
+{
+ version 2.0; format ascii; class volVectorField; object U;
+}
+dimensions [0 1 -1 0 0 0 0];
+internalField uniform (0 0 0);
+boundaryField
+{
+walls { type noSlip; }
+gpu_in { type flowRateInletVelocity; volumetricFlowRate constant -0.055; extrapolateProfile no; value uniform (0 0 0); }
+gpu_out { type flowRateInletVelocity; volumetricFlowRate constant 0.055; extrapolateProfile no; value uniform (0 0 0); }
+cpu_in { type flowRateInletVelocity; volumetricFlowRate constant -0.02; extrapolateProfile no; value uniform (0 0 0); }
+cpu_out { type flowRateInletVelocity; volumetricFlowRate constant 0.02; extrapolateProfile no; value uniform (0 0 0); }
+vent_front { type pressureInletOutletVelocity; value uniform (0 0 0); }
+vent_top { type pressureInletOutletVelocity; value uniform (0 0 0); }
+vent_slots { type pressureInletOutletVelocity; value uniform (0 0 0); }
+fan_front_low { type flowRateInletVelocity; volumetricFlowRate constant 0.025718; extrapolateProfile no; value uniform (0 0 0); }
+fan_front_mid { type flowRateInletVelocity; volumetricFlowRate constant 0.025718; extrapolateProfile no; value uniform (0 0 0); }
+fan_front_high { type flowRateInletVelocity; volumetricFlowRate constant 0.025718; extrapolateProfile no; value uniform (0 0 0); }
+fan_rear { type flowRateInletVelocity; volumetricFlowRate constant -0.025718; extrapolateProfile no; value uniform (0 0 0); }
+fan_top_front { type pressureInletOutletVelocity; value uniform (0 0 0); }
+fan_top_rear { type pressureInletOutletVelocity; value uniform (0 0 0); }
+}

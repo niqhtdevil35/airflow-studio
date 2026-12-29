@@ -1,0 +1,12 @@
+{
+  "solver": "simpleFoam",
+  "time_or_iteration": 600.0,
+  "cells": 132325,
+  "mesh_ok": true,
+  "inlet_m3_s": 0.01215188734808,
+  "outlet_m3_s": 0.012151885314993649,
+  "relative_imbalance": 1.6730622109939475e-07,
+  "static_rise_Pa": 1.4235712804459517,
+  "pressure_residual": 0.00210511108,
+  "non_manifold_points": 0
+}

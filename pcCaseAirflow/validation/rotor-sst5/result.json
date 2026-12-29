@@ -1,0 +1,16 @@
+{
+  "solver": "simpleFoam",
+  "time_or_iteration": 600.0,
+  "cells": 17165,
+  "mesh_ok": true,
+  "inlet_m3_s": 0.01269153635668,
+  "outlet_m3_s": 0.0126915358797048,
+  "relative_imbalance": 3.758214806026672e-08,
+  "static_rise_Pa": 1.0799386795108887,
+  "pressure_residual": 1.86465429e-07,
+  "non_manifold_points": 255,
+  "turbulence": "kOmegaSST",
+  "max_k": 0.267446765,
+  "max_omega": 9542.49268,
+  "max_nut": 0.000117508813
+}

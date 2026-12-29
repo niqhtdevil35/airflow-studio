@@ -1,0 +1,833 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _b8cf4d35-20260127 OPENFOAM=2412 patch=260127 version=2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : pimpleFoam -parallel -fileHandler collated
+Date   : Oct 25 2026
+Time   : 15:39:44
+Host   : DESKTOP-UKKR35C
+PID    : 8460
+I/O    : collated [unthreaded] (maxThreadFileBufferSize = 0).
+         With non-blocking transfer, buffer-size = 1e+09
+Case   : /mnt/pcCaseAirflow/runs/custom_personal
+nProcs : 6
+Hosts  :
+(
+    (DESKTOP-UKKR35C 6)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    maxCommsSize       : 0
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStamp (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+Create mesh for time = 0
+
+
+PIMPLE: Operating solver in PISO mode
+
+Reading field p
+
+Using dynamicCode for patch vent_front on field p at line 31 in "/mnt/pcCaseAirflow/runs/custom_personal/processors6/0/p/boundaryField/vent_front"
+Using dynamicCode for patch vent_slots on field p at line 42 in "/mnt/pcCaseAirflow/runs/custom_personal/processors6/0/p/boundaryField/vent_slots"
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSSTSAS
+Selecting patchDistMethod meshWave
+Selecting LES delta type cubeRootVol
+RAS
+{
+    model           kOmegaSSTSAS;
+    turbulence      on;
+    printCoeffs     on;
+    delta           cubeRootVol;
+    cubeRootVolCoeffs
+    {
+        deltaCoeff      1;
+    }
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.5555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+    Cs              0.11;
+    kappa           0.41;
+    zeta2           3.51;
+    sigmaPhi        0.6666667;
+    C               2;
+}
+
+No MRF models present
+
+No finite volume options present
+Courant Number mean: 0 max: 0
+Courant Number mean: 0 max: 0
+
+Starting time loop
+
+Using dynamicCode for patch cpu_out on field T at line 27 in "/mnt/pcCaseAirflow/runs/custom_personal/processors6/0/T/boundaryField/cpu_out"
+Using dynamicCode for patch gpu_out on field T at line 85 in "/mnt/pcCaseAirflow/runs/custom_personal/processors6/0/T/boundaryField/gpu_out"
+surfaceFieldValue gpuIntake:
+    operation     = weightedAverage
+    weight field  = (phi)
+
+
+surfaceFieldValue cpuIntake:
+    operation     = weightedAverage
+    weight field  = (phi)
+
+
+surfaceFieldValue vent_front_net:
+    operation     = sum
+
+
+surfaceFieldValue vent_front_absolute:
+    operation     = sumMag
+
+
+surfaceFieldValue vent_top_net:
+    operation     = sum
+
+
+surfaceFieldValue vent_top_absolute:
+    operation     = sumMag
+
+
+surfaceFieldValue vent_slots_net:
+    operation     = sum
+
+
+surfaceFieldValue vent_slots_absolute:
+    operation     = sumMag
+
+
+Sampled surface:
+    cardMid -> ensight
+        sampledCuttingPlane: cardMid : plane:(0 0 1) (0 0 0.082) offsets:(0)
+    belowCard -> ensight
+        sampledCuttingPlane: belowCard : plane:(0 1 0) (0 0.145 0) offsets:(0)
+
+Courant Number mean: 0 max: 0
+deltaT = 0.00024
+Time = 0.00024
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 1, Final residual = 2.754545e-09, No Iterations 4
+smoothSolver:  Solving for Uy, Initial residual = 1, Final residual = 7.587859e-09, No Iterations 4
+smoothSolver:  Solving for Uz, Initial residual = 1, Final residual = 2.603288e-08, No Iterations 4
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.03309227, No Iterations 7
+time step continuity errors : sum local = 5.729846e-05, global = 5.455149e-06, cumulative = 5.455149e-06
+GAMG:  Solving for p, Initial residual = 0.08809008, Final residual = 8.032231e-08, No Iterations 31
+time step continuity errors : sum local = 5.479064e-10, global = 5.519002e-11, cumulative = 5.455204e-06
+smoothSolver:  Solving for omega, Initial residual = 0.06218394, Final residual = 9.54373e-08, No Iterations 3
+smoothSolver:  Solving for k, Initial residual = 1, Final residual = 6.182421e-08, No Iterations 4
+ExecutionTime = 0.86 s  ClockTime = 1 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.9999999, Final residual = 0.002722419, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.03874955 max: 0.5558291
+deltaT = 0.000288
+Time = 0.000528
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.3992015, Final residual = 4.728432e-08, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.3768857, Final residual = 2.912787e-08, No Iterations 3
+smoothSolver:  Solving for Uz, Initial residual = 0.3694626, Final residual = 2.982283e-08, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.5490189, Final residual = 0.02200484, No Iterations 6
+time step continuity errors : sum local = 0.0001304195, global = 1.568466e-05, cumulative = 2.113986e-05
+GAMG:  Solving for p, Initial residual = 0.2075327, Final residual = 7.624013e-08, No Iterations 36
+time step continuity errors : sum local = 3.968114e-10, global = 6.261257e-11, cumulative = 2.113993e-05
+smoothSolver:  Solving for omega, Initial residual = 0.03343619, Final residual = 3.114509e-09, No Iterations 3
+smoothSolver:  Solving for k, Initial residual = 0.3317423, Final residual = 2.416252e-08, No Iterations 3
+ExecutionTime = 1.48 s  ClockTime = 1 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.2103068, Final residual = 0.000522312, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.0476143 max: 0.5547009
+deltaT = 0.0003456
+Time = 0.0008736
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.2895554, Final residual = 6.584123e-08, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.2978436, Final residual = 4.411873e-08, No Iterations 3
+smoothSolver:  Solving for Uz, Initial residual = 0.2687572, Final residual = 4.378071e-08, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.3863002, Final residual = 0.01515609, No Iterations 6
+time step continuity errors : sum local = 6.777101e-05, global = -3.808861e-06, cumulative = 1.733106e-05
+GAMG:  Solving for p, Initial residual = 0.2719206, Final residual = 8.052121e-08, No Iterations 37
+time step continuity errors : sum local = 1.297357e-10, global = 1.399423e-11, cumulative = 1.733108e-05
+smoothSolver:  Solving for omega, Initial residual = 0.01773605, Final residual = 2.899682e-09, No Iterations 3
+smoothSolver:  Solving for k, Initial residual = 0.2144921, Final residual = 2.981718e-08, No Iterations 3
+ExecutionTime = 2.08 s  ClockTime = 2 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.1275112, Final residual = 0.0003636357, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.05806266 max: 0.6398493
+deltaT = 0.00041472
+Time = 0.00128832
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02371812, Final residual = 7.008834e-09, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.01575832, Final residual = 6.221107e-09, No Iterations 3
+smoothSolver:  Solving for Uz, Initial residual = 0.02084539, Final residual = 4.99065e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.1501903, Final residual = 0.004579818, No Iterations 2
+time step continuity errors : sum local = 9.722798e-06, global = 9.973764e-09, cumulative = 1.734105e-05
+GAMG:  Solving for p, Initial residual = 0.01922487, Final residual = 8.987545e-08, No Iterations 30
+time step continuity errors : sum local = 1.801283e-10, global = -1.907048e-11, cumulative = 1.734103e-05
+smoothSolver:  Solving for omega, Initial residual = 0.01291229, Final residual = 3.47569e-09, No Iterations 3
+smoothSolver:  Solving for k, Initial residual = 0.1726933, Final residual = 5.024352e-08, No Iterations 3
+ExecutionTime = 2.69 s  ClockTime = 3 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.09623695, Final residual = 0.0003160652, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.07067648 max: 0.7709972
+deltaT = 0.000497664
+Time = 0.001785984
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02574036, Final residual = 1.459108e-08, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0169373, Final residual = 1.365197e-08, No Iterations 3
+smoothSolver:  Solving for Uz, Initial residual = 0.02251189, Final residual = 9.563637e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.09523417, Final residual = 0.002294312, No Iterations 2
+time step continuity errors : sum local = 6.26652e-06, global = 8.402368e-07, cumulative = 1.818127e-05
+GAMG:  Solving for p, Initial residual = 0.01163751, Final residual = 8.062605e-08, No Iterations 21
+time step continuity errors : sum local = 2.133781e-10, global = 3.818892e-11, cumulative = 1.818131e-05
+smoothSolver:  Solving for omega, Initial residual = 0.01363661, Final residual = 5.890672e-09, No Iterations 3
+smoothSolver:  Solving for k, Initial residual = 0.1537136, Final residual = 9.862027e-08, No Iterations 3
+ExecutionTime = 3.26 s  ClockTime = 3 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.08014161, Final residual = 0.0003030769, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.08607439 max: 1.000965
+deltaT = 0.0005971968
+Time = 0.002383181
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02774112, Final residual = 3.164566e-08, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.01894245, Final residual = 3.138926e-08, No Iterations 3
+smoothSolver:  Solving for Uz, Initial residual = 0.02428914, Final residual = 2.141002e-08, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.07606054, Final residual = 0.002183729, No Iterations 2
+time step continuity errors : sum local = 7.894585e-06, global = 9.502423e-07, cumulative = 1.913155e-05
+GAMG:  Solving for p, Initial residual = 0.008658119, Final residual = 7.423036e-08, No Iterations 23
+time step continuity errors : sum local = 2.640112e-10, global = 3.658303e-11, cumulative = 1.913159e-05
+smoothSolver:  Solving for omega, Initial residual = 0.01524312, Final residual = 1.354653e-08, No Iterations 3
+smoothSolver:  Solving for k, Initial residual = 0.1405162, Final residual = 3.703334e-09, No Iterations 4
+ExecutionTime = 3.77 s  ClockTime = 4 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.07053302, Final residual = 0.0003036605, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.1049361 max: 1.296164
+deltaT = 0.0007166362
+Time = 0.003099817
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02953974, Final residual = 7.213273e-08, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.02097769, Final residual = 7.842577e-08, No Iterations 3
+smoothSolver:  Solving for Uz, Initial residual = 0.02598704, Final residual = 5.354379e-08, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.071282, Final residual = 0.002369411, No Iterations 2
+time step continuity errors : sum local = 1.145734e-05, global = 1.305633e-06, cumulative = 2.043722e-05
+GAMG:  Solving for p, Initial residual = 0.009216836, Final residual = 9.673803e-08, No Iterations 22
+time step continuity errors : sum local = 4.604115e-10, global = 7.585486e-11, cumulative = 2.04373e-05
+smoothSolver:  Solving for omega, Initial residual = 0.017124, Final residual = 3.571598e-08, No Iterations 3
+smoothSolver:  Solving for k, Initial residual = 0.1314663, Final residual = 1.063738e-08, No Iterations 4
+ExecutionTime = 4.29 s  ClockTime = 4 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.06427442, Final residual = 0.0003516102, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.1280974 max: 1.658941
+deltaT = 0.0008599634
+Time = 0.00395978
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.0313638, Final residual = 5.816303e-09, No Iterations 4
+smoothSolver:  Solving for Uy, Initial residual = 0.02312598, Final residual = 7.412527e-09, No Iterations 4
+smoothSolver:  Solving for Uz, Initial residual = 0.02743848, Final residual = 4.265207e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.07603776, Final residual = 0.002760383, No Iterations 2
+time step continuity errors : sum local = 1.76842e-05, global = 2.071837e-06, cumulative = 2.250913e-05
+GAMG:  Solving for p, Initial residual = 0.01122714, Final residual = 9.000856e-08, No Iterations 22
+time step continuity errors : sum local = 5.663479e-10, global = 9.164269e-11, cumulative = 2.250922e-05
+smoothSolver:  Solving for omega, Initial residual = 0.01961071, Final residual = 2.749966e-09, No Iterations 4
+smoothSolver:  Solving for k, Initial residual = 0.1277549, Final residual = 3.080394e-08, No Iterations 4
+ExecutionTime = 4.82 s  ClockTime = 5 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.05996537, Final residual = 0.0004515927, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.1565459 max: 2.151106
+deltaT = 0.001031956
+Time = 0.004991736
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03329306, Final residual = 1.955953e-08, No Iterations 4
+smoothSolver:  Solving for Uy, Initial residual = 0.0255279, Final residual = 2.873228e-08, No Iterations 4
+smoothSolver:  Solving for Uz, Initial residual = 0.02909498, Final residual = 1.900022e-08, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.0856989, Final residual = 0.003235737, No Iterations 2
+time step continuity errors : sum local = 2.729154e-05, global = 3.691464e-06, cumulative = 2.620069e-05
+GAMG:  Solving for p, Initial residual = 0.01377994, Final residual = 7.481187e-08, No Iterations 22
+time step continuity errors : sum local = 6.233808e-10, global = 9.987005e-11, cumulative = 2.620079e-05
+smoothSolver:  Solving for omega, Initial residual = 0.02306128, Final residual = 1.167237e-08, No Iterations 4
+smoothSolver:  Solving for k, Initial residual = 0.1281829, Final residual = 9.264122e-08, No Iterations 4
+ExecutionTime = 5.35 s  ClockTime = 5 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.0568349, Final residual = 0.0005896946, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.1915412 max: 2.843928
+deltaT = 0.001238347
+Time = 0.006230084
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03573048, Final residual = 8.853042e-08, No Iterations 4
+smoothSolver:  Solving for Uy, Initial residual = 0.02896963, Final residual = 1.224219e-08, No Iterations 5
+smoothSolver:  Solving for Uz, Initial residual = 0.03118744, Final residual = 1.010533e-08, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.09896494, Final residual = 0.004014785, No Iterations 2
+time step continuity errors : sum local = 4.471048e-05, global = 5.935608e-06, cumulative = 3.21364e-05
+GAMG:  Solving for p, Initial residual = 0.0169328, Final residual = 9.870932e-08, No Iterations 22
+time step continuity errors : sum local = 1.088313e-09, global = 1.744335e-10, cumulative = 3.213657e-05
+smoothSolver:  Solving for omega, Initial residual = 0.02790356, Final residual = 6.862631e-08, No Iterations 4
+smoothSolver:  Solving for k, Initial residual = 0.1297297, Final residual = 2.313779e-08, No Iterations 5
+ExecutionTime = 5.86 s  ClockTime = 6 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.05449989, Final residual = 0.0006907528, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.2348726 max: 4.070463
+deltaT = 0.001486017
+Time = 0.0077161
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03931184, Final residual = 9.054507e-08, No Iterations 5
+smoothSolver:  Solving for Uy, Initial residual = 0.03405044, Final residual = 3.171994e-08, No Iterations 6
+smoothSolver:  Solving for Uz, Initial residual = 0.03413335, Final residual = 1.147006e-08, No Iterations 6
+GAMG:  Solving for p, Initial residual = 0.1175242, Final residual = 0.005127438, No Iterations 2
+time step continuity errors : sum local = 7.504638e-05, global = 7.770433e-06, cumulative = 3.9907e-05
+GAMG:  Solving for p, Initial residual = 0.02252481, Final residual = 9.830579e-08, No Iterations 20
+time step continuity errors : sum local = 1.427865e-09, global = 1.913054e-10, cumulative = 3.99072e-05
+smoothSolver:  Solving for omega, Initial residual = 0.03357156, Final residual = 8.65837e-08, No Iterations 5
+smoothSolver:  Solving for k, Initial residual = 0.132673, Final residual = 2.713577e-08, No Iterations 6
+ExecutionTime = 6.39 s  ClockTime = 6 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.05276205, Final residual = 0.0008848677, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.2887736 max: 7.517601
+deltaT = 0.001683688
+Time = 0.009399789
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.04277015, Final residual = 5.523416e-08, No Iterations 7
+smoothSolver:  Solving for Uy, Initial residual = 0.03883117, Final residual = 7.453094e-08, No Iterations 7
+smoothSolver:  Solving for Uz, Initial residual = 0.03727976, Final residual = 3.545977e-08, No Iterations 7
+GAMG:  Solving for p, Initial residual = 0.1409947, Final residual = 0.005949495, No Iterations 2
+time step continuity errors : sum local = 0.0001052251, global = 8.062803e-06, cumulative = 4.797e-05
+GAMG:  Solving for p, Initial residual = 0.02897804, Final residual = 8.27653e-08, No Iterations 23
+time step continuity errors : sum local = 1.468037e-09, global = -2.235515e-10, cumulative = 4.796978e-05
+smoothSolver:  Solving for omega, Initial residual = 0.03701274, Final residual = 3.452331e-08, No Iterations 6
+smoothSolver:  Solving for k, Initial residual = 0.1320034, Final residual = 2.504156e-08, No Iterations 7
+ExecutionTime = 6.93 s  ClockTime = 7 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.04889501, Final residual = 0.001004313, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3352304 max: 10.73576
+deltaT = 0.0015683
+Time = 0.01096809
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03951772, Final residual = 2.855726e-08, No Iterations 8
+smoothSolver:  Solving for Uy, Initial residual = 0.03667377, Final residual = 1.741784e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.03558952, Final residual = 2.322991e-08, No Iterations 8
+GAMG:  Solving for p, Initial residual = 0.1480885, Final residual = 0.005939693, No Iterations 2
+time step continuity errors : sum local = 9.591899e-05, global = 6.849283e-06, cumulative = 5.481906e-05
+GAMG:  Solving for p, Initial residual = 0.03070638, Final residual = 8.508826e-08, No Iterations 23
+time step continuity errors : sum local = 1.401865e-09, global = -1.498697e-10, cumulative = 5.481891e-05
+smoothSolver:  Solving for omega, Initial residual = 0.03352672, Final residual = 4.021037e-08, No Iterations 6
+smoothSolver:  Solving for k, Initial residual = 0.1093336, Final residual = 2.52829e-08, No Iterations 7
+ExecutionTime = 7.48 s  ClockTime = 7 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.03833916, Final residual = 0.0007002578, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3184995 max: 9.801307
+deltaT = 0.001600092
+Time = 0.01256818
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03957191, Final residual = 4.824371e-08, No Iterations 8
+smoothSolver:  Solving for Uy, Initial residual = 0.03683611, Final residual = 1.568052e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.0362615, Final residual = 5.354982e-08, No Iterations 8
+GAMG:  Solving for p, Initial residual = 0.1572908, Final residual = 0.00626293, No Iterations 2
+time step continuity errors : sum local = 0.0001036801, global = 6.442171e-06, cumulative = 6.126108e-05
+GAMG:  Solving for p, Initial residual = 0.03403235, Final residual = 7.336093e-08, No Iterations 24
+time step continuity errors : sum local = 1.216789e-09, global = -1.270895e-10, cumulative = 6.126095e-05
+smoothSolver:  Solving for omega, Initial residual = 0.03312618, Final residual = 3.820153e-08, No Iterations 6
+smoothSolver:  Solving for k, Initial residual = 0.09709509, Final residual = 9.628797e-08, No Iterations 6
+ExecutionTime = 8.04 s  ClockTime = 8 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.03407802, Final residual = 0.0006318039, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3307879 max: 9.397951
+deltaT = 0.001702597
+Time = 0.01427078
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.04101612, Final residual = 4.266176e-08, No Iterations 8
+smoothSolver:  Solving for Uy, Initial residual = 0.03848669, Final residual = 8.020836e-08, No Iterations 7
+smoothSolver:  Solving for Uz, Initial residual = 0.03871711, Final residual = 4.020687e-08, No Iterations 8
+GAMG:  Solving for p, Initial residual = 0.1703826, Final residual = 0.006753888, No Iterations 2
+time step continuity errors : sum local = 0.000118833, global = 6.736163e-06, cumulative = 6.799712e-05
+GAMG:  Solving for p, Initial residual = 0.03911099, Final residual = 7.572287e-08, No Iterations 23
+time step continuity errors : sum local = 1.309739e-09, global = 1.374112e-10, cumulative = 6.799725e-05
+smoothSolver:  Solving for omega, Initial residual = 0.03503413, Final residual = 4.27874e-08, No Iterations 6
+smoothSolver:  Solving for k, Initial residual = 0.09542063, Final residual = 9.063677e-08, No Iterations 6
+ExecutionTime = 8.59 s  ClockTime = 9 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.03211806, Final residual = 0.0006740432, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3580066 max: 10.7503
+deltaT = 0.001583767
+Time = 0.01585454
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03782458, Final residual = 9.293973e-08, No Iterations 7
+smoothSolver:  Solving for Uy, Initial residual = 0.03573834, Final residual = 4.14718e-08, No Iterations 7
+smoothSolver:  Solving for Uz, Initial residual = 0.03586067, Final residual = 1.892315e-08, No Iterations 8
+GAMG:  Solving for p, Initial residual = 0.1679983, Final residual = 0.006483217, No Iterations 2
+time step continuity errors : sum local = 9.900071e-05, global = 4.132404e-06, cumulative = 7.212966e-05
+GAMG:  Solving for p, Initial residual = 0.03905716, Final residual = 8.82611e-08, No Iterations 22
+time step continuity errors : sum local = 1.336239e-09, global = -1.410429e-10, cumulative = 7.212952e-05
+smoothSolver:  Solving for omega, Initial residual = 0.03088986, Final residual = 4.453724e-08, No Iterations 6
+smoothSolver:  Solving for k, Initial residual = 0.08303728, Final residual = 1.471138e-08, No Iterations 7
+ExecutionTime = 9.15 s  ClockTime = 9 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.0268869, Final residual = 0.0005094368, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3378533 max: 9.360215
+deltaT = 0.002072728
+Time = 0.01792727
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.04719948, Final residual = 6.299393e-08, No Iterations 8
+smoothSolver:  Solving for Uy, Initial residual = 0.04501492, Final residual = 6.774032e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.04550745, Final residual = 5.230736e-08, No Iterations 8
+GAMG:  Solving for p, Initial residual = 0.1838758, Final residual = 0.007748669, No Iterations 2
+time step continuity errors : sum local = 0.0001680722, global = 8.350651e-06, cumulative = 8.048017e-05
+GAMG:  Solving for p, Initial residual = 0.04718192, Final residual = 6.504991e-08, No Iterations 21
+time step continuity errors : sum local = 1.386405e-09, global = 2.167777e-10, cumulative = 8.048038e-05
+smoothSolver:  Solving for omega, Initial residual = 0.0398949, Final residual = 3.200143e-08, No Iterations 7
+smoothSolver:  Solving for k, Initial residual = 0.1018117, Final residual = 8.422159e-08, No Iterations 7
+ExecutionTime = 9.69 s  ClockTime = 10 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.03188507, Final residual = 0.000806252, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.4503409 max: 12.45864
+deltaT = 0.002072728
+Time = 0.02
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.04608498, Final residual = 3.284408e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.04363336, Final residual = 4.029544e-08, No Iterations 9
+smoothSolver:  Solving for Uz, Initial residual = 0.04542803, Final residual = 3.780376e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1871186, Final residual = 0.008240213, No Iterations 2
+time step continuity errors : sum local = 0.0001787344, global = 1.018668e-05, cumulative = 9.066707e-05
+GAMG:  Solving for p, Initial residual = 0.05160146, Final residual = 7.847602e-08, No Iterations 22
+time step continuity errors : sum local = 1.704501e-09, global = -2.1579e-10, cumulative = 9.066685e-05
+smoothSolver:  Solving for omega, Initial residual = 0.0388679, Final residual = 8.285205e-08, No Iterations 7
+smoothSolver:  Solving for k, Initial residual = 0.09760229, Final residual = 4.041879e-08, No Iterations 8
+ExecutionTime = 10.31 s  ClockTime = 10 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.02874968, Final residual = 0.0007629043, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.4583275 max: 15.45288
+deltaT = 0.001341321
+Time = 0.02134132
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03071953, Final residual = 8.972746e-08, No Iterations 7
+smoothSolver:  Solving for Uy, Initial residual = 0.02867774, Final residual = 8.290469e-08, No Iterations 7
+smoothSolver:  Solving for Uz, Initial residual = 0.03040057, Final residual = 8.97936e-08, No Iterations 7
+GAMG:  Solving for p, Initial residual = 0.1775714, Final residual = 0.00694369, No Iterations 2
+time step continuity errors : sum local = 8.129795e-05, global = 2.176393e-06, cumulative = 9.284324e-05
+GAMG:  Solving for p, Initial residual = 0.03958197, Final residual = 9.245518e-08, No Iterations 22
+time step continuity errors : sum local = 1.117747e-09, global = -1.364206e-10, cumulative = 9.284311e-05
+smoothSolver:  Solving for omega, Initial residual = 0.02447645, Final residual = 8.983828e-08, No Iterations 6
+smoothSolver:  Solving for k, Initial residual = 0.06230154, Final residual = 4.653064e-08, No Iterations 7
+ExecutionTime = 11.03 s  ClockTime = 11 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.0171842, Final residual = 0.0002639038, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.2998784 max: 10.88944
+deltaT = 0.001231763
+Time = 0.02257308
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.0277928, Final residual = 5.675701e-08, No Iterations 7
+smoothSolver:  Solving for Uy, Initial residual = 0.02610648, Final residual = 4.886791e-08, No Iterations 7
+smoothSolver:  Solving for Uz, Initial residual = 0.02806626, Final residual = 6.413372e-08, No Iterations 7
+GAMG:  Solving for p, Initial residual = 0.1526961, Final residual = 0.005877767, No Iterations 2
+time step continuity errors : sum local = 6.010541e-05, global = 3.370847e-07, cumulative = 9.318019e-05
+GAMG:  Solving for p, Initial residual = 0.03341088, Final residual = 9.06677e-08, No Iterations 20
+time step continuity errors : sum local = 9.418181e-10, global = -1.26637e-10, cumulative = 9.318007e-05
+smoothSolver:  Solving for omega, Initial residual = 0.02299628, Final residual = 3.70142e-08, No Iterations 6
+smoothSolver:  Solving for k, Initial residual = 0.05792741, Final residual = 2.134391e-08, No Iterations 7
+ExecutionTime = 11.57 s  ClockTime = 12 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01497018, Final residual = 0.0001868559, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.2781111 max: 9.872115
+deltaT = 0.00124772
+Time = 0.0238208
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02740958, Final residual = 5.663979e-08, No Iterations 7
+smoothSolver:  Solving for Uy, Initial residual = 0.02608393, Final residual = 7.062684e-08, No Iterations 7
+smoothSolver:  Solving for Uz, Initial residual = 0.02857501, Final residual = 8.296671e-08, No Iterations 7
+GAMG:  Solving for p, Initial residual = 0.1430676, Final residual = 0.005989207, No Iterations 2
+time step continuity errors : sum local = 6.318168e-05, global = 1.329472e-06, cumulative = 9.450954e-05
+GAMG:  Solving for p, Initial residual = 0.03254569, Final residual = 8.729919e-08, No Iterations 21
+time step continuity errors : sum local = 9.29456e-10, global = 1.076804e-10, cumulative = 9.450965e-05
+smoothSolver:  Solving for omega, Initial residual = 0.02417505, Final residual = 6.422232e-08, No Iterations 6
+smoothSolver:  Solving for k, Initial residual = 0.06068698, Final residual = 4.215488e-08, No Iterations 7
+ExecutionTime = 12.13 s  ClockTime = 12 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01446936, Final residual = 0.0001768182, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.2845434 max: 9.303624
+deltaT = 0.001341112
+Time = 0.02516192
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02880426, Final residual = 8.293891e-08, No Iterations 7
+smoothSolver:  Solving for Uy, Initial residual = 0.02764485, Final residual = 3.453676e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.03064988, Final residual = 4.175419e-08, No Iterations 8
+GAMG:  Solving for p, Initial residual = 0.1441372, Final residual = 0.00613322, No Iterations 2
+time step continuity errors : sum local = 7.269893e-05, global = 1.728521e-06, cumulative = 9.623817e-05
+GAMG:  Solving for p, Initial residual = 0.03447424, Final residual = 7.314839e-08, No Iterations 21
+time step continuity errors : sum local = 8.712283e-10, global = 1.415058e-10, cumulative = 9.623831e-05
+smoothSolver:  Solving for omega, Initial residual = 0.02702274, Final residual = 2.930787e-08, No Iterations 7
+smoothSolver:  Solving for k, Initial residual = 0.06842533, Final residual = 2.079496e-08, No Iterations 8
+ExecutionTime = 12.66 s  ClockTime = 13 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.0148346, Final residual = 0.0001950586, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3090628 max: 9.142664
+deltaT = 0.001466872
+Time = 0.02662879
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03062324, Final residual = 4.923863e-08, No Iterations 8
+smoothSolver:  Solving for Uy, Initial residual = 0.02954249, Final residual = 6.775375e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.03337772, Final residual = 8.181254e-08, No Iterations 8
+GAMG:  Solving for p, Initial residual = 0.1478116, Final residual = 0.006684004, No Iterations 2
+time step continuity errors : sum local = 9.096864e-05, global = 2.887339e-06, cumulative = 9.912565e-05
+GAMG:  Solving for p, Initial residual = 0.03788714, Final residual = 8.750209e-08, No Iterations 21
+time step continuity errors : sum local = 1.19229e-09, global = 1.155593e-10, cumulative = 9.912576e-05
+smoothSolver:  Solving for omega, Initial residual = 0.02941163, Final residual = 6.23504e-08, No Iterations 7
+smoothSolver:  Solving for k, Initial residual = 0.07341632, Final residual = 6.635247e-08, No Iterations 8
+ExecutionTime = 13.21 s  ClockTime = 13 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01546153, Final residual = 0.0002315238, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.341729 max: 9.922614
+deltaT = 0.001478312
+Time = 0.0281071
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02989746, Final residual = 2.926929e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.02901412, Final residual = 7.123415e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.03347481, Final residual = 3.56585e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1508884, Final residual = 0.006879767, No Iterations 2
+time step continuity errors : sum local = 9.545548e-05, global = 2.950691e-06, cumulative = 0.0001020765
+GAMG:  Solving for p, Initial residual = 0.03970236, Final residual = 7.261953e-08, No Iterations 23
+time step continuity errors : sum local = 1.012932e-09, global = 1.050921e-10, cumulative = 0.0001020766
+smoothSolver:  Solving for omega, Initial residual = 0.02868115, Final residual = 6.777263e-08, No Iterations 7
+smoothSolver:  Solving for k, Initial residual = 0.07147034, Final residual = 2.57371e-08, No Iterations 9
+ExecutionTime = 13.78 s  ClockTime = 14 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01486362, Final residual = 0.0002297927, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3480213 max: 10.55028
+deltaT = 0.001401207
+Time = 0.02950831
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02774037, Final residual = 3.302789e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.02701523, Final residual = 4.550181e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.03167616, Final residual = 4.188666e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1487823, Final residual = 0.006503066, No Iterations 2
+time step continuity errors : sum local = 8.331788e-05, global = 2.484665e-06, cumulative = 0.0001045612
+GAMG:  Solving for p, Initial residual = 0.03816853, Final residual = 9.295653e-08, No Iterations 20
+time step continuity errors : sum local = 1.194539e-09, global = 1.314789e-10, cumulative = 0.0001045614
+smoothSolver:  Solving for omega, Initial residual = 0.0267251, Final residual = 2.660883e-08, No Iterations 8
+smoothSolver:  Solving for k, Initial residual = 0.06746009, Final residual = 1.990126e-08, No Iterations 9
+ExecutionTime = 14.35 s  ClockTime = 15 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01348414, Final residual = 0.0001941391, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3331383 max: 9.734
+deltaT = 0.001439497
+Time = 0.0309478
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02772134, Final residual = 4.364949e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.02763701, Final residual = 4.613082e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.03180926, Final residual = 5.407312e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1507792, Final residual = 0.006490305, No Iterations 2
+time step continuity errors : sum local = 8.484261e-05, global = 3.052871e-06, cumulative = 0.0001076142
+GAMG:  Solving for p, Initial residual = 0.0385838, Final residual = 9.400474e-08, No Iterations 19
+time step continuity errors : sum local = 1.216559e-09, global = 1.195047e-10, cumulative = 0.0001076143
+smoothSolver:  Solving for omega, Initial residual = 0.02708245, Final residual = 3.002721e-08, No Iterations 8
+smoothSolver:  Solving for k, Initial residual = 0.0651416, Final residual = 9.204538e-08, No Iterations 8
+ExecutionTime = 14.91 s  ClockTime = 15 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01330882, Final residual = 0.0001967664, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3456573 max: 8.563937
+deltaT = 0.001607586
+Time = 0.03255539
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02987547, Final residual = 7.658656e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.0307315, Final residual = 3.923721e-08, No Iterations 9
+smoothSolver:  Solving for Uz, Initial residual = 0.03473347, Final residual = 7.490968e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1648493, Final residual = 0.007053181, No Iterations 2
+time step continuity errors : sum local = 0.0001052862, global = 5.226913e-06, cumulative = 0.0001128413
+GAMG:  Solving for p, Initial residual = 0.04478996, Final residual = 9.059553e-08, No Iterations 22
+time step continuity errors : sum local = 1.327702e-09, global = -1.679688e-10, cumulative = 0.0001128411
+smoothSolver:  Solving for omega, Initial residual = 0.02972488, Final residual = 4.435712e-08, No Iterations 8
+smoothSolver:  Solving for k, Initial residual = 0.06866692, Final residual = 4.208029e-08, No Iterations 9
+ExecutionTime = 15.49 s  ClockTime = 16 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01427267, Final residual = 0.0002428537, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.3901396 max: 9.124773
+deltaT = 0.001761781
+Time = 0.03431717
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03192544, Final residual = 8.792113e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.03378813, Final residual = 5.076051e-08, No Iterations 9
+smoothSolver:  Solving for Uz, Initial residual = 0.0378935, Final residual = 8.18557e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1783902, Final residual = 0.007760653, No Iterations 2
+time step continuity errors : sum local = 0.0001292568, global = 6.194496e-06, cumulative = 0.0001190356
+GAMG:  Solving for p, Initial residual = 0.05149941, Final residual = 9.378527e-08, No Iterations 21
+time step continuity errors : sum local = 1.54089e-09, global = -2.386492e-10, cumulative = 0.0001190353
+smoothSolver:  Solving for omega, Initial residual = 0.03243471, Final residual = 3.305917e-08, No Iterations 8
+smoothSolver:  Solving for k, Initial residual = 0.07170962, Final residual = 3.410748e-08, No Iterations 9
+ExecutionTime = 16.08 s  ClockTime = 16 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01500433, Final residual = 0.0002934232, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.4322891 max: 10.3505
+deltaT = 0.001702123
+Time = 0.03601929
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03035586, Final residual = 3.900588e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.03314991, Final residual = 3.097696e-08, No Iterations 9
+smoothSolver:  Solving for Uz, Initial residual = 0.03757256, Final residual = 6.044466e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1810308, Final residual = 0.007782095, No Iterations 2
+time step continuity errors : sum local = 0.000122186, global = 4.367896e-06, cumulative = 0.0001234032
+GAMG:  Solving for p, Initial residual = 0.05190106, Final residual = 9.88407e-08, No Iterations 20
+time step continuity errors : sum local = 1.552501e-09, global = 2.797658e-10, cumulative = 0.0001234035
+smoothSolver:  Solving for omega, Initial residual = 0.03056273, Final residual = 4.468137e-08, No Iterations 7
+smoothSolver:  Solving for k, Initial residual = 0.06549116, Final residual = 4.039828e-08, No Iterations 8
+ExecutionTime = 16.63 s  ClockTime = 17 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01392305, Final residual = 0.0002598456, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.4218335 max: 9.988804
+deltaT = 0.001990353
+Time = 0.03800965
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.0345396, Final residual = 5.327537e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.03848548, Final residual = 7.477112e-08, No Iterations 9
+smoothSolver:  Solving for Uz, Initial residual = 0.04360653, Final residual = 7.853587e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1926737, Final residual = 0.008942788, No Iterations 2
+time step continuity errors : sum local = 0.0001737184, global = 4.774052e-06, cumulative = 0.0001281776
+GAMG:  Solving for p, Initial residual = 0.05849658, Final residual = 9.517432e-08, No Iterations 21
+time step continuity errors : sum local = 1.833034e-09, global = -2.592384e-10, cumulative = 0.0001281773
+smoothSolver:  Solving for omega, Initial residual = 0.03566582, Final residual = 8.353725e-08, No Iterations 7
+smoothSolver:  Solving for k, Initial residual = 0.0738682, Final residual = 6.285641e-08, No Iterations 8
+ExecutionTime = 17.19 s  ClockTime = 17 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01563383, Final residual = 0.0003549822, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.499117 max: 11.67575
+deltaT = 0.001990353
+Time = 0.04
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.03387964, Final residual = 5.420519e-08, No Iterations 9
+smoothSolver:  Solving for Uy, Initial residual = 0.0380639, Final residual = 3.227407e-08, No Iterations 10
+smoothSolver:  Solving for Uz, Initial residual = 0.04300643, Final residual = 7.314226e-08, No Iterations 9
+GAMG:  Solving for p, Initial residual = 0.1911896, Final residual = 0.009332714, No Iterations 2
+time step continuity errors : sum local = 0.0001830282, global = 2.895492e-06, cumulative = 0.0001310728
+GAMG:  Solving for p, Initial residual = 0.05901544, Final residual = 7.706063e-08, No Iterations 22
+time step continuity errors : sum local = 1.520598e-09, global = 1.878289e-10, cumulative = 0.000131073
+smoothSolver:  Solving for omega, Initial residual = 0.03470078, Final residual = 3.224985e-08, No Iterations 8
+smoothSolver:  Solving for k, Initial residual = 0.07230846, Final residual = 9.77751e-08, No Iterations 8
+ExecutionTime = 17.77 s  ClockTime = 18 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 0.01500793, Final residual = 0.0003561162, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+Courant Number mean: 0.5049602 max: 13.62746
+deltaT = 0.001460546
+Time = 0.04146055
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Ux, Initial residual = 0.02504687, Final residual = 5.460373e-08, No Iterations 8
+smoothSolver:  Solving for Uy, Initial residual = 0.0282468, Final residual = 8.883283e-08, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.03230768, Final residual = 6.502796e-08, No Iterations 8

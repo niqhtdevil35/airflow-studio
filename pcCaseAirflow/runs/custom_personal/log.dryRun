@@ -1,0 +1,282 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _b8cf4d35-20260127 OPENFOAM=2412 patch=260127 version=2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : pimpleFoam -dry-run
+Date   : Oct 25 2026
+Time   : 15:39:18
+Host   : DESKTOP-UKKR35C
+PID    : 7350
+I/O    : uncollated
+Case   : /mnt/pcCaseAirflow/runs/custom_personal
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From virtual void Foam::Time::readDict()
+    in file db/Time/TimeIO.C at line 403
+    Reading "system/controlDict" at line 5
+    Disabled output compression for non-ascii format (inefficient/ineffective)
+Create mesh for time = 0
+
+Operating in 'dry-run' mode: case will run for 1 time step.  All checks assumed OK on a clean exit
+Selecting simplified mesh model staticFvMesh
+Creating simplified mesh using "/mnt/pcCaseAirflow/runs/custom_personal/constant/polyMesh"
+Mesh bounds: (-6.14108e-08 0.1 -0.000197777) (0.440176 0.460078 0.210011)
+
+PIMPLE: Operating solver in PISO mode
+
+Reading field p
+
+Using dynamicCode for patch vent_front on field p at line 14 in "/mnt/pcCaseAirflow/runs/custom_personal/0/p/boundaryField/vent_front"
+Could not load "/mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/platforms/linux64GccDPInt32Opt/lib/libventLossK3_19cef946044643a38f7927be0aec150d6179a228.so"
+/mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/platforms/linux64GccDPInt32Opt/lib/libventLossK3_19cef946044643a38f7927be0aec150d6179a228.so: cannot open shared object file: No such file or directory
+Creating new library in "dynamicCode/ventLossK3/platforms/linux64GccDPInt32Opt/lib/libventLossK3_19cef946044643a38f7927be0aec150d6179a228.so"
+Invoking wmake libso /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/ventLossK3
+wmake libso /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/ventLossK3
+    ln: ./lnInclude
+    dep: fixedValueFvPatchFieldTemplate.C
+    Ctoo: fixedValueFvPatchFieldTemplate.C
+In file included from /usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchFields.H:31,
+                 from fixedValueFvPatchFieldTemplate.H:40,
+                 from fixedValueFvPatchFieldTemplate.C:29:
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:202:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Foam::UList<T>&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  202 |         virtual void operator=(const UList<Type>&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::ventLossK3FixedValueFvPatchScalarField& Foam::ventLossK3FixedValueFvPatchScalarField::operator=(const Foam::ventLossK3FixedValueFvPatchScalarField&)’
+   52 | class ventLossK3FixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:204:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Foam::fvPatchField<Type>&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  204 |         virtual void operator=(const fvPatchField<Type>&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::ventLossK3FixedValueFvPatchScalarField& Foam::ventLossK3FixedValueFvPatchScalarField::operator=(const Foam::ventLossK3FixedValueFvPatchScalarField&)’
+   52 | class ventLossK3FixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:216:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Type&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  216 |         virtual void operator=(const Type&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::ventLossK3FixedValueFvPatchScalarField& Foam::ventLossK3FixedValueFvPatchScalarField::operator=(const Foam::ventLossK3FixedValueFvPatchScalarField&)’
+   52 | class ventLossK3FixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    link: /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/ventLossK3/../platforms/linux64GccDPInt32Opt/lib/libventLossK3_19cef946044643a38f7927be0aec150d6179a228.so
+Using dynamicCode for patch vent_slots on field p at line 28 in "/mnt/pcCaseAirflow/runs/custom_personal/0/p/boundaryField/vent_slots"
+Could not load "/mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/platforms/linux64GccDPInt32Opt/lib/libventLossK6_cfbe04a8edc305258c613880b7c8e059a4c25da0.so"
+/mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/platforms/linux64GccDPInt32Opt/lib/libventLossK6_cfbe04a8edc305258c613880b7c8e059a4c25da0.so: cannot open shared object file: No such file or directory
+Creating new library in "dynamicCode/ventLossK6/platforms/linux64GccDPInt32Opt/lib/libventLossK6_cfbe04a8edc305258c613880b7c8e059a4c25da0.so"
+Invoking wmake libso /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/ventLossK6
+wmake libso /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/ventLossK6
+    ln: ./lnInclude
+    dep: fixedValueFvPatchFieldTemplate.C
+    Ctoo: fixedValueFvPatchFieldTemplate.C
+In file included from /usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchFields.H:31,
+                 from fixedValueFvPatchFieldTemplate.H:40,
+                 from fixedValueFvPatchFieldTemplate.C:29:
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:216:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Type&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  216 |         virtual void operator=(const Type&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::ventLossK6FixedValueFvPatchScalarField& Foam::ventLossK6FixedValueFvPatchScalarField::operator=(const Foam::ventLossK6FixedValueFvPatchScalarField&)’
+   52 | class ventLossK6FixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:202:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Foam::UList<T>&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  202 |         virtual void operator=(const UList<Type>&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::ventLossK6FixedValueFvPatchScalarField& Foam::ventLossK6FixedValueFvPatchScalarField::operator=(const Foam::ventLossK6FixedValueFvPatchScalarField&)’
+   52 | class ventLossK6FixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:204:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Foam::fvPatchField<Type>&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  204 |         virtual void operator=(const fvPatchField<Type>&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::ventLossK6FixedValueFvPatchScalarField& Foam::ventLossK6FixedValueFvPatchScalarField::operator=(const Foam::ventLossK6FixedValueFvPatchScalarField&)’
+   52 | class ventLossK6FixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    link: /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/ventLossK6/../platforms/linux64GccDPInt32Opt/lib/libventLossK6_cfbe04a8edc305258c613880b7c8e059a4c25da0.so
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSSTSAS
+Selecting patchDistMethod meshWave
+Selecting LES delta type cubeRootVol
+--> FOAM Warning : 
+    From void Foam::LESModels::cubeRootVolDelta::calcDelta()
+    in file LES/LESdeltas/cubeRootVolDelta/cubeRootVolDelta.C at line 58
+    Case is 2D, LES is not strictly applicable
+
+RAS
+{
+    model           kOmegaSSTSAS;
+    turbulence      on;
+    printCoeffs     on;
+    delta           cubeRootVol;
+    cubeRootVolCoeffs
+    {
+        deltaCoeff      1;
+    }
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.5555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+    Cs              0.11;
+    kappa           0.41;
+    zeta2           3.51;
+    sigmaPhi        0.6666667;
+    C               2;
+}
+
+No MRF models present
+
+No finite volume options present
+Courant Number mean: 0 max: 0
+Courant Number mean: 0 max: 0
+
+Starting time loop
+
+Using dynamicCode for patch gpu_out on field T at line 11 in "/mnt/pcCaseAirflow/runs/custom_personal/0/T/boundaryField/gpu_out"
+Could not load "/mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/platforms/linux64GccDPInt32Opt/lib/libmappedHeatGpuOut_b3cbec76baa273e2c1851a93e38f243666bce812.so"
+/mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/platforms/linux64GccDPInt32Opt/lib/libmappedHeatGpuOut_b3cbec76baa273e2c1851a93e38f243666bce812.so: cannot open shared object file: No such file or directory
+Creating new library in "dynamicCode/mappedHeatGpuOut/platforms/linux64GccDPInt32Opt/lib/libmappedHeatGpuOut_b3cbec76baa273e2c1851a93e38f243666bce812.so"
+Invoking wmake libso /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/mappedHeatGpuOut
+wmake libso /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/mappedHeatGpuOut
+    ln: ./lnInclude
+    dep: fixedValueFvPatchFieldTemplate.C
+    Ctoo: fixedValueFvPatchFieldTemplate.C
+In file included from /usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchFields.H:31,
+                 from fixedValueFvPatchFieldTemplate.H:40,
+                 from fixedValueFvPatchFieldTemplate.C:29:
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:202:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Foam::UList<T>&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  202 |         virtual void operator=(const UList<Type>&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::mappedHeatGpuOutFixedValueFvPatchScalarField& Foam::mappedHeatGpuOutFixedValueFvPatchScalarField::operator=(const Foam::mappedHeatGpuOutFixedValueFvPatchScalarField&)’
+   52 | class mappedHeatGpuOutFixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:204:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Foam::fvPatchField<Type>&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  204 |         virtual void operator=(const fvPatchField<Type>&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::mappedHeatGpuOutFixedValueFvPatchScalarField& Foam::mappedHeatGpuOutFixedValueFvPatchScalarField::operator=(const Foam::mappedHeatGpuOutFixedValueFvPatchScalarField&)’
+   52 | class mappedHeatGpuOutFixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:216:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Type&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  216 |         virtual void operator=(const Type&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::mappedHeatGpuOutFixedValueFvPatchScalarField& Foam::mappedHeatGpuOutFixedValueFvPatchScalarField::operator=(const Foam::mappedHeatGpuOutFixedValueFvPatchScalarField&)’
+   52 | class mappedHeatGpuOutFixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    link: /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/mappedHeatGpuOut/../platforms/linux64GccDPInt32Opt/lib/libmappedHeatGpuOut_b3cbec76baa273e2c1851a93e38f243666bce812.so
+Using dynamicCode for patch cpu_out on field T at line 13 in "/mnt/pcCaseAirflow/runs/custom_personal/0/T/boundaryField/cpu_out"
+Could not load "/mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/platforms/linux64GccDPInt32Opt/lib/libmappedHeatCpuOut_5e26de7b63b1730f470eb2cd328d4630175efc2a.so"
+/mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/platforms/linux64GccDPInt32Opt/lib/libmappedHeatCpuOut_5e26de7b63b1730f470eb2cd328d4630175efc2a.so: cannot open shared object file: No such file or directory
+Creating new library in "dynamicCode/mappedHeatCpuOut/platforms/linux64GccDPInt32Opt/lib/libmappedHeatCpuOut_5e26de7b63b1730f470eb2cd328d4630175efc2a.so"
+Invoking wmake libso /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/mappedHeatCpuOut
+wmake libso /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/mappedHeatCpuOut
+    ln: ./lnInclude
+    dep: fixedValueFvPatchFieldTemplate.C
+    Ctoo: fixedValueFvPatchFieldTemplate.C
+In file included from /usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchFields.H:31,
+                 from fixedValueFvPatchFieldTemplate.H:40,
+                 from fixedValueFvPatchFieldTemplate.C:29:
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:202:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Foam::UList<T>&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  202 |         virtual void operator=(const UList<Type>&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::mappedHeatCpuOutFixedValueFvPatchScalarField& Foam::mappedHeatCpuOutFixedValueFvPatchScalarField::operator=(const Foam::mappedHeatCpuOutFixedValueFvPatchScalarField&)’
+   52 | class mappedHeatCpuOutFixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:204:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Foam::fvPatchField<Type>&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  204 |         virtual void operator=(const fvPatchField<Type>&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::mappedHeatCpuOutFixedValueFvPatchScalarField& Foam::mappedHeatCpuOutFixedValueFvPatchScalarField::operator=(const Foam::mappedHeatCpuOutFixedValueFvPatchScalarField&)’
+   52 | class mappedHeatCpuOutFixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/openfoam/openfoam2412/src/finiteVolume/lnInclude/fixedValueFvPatchField.H:216:22: warning: ‘void Foam::fixedValueFvPatchField<Type>::operator=(const Type&) [with Type = double]’ was hidden [-Woverloaded-virtual=]
+  216 |         virtual void operator=(const Type&) {}
+      |                      ^~~~~~~~
+fixedValueFvPatchFieldTemplate.H:52:7: note:   by ‘Foam::mappedHeatCpuOutFixedValueFvPatchScalarField& Foam::mappedHeatCpuOutFixedValueFvPatchScalarField::operator=(const Foam::mappedHeatCpuOutFixedValueFvPatchScalarField&)’
+   52 | class mappedHeatCpuOutFixedValueFvPatchScalarField
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    link: /mnt/pcCaseAirflow/runs/custom_personal/dynamicCode/mappedHeatCpuOut/../platforms/linux64GccDPInt32Opt/lib/libmappedHeatCpuOut_5e26de7b63b1730f470eb2cd328d4630175efc2a.so
+surfaceFieldValue gpuIntake:
+    operation     = weightedAverage
+    weight field  = (phi)
+
+
+surfaceFieldValue cpuIntake:
+    operation     = weightedAverage
+    weight field  = (phi)
+
+
+surfaceFieldValue vent_front_net:
+    operation     = sum
+
+
+surfaceFieldValue vent_front_absolute:
+    operation     = sumMag
+
+
+surfaceFieldValue vent_top_net:
+    operation     = sum
+
+
+surfaceFieldValue vent_top_absolute:
+    operation     = sumMag
+
+
+surfaceFieldValue vent_slots_net:
+    operation     = sum
+
+
+surfaceFieldValue vent_slots_absolute:
+    operation     = sumMag
+
+
+Sampled surface:
+    cardMid -> ensight
+        sampledCuttingPlane: cardMid : plane:(0 0 1) (0 0 0.082) offsets:(0)
+    belowCard -> ensight
+        sampledCuttingPlane: belowCard : plane:(0 1 0) (0 0.145 0) offsets:(0)
+
+Courant Number mean: 0 max: 0
+deltaT = 0.00024
+Time = 0.00024
+
+PIMPLE: iteration 1
+smoothSolver:  Solving for Uy, Initial residual = 0.9357697, Final residual = 5.679969e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.9371377, Final residual = 5.68779e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.03560584, No Iterations 2
+time step continuity errors : sum local = 5.362521e-05, global = 2.228837e-06, cumulative = 2.228837e-06
+GAMG:  Solving for p, Initial residual = 0.01731941, Final residual = 3.169189e-08, No Iterations 11
+time step continuity errors : sum local = 9.812601e-11, global = 4.250105e-12, cumulative = 2.228841e-06
+smoothSolver:  Solving for omega, Initial residual = 0.002056069, Final residual = 6.749518e-10, No Iterations 1
+smoothSolver:  Solving for k, Initial residual = 1, Final residual = 3.289045e-13, No Iterations 2
+ExecutionTime = 0.05 s  ClockTime = 22 s
+
+scalarTransport execute: T
+smoothSolver:  Solving for T, Initial residual = 1, Final residual = 3.207739e-06, No Iterations 1
+scalarTransport: temperatureTransport: T is converged.
+	initial-residual tolerance: 1
+	outer iteration: 1
+
+End
+

@@ -1,0 +1,73 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+layout=${1:-}
+dust_arg=${2:-}
+
+if [ -z "$layout" ]; then
+  echo "Kullanım: ./Allrun <layout> [dust]" >&2
+  echo "Mevcut düzenler:" >&2
+  python3 -c "import json; cfg=json.load(open('config/model.json')); print('  ' + ', '.join(cfg['layouts'].keys()))" 2>/dev/null || true
+  exit 2
+fi
+
+case "$dust_arg" in
+  "") run=$layout; dust= ;;
+  dust) run=${layout}_dust; dust=--dust ;;
+  *) echo "Hata: Geçersiz ikinci parametre '$dust_arg'. Sadece 'dust' olabilir." >&2; exit 2 ;;
+esac
+
+# config/model.json içinden düzenin varlığını ve geometry varyantını dinamik oku
+geom=$(python3 -c "import json, sys
+cfg = json.load(open('config/model.json'))
+if sys.argv[1] not in cfg['layouts']:
+    sys.exit(1)
+print(cfg['layouts'][sys.argv[1]].get('geometry', ''))
+" "$layout" 2>/dev/null) || {
+  echo "Hata: '$layout' config/model.json içinde bulunamadı!" >&2
+  echo "Mevcut düzenler:" >&2
+  python3 -c "import json; cfg=json.load(open('config/model.json')); print('  ' + ', '.join(cfg['layouts'].keys()))" 2>/dev/null || true
+  exit 2
+}
+
+# Mesh kontrolü ve otomatik üretimi
+if [[ -n "$dust" && ( "$geom" == aio || "$geom" == pump ) ]]; then
+  echo 'AIO düzenleri toz çalışmasını desteklemiyor.' >&2; exit 2
+fi
+for item in points faces owner neighbour boundary; do
+  if [[ ! -s "mesh/$geom/constant/polyMesh/$item" ]]; then
+    bash Allmesh "$geom"
+    break
+  fi
+done
+
+python3 scripts/make_case.py "$layout" $dust
+cd "runs/$run"
+createPatch -overwrite > log.createPatch
+checkMesh > log.checkMesh
+grep -Fq 'Mesh OK.' log.checkMesh || { tail -20 log.checkMesh; exit 1; }
+# MPI öncesi coded boundary derlemesi
+pimpleFoam -dry-run > log.dryRun 2>&1 || { cat log.dryRun; exit 1; }
+rm -rf 0.00024
+decomposePar -fileHandler collated > log.decomposePar
+start=$(date +%s)
+ranks=$(python3 -c "import json; print(json.load(open('model.json'))['mpiRanksPerLayout'])")
+mpirun -np "$ranks" pimpleFoam -parallel -fileHandler collated > log.pimpleFoam 2>&1
+end=$(date +%s)
+printf "real_seconds %s\n" "$((end-start))" > wallclock.txt
+reconstructPar -latestTime -fileHandler collated > log.reconstructPar
+cd ../..
+
+echo "=== Simülasyon Tamamlandı. Sonuçlar Hesaplanıyor... ==="
+export AIRFLOW_REQUIRED_LAYOUT="$layout"
+if [ -n "$dust" ]; then
+  python3 scripts/summarize_dust.py
+elif [ "$geom" = "aio" ] || [ "$geom" = "pump" ]; then
+  python3 scripts/summarize_aio.py
+else
+  python3 scripts/summarize.py
+  python3 scripts/plot_results.py
+fi
+
+echo "=== İşlem Başarıyla Tamamlandı! ==="

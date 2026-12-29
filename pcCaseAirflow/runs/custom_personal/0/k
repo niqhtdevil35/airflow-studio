@@ -1,0 +1,23 @@
+FoamFile
+{
+ version 2.0; format ascii; class volScalarField; object k;
+}
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform 0.02;
+boundaryField
+{
+walls { type kqRWallFunction; value uniform 0.02; }
+gpu_in { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+gpu_out { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+cpu_in { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+cpu_out { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+vent_front { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+vent_top { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+vent_slots { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+fan_front_low { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+fan_front_mid { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+fan_front_high { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+fan_rear { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+fan_top_front { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+fan_top_rear { type inletOutlet; inletValue uniform 0.02; value uniform 0.02; }
+}

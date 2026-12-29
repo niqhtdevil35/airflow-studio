@@ -1,0 +1,218 @@
+{
+  "roomTemperature_K": 295.15,
+  "ambientPressure_Pa": 101325.0,
+  "rhoReference_kg_m3": 1.196,
+  "cp_J_kgK": 1007.0,
+  "fan120Flow_m3_s": 0.016518,
+  "fan140Flow_m3_s": 0.023007,
+  "gpuFlow_m3_s": 0.04,
+  "gpuHeat_W": 300.0,
+  "cpuFlow_m3_s": 0.02,
+  "cpuHeat_W": 105.0,
+  "filterLossCoefficient": 3.0,
+  "slotLossCoefficient": 6.0,
+  "endTime_s": 8.0,
+  "planeInterval_s": 0.02,
+  "maxDeltaT_s": 0.002,
+  "maxCo": 10.0,
+  "settledWindow_s": [
+    6.0,
+    8.0
+  ],
+  "mpiRanksPerLayout": 6,
+  "layouts": {
+    "custom_personal": {
+      "geometry": "",
+      "intake": [
+        "front_low",
+        "front_mid",
+        "front_high"
+      ],
+      "exhaust": [
+        "rear",
+        "top_rear"
+      ],
+      "fanFlows_m3_s": {
+        "front_low": 0.016518,
+        "front_mid": 0.016518,
+        "front_high": 0.016518,
+        "rear": 0.016518,
+        "top_rear": 0.023007
+      },
+      "gpuHeat_W": 300.0,
+      "cpuHeat_W": 105.0,
+      "gpuFlow_m3_s": 0.04,
+      "gpu_Rth": 0.065,
+      "cpu_Rth": 0.115,
+      "cooler_rpm": 1550.0
+    },
+    "positive": {
+      "intake": [
+        "front_low",
+        "front_mid",
+        "front_high"
+      ],
+      "exhaust": [
+        "rear"
+      ]
+    },
+    "negative": {
+      "intake": [
+        "front_mid"
+      ],
+      "exhaust": [
+        "rear",
+        "top_front",
+        "top_rear"
+      ]
+    },
+    "even": {
+      "intake": [
+        "front_low",
+        "front_mid",
+        "front_high"
+      ],
+      "exhaust": [
+        "rear",
+        "top_front",
+        "top_rear"
+      ]
+    },
+    "viewer": {
+      "intake": [
+        "bottom_front",
+        "bottom_rear",
+        "rear",
+        "top_rear"
+      ],
+      "exhaust": [
+        "top_front"
+      ],
+      "geometry": "viewer"
+    },
+    "twoInTwoOut": {
+      "intake": [
+        "front_low",
+        "front_mid"
+      ],
+      "exhaust": [
+        "rear",
+        "top_rear"
+      ]
+    },
+    "aioFrontIn": {
+      "intake": [
+        "front_low",
+        "front_mid",
+        "front_high"
+      ],
+      "exhaust": [
+        "rear",
+        "top_front",
+        "top_mid",
+        "top_rear"
+      ],
+      "geometry": "aio",
+      "radiator": {
+        "fans": [
+          "top_front",
+          "top_mid",
+          "top_rear"
+        ]
+      }
+    },
+    "aioFrontBottomIn": {
+      "intake": [
+        "bottom_front",
+        "bottom_rear",
+        "front_low",
+        "front_mid",
+        "front_high"
+      ],
+      "exhaust": [
+        "rear",
+        "top_front",
+        "top_mid",
+        "top_rear"
+      ],
+      "geometry": "aio",
+      "radiator": {
+        "fans": [
+          "top_front",
+          "top_mid",
+          "top_rear"
+        ]
+      }
+    },
+    "aioRadiatorFront": {
+      "intake": [
+        "front_low",
+        "front_mid",
+        "front_high"
+      ],
+      "exhaust": [
+        "rear",
+        "top_front",
+        "top_rear"
+      ],
+      "geometry": "pump",
+      "radiator": {
+        "position": "front",
+        "fans": [
+          "front_low",
+          "front_high",
+          "front_mid"
+        ]
+      }
+    },
+    "aioRadiatorTop": {
+      "intake": [
+        "front_low",
+        "front_mid",
+        "front_high"
+      ],
+      "exhaust": [
+        "rear",
+        "top_front",
+        "top_rear"
+      ],
+      "geometry": "pump",
+      "radiator": {
+        "position": "top",
+        "fans": [
+          "top_rear",
+          "top_front"
+        ]
+      }
+    },
+    "my_aio_test": {
+      "geometry": "aio",
+      "radiator": {
+        "position": "top",
+        "fans": [
+          "top_front",
+          "top_mid",
+          "top_rear"
+        ]
+      },
+      "intake": [
+        "front_low",
+        "front_mid",
+        "front_high"
+      ],
+      "exhaust": [
+        "rear",
+        "top_front",
+        "top_mid",
+        "top_rear"
+      ]
+    }
+  },
+  "fanFlows_m3_s": {
+    "front_low": 0.016518,
+    "front_mid": 0.016518,
+    "front_high": 0.016518,
+    "rear": 0.016518,
+    "top_rear": 0.023007
+  }
+}

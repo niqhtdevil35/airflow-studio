@@ -1,0 +1,108 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      binary;
+    arch        "LSB;label=32;scalar=64";
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+14
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          39471;
+        startFace       1125572;
+    }
+    cpu_in
+    {
+        type            patch;
+        nFaces          900;
+        startFace       1165043;
+    }
+    cpu_out
+    {
+        type            patch;
+        nFaces          1147;
+        startFace       1165943;
+    }
+    vent_front
+    {
+        type            patch;
+        nFaces          2254;
+        startFace       1167090;
+    }
+    vent_slots
+    {
+        type            patch;
+        nFaces          735;
+        startFace       1169344;
+    }
+    vent_top
+    {
+        type            patch;
+        nFaces          843;
+        startFace       1170079;
+    }
+    fan_front_high
+    {
+        type            patch;
+        nFaces          570;
+        startFace       1170922;
+    }
+    fan_front_low
+    {
+        type            patch;
+        nFaces          570;
+        startFace       1171492;
+    }
+    fan_front_mid
+    {
+        type            patch;
+        nFaces          562;
+        startFace       1172062;
+    }
+    fan_rear
+    {
+        type            patch;
+        nFaces          568;
+        startFace       1172624;
+    }
+    fan_top_front
+    {
+        type            patch;
+        nFaces          812;
+        startFace       1173192;
+    }
+    fan_top_rear
+    {
+        type            patch;
+        nFaces          812;
+        startFace       1174004;
+    }
+    gpu_in
+    {
+        type            patch;
+        nFaces          1020;
+        startFace       1174816;
+    }
+    gpu_out
+    {
+        type            patch;
+        nFaces          2429;
+        startFace       1175836;
+    }
+)
+
+// ************************************************************************* //

@@ -1,0 +1,326 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {db,initial,solve,copy,validate,fanPressure,adjustableRow,bottomRow,fit,foamLayout} from './engine.js';
+import {lattice} from './lbm.js';
+import {spec} from './engineering.js';
+import {library} from './hardware.js';
+import {layout} from './design.js';
+import {selectPart,selectAssembly,assess} from './compatibility.js';
+import {curves,dataFor,fanData,settings,pumps,measuredNoise,pressureComparison} from './twin-settings.js';
+import {components,aging,candidates,spectrum,calibrate,water,cables} from './twin.js';
+import {enclosureCAD,surfaces} from './cad.js';
+import {caseInput,sameCaseInput} from './case-input.js';
+import {recordSample,sampleCSV} from './measurements.js';
+import {shop} from './analysis.js';
+import demo from '../../O11D_RTX4090.json' with {type:'json'};
+import reference from '../validation/case6.json' with {type:'json'};
+
+const profile=(extra={})=>validate({...copy(demo.studio),twin:{...settings,...extra}});
+const close=(x,y,tol=1e-8)=>assert.ok(Math.abs(x-y)<tol,`${x} vs ${y}`);
+
+test('Archive match checks every serialized CFD field and tolerates floating point rounding',()=>{
+  const input=copy(reference);
+  input.finArea.gpu+=Number.EPSILON;
+  assert.ok(sameCaseInput(input,reference));
+  assert.ok(!sameCaseInput({...input,extra:1},reference));
+  assert.ok(!sameCaseInput({...input,glass:0},reference));
+  assert.ok(!sameCaseInput({...input,fans:{...input.fans}},reference));
+  input.fans[0].flow+=1e-7;
+  assert.ok(!sameCaseInput(input,reference));
+});
+
+test('Twin is opt-in; malformed profiles and unsupported case boundaries are rejected',()=>{
+  const old=validate(copy(demo.studio)),before=solve(old);
+  assert.equal(before.fans.rear.evidence,undefined);
+  for(const bad of [{humidity:101},{source:1.5},{speed:NaN},{other:3},{months:undefined}])assert.throws(()=>profile(bad));
+  assert.throws(()=>caseInput(profile({wires:1})),/kablo/);
+  const s=profile();delete s.twin;assert.deepEqual(solve(s),before);
+  assert.deepEqual(caseInput(profile()),reference);
+  assert.equal(reference.fans.length,9);close(Object.values(reference.watts).reduce((a,b)=>a+b),510);
+});
+
+test('Raw laboratory and manufacturer points are preserved; RPM, pressure and rotor diameters use matching sources',()=>{
+  const raw=copy(curves),models=library.fan.filter(k=>dataFor(db.fan[k]));
+  assert.equal(models.length,8);assert.equal(raw.bench.points.flat().length,80);
+  for(const id of models){
+    const m=db.fan[id],data=dataFor(m),t=spec(profile(),'fan',id);
+    close(m.size-2*(t.rim+t.tip),data.diameter);close(t.hub,data.hub);
+    for(const source of [1,2])for(const rpm of [800,1250,1700,2500,3300]){
+      const {points}=fanData(m,rpm,source);
+      assert.equal(points.at(-1)[1],0);
+      assert.ok(points.every(([q,p],i)=>!i||q>points[i-1][0]&&p<points[i-1][1]));
+    }
+  }
+  const s=profile({source:2}),r=solve(s),f=r.fans.rear;
+  assert.equal(f.evidence.setting,30);close(fanPressure(f,0),1.20*9.80665*(f.rpm/1323)**2);
+  assert.equal(curves.bench.noise.length,12);close(measuredNoise(1810),24.7);
+  assert.equal(measuredNoise(400),null);close(f.labNoise,measuredNoise(f.rpm));
+  assert.ok(spectrum(s,r).rows.find(row=>row.key==='rear').power>0);
+  s.tuning={[f.model]:{root:44}};assert.equal(solve(s).fans.rear.evidence,undefined);
+  s.fans.rear.curve=[[0,17],[40,0]];assert.deepEqual(solve(validate(s)).fans.rear.curve,s.fans.rear.curve);
+  assert.deepEqual(curves,raw);
+});
+
+test('P12 Max pressure predictions at 80 measured operating points match independent interpolation',()=>{
+  const {rows,overall,groups}=pressureComparison();
+  assert.equal(overall.n,80);assert.equal(groups.length,10);
+  close(overall.bias,-2.25508338437);close(overall.mae,3.17529194403);close(overall.rmse,4.51216318644);
+  close(overall.peak,14.02172169097);
+  const f=solve(profile()).fans.rear;
+  for(const row of rows)close(fanPressure({...f,rpm:row.rpm},row.cfm),row.predicted);
+});
+
+test('STEP assemblies have removable panels, finite coordinates, valid masks and distinct mounting rules',()=>{
+  const cases=library.case.filter(k=>db.case[k].step);
+  assert.equal(cases.length,14);assert.equal(library.case.filter(k=>db.case[k].limits).length,127);
+  for(const key of cases){
+    const s=validate(selectPart({...initial(),twin:{...settings}},'case',key)),g=layout(s),{assembly}=db.case[key];
+    const parts=enclosureCAD(false,4,false,assembly),open=enclosureCAD(true,4,false,assembly);
+    assert.equal(parts.length,open.length+1);
+    const glass=parts.find(([name])=>name==='glass')[1];glass.computeBoundingBox();
+    assert.ok(glass.boundingBox.max.z>g.W*.8,assembly||key);
+    for(const [,mesh] of parts){assert.ok(mesh.attributes.position.array.every(Number.isFinite));mesh.dispose();}
+    for(const [,mesh] of open)mesh.dispose();
+    if(assembly==='sup01')assert.deepEqual(g.collisions,['CPU · kasa sınırı']);
+    else assert.deepEqual(g.collisions,[]);
+    if(['compact','vision','xl11'].includes(assembly))assert.ok(s.fans.rear_low);
+    if(['l207','d207'].includes(assembly))assert.deepEqual(g.fans.filter(a=>a.panel==='front').map(a=>a.diameter),[140,140]);
+    if(assembly==='v100')assert.equal(g.fans.filter(a=>a.panel==='side').length,3);
+    if(assembly==='a3')assert.ok(g.fans.filter(a=>a.panel==='side').every(a=>a.horizontal&&a.normal[2]===-1));
+    const mask=surfaces(s,g,[g.D/24,g.H/24,g.W/16],[24,24,16],4);
+    assert.ok(mask.includes(1)&&mask.includes(0));
+  }
+});
+
+test('Mini V2 tilts the intake and lowers compatible boards; Vision-M keeps the mixed rear chamber row',()=>{
+  let mini=selectAssembly(profile(),'v6_mini2');
+  const bottom=layout(mini).fans.find(f=>f.panel==='bottom');
+  close(bottom.normal[2],Math.sin(Math.PI/18));
+  close(bottom.normal[1]*bottom.p[1]+bottom.normal[2]*bottom.p[2],60.4+bottom.thickness/2);
+  mini=selectPart(mini,'cooler','arctic_liquid_freezer_280');
+  assert.match(assess(mini).error,/Micro ATX/);
+  assert.throws(()=>validate(mini));
+  mini=validate(selectPart(mini,'board','v4_1fwelyn_ey0fa1'));
+  close(layout(mini).board.p[1]+122,375.7-20.32);
+  for(const id of ['v6_vm','v6_vmd']){
+    const s=validate(selectAssembly({...initial(),twin:{...settings}},id));
+    const bank=layout(s).fans.filter(a=>a.panel==='bank');
+    assert.deepEqual(bank.map(f=>f.diameter),[140,120,120]);
+    assert.equal(s.fans.bank_rear.dir,1);assert.equal(s.fans.bank_front.dir,0);
+    assert.equal(adjustableRow(s,'bank_rear'),false);
+    assert.ok(s.fans.rear_low&&s.fans.top_mid);
+    s.fans.bank_front.dir=1;s.fans.side_mid.dir=1;
+    assert.throws(()=>caseInput(s),/izdüşümleri/);
+  }
+});
+
+test('STEP picker moves a top AIO to the Vision side and back for a front glass case',()=>{
+  const id=name=>library.case.find(k=>db.case[k].assembly===name);
+  const s=profile(),vision=validate(selectAssembly(s,id('vision')));
+  assert.ok(vision.frontRad&&vision.fans.side_high.rad&&!vision.fans.top_rear);
+  const next=validate(selectAssembly(vision,id('v100')));
+  assert.ok(!next.frontRad&&next.fans.top_rear.rad&&!next.fans.front_low);
+  assert.deepEqual(caseInput(s),reference);
+  const a3=validate(selectAssembly(s,id('a3')));
+  assert.ok(assess(a3).issues.some(x=>x.includes('daha küçük anakart')));
+  assert.throws(()=>caseInput(a3),/çakışma/);
+});
+
+test('SUP01 front GPU and rear fan, and 217 INF factory fan dimensions follow the assemblies',()=>{
+  const sup=validate(selectAssembly(profile(),'v4_19oqlmn_137kdj7')),g=layout(sup);
+  assert.deepEqual(g.gpu.size,[70.1,357.6,149.3]);assert.deepEqual(assess(sup).issues,[]);
+  assert.equal(g.occupied.filter(a=>a.normal[2]===1&&sup.fans[a.key].dir===-1).length,6);
+  assert.ok(g.occupied.find(a=>a.key==='rear').fanCenter[0]<0);
+  assert.equal(caseInput(sup).fans.filter(f=>f.panel==='side').length,6);
+  sup.fans.bank_mid.dir=1;assert.ok(Number.isFinite(aging(sup).at(-1).collected));
+  const inf=validate(selectAssembly(sup,'v6_inf217'));
+  assert.equal(inf.fans.rear.model,'v6_inf140');assert.equal(inf.fans.front_mid.model,'v6_inf170');
+  assert.deepEqual(layout(inf).fans.filter(a=>a.panel==='front').map(a=>a.p[1]),[358.6,145.4]);
+  assert.throws(()=>selectPart(inf,'fan','standard_140','front_mid'));
+  assert.ok(assess(inf).issues.length);assert.throws(()=>caseInput(inf),/çakışma/);
+});
+
+test('All 113 optional panel templates follow published row counts, including diameter changes',()=>{
+  const ids=library.case.filter(id=>db.case[id].limits&&!db.case[id].step);
+  assert.equal(ids.length,113);
+  const original={...initial(),twin:{...settings}},saved=copy(original);
+  function check(s){
+    const table=db.case[s.case].limits,g=layout(validate(copy(s)));
+    for(const panel of ['front','rear','bottom','side','top']){
+      const row=g.fans.filter(a=>a.panel===panel);
+      const source=panel==='bottom'&&table.shroud120?'shroud':panel;
+      if(!row.length){assert.ok(!table[source+'120']&&!table[source+'140']);continue;}
+      assert.equal(row.length,table[source+row[0].diameter],db.case[s.case].name+' '+panel);
+      assert.ok(row.every(a=>a.diameter===row[0].diameter&&a.p.every(Number.isFinite)));
+      assert.equal(new Set(row.map(a=>a.p.join(','))).size,row.length);
+    }
+    assert.ok(Number.isFinite(solve(s).gpuT));
+  }
+  for(const id of ids){
+    const s=selectAssembly(original,id,true);check(s);
+    for(const [key,f] of Object.entries(s.fans)){
+      if(!original.fans[key])assert.equal(f.dir,0);
+      if(!adjustableRow(s,key))continue;
+      const next=selectPart(s,'fan',db.fan[f.model].size===120?'standard_140':'standard_120',key);
+      check(next);check(selectPart(next,'fan',f.model,key));
+    }
+    assert.equal(validate(selectPart(s,'case',original.case)).panelLayout,undefined);
+  }
+  assert.deepEqual(original,saved);
+  assert.throws(()=>validate({...profile(),panelLayout:true}));
+});
+
+test('Flux Pro exposes the same three shroud intakes from quick, library and panel selection',()=>{
+  const catalog=library.case.find(k=>db.case[k].name==='Antec FLUX PRO');
+  const keys=['bottom_rear','bottom_mid','bottom_front'];
+  for(const [id,table] of [['antec_flux_pro',false],[catalog,false],[catalog,true]]){
+    let s=selectAssembly(table?{...initial(),twin:{...settings}}:initial(),id,table);
+    assert.deepEqual(bottomRow(s),{keys,size:120,shroud:true});
+    assert.ok(keys.every(k=>s.fans[k].dir===0));
+    assert.throws(()=>selectPart(s,'fan','standard_140','bottom_rear'),/çapı/);
+    const before=solve(s);
+    for(const k of keys)s=validate(selectPart(s,'fan','standard_120',k));
+    const r=solve(s),g=layout(s),{grid,w}=lattice(s,r);
+    assert.ok(r.input>before.input);
+    assert.equal(assess(s).issues.some(v=>v.includes('Alt:')),false);
+    const row=g.occupied.filter(a=>a.panel==='bottom');
+    assert.equal(new Set(row.map(a=>a.p[0])).size,3);
+    for(const fan of row){
+      assert.deepEqual(fan.normal,[0,1,0]);
+      assert.ok(r.fans[fan.key].q>0);
+      assert.ok(grid[4*((Math.round(g.floor/4)-1)*w+Math.round(fan.p[0]/4))+2]>0);
+    }
+    s.fans.bottom_front.rpm=875;
+    for(const front of [false,true]){
+      const aio=validate(selectPart(s,'cooler','arctic_liquid_freezer_360',null,front));
+      for(const k of keys)assert.deepEqual(aio.fans[k],s.fans[k]);
+    }
+    const legacy=copy(s);delete legacy.fans.bottom_mid;
+    assert.equal(validate(legacy).fans.bottom_mid.dir,0);
+    assert.equal(legacy.fans.bottom_front.rpm,875);
+  }
+  const old={...initial(),case:'antec_flux_pro'};
+  const before=solve(old);validate(old);
+  assert.deepEqual(solve(old).fans,before.fans);
+});
+
+test('Lower fan rows: every documented size, compact cases, JSON and 3-to-2 changes',()=>{
+  let records=0;
+  for(const id of library.case){
+    const s=selectPart(initial(),'case',id),c=db.case[id],row=bottomRow(s);
+    if(c.limits?.bottom120||c.limits?.shroud120)assert.ok(row,c.name);
+    if(!row)continue;
+    records++;
+    if(c.limits?.bottom120||c.limits?.shroud120)assert.equal(row.keys.length,c.limits.shroud120||c.limits.bottom120,c.name);
+    const sizes=adjustableRow(s,'bottom_rear')?[120,140]:[row.size];
+    for(const size of sizes){
+      let x=selectPart(s,'fan','standard_'+size,'bottom_rear');
+      for(const k of bottomRow(x).keys)x=selectPart(x,'fan','standard_'+size,k);
+      const occupied=layout(validate(copy(x))).occupied.filter(a=>a.panel==='bottom');
+      assert.equal(occupied.length,bottomRow(x).keys.length,c.name);
+      assert.ok(occupied.every(f=>f.diameter===size&&x.fans[f.key].dir===1),c.name);
+      assert.ok(Number.isFinite(solve(x).input));
+    }
+  }
+  assert.ok(records>=89);
+  const get=name=>selectPart(initial(),'case',library.case.find(id=>db.case[id].name===name));
+  const y70=get('HYTE Y70');y70.mounts={bottom_mid:[3,0,0]};
+  const pair=validate(selectPart(y70,'fan','standard_140','bottom_rear'));
+  assert.equal(pair.fans.bottom_mid,undefined);assert.equal(pair.mounts,undefined);
+  assert.equal(validate(selectPart(pair,'fan','standard_120','bottom_front')).fans.bottom_mid.dir,0);
+  const h6=get('NZXT H6 Flow');assert.equal(h6.fans.bottom_front.model,'standard_140');
+  assert.throws(()=>selectPart(h6,'fan','standard_120','bottom_front'),/çapı/);
+  assert.equal(bottomRow(get('Fractal Design Focus G')).keys.length,1);
+  assert.equal(bottomRow(get('NZXT H7 Flow (2022)')),undefined);
+});
+
+test('Manual lower row is profile-local, bounded, and cannot override published rows or the CFD mesh',()=>{
+  const s=initial();s.lowerOverride={count:3,size:120};fit(s);
+  assert.equal(bottomRow(validate(copy(s))).manual,true);
+  assert.equal(s.fans.bottom_mid.dir,0);
+  s.fans.bottom_mid.dir=1;
+  assert.throws(()=>foamLayout(s));
+  const x=validate(selectPart(s,'cooler','arctic_liquid_freezer_360'));
+  assert.equal(x.fans.bottom_mid.dir,1);
+  const flux=validate(selectPart(x,'case','antec_flux_pro'));
+  assert.equal(flux.lowerOverride,undefined);
+  assert.throws(()=>validate({...flux,lowerOverride:s.lowerOverride}));
+  assert.throws(()=>validate({...s,lowerOverride:{count:4,size:120}}));
+  assert.throws(()=>validate({...s,lowerOverride:{count:2,size:170}}));
+  const itx=selectPart(initial(),'case','itx');
+  assert.throws(()=>validate({...itx,lowerOverride:{count:3,size:140}}));
+  assert.equal(bottomRow(initial()),undefined);
+});
+
+test('Panel-only AIO picker rejects missing rows and the advisor prices radiator pairs',()=>{
+  const s=profile(),id=library.case.find(k=>db.case[k].name==='Fractal Design Core 1100');
+  assert.throws(()=>selectAssembly(s,id,true),/Tabloda/);
+  s.design.pushPull=true;
+  const offers=shop(s,{standard_120:10},30,'cpu');
+  assert.ok(offers.some(x=>x.price===20&&x.title.includes('2 ×')));
+});
+
+test('Hoses and cables affect the volume mesh and follow the route editor',()=>{
+  const s=profile(),g=layout(s),dims=[34,34,20],cell=[g.D/34,g.H/34,g.W/20];
+  const mask=()=>surfaces(s,g,cell,dims,4);
+  const before=mask();assert.equal(cables(s).length,2);
+  assert.ok(cables(s).every(r=>r.length<r.available&&r.margin>0&&r.bend>0));
+  s.twin.hoseY=-75;const after=mask();assert.notDeepEqual(after,before);
+  s.twin.wires=1;assert.notDeepEqual(mask(),after);assert.equal(cables(s).length,5);
+  s.twin.bend=80;assert.ok(cables(s)[0].margin<0);
+});
+
+test('Series and parallel hydraulics, pressure losses, block power and radiator heat conservation',()=>{
+  const s=profile(),r=solve(s),c=components(s,r);close(c.die+c.vram+c.vrm,r.g);
+  for(const {head,free} of pumps)for(const parallel of [0,1])for(const rad2 of [0,360]){
+    const h=water({...settings,head,free,parallel,rad2},r);
+    close(h.drop,h.losses.reduce((a,b)=>a+b));close(h.C*(h.hot-h.cold),r.w+r.g);
+    if(parallel){close(h.cpuQ+h.gpuQ,h.q);close(h.cpuQ**2*settings.cpuK,h.gpuQ**2*settings.gpuK);}
+    else close(h.cpuOut,h.hot);
+    if(!rad2)close(h.afterRad1,h.cold);
+  }
+  assert.equal(water({...settings,speed:0},r),null);
+});
+
+test('Environmental response, dust mass and candidate feasibility are evaluated without mutating the profile',()=>{
+  const s=profile(),saved=copy(s),h=aging(s);
+  assert.ok(solve(profile({cabinet:1})).ambientIn>solve(s).ambientIn);
+  assert.ok(h.at(-1).collected>0&&h.at(-1).q<h[0].q);
+  assert.equal(aging(profile({dust:0})).at(-1).passed,0);
+  const options=candidates(s);assert.ok(options.length>0);
+  for(const x of options){assert.deepEqual(assess(validate(x.next)).issues,[]);assert.ok(x.energy>0);}
+  assert.deepEqual(s,saved);
+});
+
+test('Sensor recording: names, units, run order and valid CSV round-trip with synthetic readings',()=>{
+  const rows=[['cpu',50,'W'],['gpu',180,'W'],['t1',38,'°C'],['t2',42,'°C']];
+  const ids=rows.map(r=>r[0]),samples=[];
+  for(const invalid of [rows.slice(1),[...rows,rows[0]],[['cpu',10,'V'],...rows.slice(1)]])
+    assert.throws(()=>recordSample(samples,invalid,ids,'A',22));
+  assert.throws(()=>recordSample(samples,rows,ids,'B',22));
+  assert.throws(()=>recordSample(samples,rows,ids,'A',NaN));
+  assert.equal(samples.length,0);
+  for(const phase of ['A','A','B','B'])recordSample(samples,[...rows].reverse(),ids,phase,22);
+  assert.throws(()=>recordSample(samples,rows,ids,'A',22));
+  assert.throws(()=>recordSample(samples,rows,['gpu','cpu','t1','t2'],'B',22));
+  assert.equal(samples.length,4);assert.equal(calibrate(profile(),sampleCSV(samples)).test,2);
+});
+
+test('Automatic capture leaves two control rows available at the CSV limit',()=>{
+  const rows=[['cpu',50,'W'],['gpu',180,'W'],['t1',38,'°C'],['t2',42,'°C']];
+  const ids=rows.map(r=>r[0]),samples=[];
+  const add=run=>recordSample(samples,rows,ids,run,22);
+  for(let i=0;i<4998;i++)add('A');
+  assert.throws(()=>add('A'),/B deneyi/);
+  add('B');add('B');assert.throws(()=>add('B'),/5.000/);
+  assert.equal(samples.length,5000);assert.equal(calibrate(profile(),sampleCSV(samples)).test,2);
+});
+
+test('Synthetic CSV regression: held-out measurements do not influence the fitted offsets',()=>{
+  const s=profile(),train='run,room,cpuW,gpuW,cpuC,gpuC\nA,22,50,180,38,42\nA,22,60,200,40,45';
+  assert.throws(()=>calibrate(s,train));assert.throws(()=>calibrate(s,train+'\nB,22,,200,40,45'));
+  const first=calibrate(s,train+'\nB,23,50,180,39,43\nB,23,60,200,41,46');
+  const second=calibrate(s,train+'\nC,23,50,180,50,51\nC,23,60,200,55,57');
+  assert.deepEqual(first.offsets,second.offsets);assert.notDeepEqual(first.rmse,second.rmse);
+  assert.ok(first.rmse[2]<first.rmse[0]&&first.rmse[3]<first.rmse[1]);
+});

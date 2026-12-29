@@ -1,0 +1,6 @@
+/* dynamicCode:
+ * SHA1 = 19cef946044643a38f7927be0aec150d6179a228
+ */
+fixedValueFvPatchFieldTemplate.C
+
+LIB = $(PWD)/../platforms/$(WM_OPTIONS)/lib/libventLossK3_19cef946044643a38f7927be0aec150d6179a228

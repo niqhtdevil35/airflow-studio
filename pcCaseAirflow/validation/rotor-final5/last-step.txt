@@ -1,0 +1,11 @@
+Time = 600
+
+smoothSolver:  Solving for Ux, Initial residual = 8.67901511e-07, Final residual = 7.75472151e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 8.76490034e-07, Final residual = 1.08661816e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.46316613e-06, Final residual = 1.59012614e-08, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 3.6048183e-06, Final residual = 9.95591005e-08, No Iterations 11
+time step continuity errors : sum local = 1.27399029e-05, global = 1.69027012e-07, cumulative = 0.245932271
+ExecutionTime = 5.39 s  ClockTime = 5 s
+
+End
+

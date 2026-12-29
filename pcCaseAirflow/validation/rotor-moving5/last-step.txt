@@ -1,0 +1,16 @@
+Time = 0.04616
+
+PIMPLE: iteration 1
+DICPCG:  Solving for pcorr, Initial residual = 1, Final residual = 0.015251994, No Iterations 11
+time step continuity errors : sum local = 3.56524529e-08, global = -5.32063299e-10, cumulative = 3.99076576e-06
+smoothSolver:  Solving for Ux, Initial residual = 0.000681735687, Final residual = 5.87021406e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.00068168673, Final residual = 3.99418088e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 7.95351767e-06, Final residual = 2.01786685e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.000843393539, Final residual = 1.5314907e-05, No Iterations 11
+time step continuity errors : sum local = 7.92373051e-10, global = -7.29089582e-11, cumulative = 3.99069285e-06
+DICPCG:  Solving for p, Initial residual = 3.03620063e-05, Final residual = 5.21622372e-07, No Iterations 32
+time step continuity errors : sum local = 2.69917332e-11, global = -3.41796602e-13, cumulative = 3.99069251e-06
+ExecutionTime = 168.23 s  ClockTime = 168 s
+
+End
+
