@@ -66,6 +66,8 @@ import {
 } from './engine.js';
 import { viewer } from './view.js';
 import {fanPlot} from './fan-plot.js';
+import {validationUI} from './validation.js';
+import {pairedUI} from './paired.js';
 import { planeExplorer } from './planes.js';
 import { sensors } from './sensors.js';
 import { startFlow } from './lbm.js';
@@ -181,6 +183,9 @@ function modal(title, body, wide = false) {
 dialog.onclick = (e) => {
   if (e.target === dialog) backdrop();
 };
+const query=new URLSearchParams(location.search);
+const english=query.get('lang')==='en';
+const ui=(tr,en)=>english?en:tr;
 const presets = loads
   .map(
     (l, i) => `<button data-load="${i}" aria-label="${l}">${ico(loadIcons[i], 18)}<span>${l}</span></button>`,
@@ -207,6 +212,8 @@ $('studio').innerHTML = `<header><div class="brand">${logo}<strong>Poyraz <span>
   .join('')}</div>
 <div id="extraHardware"></div>
 <div class="sceneSettings"><label>Görünüm<select id="sceneStyle"><option value="classic">Klasik</option><option value="product">Ürün</option><option value="mount">Montaj</option><option value="flow">Akış</option></select></label>
+<label>${ui('Grafik','Graphics')}<select id="renderBudget"><option value="low">${ui('Düşük','Low')}</option><option value="balanced" selected>${ui('Dengeli','Balanced')}</option><option value="high">${ui('Yüksek','High')}</option><option value="studio">${ui('Ürün çekimi','Studio')}</option></select></label>
+<label>${ui('Kamera','Camera')}<select id="cameraPreset">${['product','front','rear','top','side','iso'].map((key,i)=>`<option value="${key}">${ui(['Ürün','Ön','Arka','Üst','Yan','İzometrik'][i],key)}</option>`).join('')}</select></label>
 <details><summary>Katmanlar ve karşılaştırma</summary>
 ${Object.entries({glass:'Cam',case:'Kasa kapakları',gpu:'GPU',radiator:'Radyatör grubu',wires:'Kablo'}).map(([k,v])=>`<label><input type="checkbox" data-layer="${k}" checked> ${v}</label>`).join('')}
 <p>Katmanlar yalnızca görüntüyü değiştirir. A/B aynı kasada kamera açısını ve görünümü korur.</p>
@@ -224,12 +231,17 @@ ${input('room', 'Oda sıcaklığı', s.room, 10, 40, '°C', 0.5)}</section>
 <button class="linebutton" id="setLower" hidden>${ico(SlidersHorizontal,16)} Alt fan yuvalarını ayarla</button>
 <div id="fanList"></div>
 <button class="linebutton" id="allFans">${ico(Settings2)} Toplu fan ayarları</button></section></aside>
-<article><section class="stage" id="stage">
+<article><div id="workspace" lang="${ui('tr','en')}">
+<button id="panels" aria-expanded="true" class="sub">${ico(PanelLeft,16)}${ui('Paneller','Panels')}</button>
+<button id="productMode" class="sub">${ui('Ürün','Product')}</button><button id="mountMode" class="sub" aria-pressed="false">${ui('Montaj','Mount')}</button>
+<button id="fieldPair" class="sub">${ico(ChartColumn,17)}${ui('A/B kesit','A/B slice')}</button>
+<button id="energyReport" class="sub">${ui('Isı ve ölçüm','Heat & data')}</button></div>
+<section class="stage" id="stage">
 <div class="viewport" id="view"></div>
 <output id="sourceLabel">Şematik · hızlı model</output>
 <div class="tooltop"><div class="modes">${modes.map(([id, icon, name]) => `<button data-mode="${id}">${ico(icon)}${name}</button>`).join('')}</div>
 <div class="tools"><button class="sub" id="lbm" title="2B akış çözümü · WebGL 2">${ico(Waypoints, 16)}2B akış</button>${btn('capture', Camera, 'PNG kaydet')}${btn('full', Maximize, 'Görünümü büyüt')}</div></div>
-<div class="stageTitle"><span class="live" id="live"></span><span id="dimensions"></span><button id="mountMode" class="sub" aria-pressed="false">Montaj</button></div>
+<div class="stageTitle"><span class="live" id="live"></span><span id="dimensions"></span></div>
 <div class="viewTools">${btn('plus', Plus, 'Yakınlaştır')}${btn('minus', Minus, 'Uzaklaştır')}<hr>${btn('side', PanelLeft, 'Yan görünüm')}${btn('angles', Cuboid, 'Üst ve ön görünüm')}${btn('xray', Layers, 'Şeffaf donanım')}${btn('center', Scan, 'Kamerayı sıfırla')}</div>
 <div id="analysisBar">${btn('volumeLab', Waypoints, '3B akış', 'sub')}${btn('editLayout', Move3d, 'Yerleşim', 'sub')}<button class="sub" id="diagnose"></button></div>
 <div class="legend" id="legend"></div><div class="transport">${btn('pause', Pause, 'Duraklat')}<button id="speed" title="Görselleştirme hızı">1×</button></div>
@@ -275,6 +287,9 @@ $('apnxExample').onclick=()=>{commit(apnx());view.reset();toast('APNX V2 · Sağ
 if(location.hash==='#metrics'){
   Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
   Object.defineProperty(window,'sceneCamera',{value:()=>view.camera()});
+  Object.defineProperty(window,'baselineAngle',{value:()=>view.camera({yaw:.56,pitch:.27,zoom:1})});
+  Object.defineProperty(window,'sceneSlot',{value:key=>view.projectSlot(key)});
+  Object.defineProperty(window,'traceStats',{value:()=>view.traceStats()});
 }
 function fanChange(next,from,to=from){
   if(from!==to){
@@ -293,10 +308,25 @@ function commitFans(next,from,to){
 }
 let comparison,source='Şematik · hızlı model';
 function applyStyle(value){
+  $('productMode').setAttribute('aria-pressed',String(value==='product'));
+  $('stage').dataset.style=value;
   $('sceneStyle').value=value;$('mountMode').setAttribute('aria-pressed',String(value==='mount'));view.style(value);
   $('sourceLabel').textContent=value==='product'?'Ürün · görsel model':value==='mount'?'Montaj · mm':source;
 }
 $('sceneStyle').onchange=e=>applyStyle(e.target.value);
+$('productMode').onclick=()=>applyStyle('product');
+$('cameraPreset').onchange=e=>view.preset(e.target.value);
+$('renderBudget').onchange=e=>view.quality(e.target.value);
+$('fieldPair').onclick=()=>{
+  // The switch stores the off-screen layout. Keep A and B in acquisition order.
+  const showingA=comparison?.a;
+  pairedUI(showingA?comparison.s:s,modal,download,english,showingA?s:comparison?.s);
+};
+$('energyReport').onclick=()=>validationUI(s,modal,english);
+$('panels').onclick=()=>{
+  const hidden=document.querySelector('#studio>main').classList.toggle('sceneOnly');
+  $('panels').setAttribute('aria-expanded',String(!hidden));
+};
 const layers=()=>[...document.querySelectorAll('[data-layer]:not(:checked)')].map(el=>el.dataset.layer);
 for(const el of document.querySelectorAll('[data-layer]'))el.onchange=()=>view.layers(layers());
 $('pinA').onclick=()=>{comparison={s:copy(s),angle:view.camera(),style:$('sceneStyle').value,layers:layers(),mode};$('switchAB').disabled=false;$('switchAB').textContent='A’yı göster';toast('A saklandı. Düzeni değiştirip A/B ile dönüş yapın.')};
@@ -423,6 +453,11 @@ function slider(id, on, end) {
 }
 function commit(next, remember = true) {
   validate(next);
+  if(comparison && comparison.s.case!==next.case){
+    comparison=undefined;
+    $('switchAB').disabled=true;
+    $('switchAB').textContent='A/B';
+  }
   updateMode();
   if (remember) {
     redo.length=0;
@@ -730,7 +765,8 @@ function editFan(k) {
     size = db.fan[f.model].size;
   modal(
     `${slots[k]} · ${size} mm`,
-    `<button id="fanLibrary" class="sub">${ico(Box)} Katalogdan fan seç</button><label class="field">Fan modeli<select id="fanModel">${quick(
+    `<div class="fanInfo"><b>${t(k.replaceAll('_',' '),slots[k])} · ${t(f.dir===1?'Intake':f.dir?'Exhaust':'Empty',dirName(f.dir))} · ${r.fans[k]?.rpm??0} RPM</b><br>XYZ · ${socket.fanCenter.map(n=>n.toFixed(1).replace('.',t('.',','))).join(' / ')} mm · ${confidence}</div>
+    <button id="fanLibrary" class="sub">${ico(Box)} Katalogdan fan seç</button><label class="field">Fan modeli<select id="fanModel">${quick(
       'fan',
       [f.model],
     )
@@ -1258,6 +1294,7 @@ document.querySelectorAll('[data-mode]').forEach(
   (b) =>
     (b.onclick = () => {
       mode = b.dataset.mode;
+      if(['product','mount'].includes($('sceneStyle').value))applyStyle('flow');
       updateMode();
     }),
 );
@@ -1319,13 +1356,14 @@ for (const [id, fn] of Object.entries({
 render();
 transport();
 updateMode();
+applyStyle('product');
 
 function applyBuild(choice) {
   mode = 'flow';
   commit(validate(profileAt(choice).studio));
   for (const el of document.querySelectorAll('[data-layer]')) el.checked = true;
   view.layers([]);
-  applyStyle('flow');
+  applyStyle('product');
   view.reset();
   comparison = undefined;
   $('switchAB').disabled = true;
@@ -1358,6 +1396,7 @@ function openRequestedBuild() {
   try { history.replaceState(null, '', location.href.split('#')[0]); } catch { /* file URL */ }
 }
 openRequestedBuild();
+if(query.get('compare')==='1'&&!dialog.open)$('fieldPair').click();
 window.addEventListener('hashchange',openRequestedBuild);
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e=>{
   if (e.matches && view.playing) {view.toggle();transport();}

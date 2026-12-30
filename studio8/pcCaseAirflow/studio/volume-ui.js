@@ -30,8 +30,10 @@ export function fieldValue(g, i, mode) {
   if (mode === 4) return speed < 0.005 ? 1 : 0;
   return a[k] > 0 ? a[k + 3] * a[k] : 0;
 }
-function overlay(g, paths, kind) {
-  return (ctx, project, time) => {
+function overlay(g, paths, kind, stats) {
+  function paint(ctx, project, time) {
+    let visible=0;
+    const w=ctx.canvas.clientWidth,h=ctx.canvas.clientHeight;
     for (const [j, path] of paths.entries()) {
       if (path.length < 2) continue;
       const end = Math.floor((time * 38 + j * 17) % path.length);
@@ -40,6 +42,7 @@ function overlay(g, paths, kind) {
       ctx.globalAlpha = kind === 'smoke' ? 0.17 : 0.55;
       ctx.lineWidth = kind === 'smoke' ? 4 : 1.5;
       ctx.beginPath();
+      let last,shown=false;
       for (
         let t = kind === 'lines' ? 0 : Math.max(0, end - 8);
         t <= (kind === 'lines' ? path.length - 1 : end);
@@ -47,10 +50,16 @@ function overlay(g, paths, kind) {
       ) {
         const q = project(path[t].map((v, b) => v * g.cell[b]));
         if(q)ctx.lineTo(...q);else {ctx.stroke();ctx.beginPath()}
+        if(stats&&last&&q&&!shown&&q[0]>=0&&q[0]<w&&q[1]>=0&&q[1]<h&&
+           Math.hypot(last[0]-q[0],last[1]-q[1])>=1)shown=true;
+        last=q;
       }
       ctx.stroke();
+      if(shown)visible++;
     }
-  };
+    if(stats)paint.stats={...stats,visible};
+  }
+  return paint;
 }
 export function volumeUI({ s, modal, view, backdrop, markField, apply }) {
   const collisions = layout(s).collisions;
@@ -221,7 +230,7 @@ export function volumeUI({ s, modal, view, backdrop, markField, apply }) {
       $('probe').textContent = 'Önce kesitte bir hava noktası seçin.';
       return;
     }
-    let seed=$('repeatTrace').checked?77:1+Math.floor(Math.random()*2147483645);
+    let stats,seed=$('repeatTrace').checked?77:1+Math.floor(Math.random()*2147483645);
     if(kind==='smoke')for(let i=0;i<95;i++){
       const {path}=trace(g,start.map(v=>v+1.7*((seed=seed*16807%2147483647)/2147483647-.5)),0,320);
       if(path.length>2)paths.push(path);
@@ -229,12 +238,16 @@ export function volumeUI({ s, modal, view, backdrop, markField, apply }) {
       const samples=sampleInlets(g,active,{seed,source:$('traceSource').value,
         settle:kind==='dust'?Math.min(.19,.01*(s.design.microns/20)**2):0});
       paths.push(...samples.paths);paths.keysByFan=samples.keys;
+      if(kind==='lines'&&location.hash==='#metrics'){
+        const {attempted,starts,valid,rejected}=samples;
+        stats={attempted,starts,valid,rejected,seed,backend:g.backend,dims:g.dims};
+      }
     }
     if (!paths.length) {
       $('probe').textContent = 'Bu bölgede iz yok. Başka nokta seçin.';
       return;
     }
-    view.overlay(overlay(g, paths, kind));
+    view.overlay(overlay(g, paths, kind, stats));
     markField($('kind').selectedOptions[0].textContent + (bank.length ? ' · ML %' + $('predict').value : ''));
     backdrop();
   };
