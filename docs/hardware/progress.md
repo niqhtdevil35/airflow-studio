@@ -33,7 +33,7 @@ OpenCode 2.7.0: `debug agents`, `plugin list` ve `poyraz_lab` üzerinden `resear
 | `node portable/check-lab.mjs <paket>` | Temiz, bozuk ve eski taslak; eski kimlik; kayıtlı taslakla URL; engelli JSON reddi; yeniden açma; 10° fan merkezleri <0,001 mm fark; 1366 × 768 ve 390 × 844. |
 | `node portable/check-pages.mjs <paket>` | Yerel Pages düzeninde yeni kayıtta 0 worker. Yapay eski worker eski yanıtı gösterebildi. İzole tarayıcıdaki test kaydı kaldırılıp yeni sayfa açıldığında 16 sistem geri geldi. Canlı RC2 değiştirilmedi. |
 | `python -B portable/check_package.py <paket> <arşiv>` | 36 dosya birebir eşleşti. 30 profil hızlı hesapta açılır. Standart kutu CFD: 27 açık, iki APNX referansı izdüşümden, `vertical` braket nedeniyle kapalı. |
-| `python -B -m unittest tools.test_evidence` · `node --test tools/lab.test.mjs tools/lab-capture.test.mjs` | 21 kaynak ve 38 CLI/gizlilik testi. 12 bağlantı, 5 özgün ürün notu, 0 yayıncı ölçümü. |
+| `python -B -m unittest tools.test_evidence` · `node --test tools/lab.test.mjs tools/lab-capture.test.mjs` | 22 kaynak ve 38 CLI/gizlilik testi. 12 bağlantı, 5 özgün ürün notu, 0 yayıncı ölçümü. |
 | `python -B studio6/pcCaseAirflow/release_check.py` · Studio 6 JS ve Python | 581 özgün kayıt, 55 JS, 18 Python. Eski profil ve katalog kimlikleri korunuyor. |
 | `python -B examples/replay_all.py` · `python -B tools/rc8-foam.py verify docs/rc8` | 32/32 arşiv tekrarı. Yeni OpenFOAM çalıştırılmadı. Önceki 38–48 ağ farkı 1,58 °C, kabul < 1 °C: **FAIL**. |
 
@@ -62,3 +62,7 @@ Yazılım tabanlı çizimde kare aralığı yaklaşık bir saniye. Çizim çağr
 - `70c5140`: anonim performans kaydı montaj tanısını ve ölçüleri korur. 35,0 ± 0,4 ve 35,8 ± 0,4 °C aralıkları Kelvin dönüşümünden sonra da kesişir.
 - `7062b10`: dijital ikiz altı telin dış yüzeyini kullanır. Eski çap 4 veya 26 mm seçilse de VG4v4 açıklığı 64,72 mm. 9,5° / 0,25 / 24,125 mm yeniden açıldığında korunur. Yeni işlemciyle kayıplı eski dışa aktarım engellenir.
 - `89229ad`: NZXT orta fanı açılınca parça listesi de güncellenir. [Önceki Windows koşusunda](https://github.com/niqhtdevil35/airflow-studio/actions/runs/52859288650) temiz oturumun A/B adımı 15 saniyede zaman aşımına uğradı. Editörün 45 saniyelik ortak bekleme süresiyle yerel Chrome'da iki açılış da geçti. Beklenen fark −8,2 CFM olarak korundu.
+
+`045ec24` · Tarayıcı matrisi 6/6 geçti. İzole klonda `node tools/lab.mjs capture-showcase` ile üretilen 21 PNG, belge ve galeri çekimlerinin özgün PNG dosyalarıyla birebir eşleşti. Aynı SwiftShader protokolünde çizim P50/P95 yatay 1,0/1,7 ve eğimli 1,0/1,8 ms; kare aralığı 891,7/933,5 ve 916,7/975,1 ms. Üçgen sayıları değişmedi.
+
+`release-qa` ek karşı örneği: 1,4 ± 0,4 ve 2,2 ± 0,4 Pa aralıkları 1,8 Pa'da kesişir. İlk düzeltmede ikili yuvarlama nedeniyle `conflict` çıktı. Karşılaştırma artık okunan sayıların ondalık gösterimlerini kesre çevirerek iki sınırı SI biriminde hesaplar. İki sırada da `consistent`; 2,21 ± 0,4 Pa için `conflict`. Farklı basınç birimleriyle de sınandı. Değişiklikten sonra iki HTML dosyası `045ec24` ile bayt bayt aynı kaldı. Windows EXE dosyalarının derleme zamanları farklı; ikisinin gömülü HTML'i doğrulandı.

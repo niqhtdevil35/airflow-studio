@@ -114,6 +114,21 @@ class Comparison(unittest.TestCase):
         self.assertEqual(e.compare(b, a), 'consistent')
         self.assertEqual(e.compare(a, dict(b, value=35.80000001)), 'conflict')
 
+    def test_pressure_intervals_touch_without_masking_real_gaps(self):
+        fields = dict(variable='pressure', siUnit='Pa', rawUnit='Pa', uncertainty=0.4)
+        a = dict(self.sample, value=1.4, **fields)
+        b = dict(self.other, value=2.2, **fields)
+        for value, expected in [(2.19, 'consistent'), (2.2, 'consistent'),
+                                (2.2000000000000006, 'conflict'), (2.21, 'conflict')]:
+            with self.subTest(value=value):
+                other = dict(b, value=value)
+                self.assertEqual(e.compare(a, other), expected)
+                self.assertEqual(e.compare(other, a), expected)
+        # 0.2 mmH2O and 1.96133 Pa are the same upper/lower endpoint.
+        a.update(rawUnit='mmH2O', value=0.1, uncertainty=0.1)
+        self.assertEqual(e.compare(a, dict(b, value=2.36133)), 'consistent')
+        self.assertEqual(e.compare(a, dict(b, value=2.361330000000001)), 'conflict')
+
     def test_one_change_blocks_comparison(self):
         a = self.sample
         b = self.other

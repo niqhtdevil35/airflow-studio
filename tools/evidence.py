@@ -9,6 +9,7 @@ import time
 from datetime import date
 from contextlib import closing
 from email.utils import parsedate_to_datetime
+from fractions import Fraction
 from http.client import HTTPSConnection, HTTPException
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -137,10 +138,14 @@ def number(value):
     return type(value) in (float, int) and math.isfinite(value)
 
 
-def to_si(variable, unit, value):
+def conversion(variable, unit, value):
     if (variable, unit) not in UNITS or not number(value):
         raise ValueError('Unknown unit, quantity or reading')
-    target, scale, offset = UNITS[variable, unit]
+    return UNITS[variable, unit]
+
+
+def to_si(variable, unit, value):
+    target, scale, offset = conversion(variable, unit, value)
     return target, value * scale + offset
 
 
@@ -174,14 +179,15 @@ def compare(a, b):
         if not number(bound) or bound < 0 or not number(r.get('value')):
             return 'missing: reading or uncertainty'
         variable, unit = r['variable'], r.get('rawUnit')
-        target, value = to_si(variable, unit, r['value'])
+        target, scale, offset = conversion(variable, unit, r['value'])
         if target != r['siUnit']:
             return 'incompatible: siUnit'
-        radius = bound * UNITS[variable, unit][1]
-        intervals.append((value - radius, value + radius))
+        # Preserve the decimal inputs across subtraction, scaling and offset.
+        # A floating-point tolerance could hide a real gap between intervals.
+        value, radius, factor, shift = (Fraction(str(n)) for n in (r['value'], bound, scale, offset))
+        intervals.append(((value - radius) * factor + shift, (value + radius) * factor + shift))
     lower, upper = max(lo for lo, _ in intervals), min(hi for _, hi in intervals)
-    # Touching endpoints can round to adjacent floats during SI conversion.
-    return 'conflict' if lower - upper > max(math.ulp(lower), math.ulp(upper)) else 'consistent'
+    return 'conflict' if lower > upper else 'consistent'
 
 
 def validate(value, rule, name):
