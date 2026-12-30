@@ -28,12 +28,12 @@ OpenCode 2.7.0: `debug agents`, `plugin list` ve `poyraz_lab` üzerinden `resear
 
 | Windows · komut | Gözlenen sonuç |
 |---|---|
-| `python -B -X utf8 portable/build.py <boş> --windows --test` | 162 JS, 25 Python; 11.953.010 bayt HTML (sınır 12.000.000), EXE gömülü HTML eşleşti. Başlangıç HTML'i 10.788.653 bayttı. |
+| `python -B -X utf8 portable/build.py <boş> --windows --test` | 164 JS, 25 Python; 11.959.008 bayt HTML (sınır 12.000.000), EXE gömülü HTML eşleşti. Başlangıç HTML'i 10.788.653 bayttı. |
 | `node portable/check.mjs <paket>` | Chrome 159, ağ kapalı. 16 sistem × 19 RPM, 11 alternatif, Türkçe/İngilizce, azaltılmış hareket, klavye, JSON. |
 | `node portable/check-lab.mjs <paket>` | Temiz, bozuk ve eski taslak; eski kimlik; kayıtlı taslakla URL; engelli JSON reddi; yeniden açma; 10° fan merkezleri <0,001 mm fark; 1366 × 768 ve 390 × 844. |
 | `node portable/check-pages.mjs <paket>` | Yerel Pages düzeninde yeni kayıtta 0 worker. Yapay eski worker eski yanıtı gösterebildi. İzole tarayıcıdaki test kaydı kaldırılıp yeni sayfa açıldığında 16 sistem geri geldi. Canlı RC2 değiştirilmedi. |
 | `python -B portable/check_package.py <paket> <arşiv>` | 36 dosya birebir eşleşti. 30 profil hızlı hesapta açılır. Standart kutu CFD: 27 açık, iki APNX referansı izdüşümden, `vertical` braket nedeniyle kapalı. |
-| `python -B -m unittest tools.test_evidence` · `node --test tools/lab.test.mjs` | 20 kaynak ve 28 CLI/gizlilik testi. 12 bağlantı, 5 özgün ürün notu, 0 yayıncı ölçümü. |
+| `python -B -m unittest tools.test_evidence` · `node --test tools/lab.test.mjs tools/lab-capture.test.mjs` | 21 kaynak ve 38 CLI/gizlilik testi. 12 bağlantı, 5 özgün ürün notu, 0 yayıncı ölçümü. |
 | `python -B studio6/pcCaseAirflow/release_check.py` · Studio 6 JS ve Python | 581 özgün kayıt, 55 JS, 18 Python. Eski profil ve katalog kimlikleri korunuyor. |
 | `python -B examples/replay_all.py` · `python -B tools/rc8-foam.py verify docs/rc8` | 32/32 arşiv tekrarı. Yeni OpenFOAM çalıştırılmadı. Önceki 38–48 ağ farkı 1,58 °C, kabul < 1 °C: **FAIL**. |
 
@@ -53,3 +53,12 @@ Lead Architect · Windows, Python 3.12.10, Node 26.13.1. `3355cd9` vitrin ve at�
 | Eğimli, braket ve kablolar | 1,2 / 2,0 | 1016,8 / 1083,4 | 191.750 |
 
 Yazılım tabanlı çizimde kare aralığı yaklaşık bir saniye. Çizim çağrısı süresi tamamlanmış kareyi ölçmez. 15.084 ek üçgen ve medyanda 50 ms fark, bütün montajı birlikte değiştiren bu koşuya özgüdür. Fiziksel GPU performansı veya tek başına riser maliyeti çıkarılamaz. Sonraki iki değişiklik temas hesabını ve aramayı etkiledi; sahne ve malzemeler aynı kaldı.
+
+## PR incelemesi sonrası
+
+`43ff837` paketinde altı tarayıcı/dil koşusu geçti. Ayrı SwiftShader tekrarında yatay ve eğimli kare aralıkları sırasıyla 891,8 / 958,4 ve 908,4 / 966,7 ms (P50 / P95). Temiz klonda sekiz rol bulundu; iki kurulumda da ilk `plugin list` boş döndü, ikinci çağrı yerel eklentiyi gösterdi. [CodeRabbit incelemesi](https://github.com/niqhtdevil35/airflow-studio/pull/9#pullrequestreview-6567736634) bu commit için on küçük bulgu bildirdi.
+
+- `fcc7074`: profil ve konu seçimi üç komuta aktarılır. İptal testi geçici çekim betiğiyle aynı süreçteki yazıcının durduğunu kontrol eder.
+- `70c5140`: anonim performans kaydı montaj tanısını ve ölçüleri korur. 35,0 ± 0,4 ve 35,8 ± 0,4 °C aralıkları Kelvin dönüşümünden sonra da kesişir.
+- `7062b10`: dijital ikiz altı telin dış yüzeyini kullanır. Eski çap 4 veya 26 mm seçilse de VG4v4 açıklığı 64,72 mm. 9,5° / 0,25 / 24,125 mm yeniden açıldığında korunur. Yeni işlemciyle kayıplı eski dışa aktarım engellenir.
+- `89229ad`: NZXT orta fanı açılınca parça listesi de güncellenir. [Önceki Windows koşusunda](https://github.com/niqhtdevil35/airflow-studio/actions/runs/52859288650) temiz oturumun A/B adımı 15 saniyede zaman aşımına uğradı. Editörün 45 saniyelik ortak bekleme süresiyle yerel Chrome'da iki açılış da geçti. Beklenen fark −8,2 CFM olarak korundu.
