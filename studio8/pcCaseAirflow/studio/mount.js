@@ -5,8 +5,14 @@ import {lowerMounts} from './hardware.js';
 export const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
 const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
 const xyz=[[1,0,0],[0,1,0],[0,0,1]];
+// Physical fit checks also use legacy compatibility codes. Electrical ratings
+// and operating settings (e.g. pump speed) do not change the installed geometry.
+const fitFailures=new Set([
+  'COMPATIBILITY','BOTTOM_FILTER','BRACKET_REQUIRED','CABLE_PATH_INTERFERENCE',
+  'CLEARANCE_DEFICIT','BOARD_FIT','PSU_FORMAT','PSU_LENGTH','RAM_SLOT_COUNT',
+]);
 export function finding(code,description,actual=null,allowed=null,unit=null,status='FAIL'){
-  const blocksCfd=code.startsWith('MOUNT_')||code.startsWith('RADIATOR_');
+  const blocksCfd=code.startsWith('MOUNT_')||code.startsWith('RADIATOR_')||fitFailures.has(code);
   return {code,level:'ERROR',actual,allowed,unit,description,blocksCfd,status};
 }
 export function offsetIssue({mounts,fans}){

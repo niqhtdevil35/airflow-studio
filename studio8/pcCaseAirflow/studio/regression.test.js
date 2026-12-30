@@ -2,9 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {Ray,Vector3} from 'three';
-import {solve,copy,validate} from './engine.js';
+import {solve,copy,validate,fit} from './engine.js';
 import {layout} from './design.js';
-import {assess} from './compatibility.js';
+import {assess,apnx} from './compatibility.js';
 import {caseInput,case8Input} from './case-input.js';
 import {lattice} from './lbm.js';
 import * as volume from './volume.js';
@@ -120,16 +120,37 @@ test('radiator alignment diagnosis survives an unknown rear fan model in both CF
   for(const input of [caseInput,case8Input]){
     const s=profile('o11d'),rad=Object.keys(s.fans).filter(key=>s.fans[key].rad);
     s.mounts={[rad[0]]:[0,0,0],[rad[1]]:[2,0,0]};
+    assert.throws(()=>input(s),error=>error.code==='CFD_MECHANICAL_BLOCKED'&&error.findings.some(f=>f.code==='RADIATOR_ALIGNMENT'&&f.actual===2));
     s.fans.rear.model='unlisted-but-otherwise-valid';
     assert.throws(()=>input(s),error=>error.code==='RADIATOR_ALIGNMENT'&&/Radyatör fanlarının konum farkları/.test(error.message));
   }
 });
-test('pump-speed compatibility finding does not block a mechanical 3D CFD solve',async()=>{
-  const s=profile('o11d');s.design.pump=5000;
+test('pump-speed compatibility finding alone permits standard CFD and 3D flow',async()=>{
+  const s=profile('o11d');s.design.pump=3000;
   const pump=assess(s).findings.find(f=>f.code==='PUMP_SPEED');
   assert.ok(pump);assert.equal(pump.status,'FAIL');assert.equal(pump.blocksCfd,false);
+  assert.equal(caseInput(s).schema,6);
   const result=await volume.simulate(s,16,()=>{},undefined,true);
-  assert.ok(result.data?.length||result.grid?.length||result instanceof Float32Array);
+  assert.equal(result.backend,'CPU');assert.ok(result.data.length>0);
+});
+test('a routed power lead touching a stationary fan blocks 3D flow until rerouted',async()=>{
+  const s=profile('o11d');s.fans.bottom_mid.dir=1;
+  Object.assign(s.twin,{wires:1,viaX:49,viaY:10,viaZ:65});
+  assert.deepEqual(assess(s).findings.map(f=>f.code),['CABLE_PATH_INTERFERENCE']);
+  await assert.rejects(volume.simulate(s,16,undefined,undefined,true),e=>e.code==='CFD_MECHANICAL_BLOCKED'&&e.findings[0].blocksCfd);
+  s.twin.viaY=28;
+  assert.equal(assess(s).cfdBlocked,false);
+  assert.equal((await volume.simulate(s,16,undefined,undefined,true)).backend,'CPU');
+});
+test('APNX lower radiator filter and hose clearance independently flag mechanical interference',async()=>{
+  const s=apnx();s.cooler='asus_rog_ryujin_360';s.apnxPanel='bottom';fit(s);s.design.bottom=75;
+  assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+  assert.ok(assess(s).findings.some(f=>f.code==='BOTTOM_FILTER'&&f.blocksCfd));
+  s.design.bottom=0;
+  assert.deepEqual(assess(s).findings.map(f=>f.code),['CLEARANCE_DEFICIT']);
+  await assert.rejects(volume.simulate(s,16),{code:'CFD_MECHANICAL_BLOCKED'});
+  s.apnxPanel='rear';fit(s);
+  assert.ok(assess(s).findings.some(f=>f.code==='COMPATIBILITY'&&f.blocksCfd));
 });
 test('production annulus sampler starts on the external rear inlet grid',async()=>{
   const s=profile('sup01'),g=await volume.simulate(s,32,()=>{},undefined,true);
