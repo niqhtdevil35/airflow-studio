@@ -11,3 +11,45 @@ Taban: PR #8 `ae413a3`, `feature/hardware-lab-vertical-gpu`. Studio 6 ve RC2 yay
 | 5 | QA / Lead · `portable`, `docs/hardware` | Çevrimdışı test, eski kayıt, dar ekran, katalog ve çıktı denetimi, CI ve PR. |
 
 Önceki uygulamada `lab.js` yalnız `vertical` anahtarını değiştiriyordu. `design.js` kart merkezini W − 45 mm alıyor, `engine.js` kapalı camda ön montaj hariç 1,1 çarpanı uyguluyordu. Bu sabitler üretici ölçüsü değildir. Eski oturumlar açıkça seçilmiş olabileceği için kendiliğinden dönüştürülmez.
+
+## 31 Aralık 2026 · yerel doğrulama
+
+İlk pilot O11D EVO RGB + RTX 5090 FE + 9800X3D. Üretici kaydı → profil → Portable → Chrome ürün çekimi tamamlandıktan sonra yedi sistem daha eklendi. Görsellerdeki metal, fan, braket ve kablolar Studio'nun parametrik çizimidir. [Görseller ve montaj matrisi](README.md) · [Seçim ölçütleri](catalog.md) · [Erişim günlüğü](sources.md)
+
+| Sorumluluk | Yapılan iş / karşı örnek |
+|---|---|
+| Kaynak derleme ve bağımsız veri denetimi | `source-curator` görevini genel ajan yürüttü; `lab-data-reviewer` engelli kaydı, aynı kanonik adresi ve metne sızan ölçümü sınadı. Düzeltme `e63a519`. |
+| Katalog | Genel ajan `hardware-curator` görevinde sekiz parça listesini teslim etti. APNX düzeninde üst ön fan kaldırıldı, toplam 10 fan. |
+| Mekanik ve akış | İlk geometriyi genel ajan geliştirdi. `airflow-validator` hızlı hesap engelini, ofsetleri, hortumu ve kablo rotasını kontrol etti. `mount-engineer` CM V3'te 18 mm içeri kaymış tel demetinin RAM temasını buldu. Düzeltmeler `c76034a`, `7314040`. |
+| Gizlilik ve görsel | `privacy-reviewer` arşiv alanları ve taslak koruması, `product-artist` kadraj ve kablo bitişi. Yeniden çekimde arka yüz ve cam kesiti ayrı gösterildi. |
+| Dağıtım | `release-qa` eksik belge bağlantılarını ve Windows'ta önceki komutun hatasını gizleyebilen CI adımlarını buldu. Dosyalar dizine alındı, adımlar ayrıldı. |
+
+OpenCode 2.7.0: `debug agents`, `plugin list` ve `poyraz_lab` üzerinden `research-hardware` / `filtre` denendi. `.opencode` altında sekiz rol, yedi beceri ve altı komut bulunur. Altı CLI işlemi de çalıştırıldı; `capture-showcase` mevcut `dist` dizininden ayrı bir kopyada denendi. `--refresh` çevrimdışı önizlemedir; üretici revizyonları elle karşılaştırılır. Ücretli servis, global yapılandırma, hesap izni veya takvim değişikliği yapılmadı.
+
+| Windows · komut | Gözlenen sonuç |
+|---|---|
+| `python -B -X utf8 portable/build.py <boş> --windows --test` | 162 JS, 25 Python; 11.953.010 bayt HTML (sınır 12.000.000), EXE gömülü HTML eşleşti. Başlangıç HTML'i 10.788.653 bayttı. |
+| `node portable/check.mjs <paket>` | Chrome 159, ağ kapalı. 16 sistem × 19 RPM, 11 alternatif, Türkçe/İngilizce, azaltılmış hareket, klavye, JSON. |
+| `node portable/check-lab.mjs <paket>` | Temiz, bozuk ve eski taslak; eski kimlik; kayıtlı taslakla URL; engelli JSON reddi; yeniden açma; 10° fan merkezleri <0,001 mm fark; 1366 × 768 ve 390 × 844. |
+| `node portable/check-pages.mjs <paket>` | Yerel Pages düzeninde yeni kayıtta 0 worker. Yapay eski worker eski yanıtı gösterebildi. İzole tarayıcıdaki test kaydı kaldırılıp yeni sayfa açıldığında 16 sistem geri geldi. Canlı RC2 değiştirilmedi. |
+| `python -B portable/check_package.py <paket> <arşiv>` | 36 dosya birebir eşleşti. 30 profil hızlı hesapta açılır. Standart kutu CFD: 27 açık, iki APNX referansı izdüşümden, `vertical` braket nedeniyle kapalı. |
+| `python -B -m unittest tools.test_evidence` · `node --test tools/lab.test.mjs` | 20 kaynak ve 28 CLI/gizlilik testi. 12 bağlantı, 5 özgün ürün notu, 0 yayıncı ölçümü. |
+| `python -B studio6/pcCaseAirflow/release_check.py` · Studio 6 JS ve Python | 581 özgün kayıt, 55 JS, 18 Python. Eski profil ve katalog kimlikleri korunuyor. |
+| `python -B examples/replay_all.py` · `python -B tools/rc8-foam.py verify docs/rc8` | 32/32 arşiv tekrarı. Yeni OpenFOAM çalıştırılmadı. Önceki 38–48 ağ farkı 1,58 °C, kabul < 1 °C: **FAIL**. |
+
+Önceki performans raporundaki cihaz etiketi ve açıkça seçilmiş eski katalog kaydı ayrı görünürlük nedenleriydi. Temiz açılışta ve bilinmeyen URL parametresinde profil kimliği `showcase_5090_fe`. Yerel düzenlemeler ve eski donanım araması korunur. Geçmiş commitler, Studio 6 dağıtımı ve yayımlanmış RC2 indirmeleri değişmedi. Yeni ölçüm raporlarına kişisel renderer kimliği taşınmaz.
+
+## Son kontroller · [PR #9](https://github.com/niqhtdevil35/airflow-studio/pull/9)
+
+Lead Architect · Windows, Python 3.12.10, Node 26.13.1. `3355cd9` vitrin ve atölye, `f5611b8` tarayıcı kontrolleri, `0d2d9c0` ürün çekimleri. Mekanik ve dağıtım sorumluları RAM temasını ve iki paketleme bulgusunu yeniden kontrol etti. Ek olarak `5ce76d9` kasa sınırını güç ve riser borularının tüm örneklenmiş yüzeyinde ölçer. Sentetik kontrol: 49 mm'deki iki nokta arasında eğri 50 mm paneli aşıyor; 60 mm'de ve açık camda engel yok. 19 konumluk sonuç değişmedi. `017813d` ile “Filtre takınca neden debi değişti?” CLI ve paketlenmiş editörde aynı HWCooling notunu buluyor.
+
+`node portable/check-mounts.mjs <paket> <sonuç.json>`: Chromium 161, Firefox 162 ve WebKit 27.2; DPR 1 Türkçe, DPR 2 İngilizce. İlk altı koşu `0d2d9c0` üzerinde geçti. O11D 320/375/1024 px ve APNX 390/1366/1920/2560/3840 px genişlik, kamera sürükleme, fan rayı ve A/B kontrolü. GPU atölyesi 1440 × 900'de 20,32 mm engeli, 10° önizleme ve geri alma. Chrome ile GitHub'daki dalın README kapağı açık ve koyu temada 838 px alana taşmadan yerleşti. Canlı Pages 8 örnek ve 0 kayıtlı service worker gösterdi.
+
+`node portable/bench-lab.mjs <paket> <sonuç.json>` · `0d2d9c0`, Chrome 159, SwiftShader, 1920 × 1080, DPR 1, çevrimdışı, azaltılmış hareket. Sabit kamera, `flagship` yatay / deneysel 24 mm ve 10°; poz başına üç tur, tur başına ilk 5 kare hariç 30 örnek. P50 / P95, ms:
+
+| Yerleşim | Çizim çağrısı | Kare aralığı | Üçgen |
+|---|---:|---:|---:|
+| Yatay | 1,2 / 2,3 | 966,8 / 1041,7 | 176.666 |
+| Eğimli, braket ve kablolar | 1,2 / 2,0 | 1016,8 / 1083,4 | 191.750 |
+
+Yazılım tabanlı çizimde kare aralığı yaklaşık bir saniye. Çizim çağrısı süresi tamamlanmış kareyi ölçmez. 15.084 ek üçgen ve medyanda 50 ms fark, bütün montajı birlikte değiştiren bu koşuya özgüdür. Fiziksel GPU performansı veya tek başına riser maliyeti çıkarılamaz. Sonraki iki değişiklik temas hesabını ve aramayı etkiledi; sahne ve malzemeler aynı kaldı.
