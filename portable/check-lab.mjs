@@ -18,8 +18,12 @@ try{
   const gpu=()=>p.inputValue('#gpu');
   assert.equal(await gpu(),'showcase_5090_fe');
   assert.equal(await draft(),null);
-  await click('showMethods');await p.fill('#methodQuery','filtre');
-  assert.match(await p.innerText('#methods'),/HWCooling/);await click('close');
+  await click('showMethods');
+  for(const [query,source] of [['Filtre takınca neden debi değişti?',/HWCooling/],['glass clearance',/GamersNexus/],['flow-through GPU',/Igor/]]){
+    await p.fill('#methodQuery',query);
+    assert.match(await p.innerText('#methods'),source);
+  }
+  await click('close');
   await p.locator('#gpuWorkshop').press('Enter');
   assert.equal(await p.locator('[data-pose] canvas').count(),4);
   await p.selectOption('#gpuKit','cmv3');

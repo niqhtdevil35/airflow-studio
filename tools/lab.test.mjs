@@ -8,6 +8,11 @@ test('Do not republish identities from a prior renderer log',()=>{
   assert.doesNotMatch(text,/PRIVATE/);assert.deepEqual(JSON.parse(text).archived.samples,[{frames:[10]}]);
 });
 const text = file => readFileSync(new URL('../.opencode/'+file,import.meta.url),'utf8');
+test('Search offline with the complete Turkish question from the guide',()=>{
+  const run=spawnSync(process.execPath,['tools/lab.mjs','research-hardware','Filtre takınca neden debi değişti?'],{encoding:'utf8'});
+  assert.equal(run.status,0,run.stderr);
+  assert.match(run.stdout,/hwc-filter HWCooling/);
+});
 for (const args of [['unknown'],['research-hardware','https://outside.invalid'],['check-gpu-mount','../outside'],['capture-showcase','--run'],['compare-gpu-mounts','a','b']]) {
   test(`Reject ${args.join(' ')}`,()=>{
     const run=spawnSync(process.execPath,['tools/lab.mjs',...args],{encoding:'utf8'});

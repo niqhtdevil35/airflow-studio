@@ -1,30 +1,35 @@
 [
   {
     "title": "Hardware Busters · P–Q",
+    "keywords": "fan çalışma noktası statik basınç operating point static pressure PFPS eğri",
     "tr": "Aynı devirde fan eğrisi ile sistem direncinin kesiştiği debiyi okuyun. En yüksek basınç ve serbest debi eğrinin ayrı uçlarıdır.",
     "en": "At fixed RPM, read flow where the fan and system curves intersect. Peak pressure and free delivery are opposite endpoints.",
     "url": "https://hwbusters.com/cooling/the-phi-fan-performance-standard-pfps-by-cybenetics/4/"
   },
   {
     "title": "HWCooling · A/B",
+    "keywords": "filtre ve fan sesi ses gürültü filtre takınca neden debi değişti filter fan noise airflow dust nylon plastic",
     "tr": "Filtre akış direncini artırabilir ve fanın çalışma noktasını değiştirebilir. Aynı devirde filtreli ve filtresiz debiyi ve sesi ayrı kaydedin.",
     "en": "A filter can add resistance and shift the fan operating point. At the same RPM, log flow and noise separately with and without the filter.",
     "url": "https://www.hwcooling.net/en/test-nylon-vs-plastic-dust-filter-which-restricts-fans-less/"
   },
   {
     "title": "HWCooling · Δp",
+    "keywords": "radyatör basınç kaybı radiator pressure loss resistance airflow",
     "tr": "Radyatör basınç kaybını sabit debide karşılaştırın. Kalınlık, ızgara ve fan yönünü kaydedin.",
     "en": "Compare radiator pressure drop at fixed flow. Record core depth, grille and fan orientation.",
     "url": "https://www.hwcooling.net/en/the-end-or-just-the-beginning-100-fans-in-hwcooling-tests/18/"
   },
   {
     "title": "Igor’sLAB · GPU",
+    "keywords": "flow-through GPU thermography infrared thermogram termografi sensör yön yüzey hotspot çekirdek",
     "tr": "Hava geçişli kartı döndürünce emiş ve çıkış taraflarını yeniden kontrol edin. Yüzey, çekirdek, bellek, VRM ve sıcak nokta değerlerini ayrı tutun.",
     "en": "Recheck intake and exhaust after rotating a flow-through GPU. Keep surface, core, memory, VRM and hotspot readings separate.",
     "url": "https://www.igorslab.de/en/nvidia-geforce-rtx-5090-founders-edition-review-the-600-watt-powerhouse-in-gaming-and-lab-tests/15/"
   },
   {
     "title": "GamersNexus · GPU A/B",
+    "keywords": "dikey GPU cam mesafesi dikey ekran kartı yatay vertical gpu glass gap clearance distance bracket mount",
     "tr": "Dikey GPU için iki cam mesafesi deneyin. Kartı, yükü ve fan devrini sabit tutup aynı sensörün ortam üzerindeki sıcaklık farkını kaydedin.",
     "en": "Test two glass gaps with a vertical GPU. Hold the card, load and fan RPM constant and record the same sensor’s rise above ambient.",
     "url": "https://gamersnexus.net/guides/3324-fact-check-cablemod-vertical-gpu-thermals-vs-stock-h500m"

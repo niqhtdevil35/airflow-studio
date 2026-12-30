@@ -247,9 +247,9 @@ def project(rows):
             if (r['kind'] not in ('derivation', 'hypothesis') or r['purpose'] != 'method'
                     or r['reuse'] != 'link-only' or r['verification'] != 'guidance-tested'
                     or r['access'] == 'blocked'
-                    or any(c in '<>' or c.isnumeric() for k in ('title', 'tr', 'en') for c in r[k])):
+                    or any(c in '<>' or c.isnumeric() for k in ('title', 'tr', 'en', 'keywords') for c in r[k])):
                 raise ValueError('Ineligible product note: ' + key)
-            cards.append({k: r[k] for k in ('title', 'tr', 'en', 'url')})
+            cards.append({k: r[k] for k in ('title', 'tr', 'en', 'keywords', 'url')})
     return cards
 
 

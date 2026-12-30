@@ -17,7 +17,10 @@ python -B tools/evidence.py "flow-through GPU"
 python -B tools/evidence.py "filtre ve fan sesi"
 python -B tools/evidence.py "Filtre takınca neden debi değişti?"
 node tools/lab.mjs research-hardware "filter fan noise"
+node tools/lab.mjs research-hardware "Filtre takınca neden debi değişti?"
 ```
+
+Editörde **Kaynaklar ve yöntemler** alanı da bu soruyu tanır. Ürüne aktarılan beş notun iki dildeki anahtar sözcükleri aynı denetimden geçer; ölçüm ve sayısal veri bu alana yazılmaz.
 
 Örnek: `hwc-filter` sonucunda filtrenin sisteme eklediği direnç için bir A/B deneyi bulunur. Aynı fan ve devirde yalnız filtreyi değiştirin. Basınç kaybı artarsa fan eğrisiyle sistem eğrisinin kesişimi daha düşük debiye kayabilir. Ses değişimini ayrıca ölçün. Bu öneri, HWCooling’in dizininde görünen sabit besleme gerilimi deneyinden farklı bir kontrol kullanır.
 

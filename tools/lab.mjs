@@ -15,7 +15,7 @@ const catalog='studio8/gallery/showcase.json';
 const paths=['studio8/profiles','studio8/pcCaseAirflow/studio/showcase-parts.js',catalog,'docs/hardware/catalog.md'];
 switch(command){
   case 'research-hardware':{
-    if(arg!==undefined&&!/^[\p{L}\d][\p{L}\p{M}\d -]{0,95}$/u.test(arg))invalid();
+    if(arg!==undefined&&(arg.length>96||!/^[\p{L}\d][\p{L}\p{M}\d -]*\??$/u.test(arg)))invalid();
     console.log(py('tools/evidence.py',arg??'fan'));break;
   }
   case 'refresh-hardware':{

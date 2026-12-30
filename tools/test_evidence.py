@@ -196,6 +196,7 @@ class Register(unittest.TestCase):
     def test_product_rejects_measurements_in_visible_text(self):
         note = next(r for r in e.load() if r['id'] == 'hb-pq')
         for field, text in [('en', 'Measured flow: 42 L/s at 1200 rpm.'),
+                            ('keywords', 'measured 42 L/s'),
                             ('tr', 'Ölçülen debi: 42,5 L/sn, devir: 1200 dev/dk.'),
                             ('title', 'ΔT: 3,5 K')]:
             with self.subTest(field=field), self.assertRaises(ValueError):

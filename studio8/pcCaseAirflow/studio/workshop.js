@@ -30,8 +30,11 @@ export function sources({modal,safe,ui}){
   modal(ui('Kaynaklar ve yöntemler','Sources and methods'),`<label class="field">${ui('Konu ara','Find a topic')}<input id="methodQuery" type="search" placeholder="filtre / fan / GPU"></label><div id="methods" aria-live="polite"></div>`);
   const normalize=x=>x.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i');
   const search=()=>{
-    const terms=normalize($('methodQuery').value).split(/\s+/);
-    $('methods').innerHTML=methods.filter(m=>terms.every(t=>normalize([m.title,m.tr,m.en,m.url].join(' ')).includes(t)))
+    const terms=normalize($('methodQuery').value).match(/[\p{L}\d]+/gu)??[];
+    $('methods').innerHTML=methods.filter(m=>{
+      const text=normalize([m.title,m.tr,m.en,m.keywords,m.url].join(' '));
+      return terms.every(t=>text.includes(t));
+    })
       .map(m=>`<p><a target="_blank" rel="noopener noreferrer" href="${safe(m.url)}">${safe(m.title)} ↗</a><br>${safe(ui(m.tr,m.en))}</p>`).join('')||ui('Sonuç yok.','No matches.');
   };
   $('methodQuery').oninput=search;search();
