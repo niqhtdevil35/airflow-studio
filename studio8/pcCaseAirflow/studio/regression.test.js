@@ -5,7 +5,7 @@ import {Ray,Vector3} from 'three';
 import {solve,copy,validate} from './engine.js';
 import {layout} from './design.js';
 import {assess} from './compatibility.js';
-import {caseInput} from './case-input.js';
+import {caseInput,case8Input} from './case-input.js';
 import {lattice} from './lbm.js';
 import * as volume from './volume.js';
 import * as analysis from './analysis.js';
@@ -34,6 +34,48 @@ test('every active panel mount: unsupported +20 mm must stop standard CFD',()=>{
     }
   }
   console.log({count,clean,exports});assert.ok(count>80);assert.deepEqual([clean,exports],[0,0]);
+});
+test('mechanical reports carry codes, measurements and a CFD gate for six O11D slots',()=>{
+  const s=profile('o11d');
+  assert.equal(assess(s).status,'PASS');
+  assert.deepEqual(caseInput(s).fans[0].center,[16.5,325.5,214.24]);
+  for(const key of ['rear','bottom_rear','bottom_front','side_high','side_mid','side_low']){
+    const x=copy(s),a=layout(x).fans.find(f=>f.key===key);
+    x.mounts={...x.mounts,[key]:a.normal.map(n=>20*n)};
+    const report=assess(x),finding=report.findings.find(f=>f.code==='MOUNT_RAIL_ALIGNMENT');
+    assert.equal(report.status,'FAIL');
+    assert.equal(report.cfdBlocked,true);
+    assert.ok(finding);
+    assert.deepEqual(Object.keys(finding).sort(),['actual','allowed','blocksCfd','code','description','level','status','unit']);
+    assert.equal(finding.actual,20);assert.equal(finding.allowed,0);assert.equal(finding.unit,'mm');
+    assert.equal(finding.blocksCfd,true);assert.equal(finding.status,'FAIL');
+    assert.throws(()=>caseInput(x),error=>error.code==='CFD_MECHANICAL_BLOCKED'&&error.findings[0].code==='MOUNT_RAIL_ALIGNMENT');
+  }
+});
+test('3D solver rejects unsupported offsets even without a box collision',async()=>{
+  const s=profile('o11d');s.mounts={rear:[20,0,0]};
+  assert.deepEqual(layout(s).collisions,[]);
+  await assert.rejects(volume.simulate(s,24,()=>{},undefined,true),{code:'CFD_MECHANICAL_BLOCKED'});
+  s.fans.rear.mountMode='bracket';
+  const experiment=case8Input(s);
+  assert.equal(experiment.experimental,true);
+  assert.equal(experiment.mechanical.cfdBlocked,true);
+  assert.deepEqual(experiment.fans[0].center,[36.5,325.5,214.24]);
+  assert.deepEqual(experiment.box.fans[0].center,[16.5,325.5,214.24]);
+});
+test('unknown rail travel and split radiator offsets cannot authorize CFD',()=>{
+  const mixed=profile('mini2');mixed.mounts={rear:[0,2,0]};
+  assert.equal(assess(mixed).status,'FAIL');
+  assert.ok(assess(mixed).findings.some(f=>f.status==='UNKNOWN'));
+  const s=profile('v100');s.mounts={rear:[0,2,0]};
+  assert.equal(assess(s).status,'UNKNOWN');
+  assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+  assert.equal(case8Input(s).box,null);
+  const split=profile('o11d'),rad=Object.keys(split.fans).filter(key=>split.fans[key].rad);
+  split.mounts={...split.mounts,[rad[0]]:[-.011,0,0],[rad[1]]:[2,0,0]};
+  const report=assess(split),finding=report.findings.find(f=>f.code==='RADIATOR_ALIGNMENT');
+  assert.equal(report.status,'FAIL');assert.equal(finding.actual,2.011);assert.equal(finding.allowed,0);assert.equal(finding.unit,'mm');
+  assert.throws(()=>caseInput(split),error=>error.code==='CFD_MECHANICAL_BLOCKED'&&error.findings.some(f=>f.code==='RADIATOR_ALIGNMENT'));
 });
 test('production annulus sampler starts on the external rear inlet grid',async()=>{
   const s=profile('sup01'),g=await volume.simulate(s,32,()=>{},undefined,true);

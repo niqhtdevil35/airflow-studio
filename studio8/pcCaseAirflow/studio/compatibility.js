@@ -15,6 +15,44 @@ export function apnx(){
 export function newCableIssue(before,after){
   return after.cableIssues.find(issue=>!before.cableIssues.includes(issue));
 }
+const findingFor=(message,s,g)=>{
+  const slot=Object.entries(slots).find(([,label])=>message.startsWith(label+':'))?.[0];
+  const offset=slot?(s.mounts?.[slot]??[0,0,0]):null;
+  const fan=slot?g?.fans?.find(a=>a.key===slot):null;
+  const magnitude=offset?.length?Math.hypot(...offset):null;
+  let code='MECHANICAL_VALIDATION',actual=null,allowed=null,unit=null,status='FAIL';
+  if(message.includes('vida merkezi')||message.includes('rayıyla')){
+    code='MOUNT_RAIL_ALIGNMENT';actual=magnitude;allowed=0;unit='mm';
+  }else if(message.includes('panelden')){
+    code='MOUNT_PANEL_NORMAL';
+    actual=fan&&offset?Math.abs(dot(offset,fan.normal)):null;allowed=.01;unit='mm';
+  }else if(message.includes('ray aralığı bilinmiyor')){
+    code='MOUNT_RAIL_UNKNOWN';actual=magnitude;allowed=null;unit='mm';status='UNKNOWN';
+  }else if(message.includes('çakışma')||message.includes('yeni yüzey teması')){
+    code='MOUNT_CLEARANCE_COLLISION';
+    const match=message.match(/· ([\d.]+) mm çakışma/);actual=match?Number(match[1]):null;allowed=0;unit='mm';
+  }else if(message.includes('güç kablosuyla')){
+    code='CABLE_PATH_INTERFERENCE';unit='mm';
+  }else if(message==='Radyatör fanlarının konum farkları aynı olmalı.'){
+    code='RADIATOR_ALIGNMENT';
+    const offsets=Object.keys(s.fans).filter(key=>s.fans[key].rad).map(key=>s.mounts?.[key]??[0,0,0]);
+    actual=offsets.length>1?Math.max(...offsets.slice(1).map(v=>Math.max(...v.map((x,i)=>Math.abs(x-offsets[0][i]))))):null;
+    allowed=0;unit='mm';
+  }
+  return {code,level:'ERROR',actual,allowed,unit,description:message,blocksCfd:true,status};
+};
+const reportOf=(s,result,g)=>{
+  const findings=result.issues.map(message=>findingFor(message,s,g));
+  const order={MOUNT_RAIL_ALIGNMENT:0,MOUNT_PANEL_NORMAL:1,MOUNT_CLEARANCE_COLLISION:2};
+  findings.sort((a,b)=>(order[a.code]??10)-(order[b.code]??10));
+  const status=findings.some(f=>f.status==='FAIL')?'FAIL':findings.some(f=>f.status==='UNKNOWN')?'UNKNOWN':'PASS';
+  return {...result,findings,status,cfdBlocked:findings.some(f=>f.blocksCfd)};
+};
+export function mechanicalError(report){
+  const error=Error('CFD montaj denetimi: '+report.issues.join(' · '));
+  error.code='CFD_MECHANICAL_BLOCKED';error.findings=report.findings;error.report=report;
+  return error;
+}
 export function checkMountChange(s,next,mode='rail'){
   const before=assess(s),after=assess(next);
   const cable=newCableIssue(before,after);
@@ -261,15 +299,21 @@ export function clearance(s, g = layout(s)) {
 }
 export function assess(s) {
   const error = incompatibility(s);
-  if (error) return { error, issues: [error], checks: [], cableIssues: [] };
+  if (error) {
+    const result={error,issues:[error],checks:[],cableIssues:[]};
+    return reportOf(s,result);
+  }
   const g = layout(s),
     result = clearance(s, g);
+  const radiatorOffsets=Object.keys(s.fans).filter(key=>s.fans[key].rad).map(key=>s.mounts?.[key]??[0,0,0]);
+  if(radiatorOffsets.some(v=>v.some((x,i)=>x!==radiatorOffsets[0][i])))
+    result.issues.push('Radyatör fanlarının konum farkları aynı olmalı.');
   result.issues.unshift(
     ...g.collisions.map(
       (v) => 'Çakışma: ' + v.replace(/\b\w+\b/g, (k) => (Object.hasOwn(slots, k) ? slots[k] : k)),
     ),
   );
-  return result;
+  return reportOf(s,result,g);
 }
 
 export function compactFit(s, c, config) {

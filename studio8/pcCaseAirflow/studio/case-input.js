@@ -2,9 +2,19 @@ import {solve,db,validate,copy,fanPressure,cfm} from './engine.js';
 import {resistanceSI} from './network.js';
 import {dot} from './mount.js';
 import {layout} from './design.js';
-import {assess} from './compatibility.js';
+import {assess,mechanicalError} from './compatibility.js';
 import {wiring} from './twin-settings.js';
 import {finPack,spec} from './engineering.js';
+
+function validatedForCfd(profile){
+  try{return validate(profile)}catch(error){
+    if(error?.code==='RADIATOR_ALIGNMENT'){
+      const report=assess(profile);
+      if(report.cfdBlocked)throw mechanicalError(report);
+    }
+    throw error;
+  }
+}
 
 // The archive is generated in Node. Chrome can differ slightly in the last digits.
 export function sameCaseInput(a,b){
@@ -15,7 +25,7 @@ export function sameCaseInput(a,b){
 }
 
 export function case8Input(profile){
-  const s=validate(copy(profile)),geo=layout(s),base=copy(s),r=solve(s);
+  const s=validatedForCfd(copy(profile)),geo=layout(s),base=copy(s),r=solve(s),mechanical=assess(s);
   if(s.case==='open'||s.twin?.wires||s.design.aux)throw Error('V8 deneyinde kapalı kasa, kablosuz kutu ve panel fanları gerekli.');
   const fans=geo.occupied.map(a=>{
     const f=r.fans[a.key],dir=s.fans[a.key].dir;
@@ -35,11 +45,12 @@ export function case8Input(profile){
   const compatible=s.case==='v4_hulctk_cbihy'&&fans[0]?.key==='rear'&&fans.every(f=>f.rpm&&f.chambers.join('/')==='ambient/main'&&f.normal.some(v=>Math.abs(v)===1));
   const box=compatible?caseInput(base):null;
   return {schema:8,units:{length:'mm',area:'m²',flow:'m³/s',pressure:'Pa',resistance:'Pa/(m³/s), Pa/(m³/s)²'},name:db.case[s.case].name,
-    mm:[geo.D,geo.H,geo.W],fans,box,solver:box?'O11D rear disk · fixed reference ports':'geometry only',warnings:assess(s).issues};
+    mm:[geo.D,geo.H,geo.W],fans,box,solver:box?'O11D rear disk · fixed reference ports':'geometry only',experimental:mechanical.cfdBlocked,
+    mechanical,warnings:mechanical.issues};
 }
 
 export function caseInput(s){
-  const g=layout(validate(s)),r=solve(s,true);
+  const g=layout(validatedForCfd(s)),r=solve(s,true),mechanical=assess(s);
   if(s.case==='open'||s.design.aux)throw Error('Kasa SST deneyi kapalı bir kasa ve panel fanları gerektirir.');
   if(g.collisions.length)throw Error('Kasa CFD girdisi için önce montaj çakışmalarını giderin: '+g.collisions.join(' · '));
   const fans=g.occupied.map(a=>{
@@ -51,8 +62,7 @@ export function caseInput(s){
   for(const [i,a] of fans.entries())if(a.panel==='side'&&fans.slice(i+1).some(b=>b.panel==='side'&&
     Math.hypot(a.center[0]-b.center[0],a.center[1]-b.center[1])<a.radius+b.radius))
     throw Error('Kutu CFD modelinde yan fan izdüşümleri kesişiyor. Aynı alana denk gelen fanlardan birini kapatın.');
-  const issues=assess(s).issues;
-  if(issues.length)throw Error('CFD montaj denetimi: '+issues.join(' · '));
+  if(mechanical.cfdBlocked)throw mechanicalError(mechanical);
   if(s.twin?.wires)throw Error('SST kutu modeli için kablo demetlerini kapatın. Kablolar tarayıcıdaki 3B akışta kullanılabilir.');
   return {schema:6,name:db.case[s.case].name,mm:[g.D,g.H,g.W],room:r.ambientIn,glass:s.design.glass,
     finArea:{gpu:finPack(spec(s,'gpu'),'gpu',db.gpu[s.gpu]).effective,cpu:r.loop?0:finPack(spec(s,'cooler'),'cooler',db.cooler[s.cooler]).effective},

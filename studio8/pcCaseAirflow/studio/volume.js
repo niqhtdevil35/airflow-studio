@@ -1,6 +1,7 @@
 import { layout,filterRate } from './design.js';
 import { closed, sidePanel, sideIntake, panelTable } from './hardware.js';
 import { solve, copy, db } from './engine.js';
+import { assess, mechanicalError } from './compatibility.js';
 import {surfaces} from './cad.js';
 import {spec,finPack} from './engineering.js';
 // Experimental, dimensionless artificial-compressibility method. Two vec4s per cell:
@@ -256,6 +257,8 @@ async function gpuRun(grid, n, progress, signal) {
 const cache = new Map();
 export async function simulate(s, res, progress = () => {}, signal, cpuOnly = false) {
   signal?.throwIfAborted();
+  const mechanical=assess(s);
+  if(mechanical.cfdBlocked)throw mechanicalError(mechanical);
   const key = JSON.stringify([s, res, cpuOnly]);
   if (cache.has(key)) {
     progress(1, 'Önbellek');
