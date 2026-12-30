@@ -57,12 +57,20 @@ export const rails120={
   top:[23.85,126.624,134.124,186.924,194.424,260.824,268.324,321.124,328.624,435.399],
   bottom:[24.008,130.783,138.283,191.083,198.583,264.983,272.483,325.283,332.783,435.557],
 };
+// These factory intakes have a single supported diameter even without a STEP twin.
+// The quick 207 preset shares its catalogue record through the lower-mount alias.
+export function fixedFront(s){
+  const c=db.case[s.case];
+  if(s.case==='lian_li_lancool_207')return lowerMounts(s);
+  if(['l207','d207','inf217'].includes(c.assembly))return c.limits;
+}
 export function mount(s,a){
   const {panel,key,normal:n,diameter,thickness,extra}=a,c=db.case[s.case],f=s.fans[key];
   const model=db.fan[f.model],blade=spec(s,'fan',f.model),rotor=impeller(model,blade);
   const u=a.horizontal||Math.abs(n[1])>.98&&panel!=='aux'?xyz[0]:panel==='aux'?[-n[1],n[0],0]:xyz[1],v=cross(n,u);
   const base=a.p.map((x,i)=>x-(s.mounts?.[key]?.[i]??0));
-  const t=panel==='bottom'?lowerMounts(s):c.mountTable??c.limits??c;
+  const t=panel==='bottom'||panel==='floor'?lowerMounts(s):
+    (panel==='front'?fixedFront(s):null)??c.mountTable??c.limits??c;
   const shroud=panel==='bottom'&&!!(t?.shroud120||t?.shroud140),row=shroud?'shroud':panel==='floor'?'bottom':panel;
   const rails=c.step&&!c.assembly&&(panel!=='side'||diameter===120)?rails120[panel]:null;
   const chambers=panel==='aux'?['main','main']:shroud?['psu','main']:panel==='floor'?['ambient','psu']:

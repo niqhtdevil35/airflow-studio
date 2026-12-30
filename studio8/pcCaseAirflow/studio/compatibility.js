@@ -3,7 +3,7 @@ import { layout } from './design.js';
 import { lowerMounts, panelTable, sideIntake } from './hardware.js';
 import {mountContacts,routeContacts} from './cad.js';
 
-import {finding,offsetIssue,radiatorIssue,railDeviation,moveGroup,snap,dot,penetration} from './mount.js';
+import {finding,fixedFront,offsetIssue,radiatorIssue,railDeviation,moveGroup,snap,dot,penetration} from './mount.js';
 import {initial,validate} from './engine.js';
 export function apnx(){
   const s=selectPart(initial(),'case','apnx_v2');
@@ -163,17 +163,24 @@ export function clearance(s, g = layout(s)) {
       add('CABLE_PATH_INTERFERENCE',issue,1,0,'temas');
       cableIssues.push(issue);
     }
-    if(!offset||a.panel==='aux')continue;
-    if(offset.some(v=>Math.abs(v)>.01)){
+    const moved=offset?.some(v=>Math.abs(v)>.01);
+    if(moved||a.panel==='aux'){
+      const old=moved?layout({...s,mounts:undefined}):g,base=old.occupied.find(b=>b.key===a.key);
       for(const part of [s.board&&g.board,s.board&&g.vrm,...(s.ram?g.ram:[])].filter(Boolean)){
         const depth=penetration(a,part);
+        // The nominal VRM envelope may already intersect a seated rear fan.
+        // Only a valid slide that does not deepen that contact inherits it.
+        if(part===g.vrm&&a.panel==='rear'&&a.surface.mode==='rail'&&a.surface.rails&&moved&&
+          Math.abs(dot(offset,a.normal))<=.01&&railDeviation(a,offset)<=1&&depth<=penetration(base,old.vrm))continue;
         if(depth>1)add('MOUNT_CLEARANCE_COLLISION',`${slots[a.key]} / ${part.label} · ${depth.toFixed(1)} mm çakışma`,depth,1,'mm');
       }
-      const old=layout({...s,mounts:undefined}),base=old.occupied.find(b=>b.key===a.key);
-      const contact=(geo,b)=>[...mountContacts(s,geo,b),...routeContacts(s,geo,b)];
+      if(!moved)continue;
+      // A free internal fan has no panel seating surface to compare with CAD.
+      const contact=(geo,b)=>a.panel==='aux'?routeContacts(s,geo,b):[...mountContacts(s,geo,b),...routeContacts(s,geo,b)];
       const original=contact(old,base);
       for(const label of contact(g,a))if(!original.includes(label))add('MOUNT_CLEARANCE_COLLISION',`${slots[a.key]} / ${label} · yeni yüzey teması`,1,0,'temas');
     }
+    if(!offset||a.panel==='aux')continue;
     const separation=dot(offset,a.normal);
     if(Math.abs(separation)>.01)add('MOUNT_PANEL_NORMAL',`${slots[a.key]}: panelden ${separation.toFixed(2)} mm sapma · ${a.surface.mode==='bracket'?'özel braket, doğrulanmadı':a.surface.mode==='free'?'serbest deney':'özel braket gerekli'}.`,Math.abs(separation),.01,'mm');
     else if(offset.some(v=>Math.abs(v)>.01)&&!a.surface.rails)
@@ -181,7 +188,7 @@ export function clearance(s, g = layout(s)) {
   }
   for(const panel of ['top','front','bottom','side','bank','rear','upper'])for(const size of [120,140,160,170]){
     const published=s.twin?shape.limits?.[panel+size]??(panel==='bottom'?shape.limits?.['shroud'+size]:null):null;
-    const limits=panel==='bottom'?lowerMounts(s)??table:table;
+    const limits=panel==='bottom'?lowerMounts(s)??table:panel==='front'?fixedFront(s)??table:table;
     const n=limits?rowCapacity(limits,panel,size):published??shape[panel+size];
     const count=g.occupied.filter(a=>a.panel===panel&&a.diameter===size).length;
     if(n!=null && count>n)
