@@ -2,6 +2,8 @@
 
 Extract the complete ZIP. Open **`Start.html`** in Chrome or Edge and switch to English with **EN**. Pick one of eight PCs, try **950 RPM**, then select **Open in 3D**. The gallery works offline. Its sliders use samples computed by the Portable solver.
 
+The O11D example starts with three 120 mm bottom fans. **Remove center fan** and **Add center fan** let you test the difference at the same RPM. The count shows the example configuration and slot capacity. Check the actual parts included with your case separately.
+
 Open `PoyrazFlow.html` directly for the Turkish editor. **Hazır sistemler** reopens the gallery. **Profiller → İçe aktar** opens any of the 22 files in `profiles`. Select **Fan düzeni → Arka**, adjust **Devir sınırı**, then click **Değişiklikleri uygula**. **Geri al** undoes the change. Export your work with **Profiller → V8 JSON indir** before moving the files or changing browsers.
 
 The Windows ZIP adds an optional unsigned `PoyrazFlow.exe`. It serves the editor on `127.0.0.1:17849` for local monitoring. Close its window to stop it. Hardware monitoring depends on external tools. The HTML works independently.
@@ -11,6 +13,8 @@ Portable uses simplified case shells and estimated or user-supplied fan curves. 
 ## Türkçe
 
 ZIP arşivini bir klasöre çıkarın. **`Start.html`** dosyasını Chrome veya Edge ile açın. Gerekirse **TR** düğmesine basın. Bir kasa seçin, **950 RPM dene** ile toplam egzozu karşılaştırın. **3B stüdyoda aç** seçeneği ayarlarınızı `PoyrazFlow.html` dosyasına taşır. Açık bir taslağınız varsa **Düzeni uygula** ile onaylayın.
+
+O11D örneğinde üç alt fan takılıdır. **Orta fanı çıkar** ve **Orta fanı tak** ile farkı aynı devirde karşılaştırın. **3/3**, örnekteki fan sayısını ve yuva kapasitesini gösterir. Kutu içeriğini üreticiden kontrol edin.
 
 **Hazır sistemler** ile sekiz sisteme, **Profiller → İçe aktar** ile 22 JSON dosyasına ulaşabilirsiniz. **Geri al** son değişikliği kaldırır. Yedek için **Profiller → V8 JSON indir** seçeneğini kullanın. Windows paketindeki imzasız EXE isteğe bağlıdır. Kasa yüzeyleri temsilîdir. Tahmini veya kendi girdiğiniz fan eğrileri kullanılır. Sonuçları donanımda doğrulayın.
 

@@ -6,8 +6,14 @@ import sys
 from PIL import Image, ImageEnhance
 
 root = Path(__file__).resolve().parents[1] / 'studio8' / 'gallery'
+names = []
 for model in json.loads((root / 'models.json').read_bytes()):
     name = model['id']
+    names.append(name)
+    mid = json.loads((root.parent / 'profiles' / (name + '.json')).read_bytes())['studio']['fans'].get('bottom_mid')
+    if mid and not mid.get('rad') and not mid.get('locked'):
+        names.append(name + '-toggle')
+for name in names:
     with Image.open(Path(sys.argv[1]) / (name + '.png')) as source:
         if source.size != (3840, 2160) or source.mode != 'RGBA':
             raise ValueError(f'Expected a transparent 4K product image: {name}')

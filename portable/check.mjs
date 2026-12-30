@@ -41,6 +41,8 @@ try {
   };
   await page.goto(url(site?'./':'Start.html')+'?lang=en');
   assert.match(await page.title(),/Poyraz Flow/);
+  const languageLabel = async () => assert.ok((await page.getAttribute('#language','aria-label')).startsWith(await text('#language')));
+  await languageLabel();
   assert.equal(await page.locator('[data-case]').count(),models.length);
   assert.equal(await page.locator('.trail').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
   await click('#pause');
@@ -57,6 +59,18 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width}`);
   }
   const expected = new Map();
+  const alternate = new Map();
+  const sweep = async id => {
+    let sample;
+    for(let rpm=600;rpm<=1500;rpm+=50){
+      await page.locator('#rpm').evaluate((el,r)=>{el.value=r;el.dispatchEvent(new Event('input'));},rpm);
+      const values = (await page.locator('.metrics strong').allTextContents()).map(Number);
+      assert.ok(values.length===4 && values.every(Number.isFinite),`${id} ${rpm}`);
+      if(rpm===950) sample=values.slice(0,2);
+    }
+    await click('#target');
+    return sample;
+  };
   const guide = await readFile(new URL('../docs/builds.md',import.meta.url),'utf8');
   for (const m of models) {
     await click(`[data-case="${m.id}"]`);
@@ -66,27 +80,41 @@ try {
     const row = guide.split('\n').find(line=>line.includes(`#build/${m.id}/${original.studio.fans.rear.rpm})`));
     const baseline = await text('#output');
     assert.equal(await page.inputValue('#rpm'),String(original.studio.fans.rear.rpm));
-    for(let rpm=600;rpm<=1500;rpm+=50){
-      await page.locator('#rpm').evaluate((el,r)=>{el.value=r;el.dispatchEvent(new Event('input'));},rpm);
-      const values = (await page.locator('.metrics strong').allTextContents()).map(Number);
-      assert.ok(values.length===4 && values.every(Number.isFinite),`${m.id} ${rpm}`);
-      if(rpm===950) expected.set(m.id,values.slice(0,2));
-    }
-    await click('#target');
+    expected.set(m.id,await sweep(m.id));
     assert.ok(row?.includes(`${baseline} → ${await text('#output')} CFM`),`Update docs/builds.md: ${m.id}`);
     original.studio.fans.rear.rpm = 950;
     assert.deepEqual(await download('#export'),original,m.id);
     assert.ok((await page.getAttribute('#open','href')).endsWith(`#build/${m.id}/950`));
+    const mid=original.studio.fans.bottom_mid;
+    assert.equal(await page.locator('#middle').isVisible(),!!mid,m.id);
+    if(mid) {
+      await page.locator('img#case').evaluate(img=>{img.previousSrc=img.src;});
+      await click('#middle');
+      assert.equal(await text('#speed'),'950');
+      assert.ok(await page.locator('img#case').evaluate(async img=>{await img.decode();return img.src!==img.previousSrc;}));
+      mid.dir=mid.dir?0:1;
+      assert.deepEqual(await download('#export'),original);
+      const hash=`#build/${m.id}/950/mid-${mid.dir}`;
+      assert.ok((await page.getAttribute('#open','href')).endsWith(hash));
+      alternate.set(hash,await sweep(hash));
+      await click('#middle');
+    }
   }
   await click('[data-case="o11d"]');
+  assert.deepEqual(await page.locator('.metrics strong').allTextContents(),['118.7','81.0','26.6','+0.24']);
+  await page.locator('#middle').press('Enter');
   assert.deepEqual(await page.locator('.metrics strong').allTextContents(),['98.9','80.1','26.3','+0.06']);
+  assert.match(await text('#change'),/Intake -19\.8 CFM/);
+  await page.locator('#middle').press('Space');
+  assert.equal(await text('#row'),'Bottom row · 3/3 × 120 mm');
   await page.locator('#rpm').press('ArrowLeft');
   assert.equal(await text('#speed'),'1400');
   await click('#reset');
   await click('#target');
   await click('#language');
-  assert.equal(await text('#output'),'71,5');
-  assert.match(await text('#change'),/-8,6 CFM/);
+  await languageLabel();
+  assert.equal(await text('#output'),'72,8');
+  assert.match(await text('#change'),/-8,2 CFM/);
   const editor = url('PoyrazFlow.html');
   assert.equal(await page.locator('#open').evaluate(a=>a.href),editor+'#build/o11d/950');
   await page.evaluate(()=>document.fonts.ready);
@@ -97,7 +125,7 @@ try {
   ]);
   await page.waitForSelector('#showBuilds');
   assert.equal(await text('#caseLabel'),'Lian Li O11D EVO RGB');
-  assert.deepEqual(await bars(),[98.3,71.5]);
+  assert.deepEqual(await bars(),[117.6,72.8]);
   assert.equal((await draft()).fans.rear.rpm,950);
   const before = await draft();
   await page.goto(url('PoyrazFlow.html')+'#build/north/945');
@@ -109,6 +137,23 @@ try {
   await page.keyboard.press('Escape');
   await closeDialog();
   assert.deepEqual(await draft(),before);
+  for(const [hash,values] of alternate) {
+    await page.goto(editor+hash);
+    await page.waitForSelector('dialog[open]');
+    await click('#open');
+    await closeDialog();
+    assert.deepEqual(await bars(),values,hash);
+    assert.equal((await draft()).fans.bottom_mid.dir,Number(hash.at(-1)));
+    if (hash.includes('/o11d/')) {
+      await click('#middleFan');
+      assert.equal((await draft()).fans.bottom_mid.dir,1);
+      assert.deepEqual(await bars(),expected.get('o11d'));
+      await click('#undo');
+      assert.equal((await draft()).fans.bottom_mid.dir,0);
+    }
+    await click('#undo');
+    assert.deepEqual(await draft(),before);
+  }
   for(const m of models) {
     await click('#showBuilds');
     await click(`[data-case="${m.id}"]`);
@@ -123,11 +168,15 @@ try {
   const files = (await readdir(profiles)).filter(f=>f.endsWith('.json'));
   for (const file of files) {
     await openProfile(join(profiles,file));
-    assert.equal((await draft()).case,(await readJSON(join(profiles,file))).studio.case,file);
+    const current=await draft(),original=(await readJSON(join(profiles,file))).studio;
+    assert.equal(current.case,original.case,file);
+    assert.equal(await page.locator('#middleFan').isVisible(),!!original.fans.bottom_mid,file);
+    assert.equal(current.fans.bottom_mid?.dir,original.fans.bottom_mid?.dir,file);
+    assert.equal(await page.locator('#visionCable').isVisible(),['vm.json','vmd.json'].includes(file),file);
   }
   await click('#profiles');
   await click('#example4');
-  assert.deepEqual(await bars(),[98.9,80.1]);
+  assert.deepEqual(await bars(),[118.7,81.0]);
   await click('.sceneSettings summary');
   await click('#pinA');
   await click('[data-fan="rear"]');
@@ -135,9 +184,9 @@ try {
   await page.locator('#rpm').evaluate(el=>{el.value='950';el.dispatchEvent(new Event('input'));});
   await click('#apply');
   await click('#switchAB');
-  assert.deepEqual(await bars(),[98.9,80.1]);
+  assert.deepEqual(await bars(),[118.7,81.0]);
   await click('#switchAB');
-  assert.deepEqual(await bars(),[98.3,71.5]);
+  assert.deepEqual(await bars(),[117.6,72.8]);
   await click('#undo');
   assert.equal((await draft()).fans.rear.rpm,1450);
   await click('#redo');
@@ -146,7 +195,7 @@ try {
   assert.equal(out.version,8);
   assert.equal(out.studio.fans.rear.rpm,950);
   assert.deepEqual(errors,[]);
-  console.log(`${site || 'Offline'} · Chrome ${browser.version()} · ${files.length} profiles · ${models.length} builds × 19 RPM samples · EN/TR, motion, keyboard, draft, A/B, undo/redo and JSON passed`);
+  console.log(`${site || 'Offline'} · Chrome ${browser.version()} · ${files.length} profiles · ${models.length} builds × 19 RPM samples and ${alternate.size} center fan variants · EN/TR, motion, keyboard, draft, A/B, undo/redo and JSON passed`);
 } catch (error) {
   console.error('Browser errors:',errors.map(e=>e.slice(0,320)));
   console.error('Page:',await page.evaluate(()=>({

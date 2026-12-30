@@ -26,7 +26,9 @@ python portable/build.py out/updated
 node portable/capture.mjs out/updated out/screens
 ```
 
-Review the images before committing. The [gallery generator](gallery/prepare.mjs) combines the [preset list](gallery/models.json), reduced WebP images, V8 profiles and 19 points per layout. Each sample changes only the rear exhaust RPM. [Explorer](gallery/explorer.js) displays those points; [the editor](pcCaseAirflow/studio/main.js) solves again on every edit. Link format: `?lang=en#build/o11d/950`. Links contain only the language, preset and speed. Check `docs/media` against the rendered pages after any UI change.
+Review the images before committing. The [gallery generator](gallery/prepare.mjs) combines the [preset list](gallery/models.json), reduced WebP images, V8 profiles and 19 points per layout. The eight original configurations and four center fan variants give 228 samples. Within each layout only rear exhaust RPM varies. [Explorer](gallery/explorer.js) displays those points; [the editor](pcCaseAirflow/studio/main.js) solves again on every edit. Links contain the language, preset, speed and optional center state: `?lang=en#build/o11d/950/mid-0` opens two bottom intakes. Check `docs/media` against the rendered pages after any UI change.
+
+The [illustrative lead](pcCaseAirflow/studio/display-lead.js) keeps lower mounting space free for horizontal GPUs. On [Vision-M](https://lian-li.com/product/o11-vision-m/) it runs above the GPU; check PCIe slot and card thickness before installing fans. When cable modeling is enabled, user routing takes priority. The [clearance check](pcCaseAirflow/studio/compatibility.js) tests modeled cable tubes against lower fan envelopes. These simplified checks cannot certify connector bends or physical fit.
 
 After updating `docs/guide.md` and the images in `docs/media`, run `node portable/guide.mjs out/Poyraz-Flow-8-TR.pdf` to print the Turkish guide. It uses the same numbered sections and checks for page overflow.
 

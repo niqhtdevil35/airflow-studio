@@ -7,15 +7,17 @@
 <a href="https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/gallery.jpg">
-    <img src="docs/media/rpm.gif" alt="Lian Li O11D EVO RGB: changing the rear fan from 1,450 to 950 RPM reduces estimated total exhaust from 80.1 to 71.5 CFM. Open the experiment." width="100%">
+    <img src="docs/media/rpm.gif" alt="Lian Li O11D EVO RGB: changing the rear fan from 1,450 to 950 RPM reduces estimated total exhaust from 81.0 to 72.8 CFM. Open the experiment." width="100%">
   </picture>
 </a>
 
 ## Try one change
 
 1. Open the [O11D EVO RGB](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450). Follow the blue intake and orange exhaust paths. Select **Try 950 RPM**.
-2. Watch **Rear fan** fall from **26.3 to 17.4 CFM**. Total exhaust falls from **80.1 to 71.5 CFM**. Why the difference? The case pressure changes, so the other fans move slightly more air at the same speed.
+2. Watch **Rear fan** fall from **26.6 to 18.0 CFM**. Total exhaust falls from **81.0 to 72.8 CFM**. Why the difference? The case pressure changes, so the other exhaust fans move slightly more air at the same speed.
 3. Choose **Open in 3D**. In the Turkish editor, use **Katmanlar ve karşılaştırma → A’yı sakla** to pin a layout. Edit a fan under **Fan düzeni**. Use **A’yı göster** and **B’yi göster** to compare. [English walkthrough and all eight builds](docs/builds.md)
+
+**What does one extra intake do?** Open the [two-fan layout](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450/mid-0) and select **Add center fan**. At the same rear RPM, estimated intake rises from **98.9 to 118.7 CFM**. The gallery shows how many lower mounts are occupied in each example.
 
 | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/product.jpg"><img src="docs/media/orbit.gif" alt="APNX V2 in the 3D product view" width="100%"></picture> | [![Fan mounts and size labels in the editor](docs/media/mount.jpg)](docs/guide.md) |
 |---|---|
@@ -33,7 +35,7 @@ Windows adds the optional, unsigned `PoyrazFlow.exe` for local sensor monitoring
 
 ## How far can you trust the numbers?
 
-The gallery uses 152 precomputed points from the same pressure network as the editor. The paths illustrate direction. Portable simplifies case geometry and uses estimated or user-entered fan curves. Changing RPM runs the quick model in the editor. A fresh OpenFOAM solve is a separate experiment.
+The gallery uses 228 precomputed points from the same pressure network as the editor: 19 speeds for eight builds and four center fan variants. The paths illustrate direction. Portable simplifies case geometry and uses estimated or user-entered fan curves. Changing RPM runs the quick model in the editor. A fresh OpenFOAM solve is a separate experiment.
 
 **11 of 16** archived 8.0 runs met the numerical criteria. The mesh study missed the 1 °C target at **1.58 °C**. Physical A/B/A validation is still open. [Results and limitations](studio8/README.md#numerical-limits) · [All 16 summaries](studio8/results/)
 

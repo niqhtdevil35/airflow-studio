@@ -6,7 +6,7 @@ Pick a case below. Each link opens a starting layout at its original rear fan sp
 
 | Case | CPU · Graphics | Rear exhaust | Total exhaust, baseline → 950 RPM |
 |---|---|---|---|
-| [Lian Li O11D EVO RGB](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450) | Ryzen 5 7600 · ASUS RTX 4090 | ARCTIC P12 Max | 80.1 → 71.5 CFM |
+| [Lian Li O11D EVO RGB](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450) | Ryzen 5 7600 · ASUS RTX 4090 | ARCTIC P12 Max | 81.0 → 72.8 CFM |
 | [Corsair 4000D Airflow](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/corsair/1450) | Ryzen 7 9800X3D · MSI RTX 4070 SUPER | Noctua NF-A12x25 PWM | 67.6 → 57.5 CFM |
 | [Fractal Design North](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/north/1450) | Ryzen 5 7600 · Sapphire RX 7800 XT | ARCTIC P12 PWM PST | 70.7 → 59.5 CFM |
 | [NZXT H7 Flow (2024)](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/nzxt/1450) | Core i9-14900K · Gigabyte RTX 4080 SUPER | Corsair AF120 ELITE | 86.5 → 75.3 CFM |
@@ -20,9 +20,15 @@ Pick a case below. Each link opens a starting layout at its original rear fan sp
 ## A first experiment
 
 1. Open [O11D at 1,450 RPM](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450). Press the pause button to inspect the paths. Blue indicates intake; orange indicates exhaust. The animation starts paused when reduced motion is requested.
-2. Use the rear fan slider or focus it and press an arrow key. Each step is 50 RPM. Choose **Try 950 RPM**. Compare rear flow (26.3 → 17.4 CFM), total exhaust (80.1 → 71.5 CFM) and case pressure (+0.06 → +0.12 Pa). The controls only change the model. They never set your physical fan speed.
+2. Use the rear fan slider or focus it and press an arrow key. Each step is 50 RPM. Choose **Try 950 RPM**. Compare rear flow (26.6 → 18.0 CFM), total exhaust (81.0 → 72.8 CFM) and case pressure (+0.24 → +0.34 Pa). The controls only change the model. They never set your physical fan speed.
 3. Why do the intake and exhaust bars differ? They show the sums for the fans. Air can also cross passive openings. The pressure network balances those paths. Other fans can shift their operating point when you change one fan.
-4. Use **V8 JSON** to save this variant, or copy the live gallery URL. It contains only language, preset and RPM. If you already have a draft in the editor, **Düzeni uygula** applies the selected layout. **Escape** keeps your current one.
+4. Use **V8 JSON** to save this variant, or copy the live gallery URL. It contains the language, preset, RPM and optional center fan setting. If you already have a draft in the editor, **Düzeni uygula** applies the selected layout. **Escape** keeps your current one.
+
+## Does a third fan fit under the GPU?
+
+The [O11D EVO RGB specification](https://lian-li.com/product/o11d-evo-rgb/) lists three lower mounts. Our example uses three 120 mm intakes at 1,300 RPM. Keep the rear fan at 1,450 RPM and select **Remove center fan**. Estimated total intake falls from 118.7 to 98.9 CFM. [Open the two-fan variant](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450/mid-0) and select **Add center fan** to reverse the experiment.
+
+The count shows fans in this example versus available positions at the selected diameter. The O11D, H7 Flow, Flux Pro and APNX V2 examples offer a center control. The Flux Pro control is on the PSU shroud, where a fan can recirculate air inside the case. Other presets omit that control. Check the manufacturer's manual for included fans, bracket positions, GPU cable clearance and other restrictions. The default cable is illustrative.
 
 ## Continue in the Turkish editor
 

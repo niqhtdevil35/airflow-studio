@@ -16,9 +16,9 @@ Alt sırada sekiz kasa var. Telefonda kasalar arasında geçmek için görselin 
 
 Başlangıçta arka fan **1.450 RPM** değerindedir. **950 RPM dene** düğmesine basın. Klavyeyle ayarlamak için kaydırıcıya odaklanıp ok tuşlarını kullanın. Her adım 50 RPM’dir.
 
-**Arka fan:** 26,3 → 17,4 CFM. **Toplam egzoz:** 80,1 → 71,5 CFM. CFM, dakikada taşınan havanın fit küp cinsinden hacmidir. Farkları ayrı ayrı inceleyin.
+**Arka fan:** 26,6 → 18,0 CFM. **Toplam egzoz:** 81,0 → 72,8 CFM. CFM, dakikada taşınan havanın fit küp cinsinden hacmidir. Farkları ayrı ayrı inceleyin.
 
-Basınç **+0,06 → +0,12 Pa** değişir. Bu yüzden diğer fanlar aynı devirde biraz daha fazla hava taşıyabilir. Giriş ve egzoz çubukları fanları toplar. Pasif açıklıklardan da hava geçebilir.
+Basınç **+0,24 → +0,34 Pa** değişir. Bu yüzden diğer egzoz fanları aynı devirde biraz daha fazla hava taşıyabilir. Giriş ve egzoz çubukları fanları toplar. Pasif açıklıklardan da hava geçebilir.
 
 ![950 RPM’de arka fan, toplam egzoz ve basınç değerleri](media/result.jpg)
 
@@ -52,19 +52,19 @@ Eski Studio 2–6 profillerini içe aktarırken ilk dosyayı koruyun. V8 kopyas�
 
 ![Profiller menüsünde kaydetme ve içe aktarma](media/profiles.jpg)
 
-## 6. Fan yuvalarını inceleyin
+## 6. Alt orta fanı takıp çıkarın
 
-**Görünüm → Montaj** ile yuvaları ve çapları görün. Aynı doğrultudaki fanlar üst üste gelirse açılan listeden yuva adına göre seçim yapın.
+O11D galerisinde **3/3 × 120 mm**, örnekteki üç yuvanın da dolu olduğunu gösterir. Arka fan 1.450 RPM’deyken **Orta fanı çıkar** ile giriş 118,7’den 98,9 CFM’e iner. **Orta fanı tak** ile geri dönün.
 
-Fanı taşırken ray sınırlarını ve kilitleri kontrol edin. Hassas hareket için **Shift** kullanın. İlk deneyi tekrar edecekseniz fan konumlarını sabit bırakın.
+Editörde **Orta fanı düzenle** veya **+ Orta fanı tak** seçeneğini kullanın. **Görünüm → Montaj** yuva çaplarını gösterir. İki yuvalı sırada orta fan seçeneği çıkmaz.
 
-Kasalar basitleştirilmiştir. Gerçek montajda ekran kartı uzunluğunu, radyatör ve fan kalınlığını, kablo payını ve vida aralıklarını ayrıca kontrol edin. Üretici STEP yüzeylerine dayalı temas denetimi Portable paketinde yoktur.
+Kutu içeriğini ayrıca kontrol edin. [LANCOOL 217](https://lian-li.com/product/lancool-217/) PSU üstünde üç yuva ve iki fanla gelir. [Vision-M](https://lian-li.com/product/o11-vision-m/) alt fanlarla GPU kablosunu kartın üstünden geçirmenizi ister. Gerçek montajda vida ve kablo payını ölçün.
 
 ![Montaj görünümünde fan çapları ve konumları](media/mount.jpg)
 
 ## 7. İlk düzeni A olarak saklayın
 
-O11D örneğinde **Görünüm → Akış** seçin. Oda sıcaklığı 22 °C ve yük **Oyun** olarak kalsın. Sağdaki egzoz değerinin **80,1 CFM** olduğunu kontrol edin.
+O11D örneğinde **Görünüm → Akış** seçin. Oda sıcaklığı 22 °C ve yük **Oyun** olarak kalsın. Üç alt fan takılı ve arka fan 1.450 RPM’deyken egzoz **81,0 CFM** olmalı.
 
 **Katmanlar ve karşılaştırma → A’yı sakla** düğmesine basın. Kasa modelini değiştirmeden bir fanı düzenleyin. A/B aynı kamera açısıyla incelemeyi kolaylaştırır.
 
@@ -76,7 +76,7 @@ Cam, kapak ve kablo katmanlarını gizlemek yalnızca görüntüyü değiştirir
 
 Sol paneli aşağı kaydırın. **Fan düzeni → Arka** satırında yönü **Egzoz** olarak bırakın. **Devir sınırı** değerini 950 RPM yapıp **Değişiklikleri uygula** düğmesine basın.
 
-**A’yı göster** ile 1.450 RPM’e, **B’yi göster** ile 950 RPM’e geçin. Toplam egzozda yaklaşık **8,6 CFM** düşüş beklenir. Düzenleyicide **Ctrl+Z** geri alır, **Ctrl+Y** yineler.
+**A’yı göster** ile 1.450 RPM’e, **B’yi göster** ile 950 RPM’e geçin. Toplam egzozda yaklaşık **8,2 CFM** düşüş beklenir. Düzenleyicide **Ctrl+Z** geri alır, **Ctrl+Y** yineler.
 
 Sonuç farklıysa profili, yükü, fan eğrisini ve yönünü kontrol edin. Eski 6.0 sürümündeki fan tabloları farklıdır. Portable sürümü tahmini veya girdiğiniz fan eğrilerini kullanır.
 

@@ -10,10 +10,16 @@ const icon = (shape,size=18) => `<svg aria-hidden="true" width="${size}" height=
 const clean = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const initial = model => model.profile.studio.fans.rear.rpm;
 const at = (model, rpm) => model.points[(rpm-min)/step];
+const baseFor = model => builds.find(m=>m.id===model.id);
+const toggle = model => model.changed ? baseFor(model) : {...model,...model.alternate,changed:true};
 
 export function selection(hash) {
-  const match = /^#build\/([a-z0-9-]+)\/(\d{3,4})$/.exec(hash);
-  const model = match && builds.find(m=>m.id===match[1]);
+  const match = /^#build\/([a-z0-9-]+)\/(\d{3,4})(?:\/mid-([01]))?$/.exec(hash);
+  let model = match && builds.find(m=>m.id===match[1]);
+  if (model && match[3]!==undefined) {
+    if (!model.alternate) return;
+    if (model.profile.studio.fans.bottom_mid.dir!==Number(match[3])) model=toggle(model);
+  }
   if (model && at(model,Number(match[2]))) return {model,rpm:Number(match[2])};
 }
 
@@ -23,7 +29,7 @@ export function profileAt({model,rpm}) {
   return profile;
 }
 
-function paths(side) {
+function paths(side,mid,shroud) {
   // The curves illustrate directions. The fan network supplies the numbers.
   const line = (d, kind) => `<g class="${kind}"><path class="base" d="${d}"/><path class="trail" d="${d}"/><path d="${d}" marker-end="url(#${kind})" stroke-opacity=".18"/></g>`;
   return `<svg class="paths" viewBox="0 0 720 540" aria-hidden="true" fill="none">
@@ -38,8 +44,9 @@ function paths(side) {
     ${line('M683 246 C574 246 518 226 485 235 S429 283 370 283','cold')}
     ${line('M653 316 C557 308 552 293 496 299 S426 337 388 338','cold')}
     ${side ? line('M278 509 C278 461 259 440 264 389 L272 345','cold')+
-              line('M346 521 C346 458 323 439 342 366','cold')
+              line('M427 521 C427 458 402 439 421 366','cold')
             : line('M624 371 C558 369 504 346 463 363 S390 399 325 379','cold')}
+    ${mid ? line(shroud?'M342 413 C337 383 335 363 341 328':'M346 521 C346 458 323 439 342 366','cold'):''}
     </g></svg>`;
 }
 
@@ -81,16 +88,20 @@ export function explorer(host, options={}) {
     for(const [id,value] of Object.entries({input,output,rear,pressure:p})){
       el(id).textContent = (id==='pressure' && value>0.005?'+':'')+number(value,id==='pressure'?2:1);
     }
-    el('change').textContent = rpm === baseline ?
+    const intakeChange = input - at(baseFor(model),rpm)[0];
+    const delta = `${intakeChange>0?'+':''}${number(intakeChange)} CFM`;
+    el('change').textContent = model.changed ?
+      t(`Intake ${delta} vs. the original layout at ${rpm} RPM.`,
+        `Giriş farkı: ${delta} (${rpm} RPM’de ilk düzene göre).`) : rpm === baseline ?
       t('Adjust the rear fan. All other settings stay fixed.','Arka fanı ayarlayın. Diğer ayarlar sabit kalır.') :
       t(`Total exhaust ${change>0?'+':''}${number(change)} CFM vs. ${baseline} RPM.`,
         `Toplam egzoz farkı: ${change>0?'+':''}${number(change)} CFM (${baseline} RPM’e göre).`);
     el('reset').disabled = rpm === baseline;
     el('target').textContent = rpm === 950 ? t(`Restore ${baseline} RPM`,`${baseline} RPM’e dön`) : t('Try 950 RPM','950 RPM dene');
     if (!embedded) {
-      const hash = `#build/${model.id}/${rpm}`;
+      const hash = `#build/${model.id}/${rpm}`+(model.changed?`/mid-${model.profile.studio.fans.bottom_mid.dir}`:'');
       el('open').href=`PoyrazFlow.html${hash}`;
-      // Sharing the gallery URL only shares a preset and RPM, never a draft.
+      // Share only the preset controls, never a draft.
       if (location.protocol === 'https:') {
         history.replaceState(null, '', `?lang=${tr?'tr':'en'}${hash}`);
       }
@@ -100,7 +111,7 @@ export function explorer(host, options={}) {
   function choose(next, speed=initial(next)) {
     model=next;
     rpm=speed;
-    const index=builds.indexOf(model);
+    const index=builds.indexOf(baseFor(model));
     el('title').textContent=model.model;
     el('brand').textContent=model.brand;
     el('index').textContent=`${small(index+1)} / ${small(builds.length)}`;
@@ -110,8 +121,24 @@ export function explorer(host, options={}) {
     el('cooler').textContent=tr?model.cooler:model.cooler.replace(' (Çift Kule)','');
     el('case').src=model.image;
     el('case').alt=`${model.brand} ${model.model} · ${t('simplified case','temsilî kasa')}`;
-    el('arrows').innerHTML=paths(model.intake==='side');
-    el('legend').textContent=model.intake==='side'?t('Side + bottom intake','Yan ve alt giriş'):t('Front intake','Ön giriş');
+    const fans=model.profile.studio.fans;
+    const mid=fans.bottom_mid?.dir===1;
+    const lower=model.lower;
+    el('middle').hidden=!model.alternate;
+    el('mountInfo').hidden=!!model.alternate;
+    if (model.alternate) {
+      const count=lower.keys.filter(k=>fans[k]?.dir).length;
+      const row=lower.shroud?t('PSU shroud','PSU üstü'):t('Bottom row','Alt sıra');
+      el('row').textContent=`${row} · ${count}/${lower.keys.length} × ${lower.size} mm`;
+      el('middle').setAttribute('aria-pressed',String(mid));
+      el('midText').textContent=mid?t('Remove center fan','Orta fanı çıkar'):t('Add center fan','Orta fanı tak');
+      el('middle').title=`${t('Center intake','Orta giriş')} · ${fans.bottom_mid.rpm} RPM`;
+    } else {
+      el('mountInfo').textContent=t('This preset has no lower center slot.','Bu düzende alt orta yuva yok.');
+    }
+    el('arrows').innerHTML=paths(model.intake==='side',mid,lower?.shroud);
+    el('legend').textContent=model.intake==='side'?t('Side + bottom intake','Yan ve alt giriş'):
+      mid?t('Front + lower flow','Ön ve alt akış'):t('Front intake','Ön giriş');
     root.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===model.id)));
     measure();
     motion();
@@ -124,7 +151,7 @@ export function explorer(host, options={}) {
       ${Array.from({length:6},(_,i)=>`<path transform="rotate(${i*60})" d="M-1 -4 Q-7 -10 2 -17 Q10 -18 14 -11 Q4 -15 3 -3Z"/>`).join('')}<circle r="2.8"/></svg>
       <span>Poyraz <b>Flow</b></span><small>${clean(version)}</small></div>
       <nav>${embedded?'':`<a class="repo" href="${repo}">GitHub ${icon(ArrowUpRight,16)}</a>`}
-      <button id="language" aria-label="${tr?'Switch to English':'Türkçeye geç'}">${tr?'EN':'TR'}</button>
+      <button id="language" aria-label="${tr?'EN · Switch to English':'TR · Türkçeye geç'}">${tr?'EN':'TR'}</button>
       ${embedded?`<button id="close" aria-label="${t('Close','Kapat')}">${icon(X)}</button>`:
         `<button id="download">${icon(Download)} ${t('Download','İndir')}</button>`}</nav></header>
       <div class="intro"><h1>${t('Explore case airflow','Kasa hava akışını keşfedin')}</h1>
@@ -142,6 +169,8 @@ export function explorer(host, options={}) {
           <div aria-live="polite" aria-atomic="true"><div id="brand"></div><h2 id="title"></h2></div>
           <div class="parts"><span>${icon(Cpu,16)}<span id="cpu"></span></span><span>${icon(Box,16)}<span id="gpu"></span></span>
           <span>${icon(Fan,16)}<span id="cooler"></span></span></div>
+          <button id="middle"><span id="row"></span><b id="midText"></b></button>
+          <div id="mountInfo"></div>
           <div class="control"><label for="rpm">${icon(Fan,18)}${t('Rear fan','Arka fan')}</label>
           <b><span id="speed"></span> RPM</b><button id="reset" aria-label="${t('Reset speed','Devri sıfırla')}">${icon(RotateCcw,16)}</button></div>
           <div id="fan"></div>
@@ -150,7 +179,7 @@ export function explorer(host, options={}) {
           <div class="metrics">
           ${[['input',t('Intake','Giriş')],['output',t('Total exhaust','Toplam egzoz')],['rear',t('Rear fan','Arka fan')],['pressure',t('Pressure','Basınç')]].map(([id,name])=>
             `<div><span>${name}</span><strong id="${id}"></strong> <small>${id==='pressure'?'Pa':'CFM'}</small></div>`).join('')}
-          </div><p role="status" id="change"></p>
+          </div><p role="status" aria-atomic="true" id="change"></p>
           ${embedded?`<p class="warning">${t('Applying replaces the draft. Use Geri al to restore it.','Açık düzen değişir. Geri al ile önceki düzene dönebilirsiniz.')}</p>`:''}
           <div class="actions">${embedded?`<button id="open">${openText}</button>`:`<a id="open">${openText}</a>`}
           <button id="export">${icon(FileJson,18)} V8 JSON</button></div>
@@ -168,7 +197,8 @@ export function explorer(host, options={}) {
     el('rpm').oninput=e=>{rpm=Number(e.target.value);measure();};
     el('reset').onclick=()=>{rpm=initial(model);measure();el('rpm').focus();};
     el('target').onclick=()=>{rpm=rpm===950?initial(model):950;measure();};
-    const move = amount=>choose(builds[(builds.indexOf(model)+amount+builds.length)%builds.length]);
+    el('middle').onclick=()=>choose(toggle(model),rpm);
+    const move = amount=>choose(builds[(builds.indexOf(baseFor(model))+amount+builds.length)%builds.length]);
     el('prev').onclick=()=>move(-1);
     el('next').onclick=()=>move(1);
     root.querySelectorAll('[data-case]').forEach((b,i)=>b.onclick=e=>{
@@ -180,7 +210,7 @@ export function explorer(host, options={}) {
     el('export').onclick=()=>{
       const a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob([JSON.stringify(profileAt({model,rpm}),null,2)],{type:'application/json'}));
-      a.download=`${model.id}-${rpm}-v8.json`;
+      a.download=`${model.id}-${rpm}${model.changed?`-mid-${model.profile.studio.fans.bottom_mid.dir}`:''}-v8.json`;
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),3000);
     };

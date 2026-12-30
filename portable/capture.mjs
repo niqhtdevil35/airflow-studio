@@ -28,6 +28,7 @@ try {
   const pick = async id => {
     await page.click(`[data-case="${id}"]`);
     await page.locator('img#case').evaluate(img=>img.decode());
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   };
   const seq = i => String(i).padStart(3,'0');
   await page.goto(pathToFileURL(join(app,'Start.html')).href+'?lang=en');
@@ -43,6 +44,11 @@ try {
       await click('language');
       await pick('o11d');
       await snap('start');
+      await click('middle');
+      await page.locator('img#case').evaluate(img=>img.decode());
+      await snap('center-off');
+      await click('middle');
+      await page.locator('img#case').evaluate(img=>img.decode());
     }
     for(let i=0;i<60;i++) {
       await page.locator('#rpm').evaluate((el,i)=>{
