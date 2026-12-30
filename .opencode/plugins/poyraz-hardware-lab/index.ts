@@ -16,8 +16,12 @@ export default Plugin.define({
       execute: async (input, context) => {
         const {action,argument} = input as {action:string,argument?:string}
         if(!actions.includes(action)) throw new Error('Unknown lab action')
-        const {stdout}=await promisify(execFile)('node',['tools/lab.mjs',action,...(argument?[argument]:[])],
+        context.signal.throwIfAborted()
+        const job=promisify(execFile)('node',['tools/lab.mjs',action,...(argument===undefined?[]:[argument])],
           {cwd:root,timeout:480000,signal:context.signal,windowsHide:true})
+        // An abort can reject execFile before the capture process has closed.
+        const closed=new Promise<void>(resolve=>job.child.once('close',()=>resolve()))
+        const {stdout}=await job.finally(()=>closed)
         return {content:stdout}
       }
     }))

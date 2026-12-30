@@ -55,7 +55,14 @@ switch(command){
   }
   case 'capture-showcase':{
     if(arg!==undefined)invalid();
-    console.log(run(process.execPath,['portable/capture-lab.mjs','dist','out/showcase']));break;
+    // Keep the writer in the process cancelled by OpenCode. The standalone
+    // capture entry point reads its paths from argv during module evaluation.
+    const capture=new URL('../portable/capture-lab.mjs',import.meta.url);
+    const argv=process.argv;
+    const timeout=setTimeout(()=>{console.error('Capture timed out');process.exit(1)},450000).unref();
+    process.argv=[process.execPath,fileURLToPath(capture),'dist','out/showcase'];
+    try{await import(capture)}finally{process.argv=argv;clearTimeout(timeout)}
+    break;
   }
   default:invalid();
 }
