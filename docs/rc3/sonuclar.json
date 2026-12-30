@@ -4,7 +4,7 @@
   "generated": "2026-12-30",
   "overall": "PARTIAL",
   "tests": {
-    "javascript": {"status": "PASS", "passed": 85, "failed": 0},
+    "javascript": {"status": "PASS", "passed": 87, "failed": 0},
     "python": {"status": "PASS", "passed": 21, "failed": 0},
     "deterministicScenarios": {"status": "PASS", "count": 1000, "seed": 771992, "invalidRpm": 100},
     "mechanicalOffsetScenarios": {"status": "PASS", "count": 85, "clean": 0, "cfdExports": 0}
@@ -16,7 +16,10 @@
     "findingFields": ["code", "level", "actual", "allowed", "unit", "description", "blocksCfd", "status"],
     "radiatorAlignment": {"status": "PASS", "code": "RADIATOR_ALIGNMENT", "actualMm": 2.011, "allowedMm": 0},
     "railEdgeTolerance": {"status": "PASS", "code": "MOUNT_RAIL_ALIGNMENT", "actualMm": 2, "allowedMm": 1},
-    "invalidCoordinates": {"status": "PASS", "code": "MOUNT_INVALID_OFFSET", "blockedBeforeGrid": true}
+    "invalidCoordinates": {"status": "PASS", "code": "MOUNT_INVALID_OFFSET", "blockedBeforeGrid": true},
+    "cableContact": {"status": "PASS", "blockedBeforeRerouting": true, "solvedAfterRerouting": true},
+    "apnxLowerRadiator": {"status": "PASS", "blockingCodes": ["BOTTOM_FILTER", "CLEARANCE_DEFICIT"]},
+    "pumpSpeedOnly": {"status": "PASS", "rpm": 3000, "blocksCfd": false}
   },
   "browser": {
     "status": "PASS",
@@ -27,20 +30,20 @@
     "responsiveViewports": "PASS",
     "pageErrors": 0
   },
-  "portable": {"status": "PASS", "profiles": 22, "htmlBytes": 10742998, "chrome": "159.0.8154.113"},
+  "portable": {"status": "PASS", "profiles": 22, "htmlBytes": 10743250, "chrome": "159.0.8154.113"},
   "performance": {
     "status": "PARTIAL",
     "environment": "Windows; Node v26.13.1",
-    "validAssessP50Ms": 0.1014,
-    "validAssessP95Ms": 0.2142,
-    "invalidAssessP50Ms": 0.6595,
-    "invalidAssessP95Ms": 1.0548,
-    "validCaseInputP50Ms": 0.4069,
-    "validCaseInputP95Ms": 0.5549,
-    "grid24P50Ms": 81.1253,
-    "grid24P95Ms": 88.7214,
-    "cpuSimulateMs": {"16": 108.8734, "20": 140.2126, "24": 140.2981},
-    "cpuCacheHitMs": 0.3799,
+    "validAssessP50Ms": 0.1814,
+    "validAssessP95Ms": 1.0485,
+    "invalidAssessP50Ms": 1.1356,
+    "invalidAssessP95Ms": 3.3918,
+    "validCaseInputP50Ms": 0.8054,
+    "validCaseInputP95Ms": 3.5404,
+    "grid24P50Ms": 162.0534,
+    "grid24P95Ms": 237.0320,
+    "cpuSimulateMs": {"16": 178.1173, "20": 250.7575, "24": 297.9289},
+    "cpuCacheHitMs": 0.3595,
     "cpuCacheVerified": true,
     "caveat": "Yerel işlem süresi; fiziksel hava akışı veya GPU benchmarkı değil."
   },
@@ -54,6 +57,7 @@
     "configuration": "PASS",
     "schema": "PASS",
     "rc3Review": "PASS",
+    "reviewedCommit": "af73350",
     "reason": "PR #7 tam incelemesi tamamlandı; üç küçük bulgu düzeltildi ve düzeltme sonrası birleşik testler geçti"
   },
   "externalValidation": {

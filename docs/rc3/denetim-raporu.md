@@ -34,11 +34,22 @@ uydurulmadan `BLOCKED` veya `PARTIAL` olarak bırakıldı.
 Durum önceliği `FAIL > UNKNOWN > PASS` şeklindedir. Kesin mekanik hata ile
 belirsiz ray bilgisi birlikte varsa rapor `FAIL` olur. Yalnız ray bilgisi
 belirsizse `UNKNOWN` olur ve standart CFD yine engellenir.
-`blocksCfd`, `MOUNT_*` ve `RADIATOR_*` bulgularında `true` olur; diğer
-uyumluluk bulguları (ör. `PUMP_SPEED`) mekanik montajı tarif etmediğinden
-`false` değerini taşır. Bu kapsama radyatör desteği ve montaj kalınlığı gibi
-geometri bulguları dahildir. Böylece 3B akış kapısı mekanik montaj/yerleşim
-bulgularına uygulanır; her bulgunun engelleme durumu raporda ayrıca görülebilir.
+
+`caseInput()` ve `simulate()` için mekanik engeli `blocksCfd` belirler:
+
+- `MOUNT_*` ve `RADIATOR_*` bulguları, `UNKNOWN` dahil, CFD’yi engeller.
+- `COMPATIBILITY` (kasa ve panel yerleşimi), `BOTTOM_FILTER`, `BRACKET_REQUIRED`,
+  `CABLE_PATH_INTERFERENCE`, `CLEARANCE_DEFICIT`, `BOARD_FIT`, `PSU_FORMAT`,
+  `PSU_LENGTH` ve `RAM_SLOT_COUNT` da fiziksel montajı sınırlar ve CFD’yi engeller.
+- `PUMP_SPEED`, `PSU_CAPACITY`, `PSU_RECOMMENDATION`, `SOCKET_MISMATCH` ve
+  `MEMORY_GENERATION` raporlanır. Bu bulgular tek başına mekanik engel oluşturmaz.
+  Profil doğrulaması ve çözücüye özgü girdi sınırları ayrıca uygulanır.
+
+O11D’de alt orta fan açıkken `(49, 10, 65)` güzergâhındaki güç kablosu fana
+temas etti ve 3B çözüm durdu. Y değeri 28 yapıldığında çözüm çalıştı. APNX V2
+alt radyatöründe filtre %75 iken kutu girdisi reddedildi; filtre kaldırıldığında
+tahmini hortum açığı 3B çözümü engellemeye devam etti. O11D’de tek bulgu
+3000 RPM pompa devri olduğunda iki yol da çalıştı (üretici aralığı 800–2800 RPM).
 
 Kontrol edilen başlıca noktalar:
 
@@ -59,10 +70,10 @@ Her durumda `MOUNT_RAIL_ALIGNMENT`, `actual: 20`, `allowed: 1`, `unit: mm`,
 
 Ray bulgularının `actual` değeri `railDeviation()` tarafından döndürülen
 birleşik sapmadır: normal sapma, yanal sapma, vida aralığı hatası ve her vida
-merkezinin ilgili ray yuvasının en yakın kenarına mesafesinden en büyüğü.
-Ray dışı mesafe bu bileşenlerden yalnızca biridir. `allowed` mevcut
-doğrulayıcıdaki 1 mm toleransı gösteriyor. O11D arka fanında ray içinde
-21 mm eksenel kayma kabul edilirken, 22 mm kayma 2 mm sapma olarak raporlanıp
+merkezinin izin verilen ray aralıklarına uzaklığından en büyüğü. Aralık içindeki
+vidanın ray dışı mesafesi sıfırdır. `allowed` mevcut doğrulayıcıdaki 1 mm
+toleransı gösteriyor. O11D arka fanında 21 mm eksenel kayma ray toleransını
+aşmazken, 22 mm kayma 2 mm sapma olarak raporlanıp
 CFD’den engelleniyor. Ayrı testte bu kaymanın VRM ile oluşturduğu çakışma da
 korunuyor.
 
@@ -92,12 +103,12 @@ python -B portable/build.py <boş-dizin> --test
 
 Son kanıt:
 
-- JavaScript: **85 geçti, 0 başarısız**
+- JavaScript: **87 geçti, 0 başarısız**
 - Python: **21 geçti, 0 başarısız**
 - deterministik parametrik senaryo: **1000**
 - bu senaryolarda geçersiz RPM girdisi: **100**
 - mekanik +20 mm panel senaryosu: **85**, temiz kalan **0**, CFD’ye çıkan **0**
-- portable HTML: **10,743,073 bayt**, 22 profil
+- portable HTML: **10.743.250 bayt**, 22 profil
 
 1000 senaryolu test; profil serileştirme, sıralama, SI birimleri, fan ölçüleri,
 fan merkezleri, geçersiz değerler, geometri ve ağ akışlarını kapsıyor.
@@ -123,21 +134,23 @@ hatası kaydedilmedi. Sonuçlar `browser-dpr.json` içinde bulunuyor.
 
 Ölçüm Node `v26.13.1`, Windows, 60 örnek ve 10 ısınma döngüsü ile yapıldı;
 `gridFor(24)` ölçümü 12 örnek ve 2 ısınma döngüsü kullanıyor. Tek seferlik CPU
-çözümleri aynı girdide birer defa ölçüldü. Önbellek denemesinde ikinci çağrıdan
+çözümlerinde O11D arka fan devrine çözünürlük kadar RPM eklendi. Her satır
+tek koşudur; çözünürlük etkisi tek başına ölçülmedi. Değiştirilmemiş O11D ile
+16 çözünürlüğünde ilk çağrı 154,0699 ms sürdü. İkinci çağrıdan
 `Önbellek` ilerleme bildirimi ve aynı sonuç nesnesi alındı.
 Bu değerler yazılım işlem süresidir; fiziksel hava akışı, GPU benchmarkı veya
 RTX 4070 sonucu değildir.
 
 | İşlem | P50 ms | P95 ms |
 |---|---:|---:|
-| Geçerli `assess` | 0.1014 | 0.2142 |
-| Geçersiz `assess` | 0.6595 | 1.0548 |
-| Geçerli `caseInput` | 0.4069 | 0.5549 |
-| `gridFor` çözünürlük 24 | 81.1253 | 88.7214 |
-| CPU `simulate`, çözünürlük 16, soğuk | 108.8734 | — |
-| CPU `simulate`, çözünürlük 20, soğuk | 140.2126 | — |
-| CPU `simulate`, çözünürlük 24, soğuk | 140.2981 | — |
-| CPU `simulate`, aynı girdide önbellek isabeti | 0.3799 | — |
+| Geçerli `assess` | 0.1814 | 1.0485 |
+| Geçersiz `assess` | 1.1356 | 3.3918 |
+| Geçerli `caseInput` | 0.8054 | 3.5404 |
+| `gridFor` çözünürlük 24 | 162.0534 | 237.0320 |
+| CPU `simulate`, çözünürlük 16, soğuk | 178.1173 | — |
+| CPU `simulate`, çözünürlük 20, soğuk | 250.7575 | — |
+| CPU `simulate`, çözünürlük 24, soğuk | 297.9289 | — |
+| CPU `simulate`, aynı girdide önbellek isabeti | 0.3595 | — |
 
 Ham performans ölçümleri ve önbellek doğrulaması `performance.json` içindedir.
 
@@ -158,11 +171,14 @@ Arşiv sonuçları yeni koşu gibi sunulmadı.
 ### CodeRabbit — PASS
 
 `.coderabbit.yaml` şema doğrulamasından geçti ve Studio 6, Studio 8, Python ve
-`docs/rc3` yollarını kapsıyor. PR #7 için tam inceleme tamamlandı. Üç küçük
+`docs/rc3` yollarını kapsıyor. [PR #7](https://github.com/niqhtdevil35/airflow-studio/pull/7)
+için `af73350` üzerinde elle başlatılan tam inceleme tamamlandı. Üç küçük
 bulgu doğrulandı: özgün radyatör hizalama hatasının korunması, `actual`
 ölçümünün birleşik ray sapması olarak açıklanması ve mekanik olmayan
-`PUMP_SPEED` bulgusunun CFD kapısından ayrılması. Düzeltmeler sonrası Ubuntu
-ve Windows CI ile birleşik testler geçti.
+`PUMP_SPEED` bulgusunun CFD kapısından ayrılması. [Ubuntu ve Windows CI](https://github.com/niqhtdevil35/airflow-studio/actions/runs/52795337396)
+`45b5d45` üzerinde geçti. Bu commit için otomatik CodeRabbit incelemesi atlandı.
+Sonraki `6a0f8c8` düzeltmesinde kablo teması ve diğer fiziksel kısıtlar da
+CFD engeline alındı. Yukarıdaki yerel kanıtlar bu düzeltmeyi içerir.
 
 ## Açık doğrulamalar
 
