@@ -1,2 +1,11 @@
 # Preserve the exact bytes recorded in the release SHA-256 manifest on all systems.
 * -text
+
+# Archived standalone builds embed bundled scripts and data. Keep the original
+# legacy_studio.html and all editable source files in the language breakdown.
+studio6/pc_airflow_studio.html linguist-generated
+studio6/pcCaseAirflow/pc_airflow_studio.html linguist-generated
+studio6/pcCaseAirflow/studio_v2.html linguist-generated
+studio6/pcCaseAirflow/studio_v3.html linguist-generated
+studio6/pcCaseAirflow/studio_v4.html linguist-generated
+studio6/pcCaseAirflow/studio_v5.html linguist-generated
