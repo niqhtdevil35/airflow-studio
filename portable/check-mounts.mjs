@@ -264,8 +264,21 @@ async function checkBrowser(name,browser) {
         }
         await page.setViewportSize({width:1440,height:900});
       }
+      await page.locator('#profiles').click();
+      await page.locator('#jsonFile').setInputFiles(join(root,'profiles/vertical.json'));
+      await closed(page);
+      await page.locator('#gpuWorkshop').press('Enter');
+      assert.equal(await page.inputValue('#gpuKit'),'vg4v4');
+      await page.selectOption('#gpu-height','20.32');
+      assert.ok(await page.isDisabled('#applyGpu'));
+      await page.click('[data-pose="tilt"]');
+      assert.match(await page.innerText('#gpuReport'),/19\.97 mm/);
+      await page.click('#applyGpu');
+      assert.equal((await draft(page)).design.gpuMount.angle,10);
+      await page.locator('#undo').click();
+      assert.equal((await draft(page)).design.gpuMount.kit,'vg4v4');
       assert.deepEqual(errors, []);
-      const row = {browser:name,version:browser.version(),dpr,lang,threeDDrag:'PASS',mountPreview:'PASS',
+      const row = {browser:name,version:browser.version(),dpr,lang,threeDDrag:'PASS',mountPreview:'PASS',gpuWorkshop:'PASS',
         responsiveViewports:'PASS',o11dViewports,apnxViewports,wideScene,pair,apnx,errors};
       results.push(row);
       console.log(row);

@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import models from '../studio8/gallery/models.json' with {type:'json'};
+import references from '../studio8/gallery/models.json' with {type:'json'};
+import showcase from '../studio8/gallery/showcase.json' with {type:'json'};
+const models=[...showcase,...references];
 import pkg from './package.json' with {type:'json'};
 
 const root = resolve(process.argv[2] || 'dist');
@@ -126,6 +128,7 @@ try {
   const languageLabel = async () => assert.ok((await page.getAttribute('#language','aria-label')).startsWith(await text('#language')));
   await languageLabel();
   assert.equal(await page.locator('[data-case]').count(),models.length);
+  assert.equal(await page.getAttribute('[data-case][aria-pressed=true]','data-case'),'flagship');
   assert.equal(await page.locator('.trail').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
   await click('#pause');
   assert.match(await page.getAttribute('#pause','aria-label'),/Pause/);
