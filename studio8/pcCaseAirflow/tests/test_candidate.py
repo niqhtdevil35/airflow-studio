@@ -1,6 +1,7 @@
 import unittest,json,tempfile,math
+from unittest.mock import patch
 from pathlib import Path
-from case8 import residuals,disk,fields,rho
+from case8 import residuals,disk,fields,rho,solve
 from case6 import grid8
 from release_check import check_candidate
 
@@ -28,6 +29,35 @@ class Candidate(unittest.TestCase):
         cfg=json.loads((Path(__file__).resolve().parents[1]/'validation/case6.json').read_bytes())
         for ax,end in zip(grid8(cfg,(26,26,16)),cfg['mm']):
             self.assertEqual((ax[0],ax[-1]),(0,end));self.assertTrue(all(x<y for x,y in zip(ax,ax[1:])))
-        fan=dict(cfg['fans'][0],normal=[1,0,0],thickness=25)
+        rear=cfg['fans'][0]
+        self.assertEqual(rear['center'],[16.5,325.5,214.24])
+        fan=dict(rear,center=rear['center'].copy(),normal=[1,0,0],thickness=25)
         first,c1,_=disk(cfg,38,fan);fan['center'][0]+=20;second,c2,_=disk(cfg,38,fan)
         self.assertNotEqual(first,second);self.assertGreater(c2[0],c1[0]);self.assertAlmostEqual(10*rho,11.96)
+        fan['center'][0]=46.5  # +30 mm inclusive
+        self.assertTrue(disk(cfg,38,fan)[0])
+        self.assertEqual(rear['center'],[16.5,325.5,214.24])
+
+    def test_rear_disk_offset_before_grid(self):
+        cfg=json.loads((Path(__file__).resolve().parents[1]/'validation/case6.json').read_bytes())
+        rear=cfg['fans'][0]
+        for offset in [(-1,0,0),(31,0,0),(100,0,0),(20,1,0),(20,0,1),(math.nan,0,0)]:
+            with self.subTest(offset=offset):
+                center=[x+d for x,d in zip(rear['center'],offset)]
+                fan=dict(rear,center=center,normal=[1,0,0],thickness=25)
+                with patch('case8.case6.cells',side_effect=AssertionError('grid requested before validation')):
+                    with self.assertRaises(ValueError):disk(cfg,38,fan)
+
+    def test_solve_validates_disk_before_run(self):
+        box=json.loads((Path(__file__).resolve().parents[1]/'validation/case6.json').read_bytes())
+        fan=dict(box['fans'][0],key='rear',mode='disk',normal=[1,0,0],thickness=25)
+        config=dict(schema=8,box=box,fans=[fan])
+        with tempfile.TemporaryDirectory() as tmp, patch('case8.case6.run',side_effect=RuntimeError('stop before CFD')) as run:
+            for i,center in enumerate([[116.5,325.5,214.24],[36.5,326.5,214.24],[math.nan,325.5,214.24]]):
+                with self.subTest(center=center):
+                    fan['center']=center
+                    with self.assertRaises(ValueError):solve('disk',Path(tmp)/str(i),38,550,config)
+            run.assert_not_called()
+            fan['center']=[36.5,325.5,214.24]
+            with self.assertRaisesRegex(RuntimeError,'stop before CFD'):solve('disk',Path(tmp)/'valid',38,550,config)
+            self.assertEqual(run.call_args.args[0]['fans'][0]['center'],[16.5,325.5,214.24])

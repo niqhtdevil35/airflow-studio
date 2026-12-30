@@ -149,6 +149,10 @@ test('Packaged demo resolves every part and clears the installation checks', () 
   const small = selectPart(initial(), 'cooler', s.cooler);
   assert.ok(assess(small).issues.some((v) => v.includes('Radyatör haznesi')));
   s.design.pushPull = true;
+  assert.throws(() => gridFor(s, 48), e => e.code === 'CFD_MECHANICAL_BLOCKED' &&
+    e.findings.some(f => f.code === 'MOUNT_THICKNESS' && f.allowed === 83.5));
+  s.boardLow = true; // The lowered board provides space for both fan banks.
+  assert.equal(assess(s).cfdBlocked, false);
   const grid = gridFor(s, 48);
   const j = grid.fans.findIndex((a) => a.pairCenter);
   for (const p of [grid.fans[j].fanCenter, grid.fans[j].pairCenter]) {
@@ -186,7 +190,10 @@ test('Published radiator envelope and push/pull fan centers are shared with the 
   const id = library.cooler.find((i) => db.cooler[i].name === 'ARCTIC Liquid Freezer III 360');
   assert.equal(db.cooler[id].radLength, 398);
   for (const front of [false, true]) {
-    const s = selectPart(initial(), 'cooler', id, undefined, front);
+    const collision = selectPart(initial(), 'cooler', id, undefined, front);
+    assert.throws(() => gridFor(collision, 32), { code: 'CFD_MECHANICAL_BLOCKED' });
+    const s = selectPart(selectPart(initial(), 'case', 'v4_ybagpk_nrxvu'), 'cooler', id, undefined, front);
+    assert.equal(assess(s).cfdBlocked, false);
     const fan = () => layout(s).fans.find((a) => s.fans[a.key].rad);
     s.pull = false;
     const a = fan(),

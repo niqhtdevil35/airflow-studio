@@ -17,6 +17,14 @@ function validatedForCfd(profile){
   }
 }
 
+// Solver callers get their own normalized snapshot: validate may migrate old slots.
+export function flowProfile(profile){
+  const s=validatedForCfd(structuredClone(profile));
+  const report=assess(s);
+  if(report.cfdBlocked)throw mechanicalError(report);
+  return s;
+}
+
 // The archive is generated in Node. Chrome can differ slightly in the last digits.
 export function sameCaseInput(a,b){
   if(typeof b==='number')return Number.isFinite(a)&&Math.abs(a-b)<=1e-12*Math.max(1,Math.abs(b));
@@ -57,13 +65,22 @@ export function caseInput(s){
   const r=solve(s,true);
   const fans=g.occupied.map(a=>{
     const f=r.fans[a.key];
-    return {panel:a.horizontal?'window':a.panel==='bank'?'side':a.panel,center:a.fanCenter,radius:f.rotor.tip,hub:f.rotor.hub,flow:f.dir*f.q*.00047194745,rad:f.rad};
+    // Schema 6 uses the exterior box faces (case6.PANELS), not slot names.
+    const panel=a.panel==='floor'?'bottom':a.horizontal||a.panel==='bank'?(a.normal[2]>0?'side':'window'):a.panel;
+    return {panel,center:a.fanCenter,radius:f.rotor.tip,hub:f.rotor.hub,flow:f.dir*f.q*.00047194745,rad:f.rad};
   }).filter(f=>f.flow);
   if(!fans.length)throw Error('Çalışan panel fanı gerekli.');
-  // Both chambers project onto one boundary in the external box model.
-  for(const [i,a] of fans.entries())if(a.panel==='side'&&fans.slice(i+1).some(b=>b.panel==='side'&&
-    Math.hypot(a.center[0]-b.center[0],a.center[1]-b.center[1])<a.radius+b.radius))
-    throw Error('Kutu CFD modelinde yan fan izdüşümleri kesişiyor. Aynı alana denk gelen fanlardan birini kapatın.');
+  // Distinct chambers can project onto one boundary in the external box model.
+  for(const [i,a] of fans.entries()){
+    if(a.panel!=='side'&&a.panel!=='bottom')continue;
+    const axis=a.panel==='side'?1:2;
+    if(fans.slice(i+1).some(b=>b.panel===a.panel&&
+      Math.hypot(a.center[0]-b.center[0],a.center[axis]-b.center[axis])<a.radius+b.radius)){
+      const message='Kutu CFD modelinde fan izdüşümleri kesişiyor. Aynı alana denk gelen fanlardan birini kapatın veya 3B akışı kullanın.';
+      if(mechanical.cfdBlocked)throw mechanicalError(mechanical,mechanical.issues.join(' · ')+' · '+message);
+      throw Error(message);
+    }
+  }
   if(mechanical.cfdBlocked)throw mechanicalError(mechanical);
   if(s.twin?.wires)throw Error('SST kutu modeli için kablo demetlerini kapatın. Kablolar tarayıcıdaki 3B akışta kullanılabilir.');
   return {schema:6,name:db.case[s.case].name,mm:[g.D,g.H,g.W],room:r.ambientIn,glass:s.design.glass,
