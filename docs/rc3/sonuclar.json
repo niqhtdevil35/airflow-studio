@@ -4,7 +4,7 @@
   "generated": "2026-12-30",
   "overall": "PARTIAL",
   "tests": {
-    "javascript": {"status": "PASS", "passed": 83, "failed": 0},
+    "javascript": {"status": "PASS", "passed": 85, "failed": 0},
     "python": {"status": "PASS", "passed": 21, "failed": 0},
     "deterministicScenarios": {"status": "PASS", "count": 1000, "seed": 771992, "invalidRpm": 100},
     "mechanicalOffsetScenarios": {"status": "PASS", "count": 85, "clean": 0, "cfdExports": 0}
@@ -53,8 +53,8 @@
   "coderabbit": {
     "configuration": "PASS",
     "schema": "PASS",
-    "rc3Review": "BLOCKED",
-    "reason": "RC3 PR henüz açılmadı"
+    "rc3Review": "PASS",
+    "reason": "PR #7 tam incelemesi tamamlandı; üç küçük bulgu düzeltildi ve düzeltme sonrası birleşik testler geçti"
   },
   "externalValidation": {
     "physicalHardware": "BLOCKED",

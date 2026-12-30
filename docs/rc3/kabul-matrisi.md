@@ -8,9 +8,10 @@
 | CAD rayı kenar mesafesi ve 1 mm tolerans | PASS | O11D arka yuvası `+21` / `+22` mm | Ray içi ölçüm toleransı ayırıyor; mekanik çakışma ayrıca raporlanıyor. |
 | Sonlu olmayan montaj koordinatı | PASS | `MOUNT_INVALID_OFFSET`; `volume.simulate()` | Geçersiz vektör grid kurulumundan ve cache erişiminden önce reddediliyor. |
 | Belirsiz ray bilgisi CFD’yi durdurur | PASS | MINI karma hata ve V100 saf `UNKNOWN` testi | `FAIL` bulgusu varsa öncelik korunuyor; yalnız belirsizlik `UNKNOWN`. |
-| Geçerli profiller korunur | PASS | 83 JS testi; 22 profil portable build | Mevcut arşiv ve geçerli demo yolları engellenmedi. |
+| Geçerli profiller korunur | PASS | 85 JS testi; 22 profil portable build | Mevcut arşiv ve geçerli demo yolları engellenmedi. |
 | O11D özel disk deneyi korunur | PASS | Schema 8 testi | Özel braket, deneysel alanlar ve sabit referans kutusu ayrımı korunuyor. |
 | Radyatör hizası doğrulaması | PASS | `RADIATOR_ALIGNMENT` regresyonu | Hassas kayma gerçek vektörlerden hesaplanıyor. |
+| Mekanik olmayan bulguların CFD politikası | PASS | `PUMP_SPEED` regresyonu | `PUMP_SPEED` raporlanıyor ancak mekanik montaj kapısını tetiklemiyor; `blocksCfd` sözleşmesi açık. |
 | En az 1000 deterministik senaryo | PASS | Seed `771992` | 1000 senaryo, 100 geçersiz RPM girdisi ve geometri/SI kontrolleri. |
 | 3B tarayıcı etkileşimi | PASS | `browser-dpr.json` | 3 motor × 2 DPR; sürükleme, responsive görünüm ve sayfa hatası kontrolü. |
 | Portable çevrimdışı akış | PASS | `portable/check.mjs` | 22 profil, 8 yapı, JSON, A/B, taslak, klavye ve hareket kontrolleri. |
@@ -19,6 +20,6 @@
 | Yeni OpenFOAM koşusu | BLOCKED | Araç yokluğu kaydı | `simpleFoam` ve `checkMesh` ortamda yok. |
 | Arşiv CFD sonuçlarının yorumu | PARTIAL | `docs/results.md` | 11/16 sayısal kabul; mesh bağımsızlığı çözülmemiş. |
 | CodeRabbit yapılandırması | PASS | Şema doğrulaması | Türkçe ve RC3 yolları kapsanıyor. |
-| CodeRabbit RC3 çalıştırması | BLOCKED | PR açılmadı | Canlı CodeRabbit sonucu mevcut değil. |
+| CodeRabbit RC3 çalıştırması | PASS | PR #7 tam incelemesi | Üç küçük bulgu doğrulandı ve düzeltme sonrası birleşik testler geçti. |
 | Fiziksel montaj ve gerçek DPI | BLOCKED | Ortam sınırı | Fiziksel donanım ve gerçek DPI ölçümü yapılmadı. |
 | RC3 genel hazır olma kararı | PARTIAL | Bu matris | Yazılım kapıları geçti; dış araç, fiziksel ve yeni CFD kanıtları açık. |

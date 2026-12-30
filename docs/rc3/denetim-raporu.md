@@ -34,6 +34,11 @@ uydurulmadan `BLOCKED` veya `PARTIAL` olarak bırakıldı.
 Durum önceliği `FAIL > UNKNOWN > PASS` şeklindedir. Kesin mekanik hata ile
 belirsiz ray bilgisi birlikte varsa rapor `FAIL` olur. Yalnız ray bilgisi
 belirsizse `UNKNOWN` olur ve standart CFD yine engellenir.
+`blocksCfd`, `MOUNT_*` ve `RADIATOR_*` bulgularında `true` olur; diğer
+uyumluluk bulguları (ör. `PUMP_SPEED`) mekanik montajı tarif etmediğinden
+`false` değerini taşır. Bu kapsama radyatör desteği ve montaj kalınlığı gibi
+geometri bulguları dahildir. Böylece 3B akış kapısı mekanik montaj/yerleşim
+bulgularına uygulanır; her bulgunun engelleme durumu raporda ayrıca görülebilir.
 
 Kontrol edilen başlıca noktalar:
 
@@ -52,9 +57,11 @@ Her durumda `MOUNT_RAIL_ALIGNMENT`, `actual: 20`, `allowed: 1`, `unit: mm`,
 `status: FAIL` ve `blocksCfd: true` görüldü. Aynı kayma 3B çözücüde de
 `CFD_MECHANICAL_BLOCKED` ile durduruldu.
 
-Ray bulgularının `actual` değeri artık fanın kaydırılmış vida merkezlerinden
-ilgili ray yuvasının en yakın kenarına kadar olan mesafeyi, `allowed` ise
-mevcut doğrulayıcıdaki 1 mm toleransı gösteriyor. O11D arka fanında ray içinde
+Ray bulgularının `actual` değeri `railDeviation()` tarafından döndürülen
+birleşik sapmadır: normal sapma, yanal sapma, vida aralığı hatası ve her vida
+merkezinin ilgili ray yuvasının en yakın kenarına mesafesinden en büyüğü.
+Ray dışı mesafe bu bileşenlerden yalnızca biridir. `allowed` mevcut
+doğrulayıcıdaki 1 mm toleransı gösteriyor. O11D arka fanında ray içinde
 21 mm eksenel kayma kabul edilirken, 22 mm kayma 2 mm sapma olarak raporlanıp
 CFD’den engelleniyor. Ayrı testte bu kaymanın VRM ile oluşturduğu çakışma da
 korunuyor.
@@ -85,12 +92,12 @@ python -B portable/build.py <boş-dizin> --test
 
 Son kanıt:
 
-- JavaScript: **83 geçti, 0 başarısız**
+- JavaScript: **85 geçti, 0 başarısız**
 - Python: **21 geçti, 0 başarısız**
 - deterministik parametrik senaryo: **1000**
 - bu senaryolarda geçersiz RPM girdisi: **100**
 - mekanik +20 mm panel senaryosu: **85**, temiz kalan **0**, CFD’ye çıkan **0**
-- portable HTML: **10,742,998 bayt**, 22 profil
+- portable HTML: **10,743,073 bayt**, 22 profil
 
 1000 senaryolu test; profil serileştirme, sıralama, SI birimleri, fan ölçüleri,
 fan merkezleri, geçersiz değerler, geometri ve ağ akışlarını kapsıyor.
@@ -148,11 +155,14 @@ kurulu olmadığı için yeni OpenFOAM koşusu ve mesh doğrulaması yapılamad�
 
 Arşiv sonuçları yeni koşu gibi sunulmadı.
 
-### CodeRabbit — PASS / BLOCKED
+### CodeRabbit — PASS
 
 `.coderabbit.yaml` şema doğrulamasından geçti ve Studio 6, Studio 8, Python ve
-`docs/rc3` yollarını kapsıyor. Otomatik CodeRabbit incelemesi RC3 dalı için
-henüz gözlemlenmedi; PR açılmadan bu sonuç **BLOCKED** kalıyor.
+`docs/rc3` yollarını kapsıyor. PR #7 için tam inceleme tamamlandı. Üç küçük
+bulgu doğrulandı: özgün radyatör hizalama hatasının korunması, `actual`
+ölçümünün birleşik ray sapması olarak açıklanması ve mekanik olmayan
+`PUMP_SPEED` bulgusunun CFD kapısından ayrılması. Düzeltmeler sonrası Ubuntu
+ve Windows CI ile birleşik testler geçti.
 
 ## Açık doğrulamalar
 
@@ -161,7 +171,6 @@ henüz gözlemlenmedi; PR açılmadan bu sonuç **BLOCKED** kalıyor.
 - RTX 4070/GPU performans benchmarkı: **BLOCKED**;
 - yeni OpenFOAM `simpleFoam` ve `checkMesh` koşusu: **BLOCKED**;
 - yeni mesh hassasiyeti sonucu: **BLOCKED**;
-- CodeRabbit’in RC3 PR’ında çalıştığına dair canlı kanıt: **BLOCKED**.
 
 Bu açık maddeler yazılım regresyonlarının başarısız olduğu anlamına gelmez;
 mevcut ortamda ölçüm yapılamadığını gösterir.
