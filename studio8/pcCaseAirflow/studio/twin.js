@@ -2,7 +2,7 @@ import {cfm,copy,db,solve,validate} from './engine.js';
 import {layout} from './design.js';
 import {spec,thermal} from './engineering.js';
 import {wiring,hoses} from './twin-settings.js';
-import {CatmullRomCurve3,Vector3} from 'three';
+import {CatmullRomCurve3,TubeGeometry,Vector3} from 'three';
 import {assess} from './compatibility.js';
 
 // All loop pressures in kPa, flows in L/min. Block losses are quadratic.
@@ -72,12 +72,27 @@ export function aging(s){
   return history;
 }
 
+const cableCurve=route=>new CatmullRomCurve3(route.map(p=>new Vector3(...p)));
+
+function mountedMargin({D,H,gpuMount:m}){
+  // Match cad.wireContacts' tube surfaces, but retain positive clearance too.
+  const glassZ=m.measurements.glassZ??Infinity;
+  return Math.min(...m.leads.map(route=>{
+    const tube=new TubeGeometry(cableCurve(route),32,m.wireRadius,7);
+    try{
+      tube.computeBoundingBox();
+      const {min,max}=tube.boundingBox;
+      return Math.min(min.x,min.y,min.z,D-max.x,H-max.y,glassZ-max.z);
+    }finally{tube.dispose()}
+  }));
+}
+
 export function cables(s){
   const g=layout(s),t=s.twin,cool=db.cooler[s.cooler],widths=[g.D,g.H,g.W];
-  function inspect(route,name,diameter,available){
-    const curve=new CatmullRomCurve3(route.map(p=>new Vector3(...p)));
+  function inspect(route,name,diameter,available,clearance){
+    const curve=cableCurve(route);
     const points=curve.getSpacedPoints(128);
-    const margin=Math.min(...points.flatMap(p=>p.toArray().map((x,j)=>Math.min(x,widths[j]-x)-diameter/2)));
+    const margin=clearance??Math.min(...points.flatMap(p=>p.toArray().map((x,j)=>Math.min(x,widths[j]-x)-diameter/2)));
     let bend=Infinity;
     for(let i=1;i<points.length-1;i++){
       const a=points[i-1],b=points[i],c=points[i+1];
@@ -86,7 +101,12 @@ export function cables(s){
     }
     return {name,diameter,length:curve.getLength(),bend:Number.isFinite(bend)?bend:null,margin,available};
   }
-  return [...wiring(g,t).flatMap((p,i)=>p.length?[inspect(p,['GPU','24 pin','CPU'][i],t.diameter)]:[]),
+  return [...wiring(g,t).flatMap((p,i)=>{
+      if(!p.length)return [];
+      // The six leads are translations of one run: same length and bend, different margins.
+      if(i===0&&g.gpuMount)return [inspect(p,'GPU',2*g.gpuMount.wireRadius,undefined,mountedMargin(g))];
+      return [inspect(p,['GPU','24 pin','CPU'][i],t.diameter)];
+    }),
     ...hoses(s,g).map((p,i)=>inspect(p,'AIO '+(i+1),spec(s,'cooler').outer,cool.hosePair?.[i]??cool.hose))];
 }
 

@@ -122,7 +122,7 @@ export function workshop({s,modal,apply,safe,ui:t}){
     const k=gpuKits[kit.value];
     const control=(key,name,values,[min,max],unit=' mm')=>{
       const n=settings[key]??0;
-      return `<label>${name}${values?`<select id="gpu-${key}">${values.map(v=>`<option ${v===n?'selected':''} value="${v}">${v}${unit}</option>`).join('')}</select>`:`<input type="range" min="${min}" max="${max}" value="${n}" id="gpu-${key}" data-unit="${unit}" ${min===max?'disabled':''}><output></output>`}</label>`;
+      return `<label>${name}${values?`<select id="gpu-${key}">${values.map(v=>`<option ${v===n?'selected':''} value="${v}">${v}${unit}</option>`).join('')}</select>`:`<input type="range" min="${min}" max="${max}" step="any" value="${n}" id="gpu-${key}" data-unit="${unit}" ${min===max?'disabled':''}><output></output>`}</label>`;
     };
     $('mountControls').innerHTML=k?control('height',t('Yükseklik','Height'),k.heights,[-60,80])+control('depth',t('İçeri','Inset'),null,k.depthRange)+control('angle',t('Eğim','Tilt'),k.angles,[-30,30],'°'):'';
     update();

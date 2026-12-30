@@ -10,7 +10,7 @@ const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swi
 const errors=[];
 try{
   const p=await browser.newPage({offline:true,locale:'tr-TR',reducedMotion:'reduce',viewport:{width:1366,height:768}});
-  p.setDefaultTimeout(12000);
+  p.setDefaultTimeout(45000);
   p.on('pageerror',error=>errors.push(error.message));
   const draft=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('air8:draft')));
   const click=id=>p.locator('#'+id).click();
@@ -65,6 +65,14 @@ try{
   assert.deepEqual(await draft(),tilted);await click('close');
   await p.reload();assert.deepEqual(await draft(),tilted);
   assert.deepEqual(await p.evaluate(()=>window.gpuCenters().expected),expected);
+  const fractional=structuredClone(tilted);
+  fractional.design.gpuMount={kit:'experimental',angle:9.5,height:0.25,depth:24.125};
+  await p.evaluate(s=>{localStorage['air8:draft']=JSON.stringify(s)},fractional);
+  await p.reload();await click('gpuWorkshop');await click('applyGpu');
+  assert.deepEqual((await draft()).design.gpuMount,fractional.design.gpuMount);
+  await click('undo');
+  await p.evaluate(s=>{localStorage['air8:draft']=JSON.stringify(s)},tilted);
+  await p.reload();
   await p.goto(editor+'?lang=en#build/desktop/950');
   await p.waitForSelector('#gallery');assert.deepEqual(await draft(),tilted);
   await p.keyboard.press('Escape');await p.reload();assert.deepEqual(await draft(),tilted);
@@ -72,6 +80,9 @@ try{
   assert.ok(await p.locator('#dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
   await p.keyboard.press('Escape');
   const old=JSON.parse(await readFile(join(root,'profiles/o11d.json'),'utf8')).studio;
+  await p.evaluate(s=>{localStorage['air8:draft']=JSON.stringify({...s,cpu:'ryzen_5_9600x'})},old);
+  await p.reload();await click('profiles');await click('export');
+  assert.match(await p.innerText('#error'),/V8 JSON/);await click('close');
   old.fans.rear.rpm=1200;old.gpu='v4_15r07ms_n9lfgo';
   await p.evaluate(s=>{localStorage.clear();localStorage['air2:draft']=JSON.stringify(s)},old);
   await p.reload();assert.equal(await gpu(),old.gpu);

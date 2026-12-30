@@ -77,7 +77,7 @@ import { openLibrary } from './library-ui.js';
 import demo from '../../O11D_RTX4090.json' with { type: 'json' };
 import flagship from '../../flagship.json' with {type:'json'};
 const initial=()=>validate(copy(flagship.studio));
-import { quick, sideIntake, dependencies, restore } from './hardware.js';
+import { quick, sideIntake, dependencies, restore, needsShowcaseCatalog } from './hardware.js';
 import { assess, selectPart, apnx, positionMount, previewMount, checkMountChange } from './compatibility.js';
 import {moveGroup, offsetIssue} from './mount.js';
 import {layout} from './design.js';
@@ -1080,7 +1080,7 @@ function profiles(save = false) {
   });
   $('export8').onclick=()=>json('airflow-v8.json',{version:8,studio:copy(s),parts:dependencies(s)});
   $('export').onclick = () => {
-    if(s.design.gpuMount||Object.values(s).some(v=>typeof v==='string'&&v.startsWith('showcase_'))){
+    if(s.design.gpuMount||needsShowcaseCatalog(s)){
       $('error').textContent='Hardware Lab · V8 JSON indir seçeneğini kullanın.';return;
     }
     if(s.case==='apnx_v2'||Object.keys(s.fans).some(k=>k.startsWith('floor_')&&s.fans[k].dir)){

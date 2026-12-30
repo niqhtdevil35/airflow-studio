@@ -187,12 +187,38 @@ test('CM V3: the outside wires can hit RAM while the straight centreline clears 
   }
 });
 
-test('twin power path and length follow the mounted connector and ignore the legacy waypoint',()=>{
-  const s=mounted();s.twin.wires=1;
+test('twin reports one mounted GPU run independent of legacy routing and diameter',()=>{
+  const s=mounted();s.twin.wires=1;s.twin.diameter=4;
   const g=layout(s);
   assert.deepEqual(wiring(g,s.twin)[0],g.gpuMount.power);
+  assert.ok(!routeContacts(s,g,g.gpu).includes('Kablo'));
   const lead=cables(s)[0];
-  s.twin.viaZ=10;s.twin.bend=70;
-  assert.deepEqual(cables(s)[0],lead);
-  assert.equal(lead.name,'GPU');
+  s.twin.viaZ=10;s.twin.bend=70;s.twin.diameter=26;
+  const rows=cables(s);
+  assert.deepEqual(rows.filter(r=>r.name==='GPU'),[lead]);
+  close(lead.diameter,2*g.gpuMount.wireRadius);
+  assert.ok(Math.abs(lead.length-178.318)<.001);
+  assert.ok(lead.margin>0&&lead.bend>3*lead.diameter);
+  assert.deepEqual(rows.slice(1,3).map(r=>r.diameter),[26,26]);
+  delete s.design.gpuMount;
+  assert.equal(cables(s)[0].diameter,26);
+});
+
+test('twin margin matches the outermost mounted lead, not the clear centreline',()=>{
+  const s=mounted('experimental');s.design.gx=262;s.twin.wires=1;s.twin.diameter=4;
+  const {D,H,gpuMount:m}=layout(validate(s));
+  const limits=[D,H,m.measurements.glassZ];
+  assert.equal(wireContacts([m.power],m.wireRadius,[],limits).outsideMm,0);
+  const outside=wireContacts(m.leads,m.wireRadius,[],limits).outsideMm;
+  assert.ok(outside>2.5);
+  close(cables(s)[0].margin,-outside);
+});
+
+test('twin checks mounted power against the inner glass only while closed',()=>{
+  const s=mounted('experimental',{angle:16});s.twin.wires=1;s.twin.diameter=4;
+  const boundary=layout(s).gpuMount.diagnostics.find(f=>f.code==='GPU_CABLE_BOUNDARY');
+  assert.ok(boundary.actual>0);
+  close(cables(s)[0].margin,-boundary.actual);
+  s.design.glass=true;
+  assert.ok(cables(s)[0].margin>0);
 });
