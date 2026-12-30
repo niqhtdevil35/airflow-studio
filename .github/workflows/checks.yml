@@ -17,7 +17,8 @@ jobs:
   studio:
     name: Tests and archive replay (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    # The Windows software renderer can spend 15 minutes on the editor alone.
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -71,7 +72,7 @@ jobs:
       - name: Exercise the delivered app in offline Chrome
         run: node portable/check.mjs dist
       - name: Test project tools
-        run: node --test tools/lab.test.mjs
+        run: node --test tools/lab.test.mjs tools/lab-capture.test.mjs
       - name: Verify GPU workshop and saved drafts offline
         run: node portable/check-lab.mjs dist
       - name: Check Pages layout and simulate an old worker on loopback

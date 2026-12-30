@@ -179,6 +179,7 @@ try {
       assert.equal(await text('#speed'),'950');
       assert.ok(await page.locator('img#case').evaluate(async img=>{await img.decode();return img.src!==img.previousSrc;}));
       mid.dir=mid.dir?0:1;
+      assert.equal((await text('#bill')).includes('bottom_mid ·'),!!mid.dir,m.id);
       assert.deepEqual(await download('#export'),original);
       const hash=`#build/${m.id}/950/mid-${mid.dir}`;
       assert.ok((await page.getAttribute('#open','href')).endsWith(hash));
@@ -367,7 +368,8 @@ try {
       }
       await click('#open');
     }
-    await page.waitForSelector('#pairOutput',{timeout:15000});
+    // Wait for both CPU grids with the same deadline as other editor actions.
+    await page.waitForSelector('#pairOutput');
     assert.match(await text('#pairSummary'),/A\s+1450 RPM.*B\s+950 RPM.*-8\.2 CFM/);
     assert.equal((await draft()).fans.rear.rpm,1450);
     await click('#close');await closeDialog();
@@ -421,6 +423,7 @@ try {
     file:location.pathname.split('/').pop(),title:document.title,ready:document.readyState,
     gallery:!!document.getElementById('explorer'),editor:!!document.getElementById('studio'),
     dialog:document.querySelector('dialog[open]')?.getAttribute('aria-label'),
+    comparison:document.getElementById('pairStatus')?.textContent,
     text:document.body.innerText.slice(0,160),
   })).catch(e=>e.message));
   throw error;

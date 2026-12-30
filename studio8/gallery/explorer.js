@@ -80,9 +80,8 @@ export function explorer(host, options={}) {
   function measure() {
     const [input,output,rear,p] = at(model,rpm);
     const baseline = initial(model);
-    const positions=model.fans.filter(f=>!f.startsWith('bottom_mid')||model.profile.studio.fans.bottom_mid?.dir);
     el('bill').textContent=[...(model.bom??model.components).filter(name=>!model.changed||!/^\d+× /.test(name)),
-      ...positions.map(f=>f.startsWith('rear ·')?f.replace(/\d+ RPM/,`${rpm} RPM`):f)].join('\n');
+      ...model.fans.map(f=>f.startsWith('rear ·')?f.replace(/\d+ RPM/,`${rpm} RPM`):f)].join('\n');
     const change = output - at(model,baseline)[1];
     el('speed').textContent = rpm;
     el('rpm').value = rpm;

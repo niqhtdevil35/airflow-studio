@@ -65,7 +65,8 @@ function variant(id,profile) {
   }
   const image = readFileSync(new URL(`./${id}.webp`,import.meta.url));
   assert.equal(image.toString('ascii',8,12),'WEBP');
-  return {profile, points, image:`data:image/webp;base64,${image.toString('base64')}`};
+  const fans=Object.entries(profile.studio.fans).filter(([,f])=>f.dir).map(([key,f])=>`${key} · ${db.fan[f.model].name} · ${f.rpm} RPM ${f.dir===1?'→ IN':'→ OUT'}`);
+  return {profile, points, fans, image:`data:image/webp;base64,${image.toString('base64')}`};
 }
 const builds = models.map(model => {
   const {id} = model;
@@ -92,8 +93,7 @@ const builds = models.map(model => {
     alternate=variant(`${id}-toggle`,alt);
   }
   const components=['board','ram','psu'].map(k=>db[k][s[k]]?.name).filter(Boolean);
-  const fans=Object.entries(s.fans).filter(([,f])=>f.dir).map(([key,f])=>`${key} · ${db.fan[f.model].name} · ${f.rpm} RPM ${f.dir===1?'→ IN':'→ OUT'}`);
-  return {...model,...variant(id,profile),alternate,lower,components,fans,fan:db.fan[rear.model].name,
+  return {...model,...variant(id,profile),alternate,lower,components,fan:db.fan[rear.model].name,
     cpu:db.cpu[s.cpu].name,cooler:db.cooler[s.cooler].name};
 });
 const data = {builds,min,max,step,version,count:files.length};
