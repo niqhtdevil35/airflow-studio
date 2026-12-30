@@ -1,4 +1,6 @@
-# Poyraz Flow · 8.0.0-rc.2 Portable
+# Poyraz Flow · 8.0.0-rc.8 Portable (review candidate)
+
+This build is for review. Published downloads in the gallery still point to RC2. Back up your V8 JSON before switching builds. For O11D, choose **A/B slice** (A/B kesit) and compare 1450 and 950 RPM. CFM and Pa come from the fan network. The slice shows dimensionless speed; grey cells are excluded. **Heat & data** separates energy accounting from sensor trials. A synthetic worksheet cannot validate a PC.
 
 Extract the complete ZIP. Open **`Start.html`** in Chrome or Edge and switch to English with **EN**. Pick one of eight PCs, try **950 RPM**, then select **Open in 3D**. The gallery works offline. Its sliders use samples computed by the Portable solver.
 
@@ -13,6 +15,8 @@ The Windows ZIP adds an optional unsigned `PoyrazFlow.exe`. It serves the editor
 Portable uses simplified case shells and estimated or user-supplied fan curves. The original vendor STEP surfaces and external fan test tables are excluded. Archived flow results refer to their original inputs. Check fit and temperature against real hardware. The HTML includes dependency notices. Catalogue dimensions from Marcos Ponce are adapted for Studio's axes and units; see [source credits](https://github.com/niqhtdevil35/airflow-studio/blob/main/NOTICE.md).
 
 ## Türkçe
+
+RC8 inceleme adayıdır. Galeri indirmeleri yayımlanmış RC2'ye gider. Geçişten önce V8 JSON yedeği alın. **A/B kesit** ortak ölçekte birimsiz hızı, **Isı ve ölçüm** enerji hesabını ve ölçüm formunu açar. APNX V2 ray ölçüleri doğrulanmadı. Kaydırma yerine eş boyutlu yuvaları değiştirin.
 
 ZIP arşivini bir klasöre çıkarın. **`Start.html`** dosyasını Chrome veya Edge ile açın. Gerekirse **TR** düğmesine basın. Bir kasa seçin, **950 RPM dene** ile toplam egzozu karşılaştırın. **3B stüdyoda aç** seçeneği ayarlarınızı `PoyrazFlow.html` dosyasına taşır. Açık bir taslağınız varsa **Düzeni uygula** ile onaylayın.
 
