@@ -16,6 +16,23 @@ const folder=new URL('../../Airflow_Studio_6_Profiller/',import.meta.url);
 export const profile=id=>validate(JSON.parse(readFileSync(new URL(id+'.json',folder))).studio);
 const studio8=id=>validate(JSON.parse(readFileSync(new URL(`../../profiles/${id}.json`,import.meta.url))).studio);
 
+test('shipped V8 profiles: only the two APNX layouts need separate depth planes',()=>{
+  const names=readdirSync(new URL('../../profiles/',import.meta.url)).filter(n=>n.endsWith('.json'));
+  const rejected=[],reference=[];
+  for(const file of names.sort()){
+    const id=file.slice(0,-5),s=studio8(id);
+    assert.equal(assess(s).cfdBlocked,false,id);
+    assert.ok(volume.gridFor(s,16).N>0,id);
+    if(case8Input(s).box)reference.push(id);
+    try{assert.ok(caseInput(s).fans.length>0,id)}catch(e){
+      assert.equal(e.code,'CFD_BOX_PROJECTION_OVERLAP',id);rejected.push(id);
+    }
+  }
+  assert.deepEqual(reference,['o11d']);
+  assert.deepEqual(rejected,['apnx','apnx160']);
+  console.log({shipped:names.length,exported:names.length-rejected.length,rejected});
+});
+
 function cpuField(s){
   const grid=volume.gridFor(s,32),first=new Float32Array(grid.N*8),second=new Float32Array(grid.N*8);
   volume.cpuStep(grid,second,first);

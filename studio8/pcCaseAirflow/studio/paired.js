@@ -42,7 +42,8 @@ export function pairedUI(s,modal,download,english=false,pinned){
     </div>
     <p>${t('Experimental, dimensionless speed. Grey: excluded cells. Flow rates are fan network estimates. No measured uncertainty: this difference cannot establish a reliable preference.',
     'Deneysel, birimsiz hız. Gri: kapsam dışı hücre. Debiler fan ağının tahminidir. Ölçüm belirsizliği bilinmiyor. Bu farkla güvenilir bir tercih yapılamıyor.')}</p>`,true);
-  const dialog=$('dialog'),canvas=$('pairMap'),ctx=canvas.getContext('2d');
+  // Keep PNG sampling on the same raster path before and after repeated readbacks.
+  const dialog=$('dialog'),canvas=$('pairMap'),ctx=canvas.getContext('2d',{willReadFrequently:true});
   dialog.classList.add('paired');
   const title=db.case[b.case].name;
   $('pairCase').textContent=title;

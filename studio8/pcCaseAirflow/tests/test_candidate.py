@@ -6,6 +6,31 @@ from case6 import grid8
 from release_check import check_candidate
 
 class Candidate(unittest.TestCase):
+    def test_js_rear_port_to_python(self):
+        import subprocess
+        from case8 import check_disk
+        script = '''
+            import {case8Input} from './case-input.js';
+            import profile from '../../profiles/o11d.json' with {type:'json'};
+            const inputs=[];
+            for(const [mode,values] of [['rail',[-.01,-.009999,0,.009999,.01]],
+                                        ['bracket',[0,.000001,.01,20,29.999999,30]]]){
+                const s=structuredClone(profile.studio);
+                s.fans.rear.mountMode=mode;
+                for(const x of values){s.mounts={rear:[x,0,0]};inputs.push(case8Input(s))}
+            }
+            console.log(JSON.stringify(inputs));
+        '''
+        raw=subprocess.check_output(['node','--input-type=module','-e',script],
+                                    cwd=Path(__file__).resolve().parents[1]/'studio')
+        inputs=json.loads(raw)
+        self.assertEqual(len(inputs),11)
+        for item in inputs:
+            fan=item['fans'][0]
+            with self.subTest(mode=fan['mode'],x=fan['center'][0]):
+                self.assertEqual(fan['key'],'rear')
+                check_disk(item['box'],fan)
+
     def test_tamper(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)
