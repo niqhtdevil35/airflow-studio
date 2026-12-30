@@ -40,7 +40,7 @@ O11D, Portable, 1450 → 950 RPM. En yüksek hız ortak, B − A sıfır merkezl
 
 ## RC7 · PARTIAL
 
-[Ölçüm](performance.md) ve [ham örnekler](performance.json): 2560×1440, AMD Radeon RX Vega, Dengeli P50/P95/P99 8,3/8,4/8,5 ms. Yeni bağlam +%18,5, yeniden yükleme +%35,7. 500 taşıma, 1.000 seçim, 40 geçiş; geometri ve doku sayıları sabit, yığın arttı. Tam performans ölçümü `rc8-integ2` içindir. Sonraki hata düzeltmeleri ve galeri için aynı süreler varsayılmadı. Gerçek Windows DPI, uzun süreli bellek ve bağımsız ekran okuyucu testi eksik. Ana metin/panel kontrastı 15,79:1, ikincil metin/alan 7,28:1; tüm durumlar için erişilebilirlik belgesi değildir.
+[Ölçüm](performance.md) ve [ham örnekler](performance.json): 2560×1440, RC8-A, Dengeli P50/P95/P99 8,3/8,4/8,5 ms. Yeni bağlam +%18,5, yeniden yükleme +%35,7. 500 taşıma, 1.000 seçim, 40 geçiş; geometri ve doku sayıları sabit, yığın arttı. Tam performans ölçümü `rc8-integ2` içindir. Sonraki hata düzeltmeleri ve galeri için aynı süreler varsayılmadı. Gerçek Windows DPI, uzun süreli bellek ve bağımsız ekran okuyucu testi eksik. Ana metin/panel kontrastı 15,79:1, ikincil metin/alan 7,28:1; tüm durumlar için erişilebilirlik belgesi değildir.
 
 ## RC8 · PARTIAL (inceleme adayı)
 

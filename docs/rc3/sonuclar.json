@@ -34,7 +34,7 @@
   "portable": {"status": "PASS", "profiles": 22, "htmlBytes": 10751213, "chrome": "159.0.8154.113"},
   "performance": {
     "status": "PARTIAL",
-    "environment": "Windows; Ryzen 5 7600; Node v26.13.1; O11D rear 1450 RPM",
+    "environment": "Windows; RC8-A; Node v26.13.1; O11D rear 1450 RPM",
     "validAssessP50Ms": 0.1907,
     "validAssessP95Ms": 0.8280,
     "invalidAssessP50Ms": 1.1103,

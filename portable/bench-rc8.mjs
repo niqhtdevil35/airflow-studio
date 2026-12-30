@@ -7,7 +7,6 @@ import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
-import {cpus, platform, release, totalmem} from 'node:os';
 import {chromium} from 'playwright-core';
 
 const seed = 771992, runs = 3, resolution = 32;
@@ -33,10 +32,6 @@ export function comparison(before, after) {
   return {before:a, after:b, p50Percent:percent('p50'), p95Percent:percent('p95'), p99Percent:percent('p99')};
 }
 
-function cpuClock() {
-  const times = cpus().map(x => x.times);
-  return {idle:times.reduce((n,t) => n+t.idle,0), total:times.flatMap(Object.values).reduce((a,b) => a+b,0)};
-}
 
 // This function is also passed to page.evaluate. Each run starts with a fresh
 // module cache. The same unmodified input is used for CPU and automatic routing.
@@ -101,10 +96,7 @@ function recordAdapter() {
   navigator.gpu.requestAdapter = async (...args) => {
     const adapter = await request(...args);
     if (adapter) {
-      const {vendor, architecture, device, description, isFallbackAdapter} = adapter.info ?? {};
-      window.compute.adapter = {vendor, architecture, device, description,
-        fallback:isFallbackAdapter ?? adapter.isFallbackAdapter ?? null, features:[...adapter.features].sort(),
-        maxStorageBufferBindingSize:adapter.limits.maxStorageBufferBindingSize};
+      window.compute.adapter = {fallback:adapter.info?.isFallbackAdapter ?? adapter.isFallbackAdapter ?? null};
     }
     return adapter;
   };
@@ -157,11 +149,8 @@ async function openScene(page, root, reload=false, legacy=false) {
 function snapshot() {
   const c = document.querySelector('#view canvas');
   const gl = !c.hidden && c.getContext('webgl2');
-  const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
-  const renderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null;
   return {viewport:[innerWidth,innerHeight], dpr:devicePixelRatio, canvas:[c.width,c.height],
-    backend:gl ? gl.getParameter(gl.VERSION) : '2D', renderer,
-    software:renderer ? /swiftshader|llvmpipe|software|warp|basic render/i.test(renderer) : null,
+    backend:gl ? 'WebGL2' : '2D',
     resources:window.sceneResources(), camera:window.sceneCamera(), heap:performance.memory?.usedJSHeapSize};
 }
 
@@ -188,7 +177,7 @@ async function replay(browser, root, errors, archived) {
     }
   } finally { await page.close() }
   const compare = key => comparison(archived.samples.flatMap(x=>x[key]), samples.flatMap(x=>x[key]));
-  return {archived, samples, sameRenderer: samples.every((s,i) => s.renderer === archived.samples[i].renderer),
+  return {archived, samples, sameRenderer: null,
     sameChrome:browser.version() === archived.version, frames:compare('frames'), scene:compare('scene')};
 }
 
@@ -472,11 +461,8 @@ async function main(args) {
     return writeFile(output,JSON.stringify(data,null,2)+'\n');
   }
 
-  const start = cpuClock();
   const result = {started:new Date().toISOString(), inputs, candidate:await describe(root),
-    environment:{node:process.version, os:`${platform()} ${release()}`, cpu:cpus()[0].model,
-      logicalCpus:cpus().length, memoryBytes:totalmem(), power:process.env.BENCH_POWER ?? null,
-      background:process.env.BENCH_BACKGROUND ?? null, headless:true, offline:true, reducedMotion:true},
+    environment:{node:process.version, headless:true, offline:true, reducedMotion:true},
     errors:[], node:[], browserSolves:[], stress:{}};
   const save = async () => writeFile(output,JSON.stringify(result,null,2)+'\n');
   try {
@@ -499,9 +485,6 @@ async function main(args) {
     let browser = await chromium.launch({channel:'chrome'});
     try {
       result.environment.chrome = browser.version();
-      const cdp = await browser.newBrowserCDPSession();
-      const {gpu} = await cdp.send('SystemInfo.getInfo');
-      result.environment.gpu = {devices:gpu.devices, featureStatus:gpu.featureStatus};
       for (let i=-1; i<runs; ++i) {
         const data = await compareSolvers(browser,code,s);
         if (i<0) result.browserWarmup = data;
@@ -533,7 +516,7 @@ async function main(args) {
         result.delta = {bytesPercent:100*(result.candidate.bytes/inputs.baseline.bytes-1),
           fresh:compare(x=>x.fresh.ready), reload:compare(x=>x.reload.ready),
           firstClick:compare(x=>x.fresh.firstClick), scene:compare(x=>x.fresh.scene),
-          drag:compare(x=>x.drag.frames), sameRenderer:a.every((x,i)=>x.drag.renderer===b[i].drag.renderer)};
+          drag:compare(x=>x.drag.frames), sameRenderer:null};
       }
       await save();
       console.log('2560×1440 orbit complete');
@@ -560,8 +543,6 @@ async function main(args) {
     throw error;
   } finally {
     result.finished = new Date().toISOString();
-    const end = cpuClock();
-    result.environment.overallCpuBusyPercent = 100*(1-(end.idle-start.idle)/(end.total-start.total));
     await save();
   }
   assert.deepEqual(result.errors, []);
