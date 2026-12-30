@@ -1,0 +1,207 @@
+[
+  {
+    "id": "flagship",
+    "brand": "Lian Li",
+    "model": "O11D EVO RGB",
+    "gpu": "NVIDIA RTX 5090 Founders Edition",
+    "intake": "side",
+    "tr": "Üst düzey oyun: 9800X3D ve çift geçişli RTX 5090 için yan ve alt hava girişleri.",
+    "en": "Flagship Gaming: side and bottom intakes feed a dual flow-through RTX 5090 paired with a 9800X3D.",
+    "limitations": {
+      "tr": "Oyun yükü temsili. Güç kablosu için 36 mm ek alanı kontrol edin.",
+      "en": "Illustrative gaming load. Check for 36 mm of additional power cable space."
+    },
+    "bom": [
+      "Lian Li O11D EVO RGB",
+      "NVIDIA GeForce RTX 5090 Founders Edition · 32 GB",
+      "AMD Ryzen 7 9800X3D",
+      "ARCTIC Liquid Freezer III 360",
+      "Asus PRIME B650-PLUS WIFI",
+      "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
+      "Seasonic VERTEX GX-1200 ATX 3.1 · 1200 W",
+      "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
+      "7× ARCTIC P12 Max",
+      "3× ARCTIC P12 PWM PST · 360 mm",
+      "2× ARCTIC Case Fan Hub · ACFAN00175A"
+    ]
+  },
+  {
+    "id": "collector",
+    "brand": "Lian Li",
+    "model": "O11 Dynamic EVO XL",
+    "gpu": "ASUS ROG Astral RTX 5090 OC",
+    "intake": "side",
+    "tr": "Koleksiyon: dört fanlı premium Astral ve 76 mm kalınlığındaki soğutucusu için geniş EVO XL.",
+    "en": "Collector Edition: the roomy EVO XL accommodates the premium Astral’s four-fan, 76 mm cooler.",
+    "limitations": {
+      "tr": "575 W, GPU ailesine ait senaryo girdisi. Fiyat ve kablo açıklığı doğrulanmadı.",
+      "en": "575 W is a GPU-family assumption. Price and cable clearance remain unverified."
+    },
+    "bom": [
+      "Lian Li O11 Dynamic EVO XL",
+      "ASUS ROG Astral GeForce RTX 5090 OC · ROG-ASTRAL-RTX5090-O32G-GAMING",
+      "AMD Ryzen 7 9800X3D",
+      "ARCTIC Liquid Freezer III 360",
+      "Asus PRIME B650-PLUS WIFI",
+      "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
+      "Seasonic VERTEX GX-1200 ATX 3.1 · 1200 W",
+      "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
+      "7× ARCTIC P12 Max",
+      "3× ARCTIC P12 PWM PST · 360 mm",
+      "2× ARCTIC Case Fan Hub · ACFAN00175A"
+    ]
+  },
+  {
+    "id": "pro",
+    "brand": "Lian Li",
+    "model": "O11 Dynamic EVO XL",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "intake": "side",
+    "tr": "İş istasyonu: 96 GB ECC ekran kartı ile 16 çekirdekli işlemciyi birlikte sürekli yükte inceleyin.",
+    "en": "Pro Workstation: explore sustained CPU and GPU load with a 16-core processor and 96 GB of ECC graphics memory.",
+    "limitations": {
+      "tr": "İki yuvalık zarf temsilidir. Kart kalınlığı ve uzun süreli sıcaklık ölçülmedi.",
+      "en": "The two-slot envelope is illustrative. Card thickness and sustained temperatures are unmeasured."
+    },
+    "bom": [
+      "Lian Li O11 Dynamic EVO XL",
+      "NVIDIA RTX PRO 6000 Blackwell Workstation Edition · 96 GB",
+      "AMD Ryzen 9 9950X",
+      "ARCTIC Liquid Freezer III 360",
+      "Asus PRIME B650-PLUS WIFI",
+      "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
+      "Seasonic VERTEX GX-1200 ATX 3.1 · 1200 W",
+      "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
+      "7× ARCTIC P12 Max",
+      "3× ARCTIC P12 PWM PST · 360 mm",
+      "2× ARCTIC Case Fan Hub · ACFAN00175A"
+    ]
+  },
+  {
+    "id": "desktop",
+    "brand": "Corsair",
+    "model": "4000D Airflow",
+    "gpu": "ASUS Dual RTX 4060 OC",
+    "intake": "front",
+    "tr": "Yaygın masaüstü örneği: Steam anketindeki RTX 4060 ailesi, üç ön girişli bir kasada.",
+    "en": "Popular Desktop: the RTX 4060 family from the Steam survey in a case with three front intakes.",
+    "limitations": {
+      "tr": "Anket ASUS modelini ayırmaz. 115 W, GPU ailesinin referans değeridir.",
+      "en": "The survey does not identify ASUS boards. 115 W is the GPU-family reference."
+    },
+    "bom": [
+      "Corsair 4000D Airflow",
+      "ASUS Dual GeForce RTX 4060 OC · DUAL-RTX4060-O8G",
+      "AMD Ryzen 5 9600X",
+      "Thermalright Assassin X 120 Refined SE",
+      "Asus PRIME B650-PLUS WIFI",
+      "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
+      "Seasonic VERTEX GX-750 ATX 3.1 · 750 W",
+      "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
+      "4× ARCTIC P12 PWM PST"
+    ]
+  },
+  {
+    "id": "radeon",
+    "brand": "Lian Li",
+    "model": "LANCOOL 217",
+    "gpu": "SAPPHIRE PULSE RX 9070 XT",
+    "intake": "front",
+    "tr": "Radeon vitrini: RX 9070 XT’ye ön panelden ve güç kaynağı bölmesinin üstünden hava verin.",
+    "en": "Radeon Showcase: feed the RX 9070 XT from the front panel and the fans above the PSU shroud.",
+    "limitations": {
+      "tr": "Kasa fanları değiştirilmiştir. İki adet 8 pinli kablonun geçişini kontrol edin.",
+      "en": "Uses replacement fans. Check routing for two 8-pin cables."
+    },
+    "bom": [
+      "Lian Li LANCOOL 217",
+      "SAPPHIRE PULSE Radeon RX 9070 XT · 11348-03-20G",
+      "AMD Ryzen 7 9800X3D",
+      "Thermalright Peerless Assassin 120 SE",
+      "Asus PRIME B650-PLUS WIFI",
+      "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
+      "Seasonic VERTEX GX-850 ATX 3.1 · 850 W",
+      "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
+      "7× ARCTIC P12 Max",
+      "2× ARCTIC Case Fan Hub · ACFAN00175A"
+    ]
+  },
+  {
+    "id": "intel",
+    "brand": "Lian Li",
+    "model": "O11D EVO RGB",
+    "gpu": "NVIDIA RTX 5080 Founders Edition",
+    "intake": "side",
+    "tr": "Intel performansı: Core Ultra 9 285K ve RTX 5080 ile üstteki 360 mm radyatörün egzozunu inceleyin.",
+    "en": "Intel Performance: explore exhaust through a top 360 mm radiator with the Core Ultra 9 285K and RTX 5080.",
+    "limitations": {
+      "tr": "175 W oyun senaryosu temsilidir. Intel’in 250 W değeri azami turbo gücüdür.",
+      "en": "175 W is an illustrative gaming load. Intel specifies 250 W as maximum turbo power."
+    },
+    "bom": [
+      "Lian Li O11D EVO RGB",
+      "NVIDIA GeForce RTX 5080 Founders Edition · 16 GB",
+      "Intel Core Ultra 9 285K",
+      "ARCTIC Liquid Freezer III 360",
+      "Asus PRIME Z890-P WIFI",
+      "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
+      "Seasonic VERTEX GX-1200 ATX 3.1 · 1200 W",
+      "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
+      "7× ARCTIC P12 Max",
+      "3× ARCTIC P12 PWM PST · 360 mm",
+      "2× ARCTIC Case Fan Hub · ACFAN00175A"
+    ]
+  },
+  {
+    "id": "vertical",
+    "brand": "Lian Li",
+    "model": "O11D EVO RGB",
+    "gpu": "NVIDIA RTX 5090 Founders Edition",
+    "intake": "side",
+    "tr": "Dikey vitrin: aynı kasada ve aynı fan ayarlarında RTX 5090’ı cama doğru döndürün.",
+    "en": "Vertical Gallery: turn the RTX 5090 toward the glass while keeping the flagship case and fan settings.",
+    "limitations": {
+      "tr": "VG4v4: cam açıklığı ve riser yolu tahminidir. Bağlantı noktaları doğrulanmadı; CFD desteklenmiyor.",
+      "en": "VG4v4: glass clearance and riser routing are estimates. Anchors are unverified; CFD is unsupported."
+    },
+    "bom": [
+      "Lian Li O11D EVO RGB",
+      "NVIDIA GeForce RTX 5090 Founders Edition · 32 GB",
+      "AMD Ryzen 7 9800X3D",
+      "ARCTIC Liquid Freezer III 360",
+      "Asus PRIME B650-PLUS WIFI",
+      "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
+      "Seasonic VERTEX GX-1200 ATX 3.1 · 1200 W",
+      "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
+      "7× ARCTIC P12 Max",
+      "3× ARCTIC P12 PWM PST · 360 mm",
+      "2× ARCTIC Case Fan Hub · ACFAN00175A",
+      "Lian Li VG4v4 · VG4-5-V4X · PCIe 5.0 ×16 · 200 mm"
+    ]
+  },
+  {
+    "id": "airlab",
+    "brand": "APNX",
+    "model": "V2",
+    "gpu": "SAPPHIRE PULSE RX 9070 XT",
+    "intake": "side",
+    "tr": "Hava akışı laboratuvarı: APNX V2’de alt orta fanı açıp kapatın, ardından filtre direncini ayrı deneyin.",
+    "en": "Airflow Lab: toggle the center bottom fan in the APNX V2, then vary filter resistance in a separate run.",
+    "limitations": {
+      "tr": "Fanlar 120 mm ile değiştirildi. Filtre direnci ve hava debisi model tahminidir.",
+      "en": "Uses replacement 120 mm fans. Filter resistance and airflow are model estimates."
+    },
+    "bom": [
+      "APNX V2",
+      "SAPPHIRE PULSE Radeon RX 9070 XT · 11348-03-20G",
+      "AMD Ryzen 5 9600X",
+      "Thermalright Assassin X 120 Refined SE",
+      "Asus PRIME B650-PLUS WIFI",
+      "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
+      "Seasonic VERTEX GX-850 ATX 3.1 · 850 W",
+      "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
+      "11× ARCTIC P12 Max",
+      "2× ARCTIC Case Fan Hub · ACFAN00175A"
+    ]
+  }
+]
