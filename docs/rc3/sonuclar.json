@@ -1,0 +1,73 @@
+{
+  "release": "8.0.0-RC3",
+  "branch": "feature/v8-rc3-mechanical-integrity",
+  "generated": "2026-12-30",
+  "overall": "PARTIAL",
+  "tests": {
+    "javascript": {"status": "PASS", "passed": 83, "failed": 0},
+    "python": {"status": "PASS", "passed": 21, "failed": 0},
+    "deterministicScenarios": {"status": "PASS", "count": 1000, "seed": 771992, "invalidRpm": 100},
+    "mechanicalOffsetScenarios": {"status": "PASS", "count": 85, "clean": 0, "cfdExports": 0}
+  },
+  "mechanical": {
+    "status": "PASS",
+    "cfdGate": "CFD_MECHANICAL_BLOCKED",
+    "o11dSlots": ["rear", "bottom_rear", "bottom_front", "side_high", "side_mid", "side_low"],
+    "findingFields": ["code", "level", "actual", "allowed", "unit", "description", "blocksCfd", "status"],
+    "radiatorAlignment": {"status": "PASS", "code": "RADIATOR_ALIGNMENT", "actualMm": 2.011, "allowedMm": 0},
+    "railEdgeTolerance": {"status": "PASS", "code": "MOUNT_RAIL_ALIGNMENT", "actualMm": 2, "allowedMm": 1},
+    "invalidCoordinates": {"status": "PASS", "code": "MOUNT_INVALID_OFFSET", "blockedBeforeGrid": true}
+  },
+  "browser": {
+    "status": "PASS",
+    "engines": ["chromium", "firefox", "webkit"],
+    "dpr": [1, 2],
+    "cases": 6,
+    "threeDDrag": "PASS",
+    "responsiveViewports": "PASS",
+    "pageErrors": 0
+  },
+  "portable": {"status": "PASS", "profiles": 22, "htmlBytes": 10742998, "chrome": "159.0.8154.113"},
+  "performance": {
+    "status": "PARTIAL",
+    "environment": "Windows; Node v26.13.1",
+    "validAssessP50Ms": 0.1014,
+    "validAssessP95Ms": 0.2142,
+    "invalidAssessP50Ms": 0.6595,
+    "invalidAssessP95Ms": 1.0548,
+    "validCaseInputP50Ms": 0.4069,
+    "validCaseInputP95Ms": 0.5549,
+    "grid24P50Ms": 81.1253,
+    "grid24P95Ms": 88.7214,
+    "cpuSimulateMs": {"16": 108.8734, "20": 140.2126, "24": 140.2981},
+    "cpuCacheHitMs": 0.3799,
+    "cpuCacheVerified": true,
+    "caveat": "Yerel işlem süresi; fiziksel hava akışı veya GPU benchmarkı değil."
+  },
+  "openfoam": {
+    "status": "BLOCKED",
+    "reason": "simpleFoam ve checkMesh ortamda bulunamadı",
+    "archivedRuns": {"status": "PARTIAL", "passed": 11, "total": 16},
+    "meshIndependence": {"status": "PARTIAL", "differenceC": 1.58, "targetC": 1.0}
+  },
+  "coderabbit": {
+    "configuration": "PASS",
+    "schema": "PASS",
+    "rc3Review": "BLOCKED",
+    "reason": "RC3 PR henüz açılmadı"
+  },
+  "externalValidation": {
+    "physicalHardware": "BLOCKED",
+    "realWindowsDpi": "BLOCKED",
+    "rtx4070Benchmark": "BLOCKED",
+    "newMeshStudy": "BLOCKED"
+  },
+  "evidence": [
+    "docs/rc3/denetim-raporu.md",
+    "docs/rc3/kabul-matrisi.md",
+    "portable/build.py --test",
+    "portable/check.mjs",
+    "browser-dpr.json",
+    "performance.json"
+  ]
+}

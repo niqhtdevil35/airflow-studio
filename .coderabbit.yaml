@@ -11,6 +11,28 @@ reviews:
         düşen yuvalarda yanlış fan seçimini kontrol et. Akış çizgilerinin katı
         hücrelerden başlamadığını ve hesaplanan hız alanına uyduğunu incele.
         Somut hata için kamera, fan konumu ve beklenen davranışla bir test öner.
+    - path: "studio8/pcCaseAirflow/studio/**"
+      instructions: |
+        Fan montajlarını panel normali, CAD rayı, vida aralığı, fan kalınlığı,
+        radyatör hizası, açıklık, kablo güzergâhı ve 3B koordinat dönüşümüyle
+        birlikte incele. Geçersiz mekanik raporların standart CFD girişini,
+        volume.simulate() yolunu ve tarayıcı akışını engellediğini doğrula;
+        geçerli arşiv profillerinin engellenmediğini kontrol et. findings için
+        kod, seviye, gerçek değer, izin verilen değer, birim, açıklama ve
+        blocksCfd alanlarının tutarlı olmasını iste. Her somut bulgu için
+        deterministik bir regresyon testi öner.
+    - path: "studio8/pcCaseAirflow/**/*.py"
+      instructions: |
+        Fan merkezlerinin, normallerinin, SI birim dönüşümlerinin ve sınır
+        koşullarının CFD girdisine aktarımını denetle. Geçersiz mekanik veya
+        sonlu olmayan geometriyle sayısal sonuç üretilmesini işaretle; arşiv
+        sonuçlarını yeni OpenFOAM koşusu gibi sunma. Sayısal kabul, yakınsama
+        ve mesh duyarlılığını ayrı değerlendir.
+    - path: "docs/rc3/**"
+      instructions: |
+        Denetim durumlarını PASS, FAIL, PARTIAL veya BLOCKED olarak açıkça
+        ayır. Fiziksel ölçüm, donanım benchmarkı, OpenFOAM koşusu veya
+        CodeRabbit sonucu üretilmediyse bunu kanıt yokluğu olarak belirt.
     - path: "studio6/pcCaseAirflow/**/*.py"
       instructions: |
         Fan merkezi ve yönünün çözücü girdisine aktarımını, mm ile metre ve

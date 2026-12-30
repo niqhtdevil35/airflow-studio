@@ -1,0 +1,47 @@
+{
+  "generated": "2026-12-30T16:14:57.118Z",
+  "results": [
+    {
+      "browser": "chromium",
+      "dpr": 1,
+      "threeDDrag": "PASS",
+      "responsiveViewports": "PASS",
+      "errors": []
+    },
+    {
+      "browser": "chromium",
+      "dpr": 2,
+      "threeDDrag": "PASS",
+      "responsiveViewports": "PASS",
+      "errors": []
+    },
+    {
+      "browser": "firefox",
+      "dpr": 1,
+      "threeDDrag": "PASS",
+      "responsiveViewports": "PASS",
+      "errors": []
+    },
+    {
+      "browser": "firefox",
+      "dpr": 2,
+      "threeDDrag": "PASS",
+      "responsiveViewports": "PASS",
+      "errors": []
+    },
+    {
+      "browser": "webkit",
+      "dpr": 1,
+      "threeDDrag": "PASS",
+      "responsiveViewports": "PASS",
+      "errors": []
+    },
+    {
+      "browser": "webkit",
+      "dpr": 2,
+      "threeDDrag": "PASS",
+      "responsiveViewports": "PASS",
+      "errors": []
+    }
+  ]
+}
