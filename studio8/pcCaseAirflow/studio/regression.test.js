@@ -116,6 +116,21 @@ test('unknown rail travel and split radiator offsets cannot authorize CFD',()=>{
   assert.equal(report.status,'FAIL');assert.equal(finding.actual,2.011);assert.equal(finding.allowed,0);assert.equal(finding.unit,'mm');
   assert.throws(()=>caseInput(split),error=>error.code==='CFD_MECHANICAL_BLOCKED'&&error.findings.some(f=>f.code==='RADIATOR_ALIGNMENT'));
 });
+test('radiator alignment diagnosis survives an unknown rear fan model in both CFD inputs',()=>{
+  for(const input of [caseInput,case8Input]){
+    const s=profile('o11d'),rad=Object.keys(s.fans).filter(key=>s.fans[key].rad);
+    s.mounts={[rad[0]]:[0,0,0],[rad[1]]:[2,0,0]};
+    s.fans.rear.model='unlisted-but-otherwise-valid';
+    assert.throws(()=>input(s),error=>error.code==='RADIATOR_ALIGNMENT'&&/Radyatör fanlarının konum farkları/.test(error.message));
+  }
+});
+test('pump-speed compatibility finding does not block a mechanical 3D CFD solve',async()=>{
+  const s=profile('o11d');s.design.pump=5000;
+  const pump=assess(s).findings.find(f=>f.code==='PUMP_SPEED');
+  assert.ok(pump);assert.equal(pump.status,'FAIL');assert.equal(pump.blocksCfd,false);
+  const result=await volume.simulate(s,16,()=>{},undefined,true);
+  assert.ok(result.data?.length||result.grid?.length||result instanceof Float32Array);
+});
 test('production annulus sampler starts on the external rear inlet grid',async()=>{
   const s=profile('sup01'),g=await volume.simulate(s,32,()=>{},undefined,true);
   const stats=volume.sampleInlets(g,s,{seed:77});

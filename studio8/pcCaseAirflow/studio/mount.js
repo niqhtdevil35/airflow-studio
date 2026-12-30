@@ -6,7 +6,8 @@ export const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
 const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
 const xyz=[[1,0,0],[0,1,0],[0,0,1]];
 export function finding(code,description,actual=null,allowed=null,unit=null,status='FAIL'){
-  return {code,level:'ERROR',actual,allowed,unit,description,blocksCfd:true,status};
+  const blocksCfd=code.startsWith('MOUNT_')||code.startsWith('RADIATOR_');
+  return {code,level:'ERROR',actual,allowed,unit,description,blocksCfd,status};
 }
 export function offsetIssue({mounts,fans}){
   if(mounts===undefined)return;

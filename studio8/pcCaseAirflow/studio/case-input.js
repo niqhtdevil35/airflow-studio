@@ -9,7 +9,8 @@ import {finPack,spec} from './engineering.js';
 function validatedForCfd(profile){
   try{return validate(profile)}catch(error){
     if(error?.code==='RADIATOR_ALIGNMENT'||(profile?.fans&&offsetIssue(profile))){
-      const report=assess(profile);
+      let report;
+      try{report=assess(profile)}catch{throw error}
       if(report.cfdBlocked)throw mechanicalError(report);
     }
     throw error;
