@@ -1,10 +1,12 @@
 """Check local onboarding links and computed tutorial values."""
+import json
 import re
 import subprocess
 from urllib.parse import unquote, urlsplit
 from mesh_study import ROOT, study
 
 pages = ['README.md', 'CONTRIBUTING.md', 'NOTICE.md', 'docs/TR.md', 'docs/lab.md', 'docs/guide.md',
+         'docs/results.md', 'docs/measurement.md',
          'studio8/README.md', 'portable/README.md', 'docs/builds.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md']
 texts = {page: (ROOT / page).read_text(encoding='utf-8') for page in pages}
 tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
@@ -20,6 +22,23 @@ for page, body in texts.items():
         if not path.exists() or not (key in tracked or any(t.startswith(key + '/') for t in tracked)):
             raise SystemExit(f'{page}: missing or untracked link {target}')
         links += 1
+
+results = {p.stem: json.loads(p.read_bytes()) for p in (ROOT / 'studio8/results').glob('*.json')}
+table = texts['docs/results.md']
+if table.count('| [') != len(results) or len(results) != 16:
+    raise SystemExit('Expected one row per archived RC2 run')
+for name, run in results.items():
+    gpu = run.get('blocks_C', {}).get('gpu')
+    value = '—' if gpu is None else f'{gpu:.2f}'
+    status = 'Pass' if run['passed'] else '**Fail**'
+    row = f"| [{name}](../studio8/results/{name}.json) | {run['grid']} | {run['steps']} | {value} | {status} |"
+    if row not in table.splitlines():
+        raise SystemExit(f'docs/results.md: expected {row}')
+gap = abs(results['graded48']['blocks_C']['gpu'] - results['graded38']['blocks_C']['gpu'])
+for page in ['README.md', 'docs/results.md']:
+    for label in [f"{sum(r['passed'] for r in results.values())} of {len(results)}", f'{gap:.2f} °C']:
+        if label not in texts[page]:
+            raise SystemExit(f'{page}: expected {label}')
 
 rows = list(study())
 delta = f'{rows[-1][2]-rows[0][2]:.2f}'

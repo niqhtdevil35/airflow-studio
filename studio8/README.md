@@ -40,6 +40,8 @@ After updating `docs/guide.md` and the images in `docs/media`, run `node portabl
 
 ## Numerical limits
 
+[Compare the 16 runs side by side](../docs/results.md) · [Record a hardware comparison](../docs/measurement.md)
+
 Of [16 archived OpenFOAM runs](results/), eleven met the candidate criteria. Both partition runs, the short radiator run, reference 48 and graded 38 failed. Inspect [reference 26](results/ref26.json), [38](results/ref38.json) and [48](results/ref48.json) before comparing block averages. The mesh study missed the 1 °C target (1.58 °C). [Solver](pcCaseAirflow/case8.py) · [Heat calculation](pcCaseAirflow/case8_heat.py). These summaries omit raw flux fields. CI replays 32 earlier cases separately.
 
 Portable uses simplified shells. Contact checks against removed vendor triangles are unavailable. External pressure tables are excluded; enter your own curve or use estimates. The Windows companion uses port 17849 to coexist with the original candidate on 17848. Use JSON to transfer profiles. Physical A/B/A testing, Windows DPI testing on real displays and RTX 4070 performance remain open.

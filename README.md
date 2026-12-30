@@ -1,8 +1,8 @@
 <h1 align="center">Poyraz Flow</h1>
 
 <p align="center">
-  <strong>Explore PC case airflow in 3D.</strong><br>
-  Change one fan, see how the others respond and compare layouts from the same angle.
+  <strong>What happens when you slow down one case fan?</strong><br>
+  Explore PC airflow in your browser. Change a fan, inspect the pressure shift and compare two layouts in 3D.
 </p>
 
 <p align="center">
@@ -18,7 +18,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/builds.md">Eight builds</a> ·
+  <a href="docs/builds.md">8 example PCs</a> ·
+  <a href="docs/results.md">OpenFOAM results</a> ·
   <a href="https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8.mp4">76-second video</a> ·
   <a href="https://niqhtdevil35.github.io/airflow-studio/?lang=tr">Türkçe demo</a> ·
   <a href="docs/guide.md">Türkçe kılavuz</a> ·
@@ -32,7 +33,18 @@
   </picture>
 </a>
 
-## What changes when you slow down one fan?
+## Start with a question
+
+| What would you like to try? | Open the experiment |
+|---|---|
+| How much does a third intake below the GPU change airflow? | [Start with two fans](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450/mid-0) · [Compare three](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450/mid-1) |
+| How does a slower fan affect exhaust? | [Fractal North at 1,450 RPM](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/north/1450) · [Try 950 RPM](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/north/950) |
+| Can I move a fan and save the new layout? | [Open the 3D editor](https://niqhtdevil35.github.io/airflow-studio/PoyrazFlow.html#build/o11d/1450) · [English guide to the Turkish controls](docs/builds.md) |
+| How sensitive are the temperatures to grid size? | [Compare all 16 runs](docs/results.md) · [Inspect the solver](studio8/pcCaseAirflow/case8.py) |
+
+**No installation or account required.** Copy the gallery URL to share the preset, fan speed and center fan setting. For custom edits, export a V8 JSON file.
+
+## One fan slows down. The others respond.
 
 Open the [Lian Li O11D EVO RGB](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450) and select **Try 950 RPM**. Blue paths show intake and orange paths show exhaust. The model estimates how all the fans respond. Your computer’s fan speeds stay unchanged.
 
@@ -72,7 +84,10 @@ Extract the entire ZIP and open **`Start.html`** in Chrome or Edge. The gallery 
 
 The gallery uses 228 precomputed points from the same pressure network as the editor: 19 speeds for eight builds and four center fan variants. The paths illustrate direction. Portable simplifies case geometry and uses estimated or user-entered fan curves. Changing RPM runs the quick model in the editor. A fresh OpenFOAM solve is a separate experiment.
 
-**11 of 16** archived 8.0 runs met the numerical criteria. The mesh study missed the 1 °C target at **1.58 °C**. Physical A/B/A validation is still open. [Results and limitations](studio8/README.md#numerical-limits) · [All 16 summaries](studio8/results/)
+**11 of 16** archived 8.0 runs met the numerical criteria. The GPU block average changed by **1.58 °C** between two grids, above the 1 °C target. One of those runs failed to converge. [Inspect every run, including the five failures](docs/results.md) or [browse the individual summaries](studio8/results/).
+
+> [!NOTE]
+> The public Web and Windows packages use the same simplified geometry and fan model. Windows adds sensor monitoring. For a fair comparison, keep the profile, fan curve and model version fixed. Physical validation is still open.
 
 <details>
 <summary>Airflow Studio 6.0 archive · Why do two converged simulations disagree by 8.42 °C?</summary>
@@ -89,6 +104,12 @@ Run `python examples/mesh_study.py --check` in a checkout with Python 3.12. The 
 
 [Contributing](CONTRIBUTING.md) · [Discussions](https://github.com/niqhtdevil35/airflow-studio/discussions) · [Report a bug](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=bug.yml) · [Share an experiment](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=experiment.yml) · [Security](SECURITY.md)
 
-Try a build on your machine and tell us the first step that felt unclear. To add a layout, start with the [preset list](studio8/gallery/models.json) and [profile generator checks](studio8/gallery/prepare.mjs). For numerical changes, see the [model](studio8/pcCaseAirflow/studio/engine.js) and [browser regression tests](portable/check.mjs). English and Turkish contributions are welcome.
+**Have a PC and a few minutes?** [Record a baseline, one change and a repeat](docs/measurement.md). A comparison that disagrees with the model is especially useful. English and Turkish reports are welcome.
+
+| Working on | Start here | Check your change |
+|---|---|---|
+| A new example PC | [22 editable profiles](studio8/profiles/) · [Gallery list](studio8/gallery/models.json) | [Preset checks](studio8/gallery/prepare.mjs) |
+| Airflow calculations | [Pressure network](studio8/pcCaseAirflow/studio/network.js) · [Model](studio8/pcCaseAirflow/studio/engine.js) | [Regression tests](studio8/pcCaseAirflow/studio/studio8.test.js) |
+| Offline builds | [Build instructions](studio8/README.md) · [Portable packaging](portable/build.py) | [Chrome checks](portable/check.mjs) · [Windows and Linux CI](https://github.com/niqhtdevil35/airflow-studio/actions/workflows/checks.yml) |
 
 Poyraz Flow was previously named Airflow Studio. Existing repository links and the package name remain valid. [MIT](LICENSE) covers original project-authored source only. Third-party material has separate terms. [Attribution and redistribution limits](NOTICE.md)

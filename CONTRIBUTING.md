@@ -17,6 +17,7 @@ Follow the [Portable build and test instructions](studio8/README.md). Edit the [
 
 ## Start small
 
+- **Hardware testing:** use the [English and Turkish measurement worksheet](docs/measurement.md). Share anonymized readings, including repeats that disagree. [Review existing numerical results](docs/results.md) before comparing to a simulation.
 - **No development environment:** follow the Turkish or English instructions using a fresh browser profile. Report the exact step, label or screenshot that was unclear.
 - **JavaScript:** use [the fan comparison](examples/rear-fan.mjs) to test a hypothesis. Add a regression test to the relevant `*.test.js` file. The package lists test files explicitly.
 - **Numerical methods:** use [the mesh study](examples/mesh_study.py) as a baseline. Report changed inputs, quantities, units and failed runs too. Distinguish a new flow solve, a replay, an estimate and a physical sensor reading.

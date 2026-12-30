@@ -49,4 +49,4 @@ The count shows fans in this example versus available positions at the selected 
 
 The [generator](../studio8/gallery/prepare.mjs) computes the sample points from [public profiles](../studio8/profiles/) after removing the vendor tables. The [offline check](../portable/check.mjs) compares the gallery to the editor at 950 RPM. [Rebuild locally](../studio8/README.md). The [6.0 experiment](lab.md) uses a different fan curve and should produce different results.
 
-For a physical comparison, record the same sensor over comparable steady periods at baseline, changed setting and baseline again. Include room temperature, load, actual tachometer RPM and variation between repeats. Remove identifying information. [Share a reproducible comparison](https://github.com/niqhtdevil35/airflow-studio/issues/new?template=experiment.yml).
+For a physical comparison, use the [three-run worksheet](measurement.md). To review convergence and grid sensitivity, open the [8.0 results table](results.md).
