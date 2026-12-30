@@ -1,10 +1,10 @@
-import {BufferGeometry,Float32BufferAttribute,BufferAttribute,Box3,Vector3,Triangle} from 'three';
+import {BufferGeometry,Float32BufferAttribute,BufferAttribute,Box3,BoxGeometry,Vector3,Triangle} from 'three';
 import data from './Database/o11.json' with {type:'json'};
 import recent from './Database/cases6.json' with {type:'json'};
 import {CatmullRomCurve3,TubeGeometry} from 'three';
 import {wiring,hoses} from './twin-settings.js';
 import {spec} from './engineering.js';
-import {geometryFor} from './mesh.js';
+import {geometryFor,mountedMesh} from './mesh.js';
 import db from './catalog.json' with {type:'json'};
 
 const bytes=text=>Uint8Array.from(atob(text),c=>c.charCodeAt(0)).buffer;
@@ -50,9 +50,17 @@ export function mountContacts(s,g,part){
  if(contacts.size>=96)contacts.delete(contacts.keys().next().value);
  contacts.set(key,hits);return hits;
 }
+function wires(s,g){
+ const routes=wiring(g,s.twin);
+ // Mounted GPU leads are handled separately to exclude the intended socket contact.
+ if(g.gpuMount&&routes.length)routes.shift();
+ return routes;
+}
 export function routeContacts(s,g,part){
  const hits=[];
- for(const [label,routes,d] of [['Kablo',wiring(g,s.twin),s.twin?.diameter],['Hortum',hoses(s,g),spec(s,'cooler').outer]]){
+ const cables=wires(s,g);
+ if(g.gpuMount?.power.length&&part!==g.gpu)cables.push(g.gpuMount.power);
+ for(const [label,routes,d] of [['Kablo',cables,s.twin?.diameter??12],['Hortum',hoses(s,g),spec(s,'cooler').outer]]){
   for(const route of routes){
    const mesh=new TubeGeometry(new CatmullRomCurve3(route.map(p=>new Vector3(...p))),32,d/2,7);
    try{if(triangleContact(mesh,part)){hits.push(label);break}}finally{mesh.dispose()}
@@ -93,10 +101,10 @@ export function surfaces(s,g,cell,dims,thickness){
  const mask=new Uint8Array(dims.reduce((a,b)=>a*b)),budget={n:8000000};
  const enclosure=db.case[s.case];
   if(enclosure.step)for(const [,mesh] of enclosureCAD(s.design.glass,thickness,g.occupied.some(a=>a.panel==='side'),enclosure.assembly))raster(mesh,cell,dims,mask,1,budget);
-  function pipes(routes,diameter){
-    for(const route of routes)raster(new TubeGeometry(new CatmullRomCurve3(route.map(p=>new Vector3(...p))),32,diameter/2,7),cell,dims,mask,1,budget);
+  function pipes(routes,diameter,tag=1){
+    for(const route of routes)raster(new TubeGeometry(new CatmullRomCurve3(route.map(p=>new Vector3(...p))),32,diameter/2,7),cell,dims,mask,tag,budget);
   }
-  if(s.twin){pipes(wiring(g,s.twin),s.twin.diameter);pipes(hoses(s,g),spec(s,'cooler').outer);}
+  if(s.twin){pipes(wires(s,g),s.twin.diameter);pipes(hoses(s,g),spec(s,'cooler').outer);}
  function part(k,b,tag,vertical=false){
   const src=(k==='gpu'&&s.mesh)||db[k][s[k]]?.custom?.mesh;if(!src)return;
    const front=k==='gpu'&&g.frontCard;
@@ -105,7 +113,14 @@ export function surfaces(s,g,cell,dims,thickness){
   raster(mesh.translate(...b.p),cell,dims,mask,tag,budget);
  }
  const size=[g.D,g.H,g.W];part('case',{size,p:size.map(x=>x/2)},1);
- part('gpu',g.gpu,2,s.design.vertical);part('cooler',g.cpu,3);part('board',g.board,1);
+ if(g.gpuMount){
+   const m=g.gpuMount;
+   raster(mountedMesh(s.mesh||db.gpu[s.gpu].custom?.mesh,m),cell,dims,mask,2,budget);
+   for(const b of m.support)raster(new BoxGeometry(...b.size).translate(...b.p),cell,dims,mask,7,budget);
+   pipes(m.ribbon,7.8,8);
+   if(m.power.length)pipes([m.power],s.twin?.diameter??12,9);
+ }else part('gpu',g.gpu,2,s.design.vertical);
+ part('cooler',g.cpu,3);part('board',g.board,1);
  if(g.supply)part('psu',g.supply,1);for(const b of g.ram)part('ram',b,1);
  return mask;
 }

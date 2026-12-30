@@ -188,8 +188,8 @@
     "tr": "Hava akışı laboratuvarı: APNX V2’de alt orta fanı açıp kapatın, ardından filtre direncini ayrı deneyin.",
     "en": "Airflow Lab: toggle the center bottom fan in the APNX V2, then vary filter resistance in a separate run.",
     "limitations": {
-      "tr": "Fanlar 120 mm ile değiştirildi. Filtre direnci ve hava debisi model tahminidir.",
-      "en": "Uses replacement 120 mm fans. Filter resistance and airflow are model estimates."
+      "tr": "10 × 120 mm; üst ön yuva boş. Ray ve filtre direnci doğrulanmadı.",
+      "en": "10 × 120 mm; front roof slot empty. Rail travel and filter loss are unverified."
     },
     "bom": [
       "APNX V2",
@@ -200,7 +200,7 @@
       "Kingston FURY Beast KF556C40BBK2-32 · DDR5-5600 · 2×16 GB",
       "Seasonic VERTEX GX-850 ATX 3.1 · 850 W",
       "Samsung 990 PRO 2 TB · MZ-V9P2T0B/AM",
-      "11× ARCTIC P12 Max",
+      "10× ARCTIC P12 Max",
       "2× ARCTIC Case Fan Hub · ACFAN00175A"
     ]
   }

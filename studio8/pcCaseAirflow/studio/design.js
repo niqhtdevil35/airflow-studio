@@ -1,5 +1,6 @@
 import db from './catalog.json' with { type: 'json' };
 import {mount,penetration,offsetIssue} from './mount.js';
+import {gpuAssembly,validGpuMount} from './gpu-mount.js';
 import {checkSkin} from './mesh.js';
 import presets from '../config/studio_defaults.json' with { type: 'json' };
 import { install, sidePanel, sideIntake, panelTable, closed, boardSizes } from './hardware.js';
@@ -58,7 +59,13 @@ export function checkDesign(s, check) {
   s.design = { ...defaults, ...s.design };
   const d = s.design;
   check(!offsetIssue(s));
+  if(Object.hasOwn(d,'gpuMount')){
+    check(validGpuMount(s,d.gpuMount));
+    if(d.gpuMount.kit!=='experimental')check(d.gx===0&&d.gy===0&&d.gz===0);
+    d.vertical=true;
+  }
   for (const [key, value] of Object.entries(d)) {
+    if(key==='gpuMount')continue;
     check(Object.hasOwn(defaults, key) && typeof value === typeof defaults[key]);
     if (typeof value === 'number')
       check(
@@ -411,11 +418,16 @@ export function layout(s) {
       });
     }
   }
-  const parts = [gpu, cpu, ...occupied, ...tanks, psu];
+  const gpuMount=d.gpuMount?gpuAssembly(s,{gpu,D,H,W,floor,tray,board,ram,vrm,psu,supply,cpu,occupied,tanks},d,[L,T,B]):null;
+  if(gpuMount)Object.assign(gpu,gpuMount.body);
+  // The assembly already checked the oriented card and each bracket member.
+  const parts = [cpu, ...occupied, ...tanks, psu];
+  if(!gpuMount)parts.unshift(gpu);
+  else for(const f of gpuMount.diagnostics)if(f.status==='FAIL')collide(f.description,f.actual,f.allowed);
   const overlapDepth=(a,b)=>Math.min(...a.p.map((v,j)=>(a.size[j]+b.size[j])/2-Math.abs(v-b.p[j])));
   if (supply && (rearChamber||l207)) {
     if (!a3&&rearChamber&&sh > tray + 5) collide('Güç kaynağı · arka bölme genişliği',sh,tray+5);
-    for (const b of [gpu, cpu, ...occupied, ...tanks]) {
+    for (const b of parts.slice(0,-1)) {
       const depth=overlapDepth(supply,b);
       if(depth>1)collide('Güç kaynağı / ' + b.label,depth);
     }
@@ -439,7 +451,7 @@ export function layout(s) {
     }
   if (memory && ramDepth(cpu)>1 && memory.height > (cool.ramGap ?? 40))
     collide('CPU / RAM',memory.height,cool.ramGap??40);
-  return { D, H, W, cpu, gpu, frontCard, fans, occupied, tanks, floor, psu, collisions, collisionDetails, board, ram, vrm, supply, tray };
+  return { D, H, W, cpu, gpu, gpuMount, frontCard, fans, occupied, tanks, floor, psu, collisions, collisionDetails, board, ram, vrm, supply, tray };
 }
 
 export function filterRate(d,panel) {

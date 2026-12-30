@@ -84,7 +84,7 @@
       },
       "upper_front": {
         "model": "v4_104xgzk_13bi8ho",
-        "dir": -1,
+        "dir": 0,
         "rpm": 1100,
         "rad": false,
         "pwm": false

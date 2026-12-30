@@ -35,7 +35,7 @@ export function sameCaseInput(a,b){
 
 export function case8Input(profile){
   const s=validatedForCfd(structuredClone(profile)),mechanical=assess(s);
-  if(offsetIssue(s))throw mechanicalError(mechanical);
+  if(offsetIssue(s)||s.design.gpuMount)throw mechanicalError(mechanical);
   if(s.case==='open'||s.twin?.wires||s.design.aux)throw Error('V8 deneyinde kapalı kasa, kablosuz kutu ve panel fanları gerekli.');
   const geo=layout(s),base=copy(s);
   // An explicit rear bracket is a disk even at zero travel. Seating tolerance
@@ -82,7 +82,7 @@ export function caseInput(profile){
 
 function boxInput(profile,referenceFans){
   const s=validatedForCfd(structuredClone(profile)),mechanical=assess(s);
-  if(offsetIssue(s))throw mechanicalError(mechanical);
+  if(offsetIssue(s)||s.design.gpuMount)throw mechanicalError(mechanical);
   const g=layout(s);
   if(s.case==='open'||s.design.aux)throw Error('Kasa SST deneyi kapalı bir kasa ve panel fanları gerektirir.');
   if(g.collisions.length)throw mechanicalError(mechanical,'Kasa CFD girdisi için önce montaj çakışmalarını giderin: '+g.collisions.join(' · '));

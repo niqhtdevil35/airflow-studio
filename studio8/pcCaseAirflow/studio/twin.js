@@ -86,7 +86,7 @@ export function cables(s){
     }
     return {name,diameter,length:curve.getLength(),bend:Number.isFinite(bend)?bend:null,margin,available};
   }
-  return [...wiring(g,t).map((p,i)=>inspect(p,['GPU','24 pin','CPU'][i],t.diameter)),
+  return [...wiring(g,t).flatMap((p,i)=>p.length?[inspect(p,['GPU','24 pin','CPU'][i],t.diameter)]:[]),
     ...hoses(s,g).map((p,i)=>inspect(p,'AIO '+(i+1),spec(s,'cooler').outer,cool.hosePair?.[i]??cool.hose))];
 }
 

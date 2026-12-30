@@ -1,6 +1,6 @@
 import { layout,filterRate } from './design.js';
 import { closed, sidePanel, sideIntake, panelTable } from './hardware.js';
-import { solve, copy, db } from './engine.js';
+import { solve, copy, db, validate } from './engine.js';
 import { flowProfile } from './case-input.js';
 import {surfaces} from './cad.js';
 import {spec,finPack} from './engineering.js';
@@ -12,6 +12,16 @@ function checkResolution(n) {
 export function gridFor(s, resolution = 32) {
   checkResolution(resolution);
   return buildGrid(volumeProfile(s), resolution);
+}
+// Inspection only: no boundary conditions, velocity, heat sources or cache.
+export function mountPreviewGrid(profile,resolution=32){
+  checkResolution(resolution);
+  const s=validate(structuredClone(profile)),g=layout(s),m=g.gpuMount;
+  if(!m)throw Error('Önizleme için GPU braketi seçin.');
+  const mm=[g.D,g.H,g.W],dims=mm.map(n=>Math.max(1,Math.round(n*resolution/Math.max(...mm))));
+  const cell=mm.map((n,i)=>n/dims[i]);
+  return {solver:null,mm,dims,cell,fanCenters:m.fanCenters,diagnostics:m.diagnostics,
+    surface:surfaces(s,g,cell,dims,spec(s,'case').glassMM)};
 }
 function buildGrid(s, resolution = 32) {
   const geo = layout(s),
