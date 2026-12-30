@@ -27,11 +27,13 @@ def check_disk(cfg,fan):
     origin,center=port.get('center'),fan.get('center')
     # Independent O11D rear seat (design.js) and two 105 mm bolt rows
     # (mount.js rails120.rear, each slot extended by the 1 mm fit tolerance).
+    # Compare coordinates directly: subtracting the seat can round ±0.01 out of range.
+    seat=4+depth/2
     if (port.get('panel')!='rear' or not point(origin) or
-            abs(origin[0]-(4+depth/2))>.01 or abs(origin[2]-214.24)>1 or
+            not seat-.01<=origin[0]<=seat+.01 or abs(origin[2]-214.24)>1 or
             not 304.5<=origin[1]<=346.5):
         raise ValueError('O11D arka referans portu montaj rayında değil.')
-    if not point(center) or center[1:]!=origin[1:] or not 0<=center[0]-origin[0]<=30:
+    if not point(center) or center[1:]!=origin[1:] or not origin[0]<=center[0]<=origin[0]+30:
         raise ValueError('Arka disk yalnız referans portundan +X yönünde 0–30 mm kaydırılabilir.')
 
 def disk(cfg,res,fan):

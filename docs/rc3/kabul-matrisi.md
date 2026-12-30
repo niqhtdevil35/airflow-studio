@@ -22,6 +22,6 @@
 | Yeni OpenFOAM koşusu | BLOCKED | Araç yokluğu kaydı | `simpleFoam` ve `checkMesh` ortamda yok. |
 | Arşiv CFD sonuçlarının yorumu | PARTIAL | `docs/results.md` | 11/16 sayısal kabul; mesh bağımsızlığı çözülmemiş. |
 | CodeRabbit yapılandırması | PASS | Şema doğrulaması | Türkçe ve RC3 yolları kapsanıyor. |
-| CodeRabbit RC3 çalıştırması | PASS | PR #7 tam incelemesi (`af73350`) | Üç küçük bulgu doğrulandı ve düzeltme sonrası birleşik testler geçti. Sonraki commitlere onay verilmiş sayılmaz. |
+| CodeRabbit RC3 çalıştırması | PASS | [PR #7 takibi](https://github.com/niqhtdevil35/airflow-studio/pull/7#pullrequestreview-6564822091) (`c132d55`) | İlk turdaki üç bulgu ve yeni ±0,01 mm sınır bulgusu düzeltildi. Sonraki commitlerin inceleme kapsamı PR üzerinde izlenir. |
 | Fiziksel montaj ve gerçek DPI | BLOCKED | Ortam sınırı | Fiziksel donanım ve gerçek DPI ölçümü yapılmadı. |
 | RC3 genel hazır olma kararı | PARTIAL | Bu matris | Yazılım kapıları geçti; dış araç, fiziksel ve yeni CFD kanıtları açık. |

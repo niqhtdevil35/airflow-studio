@@ -18,7 +18,8 @@ Codex CLI 0.177.4 üzerinde `codex --strict-config doctor --summary` yapılandı
 | 3 | Lead Architect | `case-input.js`, `volume.js`, `lbm.js`, `case8.py`, `v4.test.js`: doğrulama, kutu yüzleri, disk ve ızgara. `portable/check*.mjs`, proje ayarları, belgeler, entegrasyon ve teslim. |
 | 3 | Graphics, UI/UX | Sırasıyla `view.js` ve `main.js`: montaj kılavuzu, teğetsel sürükleme, canlı konum önizlemesi, sıfırlama ve klavye. |
 | 4 | Performance, QA, Code Reviewer | `performance.json`, birleşik derleme, salt okunur bağımsız inceleme. Performans koşusu tam derlemeden ayrı yürütüldü. |
-| 5 | Lead Architect | Son commit, gerçek CodeRabbit kapsamı ve iki platformun Actions sonuçları [PR zaman çizelgesinde](https://github.com/niqhtdevil35/airflow-studio/pull/7). |
+| 5 | Thermal Engineer | Salt okunur `c132d55` denetimi: Studio 8 sonuç özetleri, Studio 6 artık geçmişleri ve iki serinin [ayrı kabul değerleri](denetim-raporu.md). |
+| 5 | Lead Architect | `case8.py` ve `tests/test_candidate.py` sınır düzeltmesi. Son commit, CodeRabbit kapsamı ve iki platformun Actions sonuçları [PR zaman çizelgesinde](https://github.com/niqhtdevil35/airflow-studio/pull/7). |
 
 ## Üretici karşılaştırması
 

@@ -169,15 +169,21 @@ Python testleri geçti. `simpleFoam` ve `checkMesh` WSL Ubuntu ortamında
 kurulu olmadığı için yeni OpenFOAM koşusu ve mesh doğrulaması yapılamadı:
 
 - OpenFOAM araç çalıştırması: **BLOCKED**
-- RC2 arşiv sonuçları: **PARTIAL** — 16 koşunun 11’i sayısal kriterleri geçti
-- kayıtlı termal yeniden oynatım: **PASS** — 32 sonuç yeniden oynatıldı; bu yeni
+- Studio 8 RC2 arşiv sonuçları: **PARTIAL** — 16 koşunun 11’i sayısal kriterleri geçti
+- Studio 6 termal arşiv tekrarı: **PASS** — 32 sonuç yeniden oynatıldı; bu yeni
   OpenFOAM koşusu değildir
-- mesh bağımsızlığı: **PARTIAL** — grid 38 ve 48 farkı 1.58 °C ile 1 °C
-  hedefini aşmış durumda
+- Studio 8 ağ bağımsızlığı: **PARTIAL** — `graded38` ve `graded48` GPU blok ortalamaları
+  56,44577 ve 58,02531 °C. Fark 1,57954 °C ile 1 °C hedefini aşıyor. Son 200
+  iterasyondaki en büyük basınç artığı sırasıyla `1,47612e-4` ve `4,84624e-7`;
+  `graded38` için `<1e-5` koşulu sağlanmadı. Thermal Engineer, `studio8/results/`
+  altındaki kayıtlı özetleri bağımsız kontrol etti. Ham Studio 8 geçmişi yok.
+- Studio 6 `examples/mesh_study.py --check` serisinde 26 ve 48 arasındaki fark
+  8,42 °C. Grid 36 artığı `6,950e-5` ile **FAIL**. Bu seri Studio 8 kabul
+  hesabına katılmadı.
 
 Arşiv sonuçları yeni koşu gibi sunulmadı.
 
-### CodeRabbit — önceki tur PASS
+### CodeRabbit — commit bazında inceleme
 
 `.coderabbit.yaml` şema doğrulamasından geçti ve Studio 6, Studio 8, Python ve
 `docs/rc3` yollarını kapsıyor. [PR #7](https://github.com/niqhtdevil35/airflow-studio/pull/7)
@@ -188,8 +194,19 @@ bulgu doğrulandı: özgün radyatör hizalama hatasının korunması, `actual`
 `45b5d45` üzerinde geçti. Bu commit için otomatik CodeRabbit incelemesi atlandı.
 Sonraki `6a0f8c8` düzeltmesinde kablo teması ve diğer fiziksel kısıtlar da
 CFD engeline alındı. `d41f3c8` için [CI](https://github.com/niqhtdevil35/airflow-studio/actions/runs/52800492860)
-geçti ve takip incelemesinde yeni işlem gerektiren bulgu çıkmadı. Yeni ajan
-turunun dış inceleme sonucu PR üzerinde commit bazında izlenir.
+geçti ve takip incelemesinde yeni işlem gerektiren bulgu çıkmadı.
+
+`c132d55` [incelemesi](https://github.com/niqhtdevil35/airflow-studio/pull/7#discussion_r5101765205)
+O11D arka portunda tek bulgu üretti. 25 mm fanın izin verilen 16,49 ve 16,51 mm
+merkezlerinde çıkarma işlemi `0.010000000000001563` mm sapma veriyordu. Lead Architect
+iki uçta 0 ve +30 mm disk kaymasıyla dört başarısız alt testi yeniden üretti. `case8.py`
+koordinatları doğrudan kapalı aralıkla karşılaştırıyor. Bu dört test geçti, ±0,0101 mm
+reddedildi. Tolerans 0,01 mm olarak korundu. Bağımsız incelemeci 35/35 sınır
+kontrolünü doğruladı. Ayrıca JS `case8Input` çıktıları JSON üzerinden Python
+`check_disk` işlevine aktarıldı. 24/25/28 mm fanlarda −0,01, −0,009999, 0,
++0,009999, +0,01, +20 ve +30 mm konumları kabul edildi (21/21). Son iki
+konumda özel braket kullanıldı. Son commitin CI ve inceleme kapsamı
+[PR #7](https://github.com/niqhtdevil35/airflow-studio/pull/7) üzerinde izlenir.
 
 ## Açık doğrulamalar
 

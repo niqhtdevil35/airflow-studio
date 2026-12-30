@@ -69,6 +69,16 @@ class Candidate(unittest.TestCase):
         for thickness in [24,25,28]:
             rear['center']=[4+thickness/2,326.5,214.24]
             check_disk(cfg,dict(rear,normal=[1,0,0],thickness=thickness))
+        # case8Input preserves both inclusive endpoints of the 25 mm fan seat.
+        for x in [16.49,16.490001,16.5,16.509999,16.51]:
+            rear['center']=[x,325.5,214.24]
+            for shift in [0,30]:
+                with self.subTest(x=x,shift=shift):
+                    check_disk(cfg,dict(rear,center=[x+shift,325.5,214.24],normal=[1,0,0],thickness=25))
+        for x in [16.4899,16.5101]:
+            rear['center']=[x,325.5,214.24]
+            with self.subTest(x=x), self.assertRaises(ValueError):
+                check_disk(cfg,dict(rear,normal=[1,0,0],thickness=25))
         for center,normal,thickness in [([116.5,325.5,214.24],[1,0,0],25),
                                        ([16.5,350,214.24],[1,0,0],25),
                                        ([16.5,325.5,216],[1,0,0],25),

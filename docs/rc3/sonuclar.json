@@ -58,8 +58,8 @@
     "configuration": "PASS",
     "schema": "PASS",
     "rc3Review": "PASS",
-    "reviewedCommit": "d41f3c8",
-    "reason": "İlk üç bulgu düzeltildi ve takip incelemesi tamamlandı. Sonraki çoklu ajan değişiklikleri için PR #7 üzerindeki commit kapsamına bakın."
+    "reviewedCommit": "c132d55",
+    "reason": "İnceleme tamamlandı. O11D ±0,01 mm sınır bulgusu dört başarısız alt testle doğrulandı ve düzeltildi. Sonraki commitlerin inceleme kapsamı PR #7 üzerinde izlenir."
   },
   "externalValidation": {
     "physicalHardware": "BLOCKED",
