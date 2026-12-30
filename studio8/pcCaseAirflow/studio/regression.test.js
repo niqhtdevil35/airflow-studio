@@ -26,6 +26,8 @@ test('every active panel mount: unsupported +20 mm must stop standard CFD',()=>{
   let count=0,clean=0,exports=0;
   for(const file of readdirSync(folder).filter(x=>x.endsWith('.json'))){
     const s=profile(file.slice(0,-5));
+    assert.equal(assess(s).status,'PASS',file);
+    assert.doesNotThrow(()=>caseInput(copy(s)),file);
     for(const f of layout(s).occupied.filter(a=>a.panel!=='aux'&&!s.fans[a.key].rad)){
       const x=copy(s);count++;
       x.mounts={...x.mounts,[f.key]:f.normal.map((n,i)=>n*20+(s.mounts?.[f.key]?.[i]||0))};
@@ -47,9 +49,46 @@ test('mechanical reports carry codes, measurements and a CFD gate for six O11D s
     assert.equal(report.cfdBlocked,true);
     assert.ok(finding);
     assert.deepEqual(Object.keys(finding).sort(),['actual','allowed','blocksCfd','code','description','level','status','unit']);
-    assert.equal(finding.actual,20);assert.equal(finding.allowed,0);assert.equal(finding.unit,'mm');
+    assert.equal(finding.actual,20);assert.equal(finding.allowed,1);assert.equal(finding.unit,'mm');
     assert.equal(finding.blocksCfd,true);assert.equal(finding.status,'FAIL');
     assert.throws(()=>caseInput(x),error=>error.code==='CFD_MECHANICAL_BLOCKED'&&error.findings[0].code==='MOUNT_RAIL_ALIGNMENT');
+  }
+});
+test('negative displacement preserves the collision diagnostic and mechanical evidence',async()=>{
+  const s=profile('o11d');s.mounts={rear:[-20,0,0]};
+  const report=assess(s),normal=report.findings.find(f=>f.code==='MOUNT_PANEL_NORMAL');
+  assert.deepEqual([normal.actual,normal.allowed,normal.unit],[20,.01,'mm']);
+  assert.ok(report.issues.some(x=>x.includes('kasa sınırı')));
+  const boundary=report.findings.find(f=>f.description.includes('kasa sınırı'));
+  assert.deepEqual([boundary.actual,boundary.allowed,boundary.unit],[16,.1,'mm']);
+  assert.throws(()=>caseInput(s),e=>e.code==='CFD_MECHANICAL_BLOCKED'&&/önce montaj çakışmalarını giderin/.test(e.message)&&e.report.status==='FAIL');
+  await assert.rejects(volume.simulate(s,16),{code:'CFD_MECHANICAL_BLOCKED'});
+});
+test('rail tolerance measures the nearest slot edge independently of travel',()=>{
+  const s=profile('o11d');
+  // Bolt centres 273 and 378 can both move 20 mm up the rear rail, plus 1 mm tolerance.
+  s.mounts={rear:[0,21,0]};
+  assert.ok(!assess(s).findings.some(f=>f.code==='MOUNT_RAIL_ALIGNMENT'));
+  s.mounts.rear=[0,22,0];
+  const rail=assess(s).findings.find(f=>f.code==='MOUNT_RAIL_ALIGNMENT');
+  assert.deepEqual([rail.actual,rail.allowed],[2,1]);
+  const collision=assess(s).findings.find(f=>f.description.includes('VRM'));
+  assert.equal(collision.allowed,1);
+  assert.ok(Math.abs(collision.actual-3.76)<1e-8);
+  s.mounts.rear=[2,22,0];
+  assert.equal(assess(s).findings.find(f=>f.code==='MOUNT_RAIL_ALIGNMENT').actual,2);
+  s.mounts={bottom_front:[-2,0,0]};
+  assert.equal(assess(s).status,'PASS');
+  assert.deepEqual(caseInput(s).fans.filter(f=>f.panel==='bottom').at(-1).center,[347.783,48.1,186.998]);
+});
+test('non-finite mount data must not reach the volume grid or the cache',async()=>{
+  const s=profile('o11d');s.mounts={rear:[NaN,0,0]};
+  assert.equal(assess(s).findings[0]?.code,'MOUNT_INVALID_OFFSET');
+  await assert.rejects(volume.simulate(s,16),{code:'CFD_MECHANICAL_BLOCKED'});
+  for(const mounts of [null,[],{rear:[0,201,0]},{rear:[0,0]},{rear:[0,,0]}]){
+    s.mounts=mounts;
+    assert.equal(assess(s).findings[0]?.code,'MOUNT_INVALID_OFFSET');
+    assert.throws(()=>caseInput(s),e=>e.code==='CFD_MECHANICAL_BLOCKED'&&e.findings[0].code==='MOUNT_INVALID_OFFSET');
   }
 });
 test('3D solver rejects unsupported offsets even without a box collision',async()=>{

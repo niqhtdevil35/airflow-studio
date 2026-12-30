@@ -5,6 +5,45 @@ import {lowerMounts} from './hardware.js';
 export const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
 const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
 const xyz=[[1,0,0],[0,1,0],[0,0,1]];
+export function finding(code,description,actual=null,allowed=null,unit=null,status='FAIL'){
+  return {code,level:'ERROR',actual,allowed,unit,description,blocksCfd:true,status};
+}
+export function offsetIssue({mounts,fans}){
+  if(mounts===undefined)return;
+  const invalid=(slot,actual=null)=>finding('MOUNT_INVALID_OFFSET',
+    `${slot}: Montaj koordinatı geçersiz (sonlu üçlü, her eksende ±200 mm gerekli).`,actual,200,'mm');
+  if(!mounts||typeof mounts!=='object'||Array.isArray(mounts))return invalid('Montaj');
+  for(const [slot,v] of Object.entries(mounts)){
+    if(!Object.hasOwn(fans,slot)||!Array.isArray(v)||v.length!==3)return invalid(slot);
+    // Array.every skips holes in sparse vectors.
+    for(const x of v){
+      if(!Number.isFinite(x))return invalid(slot);
+      if(Math.abs(x)>200)return invalid(slot,Math.abs(x));
+    }
+  }
+}
+export function radiatorIssue(s){
+  const offsets=Object.keys(s.fans).filter(k=>s.fans[k].rad).map(k=>s.mounts?.[k]??[0,0,0]);
+  if(offsets.length<2)return;
+  const spread=Math.max(...[0,1,2].map(i=>{
+    const values=offsets.map(v=>v[i]);
+    return Math.max(...values)-Math.min(...values);
+  }));
+  if(spread>0)return finding('RADIATOR_ALIGNMENT','Radyatör fanlarının konum farkları aynı olmalı.',spread,0,'mm');
+}
+
+// Maximum violation of the independent seating, pitch and slot constraints.
+export function railDeviation(a,offset){
+  const {rails,bolt,u,v,n}=a.surface;
+  const distance=x=>{
+    let best=Infinity;
+    for(let i=0;i<rails.length;i+=2)best=Math.min(best,Math.max(0,rails[i]-x,x-rails[i+1]));
+    return best;
+  };
+  const center=dot(a.p,u);
+  return Math.max(Math.abs(dot(offset,n)),Math.abs(dot(offset,v)),Math.abs(bolt-(a.diameter===140?125:105)),
+    distance(center-bolt/2),distance(center+bolt/2));
+}
 export const rails120={
   rear:[252.5,293,358,398.5],
   side:[51.466,131.466,146.466,226.466,241.466,321.466,336.466,416.466],

@@ -1,5 +1,6 @@
 import db from './catalog.json' with { type: 'json' };
 import {layout} from './design.js';
+import {radiatorIssue} from './mount.js';
 import {network,localSupply,cfm,exterior} from './network.js';
 import {assess} from './compatibility.js';
 import { defaults, checkDesign, duty, temperature, panelLoss, filterRate } from './design.js';
@@ -631,13 +632,8 @@ export function validate(s) {
   checkDesign(s, check);
   checkTwin(s.twin,check);
   checkTuning(s,check);
-  const offsets=Object.keys(s.fans).filter(k=>s.fans[k].rad).map(k=>s.mounts?.[k]??[0,0,0]);
-  if(offsets.some(v=>v.some((x,i)=>x!==offsets[0][i]))){
-    const error=Error('Radyatör fanlarının konum farkları aynı olmalı.');
-    error.code='RADIATOR_ALIGNMENT';error.level='ERROR';error.actual=Math.max(...offsets.slice(1).map(v=>Math.max(...v.map((x,i)=>Math.abs(x-offsets[0][i])))));
-    error.allowed=0;error.unit='mm';error.description=error.message;error.blocksCfd=true;error.status='FAIL';
-    throw error;
-  }
+  const alignment=radiatorIssue(s);
+  if(alignment)throw Object.assign(Error(alignment.description),alignment);
   // Added holes in a mounting row must not silently install extra fans in old profiles.
   const lower=bottomRow(s);
   const expected=positions(s);

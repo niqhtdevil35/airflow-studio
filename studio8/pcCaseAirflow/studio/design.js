@@ -1,5 +1,5 @@
 import db from './catalog.json' with { type: 'json' };
-import {mount,penetration} from './mount.js';
+import {mount,penetration,offsetIssue} from './mount.js';
 import {checkSkin} from './mesh.js';
 import presets from '../config/studio_defaults.json' with { type: 'json' };
 import { install, sidePanel, sideIntake, panelTable, closed, boardSizes } from './hardware.js';
@@ -57,10 +57,7 @@ export function checkDesign(s, check) {
   const range = (x, a, b) => Number.isFinite(x) && x >= a && x <= b;
   s.design = { ...defaults, ...s.design };
   const d = s.design;
-  if(s.mounts!==undefined){
-    check(s.mounts&&typeof s.mounts==='object'&&!Array.isArray(s.mounts));
-    for(const [slot,v] of Object.entries(s.mounts))check(Object.hasOwn(s.fans,slot)&&Array.isArray(v)&&v.length===3&&v.every(x=>range(x,-200,200)));
-  }
+  check(!offsetIssue(s));
   for (const [key, value] of Object.entries(d)) {
     check(Object.hasOwn(defaults, key) && typeof value === typeof defaults[key]);
     if (typeof value === 'number')
@@ -369,7 +366,11 @@ export function layout(s) {
     p: [shroudLength/2, floor / 2, W / 2],
     size: [shroudLength, floor, W],
   };
-  const collisions = [];
+  const collisions = [], collisionDetails = [];
+  const collide=(label,actual,allowed=1)=>{
+    collisions.push(label);
+    collisionDetails.push({label,actual,allowed});
+  };
   const occupied = fans
     .filter((a) => s.fans[a.key].dir)
     .map((a) => ({
@@ -411,28 +412,34 @@ export function layout(s) {
     }
   }
   const parts = [gpu, cpu, ...occupied, ...tanks, psu];
+  const overlapDepth=(a,b)=>Math.min(...a.p.map((v,j)=>(a.size[j]+b.size[j])/2-Math.abs(v-b.p[j])));
   if (supply && (rearChamber||l207)) {
-    if (!a3&&rearChamber&&sh > tray + 5) collisions.push('Güç kaynağı · arka bölme genişliği');
-    for (const b of [gpu, cpu, ...occupied, ...tanks])
-      if (supply.p.every((v, j) => Math.abs(v - b.p[j]) < (supply.size[j] + b.size[j]) / 2 - 1))
-        collisions.push('Güç kaynağı / ' + b.label);
+    if (!a3&&rearChamber&&sh > tray + 5) collide('Güç kaynağı · arka bölme genişliği',sh,tray+5);
+    for (const b of [gpu, cpu, ...occupied, ...tanks]) {
+      const depth=overlapDepth(supply,b);
+      if(depth>1)collide('Güç kaynağı / ' + b.label,depth);
+    }
   }
   for (const [i, a] of parts.entries()) {
-    if (a.p.some((v, j) => a.exterior&&j===0?Math.abs(v+a.thickness/2+3)>1:v - a.size[j] / 2 < -0.1 || v + a.size[j] / 2 > [D, H, W][j] + 0.1))
-      collisions.push(a.label + ' · kasa sınırı');
-    for (const b of parts.slice(i + 1))
-      if(penetration(a,b)>1)collisions.push(`${a.label} / ${b.label}`);
+    const outside=Math.max(...a.p.map((v,j)=>a.exterior&&j===0?0:Math.max(a.size[j]/2-v,v+a.size[j]/2-[D,H,W][j])));
+    if(outside>.1)collide(a.label+' · kasa sınırı',outside,.1);
+    else if(a.exterior&&Math.abs(a.p[0]+a.thickness/2+3)>1)collide(a.label+' · kasa sınırı',Math.abs(a.p[0]+a.thickness/2+3));
+    for (const b of parts.slice(i + 1)) {
+      const depth=penetration(a,b);
+      if(depth>1)collide(`${a.label} / ${b.label}`,depth);
+    }
   }
-  if (mother && (bw + 9 > D || bh > boardTop - floor)) collisions.push('Anakart · montaj alanı');
-  const overlap = (a, b) => a.p.every((v, j) => Math.abs(v - b.p[j]) < (a.size[j] + b.size[j]) / 2 - 1);
+  if (mother && (bw + 9 > D || bh > boardTop - floor)) collide('Anakart · montaj alanı',Math.max(bw+9-D,bh-boardTop+floor),0);
+  const ramDepth=a=>Math.max(...ram.map(b=>overlapDepth(a,b)));
   if (memory || mother)
     for (const a of [...occupied.filter((a) => s.fans[a.key].rad), ...tanks]) {
-      if (ram.some((b) => overlap(a, b))) collisions.push(a.label + ' / RAM');
-      if (overlap(a, vrm)) collisions.push(a.label + ' / VRM');
+      const depth=ramDepth(a),vrmDepth=overlapDepth(a,vrm);
+      if(depth>1)collide(a.label+' / RAM',depth);
+      if(vrmDepth>1)collide(a.label+' / VRM',vrmDepth);
     }
-  if (memory && ram.some((b) => overlap(cpu, b)) && memory.height > (cool.ramGap ?? 40))
-    collisions.push('CPU / RAM');
-  return { D, H, W, cpu, gpu, frontCard, fans, occupied, tanks, floor, psu, collisions, board, ram, vrm, supply, tray };
+  if (memory && ramDepth(cpu)>1 && memory.height > (cool.ramGap ?? 40))
+    collide('CPU / RAM',memory.height,cool.ramGap??40);
+  return { D, H, W, cpu, gpu, frontCard, fans, occupied, tanks, floor, psu, collisions, collisionDetails, board, ram, vrm, supply, tray };
 }
 
 export function filterRate(d,panel) {

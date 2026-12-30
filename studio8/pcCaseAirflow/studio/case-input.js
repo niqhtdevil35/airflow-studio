@@ -1,6 +1,6 @@
 import {solve,db,validate,copy,fanPressure,cfm} from './engine.js';
 import {resistanceSI} from './network.js';
-import {dot} from './mount.js';
+import {dot,offsetIssue} from './mount.js';
 import {layout} from './design.js';
 import {assess,mechanicalError} from './compatibility.js';
 import {wiring} from './twin-settings.js';
@@ -8,7 +8,7 @@ import {finPack,spec} from './engineering.js';
 
 function validatedForCfd(profile){
   try{return validate(profile)}catch(error){
-    if(error?.code==='RADIATOR_ALIGNMENT'){
+    if(error?.code==='RADIATOR_ALIGNMENT'||(profile?.fans&&offsetIssue(profile))){
       const report=assess(profile);
       if(report.cfdBlocked)throw mechanicalError(report);
     }
@@ -50,9 +50,10 @@ export function case8Input(profile){
 }
 
 export function caseInput(s){
-  const g=layout(validatedForCfd(s)),r=solve(s,true),mechanical=assess(s);
+  const g=layout(validatedForCfd(s)),mechanical=assess(s);
   if(s.case==='open'||s.design.aux)throw Error('Kasa SST deneyi kapalı bir kasa ve panel fanları gerektirir.');
-  if(g.collisions.length)throw Error('Kasa CFD girdisi için önce montaj çakışmalarını giderin: '+g.collisions.join(' · '));
+  if(g.collisions.length)throw mechanicalError(mechanical,'Kasa CFD girdisi için önce montaj çakışmalarını giderin: '+g.collisions.join(' · '));
+  const r=solve(s,true);
   const fans=g.occupied.map(a=>{
     const f=r.fans[a.key];
     return {panel:a.horizontal?'window':a.panel==='bank'?'side':a.panel,center:a.fanCenter,radius:f.rotor.tip,hub:f.rotor.hub,flow:f.dir*f.q*.00047194745,rad:f.rad};
