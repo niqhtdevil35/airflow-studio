@@ -19,10 +19,12 @@ const studio8=id=>validate(JSON.parse(readFileSync(new URL(`../../profiles/${id}
 test('shipped V8 profiles: only the two APNX layouts need separate depth planes',()=>{
   const names=readdirSync(new URL('../../profiles/',import.meta.url)).filter(n=>n.endsWith('.json'));
   const rejected=[],reference=[];
+  assert.equal(names.length,22,'Update the shipped profile matrix when changing the catalogue');
   for(const file of names.sort()){
     const id=file.slice(0,-5),s=studio8(id);
     assert.equal(assess(s).cfdBlocked,false,id);
-    assert.ok(volume.gridFor(s,16).N>0,id);
+    const grid=volume.gridFor(s,16);
+    assert.ok(grid.N>0&&grid.mask.length===grid.N*8&&grid.mask.every(Number.isFinite),id);
     if(case8Input(s).box)reference.push(id);
     try{assert.ok(caseInput(s).fans.length>0,id)}catch(e){
       assert.equal(e.code,'CFD_BOX_PROJECTION_OVERLAP',id);rejected.push(id);

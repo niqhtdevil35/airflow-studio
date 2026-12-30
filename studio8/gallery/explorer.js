@@ -151,7 +151,7 @@ export function explorer(host, options={}) {
     root.innerHTML=`<style>${css}</style><div class="wrap ${embedded?'embedded':''}" lang="${tr?'tr':'en'}">
       <header><div class="logo"><svg width="35" height="35" viewBox="-19 -19 38 38" fill="currentColor" aria-hidden="true">
       ${Array.from({length:6},(_,i)=>`<path transform="rotate(${i*60})" d="M-1 -4 Q-7 -10 2 -17 Q10 -18 14 -11 Q4 -15 3 -3Z"/>`).join('')}<circle r="2.8"/></svg>
-      <span>Poyraz <b>Flow</b></span><small>${clean(version)}</small></div>
+      <span>Poyraz <b>Flow</b></span><small>${clean(version)} · ${t('Preview','Önizleme')}</small></div>
       <nav>${embedded?'':`<a class="repo" href="${repo}">GitHub ${icon(ArrowUpRight,16)}</a>`}
       <button id="language" aria-label="${tr?'EN · Switch to English':'TR · Türkçeye geç'}">${tr?'EN':'TR'}</button>
       ${embedded?`<button id="close" aria-label="${t('Close','Kapat')}">${icon(X)}</button>`:

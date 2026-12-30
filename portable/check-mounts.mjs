@@ -50,6 +50,7 @@ async function checkPair(page,camera) {
   assert.doesNotMatch(summary,/NaN|Infinity/);
   assert.match(await page.locator('#dialog').innerText(),/uncertainty|belirsizli/i);
   const images = new Set();
+  let deltaImage;
   for (const mode of ['both','wipe','delta']) {
     await page.locator('#pairMode').selectOption(mode);
     assert.equal(await page.locator('#pairSplit').isVisible(), mode === 'wipe');
@@ -62,6 +63,7 @@ async function checkPair(page,camera) {
     assert.ok(image.colors > 2,`Empty ${mode} field`);
     images.add(image.url);
     if (mode === 'delta') {
+      deltaImage=image.url;
       const png = await download(page,'#pairPNG');
       assert.ok(png.equals(Buffer.from(image.url.split(',')[1],'base64')),'PNG differs from the displayed delta');
     }
@@ -76,7 +78,7 @@ async function checkPair(page,camera) {
   await page.locator('#pairOutput').waitFor({state:'visible',timeout:90000});
   assert.equal(await page.locator('#pairSummary').innerText(),summary,'Switching views reversed A and B');
   await page.locator('#pairMode').selectOption('delta');
-  assert.ok(images.has(await map.evaluate(c=>c.toDataURL())),'Delta pixels changed when switching views');
+  assert.ok(deltaImage===await map.evaluate(c=>c.toDataURL()),'Delta pixels changed when switching views');
   await page.locator('#close').click();
   await page.locator('#switchAB').click();
   assert.deepEqual(await draft(page),before);

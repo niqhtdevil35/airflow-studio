@@ -1372,32 +1372,43 @@ function applyBuild(choice) {
   toast(`${db.case[s.case].name} · Arka fan ${s.fans.rear.rpm} RPM`);
 }
 
-function showBuilds(start) {
+function showBuilds(start,compare=false) {
   dialog.className = 'builds';
   dialog.setAttribute('aria-label', 'Hazır sistemler');
   dialog.innerHTML = '<div id="gallery"></div>';
-  const dispose = explorer($('gallery'), {start, apply:applyBuild, close:backdrop});
+  const dispose = explorer($('gallery'), {start, apply(choice){
+    applyBuild(choice);
+    // Wait for the gallery's close event before reusing the dialog for A/B.
+    if(compare)dialog.addEventListener('close',()=>{
+      if(!dialog.open)$('fieldPair').click();
+    },{once:true});
+  }, close:backdrop});
   dialog.addEventListener('close', dispose, {once:true});
   dialog.showModal();
   dialog.scrollTop = 0;
 }
 $('showBuilds').onclick=()=>showBuilds();
-function openRequestedBuild() {
+function openRequestedBuild(compare=false) {
   const requested = selection(location.hash);
-  if (!requested) return;
+  if (!requested) {
+    if(compare&&!dialog.open)$('fieldPair').click();
+    return;
+  }
   if (dialog.open) {
     // Re-read the URL on close so only the latest requested layout is offered.
-    dialog.addEventListener('close',openRequestedBuild,{once:true});
+    dialog.addEventListener('close',()=>openRequestedBuild(compare),{once:true});
     return;
   }
   // Opening a shared link must never silently overwrite a returning user's draft.
-  if (undo.length || store.get('draft', null)) showBuilds(requested);
-  else applyBuild(requested);
+  if (undo.length || store.get('draft', null)) showBuilds(requested,compare);
+  else {
+    applyBuild(requested);
+    if(compare)$('fieldPair').click();
+  }
   try { history.replaceState(null, '', location.href.split('#')[0]); } catch { /* file URL */ }
 }
-openRequestedBuild();
-if(query.get('compare')==='1'&&!dialog.open)$('fieldPair').click();
-window.addEventListener('hashchange',openRequestedBuild);
+openRequestedBuild(query.get('compare')==='1');
+window.addEventListener('hashchange',()=>openRequestedBuild());
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e=>{
   if (e.matches && view.playing) {view.toggle();transport();}
 });

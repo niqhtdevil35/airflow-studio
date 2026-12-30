@@ -157,9 +157,10 @@ footer a {color:#daeefa}
   #target {min-height:44px}
   .links a {flex:1 0 40%;white-space:nowrap;padding:0 6px}
 }
-@media(max-width:570px) {
-  .logo {font-size:20px;gap:5px}
-  .logo small,.repo {display:none}
+@media(max-width:680px) {
+  .logo {display:grid;grid-template-columns:auto auto;font-size:20px;gap:1px 5px}
+  .logo small {grid-column:1/-1;font-size:11px;padding:1px 4px;text-align:center}
+  .repo {display:none}
   .logo svg {width:29px}
   .lab {border-radius:14px}
   .metrics small {display:block}
