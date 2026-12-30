@@ -1,0 +1,20 @@
+language: tr
+reviews:
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "studio6/pcCaseAirflow/studio/**"
+      instructions: |
+        Fan taşıma ve seçiminde kamera projeksiyonu, panel normali, ray sınırları,
+        çakışmalar ve içeri/dışarı üfleme yönünü denetle. Aynı ekran noktasına
+        düşen yuvalarda yanlış fan seçimini kontrol et. Akış çizgilerinin katı
+        hücrelerden başlamadığını ve hesaplanan hız alanına uyduğunu incele.
+        Somut hata için kamera, fan konumu ve beklenen davranışla bir test öner.
+    - path: "studio6/pcCaseAirflow/**/*.py"
+      instructions: |
+        Fan merkezi ve yönünün çözücü girdisine aktarımını, mm ile metre ve
+        debi birimi dönüşümlerini kontrol et. Sınır koşullarını, kütle dengesini,
+        yakınsamayı ve sonlu olmayan değerleri incele. Geçersiz geometriyle
+        güvenilir sonuç raporlanmasını işaretle. Görsel iyileşmeyi fiziksel
+        doğrulama sayma. Bulguyu ölçülebilir bir regresyon testiyle açıkla.
