@@ -177,7 +177,7 @@ async function replay(browser, root, errors, archived) {
     }
   } finally { await page.close() }
   const compare = key => comparison(archived.samples.flatMap(x=>x[key]), samples.flatMap(x=>x[key]));
-  return {archived, samples, sameRenderer: null,
+  return {archived:{samples:archived.samples.map(({frames,scene})=>({frames:frames.map(Number),scene:Number(scene)}))}, samples, sameRenderer: null,
     sameChrome:browser.version() === archived.version, frames:compare('frames'), scene:compare('scene')};
 }
 
@@ -458,13 +458,13 @@ async function main(args) {
     assert.deepEqual(data.candidate,await describe(root));
     await followup(data,root,baselineRoot,studio);
     assert.deepEqual(data.errors,[]);
-    return writeFile(output,JSON.stringify(data,null,2)+'\n');
+    return writeFile(output,publicReport(data));
   }
 
   const result = {started:new Date().toISOString(), inputs, candidate:await describe(root),
     environment:{node:process.version, headless:true, offline:true, reducedMotion:true},
     errors:[], node:[], browserSolves:[], stress:{}};
-  const save = async () => writeFile(output,JSON.stringify(result,null,2)+'\n');
+  const save = async () => writeFile(output,publicReport(result));
   try {
     // Fresh import isolates the six-entry cache without perturbing RPM or grid.
     for (let i=-1; i<runs; ++i) {
@@ -548,4 +548,10 @@ async function main(args) {
   assert.deepEqual(result.errors, []);
 }
 
+export function publicReport(data){
+  const omit=/^(renderer|vendor|architecture|device|description|features|devices|deviceId|driverVersion|driverVendor|subSysId|logicalCpus|memoryBytes|power|background|hostname|os)$/i;
+  const environment=Object.fromEntries(['node','headless','offline','reducedMotion','chrome','renderArgs'].filter(k=>Object.hasOwn(data.environment,k)).map(k=>[k,data.environment[k]]));
+  return JSON.stringify({...data,environment},(k,v)=>omit.test(k)?undefined:
+    typeof v==='string'&&/(?:[a-z]:[\\/]|\/home\/|\/Users\/|file:\/\/)/i.test(v)?'[local]':v,2)+'\n';
+}
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) await main(process.argv.slice(2));

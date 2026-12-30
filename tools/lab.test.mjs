@@ -2,6 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
+import {publicReport} from '../portable/bench-rc8.mjs';
+test('Do not republish identities from a prior renderer log',()=>{
+  const text=publicReport({environment:{cpu:'PRIVATE',gpu:{devices:['PRIVATE']}},archived:{samples:[{frames:[10],renderer:'PRIVATE'}]},errors:['C:/Users/PRIVATE/file']});
+  assert.doesNotMatch(text,/PRIVATE/);assert.deepEqual(JSON.parse(text).archived.samples,[{frames:[10]}]);
+});
 const text = file => readFileSync(new URL('../.opencode/'+file,import.meta.url),'utf8');
 for (const args of [['unknown'],['research-hardware','https://outside.invalid'],['check-gpu-mount','../outside'],['capture-showcase','--run'],['compare-gpu-mounts','a','b']]) {
   test(`Reject ${args.join(' ')}`,()=>{

@@ -74,6 +74,8 @@ class Pilot(unittest.TestCase):
 class Comparison(unittest.TestCase):
     def setUp(self):
         self.sample = dict(id='run-a', origin='a', kind='independent', variable='temperature',
+                           access='page', accessed='2026-01-02', url='https://hwbusters.com/fixture-a/',
+                           canonical='https://hwbusters.com/primary-a/',
                            sku='Test', revision='A', lab='Fixture lab', method='v1', sensor='core',
                            position='die', ambientC=22, value=35, rawUnit='°C', siUnit='K',
                            uncertainty=0.5, purpose='validation', reuse='permitted',
@@ -82,6 +84,19 @@ class Comparison(unittest.TestCase):
                                            targetDBA=34, filter='none', grille='hex', radiator='none',
                                            case='test', cooling='air', load='fixed', rig='1',
                                            panel='glass', mount='horizontal', fanSet='stock'))
+        self.other = dict(self.sample, id='run-b', origin='b', url='https://hwbusters.com/fixture-b/',
+                          canonical='https://hwbusters.com/primary-b/')
+
+    def test_access_and_url_identity_required_for_independent_runs(self):
+        a, b = self.sample, self.other
+        self.assertEqual(e.compare(a, b), 'consistent')
+        for change in [dict(access='blocked'), dict(access='discovery'), dict(accessed=None)]:
+            with self.subTest(change=change):
+                self.assertIn('access', e.compare(a, dict(b, **change)))
+        for change in [dict(canonical=a['canonical'].rstrip('/') + '#copy'),
+                       dict(url=a['canonical'], canonical=None), dict(canonical=a['url']), dict(url=a['url'])]:
+            with self.subTest(change=change):
+                self.assertEqual(e.compare(dict(b, **change), a), 'duplicate')
 
     def test_units(self):
         self.assertEqual(e.to_si('flow', 'L/s', 1), ('m³/s', .001))
@@ -94,7 +109,7 @@ class Comparison(unittest.TestCase):
 
     def test_one_change_blocks_comparison(self):
         a = self.sample
-        b = dict(a, id='run-b', origin='b')
+        b = self.other
         self.assertEqual(e.compare(a, b), 'consistent')
         for key in a['conditions']:
             with self.subTest(key=key):
@@ -110,8 +125,8 @@ class Comparison(unittest.TestCase):
 
     def test_conflict_and_translation_never_averaged(self):
         a = self.sample
-        self.assertEqual(e.compare(a, dict(a, id='translation')), 'duplicate')
-        b = dict(a, id='run-b', origin='b', value=39)
+        self.assertEqual(e.compare(a, dict(self.other, origin=a['origin'])), 'duplicate')
+        b = dict(self.other, value=39)
         self.assertEqual(e.compare(a, b), 'conflict')
         self.assertEqual(e.compare(a, dict(b, value=308.15, rawUnit='K')), 'consistent')
         self.assertEqual(a['value'], 35)
@@ -129,8 +144,8 @@ class Comparison(unittest.TestCase):
         self.assertRaises(ValueError, e.project, [dict(a, extraction=graph)])
         self.assertEqual(e.project([dict(a, extraction=graph, uncertainty=2, secondCheck='review-2',
                                          verification='checked-twice')]), [])
-        b.update(self.sample, product=False, verification='pending', reuse='permitted')
-        self.assertRaises(ValueError, e.project, [a, dict(b, id='copy', purpose='calibration')])
+        b.update(self.other, product=False, verification='pending', reuse='permitted')
+        self.assertRaises(ValueError, e.project, [a, dict(b, origin=a['origin'], purpose='calibration')])
         self.assertRaises(ValueError, e.project, [a, dict(b, id='copy', canonical=a['canonical'])])
 
     def test_no_unreviewed_observations_in_comparison(self):
@@ -158,6 +173,7 @@ class Register(unittest.TestCase):
         for publisher in e.PUBLISHERS.values():
             self.assertGreaterEqual(sum(r['publisher'] == publisher for r in rows), 3)
         self.assertEqual(e.project(rows), json.loads(e.METHODS.read_bytes()))
+        self.assertEqual(len(e.project(rows)), 5)
         self.assertEqual({e.urlsplit(m['url']).netloc for m in e.project(rows)}, set(e.PUBLISHERS))
 
     def test_ui_has_original_notes_for_requested_topics(self):
@@ -176,6 +192,26 @@ class Register(unittest.TestCase):
             with self.subTest(patch_=patch_), self.assertRaises(ValueError):
                 e.project([dict(record, **patch_)])
         self.assertRaises(ValueError, e.project, [record, dict(record, id='dup', url=record['url'] + '#x')])
+
+    def test_product_rejects_measurements_in_visible_text(self):
+        note = next(r for r in e.load() if r['id'] == 'hb-pq')
+        for field, text in [('en', 'Measured flow: 42 L/s at 1200 rpm.'),
+                            ('tr', 'Ölçülen debi: 42,5 L/sn, devir: 1200 dev/dk.'),
+                            ('title', 'ΔT: 3,5 K')]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                e.project([dict(note, **{field: text})])
+
+    def test_staging_cannot_hide_readings_behind_null_value(self):
+        rows = e.load()
+        note = dict(rows[0], product=False, access='blocked', accessed=None, reuse='link-only', value=None)
+        self.assertFalse(e.stage(rows, [note])[0]['record']['product'])
+        conditions = dict.fromkeys(e.CONDITIONS)
+        conditions['rpm'] = 1200
+        for fields in [dict(ambientC=22), dict(conditions=conditions), dict(uncertainty=.3),
+                       dict(rawUnit='L/s'), dict(siUnit='m³/s'),
+                       dict(ambientC=22, conditions=conditions, rawUnit='L/s', uncertainty=.3)]:
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                e.stage(rows, [dict(note, **fields)])
 
     def test_staging_does_not_publish(self):
         rows = e.load()

@@ -36,6 +36,14 @@ def identity(url):
     return 'https://' + parsed.netloc + parsed.path.rstrip('/')
 
 
+def source_urls(record):
+    """Both the cited page and its canonical link identify the same source."""
+    urls = {identity(record['url'])}
+    if record.get('canonical'):
+        urls.add(identity(record['canonical']))
+    return urls
+
+
 def changes(before, after):
     keys = ['canonical', 'etag', 'modified']
     diff = [key for key in keys if before.get(key) != after.get(key)]
@@ -140,8 +148,14 @@ def compare(a, b):
     """Conservative interval comparison. Never pools results or adjusts the model."""
     if any(r.get('reuse') != 'permitted' for r in (a, b)):
         return 'blocked: reuse'
+    if any(r.get('access') != 'page' or not r.get('accessed') for r in (a, b)):
+        return 'blocked: access'
     if any(r.get('verification') != 'checked-twice' or not r.get('secondCheck') for r in (a, b)):
         return 'blocked: verification'
+    if any(not r.get('url') for r in (a, b)):
+        return 'missing: url'
+    if source_urls(a) & source_urls(b):
+        return 'duplicate'
     fields = ['kind', 'sku', 'revision', 'lab', 'method', 'variable', 'sensor', 'position',
               'ambientC', 'purpose', 'siUnit']
     for field in ['id', 'origin', *fields, *CONDITIONS]:
@@ -207,17 +221,21 @@ def project(rows):
         if key in seen:
             raise ValueError('Duplicate ID: ' + key)
         seen.add(key)
-        for url in {r['url'], r['canonical'] or r['url']}:
-            if PUBLISHERS[urlsplit(url).netloc] != r['publisher'] or urls.setdefault(identity(url), key) != key:
+        for url in source_urls(r):
+            if PUBLISHERS[urlsplit(url).netloc] != r['publisher'] or urls.setdefault(url, key) != key:
                 raise ValueError('Duplicate URL or publisher mismatch: ' + key)
         if roles.setdefault(r['origin'], r['purpose']) != r['purpose']:
             raise ValueError('Source already used for another purpose: ' + key)
         if r['access'] == 'page' and not (r['accessed'] and r['article']):
             raise ValueError('Missing provenance: ' + key)
-        if r['value'] is not None:
-            if (r['reuse'] != 'permitted' or r['access'] != 'page' or r['purpose'] == 'method'
-                    or r['kind'] == 'hypothesis'):
+        # A missing result does not make the rest of an experiment reusable.
+        measurement = ('value', 'conditions', 'ambientC', 'rawUnit', 'siUnit', 'uncertainty', 'extraction')
+        if any(r[k] is not None for k in measurement):
+            if r['reuse'] != 'permitted' or r['access'] != 'page':
                 raise ValueError('Reading without permission or provenance: ' + key)
+        if r['value'] is not None:
+            if r['purpose'] == 'method' or r['kind'] == 'hypothesis':
+                raise ValueError('Reading in method or hypothesis: ' + key)
             if to_si(r['variable'], r['rawUnit'], r['value'])[0] != r['siUnit']:
                 raise ValueError('Incorrect SI unit: ' + key)
             if r['extraction'] and (r['extraction']['yUnit'] != r['rawUnit'] or r['uncertainty'] is None
@@ -228,9 +246,8 @@ def project(rows):
         if r['product']:
             if (r['kind'] not in ('derivation', 'hypothesis') or r['purpose'] != 'method'
                     or r['reuse'] != 'link-only' or r['verification'] != 'guidance-tested'
-                    or r['access'] == 'blocked' or any(r[k] is not None for k in
-                        ('value', 'rawUnit', 'siUnit', 'uncertainty', 'extraction'))
-                    or any(re.search('[<>]', r[k]) for k in ('title', 'tr', 'en'))):
+                    or r['access'] == 'blocked'
+                    or any(c in '<>' or c.isnumeric() for k in ('title', 'tr', 'en') for c in r[k])):
                 raise ValueError('Ineligible product note: ' + key)
             cards.append({k: r[k] for k in ('title', 'tr', 'en', 'url')})
     return cards
