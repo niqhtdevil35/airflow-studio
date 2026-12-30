@@ -44,6 +44,10 @@ test('even jittered inlet seeds lie inside the active annulus in local coordinat
     }
     assert.equal(stats.crossings,0);
     assert.equal(stats.attempted,95);
+    assert.equal(stats.starts,95);
+    assert.deepEqual([stats.valid,stats.long],{
+      o11d:[95,95],mini2:[93,89],apnx:[95,93],sup01:[75,58],vm:[95,95],
+    }[id],id);
     assert.equal(stats.valid+Object.values(stats.rejected).reduce((a,b)=>a+b,0),95);
     console.log(id,JSON.stringify({...stats,keys:undefined,paths:undefined}));
   }

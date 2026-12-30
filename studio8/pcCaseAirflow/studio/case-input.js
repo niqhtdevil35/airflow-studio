@@ -1,5 +1,5 @@
 import {solve,db,validate,copy,fanPressure,cfm,slots} from './engine.js';
-import {resistanceSI} from './network.js';
+import {fanHeadSI,resistanceSI} from './network.js';
 import {dot,offsetIssue} from './mount.js';
 import {layout} from './design.js';
 import {assess,mechanicalError} from './compatibility.js';
@@ -60,16 +60,27 @@ export function case8Input(profile){
     return {key:a.key,center:a.fanCenter,normal:a.normal,direction:dir,thickness:a.thickness,
       radius:f.rotor.tip,area:f.rotor.area,hub:f.rotor.hub,chambers:a.surface.chambers,mode:a===disk?'disk':'boundary',
       rpm:f.rpm,curve:Array.from({length:25},(_,j)=>[max*j/24*cfm,head(max*j/24)]),source:f.evidence?.source??(f.curve?'custom':'estimate'),
-      headPa:head(f.q),flow:f.dir*f.q*cfm,radiator:f.rad?{center:a.radCenter,depth:a.radDepth,pair:a.pairCenter,core:f.core}:null,resistance:resistanceSI(f)};
+      headPa:fanHeadSI(f,f.signedFlow,fanPressure),flow:dir*f.signedFlow,radiator:f.rad?{center:a.radCenter,depth:a.radDepth,pair:a.pairCenter,core:f.core}:null,resistance:resistanceSI(f)};
   });
   const compatible=s.case==='v4_hulctk_cbihy'&&fans[0]?.key==='rear'&&fans.every(f=>f.rpm&&f.chambers.join('/')==='ambient/main'&&f.normal.some(v=>Math.abs(v)===1));
-  const box=compatible?caseInput(base):null;
+  const warnings=[...mechanical.issues];
+  let box=null;
+  if(compatible){
+    try{box=boxInput(base,fans)}catch(error){
+      if(error.code!=='CFD_BOX_MISSING_PORT')throw error;
+      warnings.push(error.message);
+    }
+  }
   return {schema:8,units:{length:'mm',area:'m²',flow:'m³/s',pressure:'Pa',resistance:'Pa/(m³/s), Pa/(m³/s)²'},name:db.case[s.case].name,
     mm:[geo.D,geo.H,geo.W],fans,box,solver:box?'O11D rear disk · fixed reference ports':'geometry only',experimental:!!disk||mechanical.cfdBlocked,
-    mechanical,warnings:mechanical.issues};
+    mechanical,warnings};
 }
 
 export function caseInput(profile){
+  return boxInput(profile);
+}
+
+function boxInput(profile,referenceFans){
   const s=validatedForCfd(structuredClone(profile)),mechanical=assess(s);
   if(offsetIssue(s))throw mechanicalError(mechanical);
   const g=layout(s);
@@ -101,6 +112,14 @@ export function caseInput(profile){
     }
   }
   if(mechanical.cfdBlocked)throw mechanicalError(mechanical);
+  // The legacy solver clips reverse flow to zero. A missing port would also
+  // shift subsequent fan indices, potentially making fan0 the wrong opening.
+  const active=referenceFans??g.occupied.filter(({key})=>r.fans[key].rpm>0);
+  const missing=active.filter(({key})=>!ports.some(p=>p.key===key)).map(a=>a.key);
+  if(missing.length){
+    const message=`Kutu CFD modeli şu çalışan panel fanları için port oluşturamıyor: ${missing.map(key=>slots[key]).join(', ')}. Kutu dışa aktarılamaz.`;
+    throw Object.assign(Error(message),{code:'CFD_BOX_MISSING_PORT',fans:missing});
+  }
   if(!ports.length)throw Error('Çalışan panel fanı gerekli.');
   if(s.twin?.wires)throw Error('SST kutu modeli için kablo demetlerini kapatın. Kablolar tarayıcıdaki 3B akışta kullanılabilir.');
   const fans=ports.map(({key,...port})=>{
