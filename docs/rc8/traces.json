@@ -1,0 +1,102 @@
+{
+  "o11d": {
+    "attempted": 95,
+    "starts": 95,
+    "valid": 95,
+    "rejected": {
+      "noInlet": 0,
+      "outside": 0,
+      "solid": 0,
+      "vent": 0,
+      "stalled": 0
+    },
+    "seed": 77,
+    "backend": "CPU",
+    "dims": [
+      32,
+      32,
+      19
+    ],
+    "visible": 82
+  },
+  "mini2": {
+    "attempted": 95,
+    "starts": 95,
+    "valid": 95,
+    "rejected": {
+      "noInlet": 0,
+      "outside": 0,
+      "solid": 0,
+      "vent": 0,
+      "stalled": 0
+    },
+    "seed": 77,
+    "backend": "CPU",
+    "dims": [
+      32,
+      30,
+      21
+    ],
+    "visible": 90
+  },
+  "vm": {
+    "attempted": 95,
+    "starts": 95,
+    "valid": 95,
+    "rejected": {
+      "noInlet": 0,
+      "outside": 0,
+      "solid": 0,
+      "vent": 0,
+      "stalled": 0
+    },
+    "seed": 77,
+    "backend": "CPU",
+    "dims": [
+      32,
+      30,
+      21
+    ],
+    "visible": 80
+  },
+  "sup01": {
+    "attempted": 95,
+    "starts": 95,
+    "valid": 91,
+    "rejected": {
+      "noInlet": 0,
+      "outside": 0,
+      "solid": 4,
+      "vent": 0,
+      "stalled": 0
+    },
+    "seed": 77,
+    "backend": "CPU",
+    "dims": [
+      24,
+      32,
+      13
+    ],
+    "visible": 51
+  },
+  "apnx": {
+    "attempted": 95,
+    "starts": 95,
+    "valid": 95,
+    "rejected": {
+      "noInlet": 0,
+      "outside": 0,
+      "solid": 0,
+      "vent": 0,
+      "stalled": 0
+    },
+    "seed": 77,
+    "backend": "CPU",
+    "dims": [
+      30,
+      32,
+      20
+    ],
+    "visible": 94
+  }
+}

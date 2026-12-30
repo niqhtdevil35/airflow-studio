@@ -8,6 +8,8 @@ from mesh_study import ROOT, study
 pages = ['README.md', 'CONTRIBUTING.md', 'NOTICE.md', 'docs/TR.md', 'docs/lab.md', 'docs/guide.md',
          'docs/results.md', 'docs/measurement.md',
          'studio8/README.md', 'portable/README.md', 'docs/builds.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md']
+pages += ['README.tr.md', 'CHANGELOG.md']
+pages += sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'docs/rc8').glob('*.md'))
 texts = {page: (ROOT / page).read_text(encoding='utf-8') for page in pages}
 tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
 links = 0
@@ -41,6 +43,12 @@ for page in ['README.md', 'docs/results.md']:
             raise SystemExit(f'{page}: expected {label}')
 
 rows = list(study())
+for page in ['README.md', 'README.tr.md']:
+    for value in ['81.0 CFM', '72.8 CFM', '29.6 °C', '29.7 °C', f'{gap:.2f} °C']:
+        if (value.replace('.', ',') if page == 'README.tr.md' else value) not in texts[page]:
+            raise SystemExit(f'{page}: check candidate value {value}')
+    if '&lt;/summary&gt;' in texts[page]:
+        raise SystemExit(f'{page}: escaped summary tag')
 delta = f'{rows[-1][2]-rows[0][2]:.2f}'
 fan = subprocess.check_output(['node', 'examples/rear-fan.mjs'], cwd=ROOT, text=True)
 values = re.findall(r'\b\d+\.\d{2}\b', fan)

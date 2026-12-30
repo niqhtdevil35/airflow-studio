@@ -1,5 +1,7 @@
 # Poyraz Flow · Eight builds to try
 
+The links below target RC2. In the [RC8 preview](rc8/release-notes.md), choose **Compare two layouts** at 1450 RPM to see the 950 RPM slice at the same depth.
+
 [Open the gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) · [Downloads](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2) · [Türkçe](guide.md) · [Source](../studio8/)
 
 Pick a case below. Each link opens a starting layout at its original rear fan speed. The gallery and editor use the same Portable model. The editor has additional controls for individual fans, components, loads and placement.

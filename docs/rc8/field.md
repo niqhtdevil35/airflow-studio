@@ -22,3 +22,17 @@ Hız normu <0,005 olan boş hücre düşük hızlıdır. Girdap göstergesi yere
 | Mini V2 | 95 | 93 | 89 | 2 | 0 |
 | Vision M | 95 | 95 | 95 | 0 | 0 |
 | APNX V2 | 95 | 95 | 93 | 0 | 0 |
+
+## Kamera deneyi
+
+[Tarayıcı kaydı](traces.json), Chrome 159, 1920×1080, DPR 1, ürün kamerası, CPU, uzun eksen 32, 160 adım, arayüz tohumu 77. Her profil için 95 başlangıç. Bir izin art arda iki görünür noktası arasında en az bir CSS pikseli varsa ve ikinci nokta tuval içindeyse görünür sayıldı. Bu ölçü çizgilerin birbirini örtmesini değerlendirmez.
+
+| Profil | Geçerli | Görünür | Erken katı teması |
+|---|---:|---:|---:|
+| O11D | 95 | 82 | 0 |
+| SUP01 | 91 | 51 | 4 |
+| Mini V2 | 95 | 90 | 0 |
+| Vision M | 95 | 80 | 0 |
+| APNX V2 | 95 | 94 | 0 |
+
+Toplam 471 geçerli izden 397’si bu kameradan görüldü. Retlerin tamamı SUP01’deki dört erken katı temasıdır. Yukarıdaki 24 hücreli deney farklı girdiler kullanır.
