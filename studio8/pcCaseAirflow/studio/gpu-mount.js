@@ -222,9 +222,10 @@ export function gpuAssembly(s,g,d,size){
   if(maxLength&&x+L-9>maxLength)add('LENGTH','GPU ve öne kayma kasa sınırını aşıyor.',x+L-9,maxLength);
   if(kit.riserMm!==null&&riserMm>kit.riserMm)add('RISER_SHORT','Önerilen güzergâh riser uzunluğunu aşıyor.',riserMm,kit.riserMm);
   for(const [label,paths,radius] of [['Riser',ribbon,3.9],['GPU · güç',leads,wireRadius]]){
-    for(const b of wireContacts(paths,radius,obstacles))
+    const {hits,outsideMm}=wireContacts(paths,radius,obstacles,[D,H,glassZ??Infinity]);
+    for(const b of hits)
       add('CABLE',`${label} / ${b.label} · güzergâh katı hacimden geçiyor.`,1,0,'FAIL','temas');
-    if(paths.some(path=>path.some(q=>q.some((v,j)=>v<0||v>[D,H,glassZ??Infinity][j]))))add('CABLE_BOUNDARY',`${label} · kasa sınırı dışında.`,1,0,'FAIL','temas');
+    if(outsideMm>1e-6)add('CABLE_BOUNDARY',`${label} · kasa sınırı dışında.`,outsideMm,0);
   }
   if(measurements.freeRatio<1)add('INTAKE','GPU · hava girişi kısıtlı (geometrik tahmin).',measurements.freeRatio,1,'UNKNOWN','oran');
   if(m.kit==='vg4v4'&&m.height===20.32)add('PORT','VG4v4 · üst konumda I/O erişimini kontrol edin (kılavuz s. 13).',m.height,null,'UNKNOWN');

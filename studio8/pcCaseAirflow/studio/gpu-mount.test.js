@@ -8,7 +8,7 @@ import {caseInput,case8Input,flowProfile} from './case-input.js';
 import * as volume from './volume.js';
 import {gpuKits} from './gpu-mount.js';
 import * as meshes from './mesh.js';
-import {routeContacts} from './cad.js';
+import {routeContacts,wireContacts} from './cad.js';
 import {wiring} from './twin-settings.js';
 import {cables} from './twin.js';
 const {gridFor}=volume;
@@ -167,6 +167,14 @@ test('legacy translations cannot bypass kit stops; free offsets stay experimenta
     const s=mounted('experimental');s.design[key]=1;
     assert.ok(!layout(validate(s)).gpuMount.blocked);
   }
+});
+
+test('curved cable surface must stay inside the enclosure even with all waypoints inside',()=>{
+  const routes=[[[10,20,30],[20,20,49],[30,20,49],[40,20,30]]];
+  const check=z=>wireContacts(routes,1.32,[],[50,50,z]).outsideMm;
+  assert.ok(check(50)>0);
+  assert.equal(check(60),0);
+  assert.equal(check(Infinity),0);
 });
 
 test('CM V3: the outside wires can hit RAM while the straight centreline clears it',()=>{
