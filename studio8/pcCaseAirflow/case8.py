@@ -17,14 +17,22 @@ def residuals(log,steps):
 
 def check_disk(cfg,fan):
     port=cfg['fans'][0]
+    def number(x):
+        return type(x) in (int,float) and math.isfinite(x)
     def point(p):
-        return isinstance(p,list) and len(p)==3 and all(type(x) in (int,float) and math.isfinite(x) for x in p)
+        return isinstance(p,list) and len(p)==3 and all(map(number,p))
+    depth,normal=fan.get('thickness'),fan.get('normal')
+    if not number(depth) or not 0<depth<=100 or not point(normal) or normal!=[1,0,0]:
+        raise ValueError('Disk ekseni veya kalınlığı')
     origin,center=port.get('center'),fan.get('center')
-    if (port.get('panel')!='rear' or fan.get('normal')!=[1,0,0] or
-            not point(origin) or not point(center) or center[1:]!=origin[1:] or
-            not 0<=center[0]-origin[0]<=30):
+    # Independent O11D rear seat (design.js) and two 105 mm bolt rows
+    # (mount.js rails120.rear, each slot extended by the 1 mm fit tolerance).
+    if (port.get('panel')!='rear' or not point(origin) or
+            abs(origin[0]-(4+depth/2))>.01 or abs(origin[2]-214.24)>1 or
+            not 304.5<=origin[1]<=346.5):
+        raise ValueError('O11D arka referans portu montaj rayında değil.')
+    if not point(center) or center[1:]!=origin[1:] or not 0<=center[0]-origin[0]<=30:
         raise ValueError('Arka disk yalnız referans portundan +X yönünde 0–30 mm kaydırılabilir.')
-    if not 0<fan['thickness']<=100:raise ValueError('Disk kalınlığı')
 
 def disk(cfg,res,fan):
     check_disk(cfg,fan)

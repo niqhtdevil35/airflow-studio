@@ -61,3 +61,19 @@ class Candidate(unittest.TestCase):
             fan['center']=[36.5,325.5,214.24]
             with self.assertRaisesRegex(RuntimeError,'stop before CFD'):solve('disk',Path(tmp)/'valid',38,550,config)
             self.assertEqual(run.call_args.args[0]['fans'][0]['center'],[16.5,325.5,214.24])
+
+    def test_rear_reference_must_still_be_seated(self):
+        from case8 import check_disk
+        cfg=json.loads((Path(__file__).resolve().parents[1]/'validation/case6.json').read_bytes())
+        rear=cfg['fans'][0]
+        for thickness in [24,25,28]:
+            rear['center']=[4+thickness/2,326.5,214.24]
+            check_disk(cfg,dict(rear,normal=[1,0,0],thickness=thickness))
+        for center,normal,thickness in [([116.5,325.5,214.24],[1,0,0],25),
+                                       ([16.5,350,214.24],[1,0,0],25),
+                                       ([16.5,325.5,216],[1,0,0],25),
+                                       ([16.5,325.5,214.24],[True,False,False],25),
+                                       ([4.5,325.5,214.24],[1,0,0],True)]:
+            rear['center']=center
+            with self.subTest(center=center), self.assertRaises(ValueError):
+                check_disk(cfg,dict(rear,normal=normal,thickness=thickness))

@@ -271,7 +271,10 @@ document.body.insertAdjacentHTML('beforeend','<output id="mountHint" hidden></ou
 $('undo').insertAdjacentHTML('afterend','<button id="redo">İleri al</button>');
 $('redo').onclick=()=>{if(redo.length){undo.push(copy(s));commit(redo.pop(),false)}};
 $('apnxExample').onclick=()=>{commit(apnx());view.reset();toast('APNX V2 · Sağ ön ve alt giriş, sağ üst ve arka egzoz. Merkezler tahmini.')};
-if(location.hash==='#metrics')Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
+if(location.hash==='#metrics'){
+  Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
+  Object.defineProperty(window,'sceneCamera',{value:()=>view.camera()});
+}
 function fanChange(next,from,to=from){
   if(from!==to){
     if(next.fans[from].locked||next.fans[to].locked)throw Error('Yer değiştirmeden önce iki yuvanın da kilidini açın.');
