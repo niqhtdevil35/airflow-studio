@@ -64,6 +64,12 @@ jobs:
         run: npm ci --prefix portable --ignore-scripts --no-audit --no-fund
       - name: Exercise the delivered app in offline Chrome
         run: node portable/check.mjs dist
+      - name: Check exact npm package contents
+        if: runner.os == 'Linux'
+        run: |
+          cp portable/package.json dist/
+          npm pack ./dist --ignore-scripts
+          python portable/check_package.py dist ./*.tgz
       - name: Recompute thermal results from all archived fluxes
         run: python examples/replay_all.py
       - name: Build offline HTML in the disposable checkout

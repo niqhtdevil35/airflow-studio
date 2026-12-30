@@ -30,3 +30,10 @@ jobs:
         working-directory: dist
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download and verify the published version with a fresh cache
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          spec=$(jq -r '.name + "@" + .version' dist/package.json)
+          npm pack "$spec" --ignore-scripts --registry=https://npm.pkg.github.com --cache "$RUNNER_TEMP/verify-npm"
+          python portable/check_package.py dist ./*.tgz

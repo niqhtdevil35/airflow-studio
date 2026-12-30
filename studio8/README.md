@@ -14,6 +14,12 @@ Use a fresh output directory, Python 3.12, npm and Node 24. Add `--windows` on W
 
 [Guide](../docs/guide.md) · [22 profiles](profiles/) · [Windows launcher](pcCaseAirflow/studio/Desktop.cs) · [Mount geometry](pcCaseAirflow/studio/mount.js) · [Source tests](pcCaseAirflow/studio/studio8.test.js) · [Browser checks](../portable/check.mjs)
 
+## GitHub Packages
+
+Use the [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) for an anonymous download. The [npm registry](https://github.com/niqhtdevil35/airflow-studio/pkgs/npm/airflow-studio) requires [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). After authenticating, run `npm pack @niqhtdevil35/airflow-studio@8.0.0-rc.2 --registry=https://npm.pkg.github.com --ignore-scripts`. Extract the `.tgz` and open `package/Start.html`. The npm distribution includes the two HTML files, profiles and notices. Both ZIPs also include the printable guide.
+
+The [package check](../portable/check_package.py) compares every archive entry with the expected files and rejects missing, changed, repeated or unexpected entries. The release workflow downloads the published version into a fresh cache and repeats the check.
+
 ## Refresh gallery images
 
 From the repository root, use a working Portable build and the locked browser tools above. The optional conversion step needs Pillow. New profiles can be imported into a previous build if they use existing parts. The [capture script](../portable/capture.mjs) runs in a fresh offline browser context.
