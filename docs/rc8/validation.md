@@ -14,6 +14,8 @@ Pencere açıldığında [solve()](../../studio8/pcCaseAirflow/studio/engine.js)
 
 **Örnek:** [O11D](../../studio8/profiles/o11d.json), oyun, oda 22 °C. CPU 65 W, GPU 369 W, kart/RAM 25 W, PSU kaybı 51 W. İki arka fan ayarında da giriş gücü 510 W, hava 510 W, radyatör 65 W, iki mutlak artık da < 0,01 W. 1450 → 950 RPM değişiminde dış debi 59,9 → 59,2 L/s, giriş 22,0 → 22,0 °C, karışık çıkış 29,1 → 29,2 °C. GPU yerel hava girişindeki fark 0,1 K'den küçük. Bu iki koşul için deneysel model belirsizliği bilinmiyor. **Bu farkla güvenilir bir tercih yapılamıyor.**
 
+**Portable farkı:** Yukarıdaki örnek, kaynak testinde `source: 1` ile yerel eğri tablosunu okur. Dağıtımda bu tablo yoktur. `PoyrazFlow.html#build/o11d/1450` ve `/950` için **Isı ve ölçüm** kartında aynı güçte dış debi 56,0 → 55,5 L/s, karışık çıkış 29,6 → 29,7 °C okundu. Karttaki iki sıcaklık da tahmin. Farklı eğrilerle yapılan koşular tek bir seride birleştirilmez.
+
 ## 1 · Sayısal doğrulama
 
 | Kontrol | n | Referans | Sonuç | Mutlak hata |

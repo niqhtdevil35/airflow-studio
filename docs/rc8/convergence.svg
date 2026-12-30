@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="768" viewBox="0 0 1080 768" role="img" aria-labelledby="title desc">
+<title id="title">O11D • Basınç artığı ve GPU blok sıcaklığı</title>
+<desc id="desc">Her 100 iterasyonun en büyük ilk basınç artığı. Çarpı işareti sayısal kontrolü geçemeyen koşuları gösterir.</desc>
+<rect width="1080" height="768" fill="#101c25"/>
+<g font-family="system-ui,sans-serif" fill="#e1edf4">
+<text x="42" y="48" font-size="29" fill="#ffffff" text-anchor="start">O11D EVO RGB  /  Ağ hassasiyeti</text>
+<text x="42" y="79" font-size="16" fill="#d7e5ed" text-anchor="start">OpenFOAM 1912  ·  510 W  ·  k–ω SST  ·  4.500 iterasyon  ·  yeni çözümler</text>
+<text x="42" y="128" font-size="19" fill="#d7e5ed" text-anchor="start">Basınç artığı  /  100 iterasyonluk tepe</text>
+<text x="731" y="128" font-size="19" fill="#d7e5ed" text-anchor="start">GPU blok ortalaması  /  °C</text>
+<path d="M93 160 L675 160" stroke="#344653" stroke-width="1"/>
+<text x="80" y="165" font-size="14" fill="#d7e5ed" text-anchor="end">1</text>
+<path d="M93 190 L675 190" stroke="#344653" stroke-width="1"/>
+<text x="80" y="195" font-size="14" fill="#d7e5ed" text-anchor="end">1e−1</text>
+<path d="M93 220 L675 220" stroke="#344653" stroke-width="1"/>
+<text x="80" y="225" font-size="14" fill="#d7e5ed" text-anchor="end">1e−2</text>
+<path d="M93 250 L675 250" stroke="#344653" stroke-width="1"/>
+<text x="80" y="255" font-size="14" fill="#d7e5ed" text-anchor="end">1e−3</text>
+<path d="M93 280 L675 280" stroke="#344653" stroke-width="1"/>
+<text x="80" y="285" font-size="14" fill="#d7e5ed" text-anchor="end">1e−4</text>
+<path d="M93 310 L675 310" stroke="#e6b473" stroke-width="1"/>
+<text x="80" y="315" font-size="14" fill="#d7e5ed" text-anchor="end">1e−5</text>
+<path d="M93 340 L675 340" stroke="#344653" stroke-width="1"/>
+<text x="80" y="345" font-size="14" fill="#d7e5ed" text-anchor="end">1e−6</text>
+<path d="M93 370 L675 370" stroke="#344653" stroke-width="1"/>
+<text x="80" y="375" font-size="14" fill="#d7e5ed" text-anchor="end">1e−7</text>
+<path d="M93 400 L675 400" stroke="#344653" stroke-width="1"/>
+<text x="80" y="405" font-size="14" fill="#d7e5ed" text-anchor="end">1e−8</text>
+<path d="M93 430 L675 430" stroke="#344653" stroke-width="1"/>
+<text x="80" y="435" font-size="14" fill="#d7e5ed" text-anchor="end">1e−9</text>
+<text x="93" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">0</text>
+<text x="222" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">1000</text>
+<text x="352" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">2000</text>
+<text x="481" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">3000</text>
+<text x="610" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">4000</text>
+<text x="675" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">4500</text>
+<text x="766" y="435.0" font-size="14" fill="#d7e5ed" text-anchor="end">48</text>
+<path d="M777 430.0 L1040 430.0" stroke="#344653" stroke-width="1"/>
+<text x="766" y="390.0" font-size="14" fill="#d7e5ed" text-anchor="end">50</text>
+<path d="M777 385.0 L1040 385.0" stroke="#344653" stroke-width="1"/>
+<text x="766" y="345.0" font-size="14" fill="#d7e5ed" text-anchor="end">52</text>
+<path d="M777 340.0 L1040 340.0" stroke="#344653" stroke-width="1"/>
+<text x="766" y="300.0" font-size="14" fill="#d7e5ed" text-anchor="end">54</text>
+<path d="M777 295.0 L1040 295.0" stroke="#344653" stroke-width="1"/>
+<text x="766" y="255.0" font-size="14" fill="#d7e5ed" text-anchor="end">56</text>
+<path d="M777 250.0 L1040 250.0" stroke="#344653" stroke-width="1"/>
+<text x="766" y="210.0" font-size="14" fill="#d7e5ed" text-anchor="end">58</text>
+<path d="M777 205.0 L1040 205.0" stroke="#344653" stroke-width="1"/>
+<text x="766" y="165.0" font-size="14" fill="#d7e5ed" text-anchor="end">60</text>
+<path d="M777 160.0 L1040 160.0" stroke="#344653" stroke-width="1"/>
+<polyline points="105.9,160.0 118.9,196.0 131.8,202.0 144.7,215.3 157.7,229.4 170.6,234.5 183.5,240.7 196.5,246.7 209.4,249.1 222.3,252.7 235.3,256.7 248.2,260.7 261.1,263.9 274.1,266.8 287.0,270.7 299.9,274.7 312.9,278.8 325.8,281.7 338.7,284.8 351.7,288.8 364.6,292.8 377.5,296.8 390.5,299.6 403.4,302.9 416.3,306.9 429.3,310.9 442.2,314.7 455.1,317.4 468.1,320.9 481.0,325.0 493.9,329.0 506.9,332.6 519.8,335.3 532.7,339.0 545.7,343.1 558.6,347.1 571.5,350.4 584.5,353.2 597.4,357.1 610.3,360.9 623.3,364.9 636.2,370.9 649.1,372.7 662.1,373.3 675.0,374.1" fill="none" stroke="#53ddcb" stroke-width="2.6"/>
+<circle cx="675.0" cy="374.1" r="6" fill="#53ddcb"/>
+<circle cx="58" cy="498" r="6" fill="#53ddcb"/>
+<text x="73" y="503" font-size="15" fill="#53ddcb" text-anchor="start">26</text>
+<circle cx="817" cy="374.8" r="6" fill="#53ddcb"/>
+<text x="817" y="359.8" font-size="17" fill="#53ddcb" text-anchor="middle">50,45</text>
+<text x="817" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">26</text>
+<polyline points="105.9,160.0 118.9,191.9 131.8,197.6 144.7,201.0 157.7,204.9 170.6,203.6 183.5,212.2 196.5,218.2 209.4,224.4 222.3,225.7 235.3,233.5 248.2,240.6 261.1,247.2 274.1,253.1 287.0,256.9 299.9,261.0 312.9,261.3 325.8,265.9 338.7,270.5 351.7,271.5 364.6,272.0 377.5,271.5 390.5,277.0 403.4,274.5 416.3,275.0 429.3,272.8 442.2,276.1 455.1,274.8 468.1,274.8 481.0,273.2 493.9,275.0 506.9,274.8 519.8,274.9 532.7,273.1 545.7,274.3 558.6,275.0 571.5,274.9 584.5,273.2 597.4,273.6 610.3,275.6 623.3,274.9 636.2,273.2 649.1,273.2 662.1,276.8 675.0,274.9" fill="none" stroke="#ff997d" stroke-width="2.6"/>
+<path d="M669.0 268.9 L681.0 280.9" stroke="#ff997d" stroke-width="3"/>
+<path d="M669.0 280.9 L681.0 268.9" stroke="#ff997d" stroke-width="3"/>
+<path d="M175 492 L187 504" stroke="#ff997d" stroke-width="3"/>
+<path d="M175 504 L187 492" stroke="#ff997d" stroke-width="3"/>
+<text x="196" y="503" font-size="15" fill="#ff997d" text-anchor="start">38</text>
+<path d="M905 234.0 L917 246.0" stroke="#ff997d" stroke-width="3"/>
+<path d="M905 246.0 L917 234.0" stroke="#ff997d" stroke-width="3"/>
+<text x="911" y="225.0" font-size="17" fill="#ff997d" text-anchor="middle">56,45</text>
+<text x="911" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">38</text>
+<polyline points="105.9,160.0 118.9,190.8 131.8,195.4 144.7,200.2 157.7,200.9 170.6,205.7 183.5,204.7 196.5,203.7 209.4,205.5 222.3,208.1 235.3,208.4 248.2,217.5 261.1,228.8 274.1,234.0 287.0,241.0 299.9,248.8 312.9,256.4 325.8,261.7 338.7,269.5 351.7,272.5 364.6,276.7 377.5,278.0 390.5,282.4 403.4,285.0 416.3,288.0 429.3,291.2 442.2,294.2 455.1,297.4 468.1,300.6 481.0,303.9 493.9,307.0 506.9,310.3 519.8,313.5 532.7,316.8 545.7,320.1 558.6,323.3 571.5,326.6 584.5,329.8 597.4,333.1 610.3,336.4 623.3,339.6 636.2,342.9 649.1,346.2 662.1,349.4 675.0,352.7" fill="none" stroke="#80baff" stroke-width="2.6"/>
+<circle cx="675.0" cy="352.7" r="6" fill="#80baff"/>
+<circle cx="304" cy="498" r="6" fill="#80baff"/>
+<text x="319" y="503" font-size="15" fill="#80baff" text-anchor="start">48</text>
+<circle cx="1005" cy="204.4" r="6" fill="#80baff"/>
+<text x="1005" y="189.4" font-size="17" fill="#80baff" text-anchor="middle">58,03</text>
+<text x="1005" y="456" font-size="14" fill="#d7e5ed" text-anchor="middle">48</text>
+<polyline points="105.9,160.0 118.9,186.3 131.8,192.5 144.7,195.1 157.7,200.2 170.6,200.1 183.5,206.4 196.5,213.6 209.4,219.3 222.3,220.8 235.3,229.5 248.2,235.6 261.1,243.7 274.1,247.8 287.0,252.3 299.9,258.3 312.9,257.7 325.8,263.5 338.7,264.9 351.7,268.4 364.6,267.6 377.5,267.9 390.5,268.5 403.4,271.0 416.3,269.5 429.3,269.5 442.2,268.3 455.1,271.9 468.1,270.0 481.0,270.8 493.9,268.3 506.9,270.5 519.8,270.1 532.7,270.1 545.7,268.2 558.6,268.9 571.5,270.9 584.5,270.1 597.4,268.9 610.3,268.2 623.3,272.5 636.2,270.1 649.1,271.0 662.1,268.2 675.0,270.8" fill="none" stroke="#dbc3ff" stroke-width="2.6" stroke-dasharray="5 4"/>
+<path d="M669.0 264.8 L681.0 276.8" stroke="#dbc3ff" stroke-width="3"/>
+<path d="M669.0 276.8 L681.0 264.8" stroke="#dbc3ff" stroke-width="3"/>
+<path d="M421 492 L433 504" stroke="#dbc3ff" stroke-width="3"/>
+<path d="M421 504 L433 492" stroke="#dbc3ff" stroke-width="3"/>
+<text x="442" y="503" font-size="15" fill="#dbc3ff" text-anchor="start">38 / αp=0,10</text>
+<polyline points="105.9,160.0 118.9,196.2 131.8,204.0 144.7,218.1 157.7,219.5 170.6,224.1 183.5,231.9 196.5,235.5 209.4,239.3 222.3,241.5 235.3,247.8 248.2,252.9 261.1,255.1 274.1,259.9 287.0,262.6 299.9,264.8 312.9,268.9 325.8,269.7 338.7,270.6 351.7,272.0 364.6,274.6 377.5,274.4 390.5,273.0 403.4,273.2 416.3,275.8 429.3,275.0 442.2,273.0 455.1,273.0 468.1,277.1 481.0,275.0 493.9,274.3 506.9,273.1 519.8,277.2 532.7,274.9 545.7,276.0 558.6,273.1 571.5,276.4 584.5,274.9 597.4,275.3 610.3,273.1 623.3,275.5 636.2,274.9 649.1,275.0 662.1,273.2 675.0,274.6" fill="none" stroke="#ffda76" stroke-width="2.6" stroke-dasharray="2 4"/>
+<path d="M669.0 268.6 L681.0 280.6" stroke="#ffda76" stroke-width="3"/>
+<path d="M669.0 280.6 L681.0 268.6" stroke="#ffda76" stroke-width="3"/>
+<path d="M544 492 L556 504" stroke="#ffda76" stroke-width="3"/>
+<path d="M544 504 L556 492" stroke="#ffda76" stroke-width="3"/>
+<text x="565" y="503" font-size="15" fill="#ffda76" text-anchor="start">38 / bounded U</text>
+<text x="730" y="502" font-size="15" fill="#d7e5ed" text-anchor="start">Yalnız temel ağlar • αp=0,15</text>
+<text x="42" y="548" font-size="16" fill="#e6b473" text-anchor="start">×  Kontrol başarısız     ●  Kontrol geçti     ─  Artık sınırı 1e−5 (son 200 iterasyon)</text>
+<text x="42" y="579" font-size="17" fill="#d7e5ed" text-anchor="start">38 → 48 farkı: 1,58 °C  /  hedef ≤ 1 °C  /  FAIL</text>
+<path d="M42 606 L1038 606" stroke="#344653" stroke-width="1"/>
+<text x="42" y="642" font-size="19" fill="#d7e5ed" text-anchor="start">Arşiv  /  16 özetin 11 tanesi geçti</text>
+<circle cx="50" cy="682" r="6" fill="#53ddcb"/>
+<text x="63" y="687" font-size="14" fill="#d7e5ed" text-anchor="start">channel</text>
+<circle cx="176" cy="682" r="6" fill="#53ddcb"/>
+<text x="189" y="687" font-size="14" fill="#d7e5ed" text-anchor="start">disk0</text>
+<circle cx="302" cy="682" r="6" fill="#53ddcb"/>
+<text x="315" y="687" font-size="14" fill="#d7e5ed" text-anchor="start">disk20</text>
+<circle cx="428" cy="682" r="6" fill="#53ddcb"/>
+<text x="441" y="687" font-size="14" fill="#d7e5ed" text-anchor="start">filter</text>
+<circle cx="554" cy="682" r="6" fill="#53ddcb"/>
+<text x="567" y="687" font-size="14" fill="#d7e5ed" text-anchor="start">graded26</text>
+<path d="M674 676 L686 688" stroke="#ff997d" stroke-width="3"/>
+<path d="M674 688 L686 676" stroke="#ff997d" stroke-width="3"/>
+<text x="693" y="687" font-size="14" fill="#d7e5ed" text-anchor="start">graded38</text>
+<circle cx="806" cy="682" r="6" fill="#53ddcb"/>
+<text x="819" y="687" font-size="14" fill="#d7e5ed" text-anchor="start">graded48</text>
+<circle cx="932" cy="682" r="6" fill="#53ddcb"/>
+<text x="945" y="687" font-size="14" fill="#d7e5ed" text-anchor="start">parallel</text>
+<path d="M44 718 L56 730" stroke="#ff997d" stroke-width="3"/>
+<path d="M44 730 L56 718" stroke="#ff997d" stroke-width="3"/>
+<text x="63" y="729" font-size="14" fill="#d7e5ed" text-anchor="start">partition-long</text>
+<path d="M170 718 L182 730" stroke="#ff997d" stroke-width="3"/>
+<path d="M170 730 L182 718" stroke="#ff997d" stroke-width="3"/>
+<text x="189" y="729" font-size="14" fill="#d7e5ed" text-anchor="start">partition</text>
+<circle cx="302" cy="724" r="6" fill="#53ddcb"/>
+<text x="315" y="729" font-size="14" fill="#d7e5ed" text-anchor="start">radiator-long</text>
+<path d="M422 718 L434 730" stroke="#ff997d" stroke-width="3"/>
+<path d="M422 730 L434 718" stroke="#ff997d" stroke-width="3"/>
+<text x="441" y="729" font-size="14" fill="#d7e5ed" text-anchor="start">radiator</text>
+<circle cx="554" cy="724" r="6" fill="#53ddcb"/>
+<text x="567" y="729" font-size="14" fill="#d7e5ed" text-anchor="start">ref26</text>
+<circle cx="680" cy="724" r="6" fill="#53ddcb"/>
+<text x="693" y="729" font-size="14" fill="#d7e5ed" text-anchor="start">ref38</text>
+<path d="M800 718 L812 730" stroke="#ff997d" stroke-width="3"/>
+<path d="M800 730 L812 718" stroke="#ff997d" stroke-width="3"/>
+<text x="819" y="729" font-size="14" fill="#d7e5ed" text-anchor="start">ref48</text>
+<circle cx="932" cy="724" r="6" fill="#53ddcb"/>
+<text x="945" y="729" font-size="14" fill="#d7e5ed" text-anchor="start">series</text>
+</g>
+</svg>

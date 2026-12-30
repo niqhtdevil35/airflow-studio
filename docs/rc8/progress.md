@@ -16,9 +16,11 @@ Sıra: mekanik karşı örnekler → kanal ve O11D ağları → fan, alan, ısı
 
 [Mekanik](mechanical.md): iki APNX profili, 12 ret, gerçek CPU hücreleri ve O11D uçları. Hedefli 22 JS ve 4 Python testi geçti. APNX için ray ölçüsü yok; yazılım modeli ile üretici kapasitesi ayrı tutuldu.
 
-## RC4.0–1 · kanal çözüldü, O11D ayrı izleniyor
+## RC4.0 PASS / RC4.1 FAIL
 
 WSL Ubuntu, OpenFOAM 1912. Kanal 1.536 hücre, 600 iterasyon, artık 2,78e−7 ve kütle hatası 1,21e−9. Referans arşiv 11/16. Yeni ağların kabulü bağımsız.
+
+[Yeni OpenFOAM serisi](foam.md): 26 ve 48 geçiyor; 38 ve iki tek değişken kontrolü kalıyor. 38–48 GPU blok farkı 1,58 °C. GPU arka boşluğu üç ağda da tek hücre. GCI için yeterli geçerli seviye yok.
 
 ## RC4.2–3 · birim testleri PASS, fiziksel ölçek PARTIAL
 
