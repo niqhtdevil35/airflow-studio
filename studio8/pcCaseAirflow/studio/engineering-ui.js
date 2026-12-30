@@ -2,7 +2,7 @@ import {copy,db,slots,solve,validate,fanPressure,systemPressure,cfm} from './eng
 import {base,spec,fields,thermal,aperture,hydraulic} from './engineering.js';
 import {partPreview} from './view.js';
 import {layout,gpuTypes} from './design.js';
-import {assess} from './compatibility.js';
+import {assess,newCableIssue} from './compatibility.js';
 import {dot} from './mount.js';
 import {kinds} from './hardware.js';
 
@@ -35,7 +35,7 @@ function provenance(m,k,key){
 }
 export function engineeringUI({s,apply,modal,safe,json}){
  let draft=copy(s);
- const before=solve(s),options=['case','gpu','cooler',...Object.keys(s.fans).filter(i=>s.fans[i].dir)];
+ const before=solve(s),mounted=assess(s),options=['case','gpu','cooler',...Object.keys(s.fans).filter(i=>s.fans[i].dir)];
  modal('Mühendislik editörü',`<select id="engPart" aria-label="Kurulu parça">${options.map(i=>`<option value="${i}">${kinds[i]??slots[i]} · ${safe((s.fans[i]?db.fan[s.fans[i].model]:db[i][s[i]]).name)}</option>`).join('')}</select>
  <div class="engGrid"><div><div id="engFields"></div><div id="engSources"></div></div>
  <div class="engCheck"><div id="engView"><canvas id="engCanvas" aria-label="Üç boyutlu parça önizlemesi"></canvas><button id="engStl" class="sub">STL ↓</button></div>
@@ -102,10 +102,11 @@ export function engineeringUI({s,apply,modal,safe,json}){
    }
    $('engOutput').innerHTML=text;
    $('engDelta').innerHTML='<h3>Başlangıç → Taslak · tahmin</h3>'+[['cpuT','CPU','°C'],['gpuT','GPU','°C'],['input','Giriş','CFM'],['p','Kasa','Pa']].map(([key,title,unit])=>`<p>${title}<b>${fmt(before[key])} → ${fmt(result[key])} ${unit}</b></p>`).join('');
-   $('engIssues').textContent=assess(draft).issues.join(' · ');
+   const report=assess(draft);
+   $('engIssues').textContent=report.issues.join(' · ');
    const draw=()=>{preview.show({...draft,detail:2},k,slot);$('engStl').disabled=!preview.save;};
    if(now)draw();else timer=setTimeout(draw,200);
-   $('engApply').disabled=false;
+   $('engApply').disabled=!!newCableIssue(mounted,report);
   }catch(e){draft=previous;$('engError').textContent=e.message;$('engOutput').textContent='Geçersiz değişiklik taslağa alınmadı.';$('engDelta').textContent='';$('engStl').disabled=true;return;}
   $('engStl').disabled=!now||!preview.save;
  }

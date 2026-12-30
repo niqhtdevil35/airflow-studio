@@ -25,7 +25,7 @@ import {
   localParts,
   removeLocal,
 } from './hardware.js';
-import { selectPart, assess, compactFit } from './compatibility.js';
+import { selectPart, assess, compactFit, newCableIssue } from './compatibility.js';
 import {adjustableRow, rowCapacity} from './engine.js';
 import { gpuTypes } from './design.js';
 import { importMesh } from './mesh.js';
@@ -152,6 +152,7 @@ export function openLibrary(
     current,
     trial,
     front = s.frontRad;
+  const mounted = assess(s);
   const favorites = new Set(store.get('favorites4', [])),
     pageSize = 24;
   const tabs = Object.entries(kinds)
@@ -283,7 +284,7 @@ export function openLibrary(
     const lower = k === 'case' && lowerMounts(trial);
     const report = assess(trial),
       r = solve(trial);
-    $('apply4').disabled = !!report.error;
+    $('apply4').disabled = !!report.error || !!newCableIssue(mounted,report);
     $('facts4').innerHTML =
       `<h3>${safe(current.name)}</h3><b>${safe(brief(k, current))}</b><p>${safe(explain(k, current))} ${current.source ? `<a href="${safe(current.source)}" target="_blank" rel="noopener">Üretici ↗</a>` : ''}</p>
   ${lower ? `<p>${lower.shroud120 || lower.shroud140 ? 'PSU üstü' : 'Alt sıra'}: ${[120,140].filter(size=>rowCapacity(lower,'bottom',size)).map(size=>`${rowCapacity(lower,'bottom',size)} × ${size} mm`).join(' veya ')}. Fan düzeni bölümünden giriş yönünü seçebilirsiniz.${lower.shroud120 && lower.bottom120?' Ayrı taban sırası modellenmedi.':''}${lower.source&&!current.source?` <a href="${safe(lower.source)}" target="_blank" rel="noopener">Fan desteği ↗</a>`:''}</p>` : ''}

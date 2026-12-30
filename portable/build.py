@@ -62,6 +62,12 @@ def build(output, windows, test):
         update(ui, "if(e?.data===curves['p12-max'])", "if(e && e.data===curves['p12-max'])")
         update(ui, 'Güncel STEP montajları', 'Portable · Temsilî kasa modelleri')
         update(ui, 'Orta ve yüksek ayrıntıda üretici kabuğu gösterilir.', 'Kasa dış yüzeyleri basitleştirilmiştir. STEP yüzeyleri dahil değildir.')
+        library = studio / 'library-ui.js'
+        update(library, "${m.step?' Orta ve yüksek ayrıntıda sadeleştirilmiş STEP.':''}", '')
+        update(library, 'Orta/yüksek ayrıntıda sadeleştirilmiş CAD.', 'Portable sürümüne STEP yüzeyleri dahil değildir.')
+        update(library, 'A: sadeleştirilmiş üretici CAD modeli', 'A: üretici CAD kaynağı (Portable yalnızca yaklaşık geometri gösterir)')
+        update(studio / 'engineering-ui.js', 'CAD sadeleştirildi.',
+               'Portable sürümünde STEP yüzeyleri yoktur.')
         old = next(x for x in ui.read_text('utf8').splitlines() if 'Cybenetics yalnız' in x)
         update(ui, old, "          `<p>Portable: yerel eğri önceliklidir. Diğer fanlar için tahmini eğri kullanılır.</p>`+")
         launcher = studio / 'Desktop.cs'

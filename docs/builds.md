@@ -30,6 +30,8 @@ The [O11D EVO RGB specification](https://lian-li.com/product/o11d-evo-rgb/) list
 
 The count shows fans in this example versus available positions at the selected diameter. The O11D, H7 Flow, Flux Pro and APNX V2 examples offer a center control. The Flux Pro control is on the PSU shroud, where a fan can recirculate air inside the case. Other presets omit that control. Check the manufacturer's manual for included fans, bracket positions, GPU cable clearance and other restrictions. The default cable is illustrative.
 
+**If a custom power lead blocks a fan:** open **Dijital ikiz → Kablo ve hortum**. Move the cable waypoint, select **Profile uygula**, then retry **+ Orta fanı tak**. Hiding the cable layer leaves its route unchanged. On the [LANCOOL 217](https://lian-li.com/product/lancool-217/), the shroud has three positions and comes with two fans. The [Vision-M](https://lian-li.com/product/o11-vision-m/) calls for routing above the GPU when lower fans are installed.
+
 ## Continue in the Turkish editor
 
 | Task | Control | What to look for |

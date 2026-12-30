@@ -32,6 +32,19 @@ test('A custom power cable can block the center intake without moving the rail',
   s.twin.viaY=28;
   assert.equal(blocked(),false);
 });
+test('Moving the center fan into a routed lead is blocked even on a custom bracket',()=>{
+  const s=loadProfile('o11d');
+  s.fans.bottom_mid.dir=1;
+  Object.assign(s.twin,{wires:1,viaX:49,viaY:28,viaZ:65});
+  for(const mode of ['bracket','free']){
+    const moved=y=>previewMount(s,'bottom_mid',[0,y,0],mode);
+    assert.equal(moved(5).blocked,false);
+    const contact=moved(60);
+    assert.equal(contact.blocked,true);
+    assert.match(contact.problem,/Alt orta: güç kablosuyla/);
+    assert.equal(previewMount(contact.next,'bottom_mid',[0,0,0],'rail').blocked,false);
+  }
+});
 test('APNX V2: upper, side and bottom radiators, filter removal, rear limit',()=>{
   for(const panel of ['upper','side','bottom','rear']){
     const s=apnx();s.cooler='asus_rog_ryujin_360';s.apnxPanel=panel;fit(s);

@@ -54,11 +54,11 @@ Eski Studio 2–6 profillerini içe aktarırken ilk dosyayı koruyun. V8 kopyas�
 
 ## 6. Alt orta fanı takıp çıkarın
 
-O11D galerisinde **3/3 × 120 mm**, örnekteki üç yuvanın da dolu olduğunu gösterir. Arka fan 1.450 RPM’deyken **Orta fanı çıkar** ile giriş 118,7’den 98,9 CFM’e iner. **Orta fanı tak** ile geri dönün.
+O11D’de **3/3 × 120 mm** üç dolu yuva demektir. Arka fan 1.450 RPM’deyken **Orta fanı çıkar** ile tahmini giriş 118,7’den 98,9 CFM’e iner. **Orta fanı tak** ile geri dönün.
 
-Editörde **Orta fanı düzenle** veya **+ Orta fanı tak** seçeneğini kullanın. **Görünüm → Montaj** yuva çaplarını gösterir. İki yuvalı sırada orta fan seçeneği çıkmaz.
+**Görünüm → Montaj** yuva çaplarını gösterir. İki yuvada orta fan seçeneği yoktur. Kablo çakışırsa **Dijital ikiz → Kablo ve hortum** bölümünde ara noktayı taşıyın. **Profile uygula** ile kaydedip **+ Orta fanı tak** seçeneğini deneyin.
 
-Kutu içeriğini ayrıca kontrol edin. [LANCOOL 217](https://lian-li.com/product/lancool-217/) PSU üstünde üç yuva ve iki fanla gelir. [Vision-M](https://lian-li.com/product/o11-vision-m/) alt fanlarla GPU kablosunu kartın üstünden geçirmenizi ister. Gerçek montajda vida ve kablo payını ölçün.
+[LANCOOL 217](https://lian-li.com/product/lancool-217/) PSU üstünde üç yuva ve iki fanla gelir. [Vision-M](https://lian-li.com/product/o11-vision-m/) alt fanlarla GPU kablosunu kartın üstünden geçirmenizi ister. Kutu içeriğini ve montaj payını kontrol edin.
 
 ![Montaj görünümünde fan çapları ve konumları](media/mount.jpg)
 

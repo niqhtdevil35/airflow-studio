@@ -1,6 +1,6 @@
 import {copy,db,slots,solve,validate,fanPressure,systemPressure,fit} from './engine.js';
 import {library} from './hardware.js';
-import {selectAssembly,assess} from './compatibility.js';
+import {selectAssembly,assess,newCableIssue} from './compatibility.js';
 import {controls,settings,curves,pumps,pressureComparison} from './twin-settings.js';
 import {water,components,spectrum,aging,cables,calibrate,candidates} from './twin.js';
 import {caseInput,sameCaseInput,case8Input} from './case-input.js';
@@ -128,14 +128,19 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
       try{draft=selectAssembly(draft,draft.case);}catch{ /* Show mounting error in the dialog. */ }
     }
   }
-  const t=draft.twin,baseline=solve(s),dialog=$('dialog');
+  const t=draft.twin,baseline=solve(s),mounted=assess(s),dialog=$('dialog');
   modal('Dijital ikiz',`<div class="tTop" id="tTop"></div><div class="tGrid"><div id="tNav">${Object.entries(pages).map(([key,title])=>`<button data-tpage="${key}">${title}</button>`).join('')}</div><div id="tPane"><div id="tFields"></div><div id="tResult"></div></div></div><div class="tFoot"><div id="tError" role="alert"></div><div>${button('tRemove','İkizi kapat')}${button('tReset','Varsayılanlar')}<button id="tApply" class="primary">Profile uygula</button></div></div>`,true);
   dialog.classList.add('twin');
   dialog.addEventListener('close',()=>cancelRead?.(),{once:true});
   const top=$('tTop');
   $('tRemove').hidden=!s.twin;
   $('tRemove').onclick=()=>{const next=copy(s);delete next.twin;delete next.calibration;if(next.panelLayout||db.case[next.case].assembly){delete next.panelLayout;fit(next);}apply(next);};
-  $('tApply').onclick=()=>{if(check())apply(draft);};
+  $('tApply').onclick=()=>{
+    if(!check())return;
+    const conflict=newCableIssue(mounted,assess(draft));
+    if(conflict)return err(conflict);
+    apply(draft);
+  };
   $('tReset').onclick=()=>{Object.assign(t,settings);delete draft.calibration;experiment=null;visualDirty=true;show(page);};
   $('tNav').onclick=e=>{const next=e.target.dataset.tpage;if(next&&check())show(next);};
   function check(){
@@ -195,8 +200,9 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
       }
       $('tSlot').onchange=e=>{fanKey=e.target.value;draw();};
     }else if(page==='routing'){
-      const rows=cables(draft);
+      const rows=cables(draft),contacts=assess(draft).cableIssues;
       panel.innerHTML=`<h3>Güzergâh kontrolü</h3><p>X arkadan öne, Y aşağıdan yukarıya, Z anakarttan cama doğru artar. Ara noktayı sürükleyin veya yüzde girin.</p>`+
+        (contacts.length?`<p class="warm" role="status">${safe(contacts.join(' '))}</p>`:'')+
         (t.wires?`<svg id="tRoute" viewBox="0 0 320 170" aria-label="GPU kablosu ara noktası · şematik"><rect x="1" y="1" width="318" height="168" rx="8" fill="#0a111b" stroke="#36465b"/><path d="M160 96 L${3.2*t.viaX} ${170-1.7*t.viaY} L64 145" stroke="#49ddeb" fill="none" stroke-width="4"/><circle cx="${3.2*t.viaX}" cy="${170-1.7*t.viaY}" r="8" fill="#fff"/></svg>`:'')+
         (rows.length?grid(['Hat','Yol mm','Mevcut mm','Büküm R mm','Pay mm'],rows.map(v=>[v.name,num(v.length),num(v.available),num(v.bend),num(v.margin)]))+`<p class="warm">${rows.some(x=>x.margin<0)?'Kasa dışına taşma. ':''}${rows.some(x=>x.bend!=null&&x.bend<3*x.diameter)?'Tahmini büküm yarıçapı üç çaptan küçük. ':''}${rows.some(x=>x.available&&x.length>x.available)?'Hortum yetersiz. ':''}Üç çap bir ön kontrol varsayımıdır. Üretici sınırlarını kontrol edin.</p>`:'')+
         '<p>AIO hortumları ve etkin güç kabloları tarayıcıdaki 3B akış ağına engel olarak eklenir. Pay, kasa dış sınırına olan mesafedir.</p>';

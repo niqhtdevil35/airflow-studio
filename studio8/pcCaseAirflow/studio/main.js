@@ -73,7 +73,7 @@ import { diagnosis } from './analysis.js';
 import { openLibrary } from './library-ui.js';
 import demo from '../../O11D_RTX4090.json' with { type: 'json' };
 import { quick, sideIntake, dependencies, restore } from './hardware.js';
-import { assess, selectPart,apnx,previewMount } from './compatibility.js';
+import { assess, selectPart, apnx, positionMount, previewMount, checkMountChange } from './compatibility.js';
 import {layout} from './design.js';
 import {engineeringUI} from './engineering-ui.js';
 import {twinUI} from './twin-ui.js';
@@ -244,7 +244,7 @@ let moving = null;
 function dropFan(to) {
   if (moving && to && moving !== to) {
     try {
-      commit(checkedSwap(s, moving, to));
+      commitFans(s, moving, to);
       toast(`${slots[moving]} ve ${slots[to]} yer değiştirdi.`);
     } catch (e) {
       toast(e.message);
@@ -271,13 +271,16 @@ $('undo').insertAdjacentHTML('afterend','<button id="redo">İleri al</button>');
 $('redo').onclick=()=>{if(redo.length){undo.push(copy(s));commit(redo.pop(),false)}};
 $('apnxExample').onclick=()=>{commit(apnx());view.reset();toast('APNX V2 · Sağ ön ve alt giriş, sağ üst ve arka egzoz. Merkezler tahmini.')};
 if(location.hash==='#metrics')Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
-function checkedSwap(profile,from,to){
-  if(from===to)return profile;
-  if(profile.fans[from].locked||profile.fans[to].locked)throw Error('Yer değiştirmeden önce iki yuvanın da kilidini açın.');
-  const next=swap(profile,from,to),old=assess(profile).issues;
-  const warning=assess(next).issues.find(t=>!old.includes(t));
-  if(warning)throw Error(warning);
-  return next;
+function commitFans(next,from,to=from){
+  if(from!==to){
+    if(next.fans[from].locked||next.fans[to].locked)throw Error('Yer değiştirmeden önce iki yuvanın da kilidini açın.');
+    next=swap(next,from,to);
+  }
+  // Compare the final occupied slots with the saved draft, including in-place installs.
+  const inPlace=from && from===to;
+  const check=checkMountChange(s,next,inPlace?next.fans[from].mountMode:'rail');
+  if(check.blocked || (!inPlace && check.problem))throw Error(check.problem);
+  commit(next);
 }
 let comparison,source='Şematik · hızlı model';
 function applyStyle(value){
@@ -575,9 +578,12 @@ function render() {
     const keys=lower.keys.filter(k=>s.fans[k] && !s.fans[k].rad && !s.fans[k].locked);
     const active = keys.every(k => s.fans[k].dir === 1);
     $('lowerLabel').textContent = `${lower.manual ? 'Özel alt sıra' : lower.shroud ? 'PSU üstü' : 'Alt sıra'} · ${lower.keys.length} × ${lower.size} mm`;
-    $('lowerAction').textContent = !keys.length ? 'Sabit' : active ? 'Girişte' : 'Giriş yap';
+    const status=keys.length<lower.keys.length ? `${keys.length} girişte` : 'Girişte';
+    $('lowerAction').textContent = !keys.length ? 'Sabit' : active ? status : 'Giriş yap';
     $('lowerIntake').disabled = active;
-    $('lowerIntake').title = active ? 'Alt fanların tümü giriş yönünde' : 'Tüm alt yuvalara içeri hava üfleyen fan tak';
+    $('lowerIntake').title = !keys.length ? 'Tüm alt yuvalar kilitli veya radyatöre ayrılmış.' :
+      active ? 'Düzenlenebilir alt fanların hepsi giriş yönünde.' :
+      'Kilitli ve radyatöre ayrılmış yuvaları koruyarak diğer alt fanları girişe ayarla.';
   }
   $('fanList').innerHTML = Object.entries(s.fans)
     .map(
@@ -667,11 +673,8 @@ function addIntakes(keys) {
     if (!f || f.rad || f.locked) continue;
     f.dir = 1;
   }
-  const old = assess(s).issues;
-  const warning = assess(next).issues.find(t=>!old.includes(t));
-  if (warning) {toast(warning); return false;}
   delete next.calibration;
-  commit(next);
+  try {commitFans(next);} catch(e) {toast(e.message);return false;}
   return true;
 }
 $('middleFan').onclick = () => {
@@ -720,7 +723,7 @@ function editFan(k) {
     ${input('rpm', 'Devir sınırı', f.rpm, 400, db.fan[f.model].max_rpm, 'RPM', 1)}
     <label><input id="pwm" type="checkbox" ${f.pwm ? 'checked' : ''}> Yüke göre ayarla · %32–100 PWM</label>
     <details><summary>Basınç–debi eğrisi (P–Q)</summary><p>Maksimum devir için her satıra CFM,Pa girin veya CSV açın. Boş bırakırsanız yaklaşık eğri kullanılır.</p><textarea id="curve" aria-label="CFM ve Pa değerleri" placeholder="0,19&#10;25,14&#10;50,0">${f.curve?.map((x) => x.join(',')).join('\n') ?? ''}</textarea><input type="file" id="curveFile" accept=".csv,.txt"></details>
-    <div class="err" id="error"></div><button class="primary" id="apply">${ico(Check)} Değişiklikleri uygula</button>`,
+    <div class="err" id="error" role="alert"></div><button class="primary" id="apply">${ico(Check)} Değişiklikleri uygula</button>`,
   );
   slider('rpm');
   const coords=()=>[0,1,2].map(i=>$('delta'+i).valueAsNumber);
@@ -752,12 +755,10 @@ function editFan(k) {
       saveControl();
       delete f.curve;
       if ($('curve').value.trim()) f.curve = parseCurve($('curve').value);
-      const edit=previewMount(s,k,coords(),$('mountKind').value);
-      if(edit.blocked&&coords().some((v,i)=>v!==(s.mounts?.[k]?.[i]??0)))throw Error(edit.problem);
-      const next=edit.next;
+      const {next}=positionMount(s,k,coords(),$('mountKind').value);
       Object.assign(f,{mountMode:$('mountKind').value,turn:+$('fanTurn').value,spin:$('spin').checked?-1:1,locked:$('lockFan').checked});
       next.fans[k] = f;
-      commit(f.rad ? next : checkedSwap(next, k, $('target').value));
+      commitFans(next,k,f.rad?k:$('target').value);
       backdrop();
     } catch (e) {
       $('error').textContent = e.message;
@@ -1261,7 +1262,12 @@ function showBuilds(start) {
 $('showBuilds').onclick=()=>showBuilds();
 function openRequestedBuild() {
   const requested = selection(location.hash);
-  if (!requested || dialog.open) return;
+  if (!requested) return;
+  if (dialog.open) {
+    // Re-read the URL on close so only the latest requested layout is offered.
+    dialog.addEventListener('close',openRequestedBuild,{once:true});
+    return;
+  }
   // Opening a shared link must never silently overwrite a returning user's draft.
   if (undo.length || store.get('draft', null)) showBuilds(requested);
   else applyBuild(requested);

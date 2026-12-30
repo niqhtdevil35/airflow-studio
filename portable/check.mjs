@@ -39,6 +39,88 @@ try {
     await page.setInputFiles('#jsonFile',file);
     await closeDialog();
   };
+  async function checkLowerRow() {
+    const sample=await readJSON(join(profiles,'o11d.json'));
+    const load=()=>openProfile({name:'routed.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(sample))});
+    const middle='[data-fan="bottom_mid"]', conflict=/Alt orta: güç kablosuyla/;
+    const fan=sample.studio.fans.bottom_mid;
+    fan.dir=0;
+    Object.assign(sample.studio.twin,{wires:1,viaX:49,viaY:10,viaZ:65});
+    await load();
+    const empty=await draft();
+    assert.equal(empty.fans.bottom_mid.dir,0);
+    await click('#library');
+    assert.match(await text('#facts4'),/Portable.*STEP yüzeyleri/);
+    await page.keyboard.press('Escape');
+    await closeDialog();
+    for(const selector of ['#middleFan','#lowerIntake']){
+      await click(selector);
+      assert.match(await text('#toast'),conflict);
+      assert.deepEqual(await draft(),empty);
+    }
+    await click(middle);
+    await click('[data-dir="1"]');
+    await click('#apply');
+    assert.equal(await page.locator('dialog[open]').isVisible(),true,'An occupied cable path must block manual installation');
+    assert.match(await text('#error'),conflict);
+    assert.deepEqual(await draft(),empty);
+    await click('#fanLibrary');
+    assert.match(await text('.libCheck'),conflict);
+    assert.ok(await page.locator('#apply4').isDisabled());
+    await page.keyboard.press('Escape');
+    await closeDialog();
+    await click('[data-fan="rear"]');
+    await page.locator('#target').selectOption('bottom_mid');
+    await click('#apply');
+    assert.match(await text('#error'),conflict);
+    assert.deepEqual(await draft(),empty);
+    await page.keyboard.press('Escape');
+    await closeDialog();
+    const changeRoute=async y=>{
+      await click('#twin');
+      await click('[data-tpage="routing"]');
+      await page.locator('#t_viaY').fill(String(y));
+      await click('#tApply');
+    };
+    await changeRoute(28);
+    await closeDialog();
+    await click(middle);
+    await click('[data-dir="1"]');
+    await click('#apply');
+    await closeDialog();
+    const installed=await draft();
+    assert.equal(installed.fans.bottom_mid.dir,1);
+    assert.equal(installed.twin.viaY,28);
+    await changeRoute(10);
+    assert.match(await text('#tError'),conflict);
+    assert.deepEqual(await draft(),installed);
+    await page.keyboard.press('Escape');
+    await closeDialog();
+    fan.dir=1;
+    fan.mountMode='bracket';
+    sample.studio.twin.viaY=28;
+    await load();
+    await click('#engineering');
+    assert.match(await text('#engSources'),/Portable.*STEP yüzeyleri/);
+    await page.locator('#engPart').selectOption('bottom_mid');
+    await page.locator('[data-param="y"]').fill('60');
+    assert.match(await text('#engIssues'),conflict);
+    assert.ok(await page.locator('#engApply').isDisabled());
+    await page.locator('[data-param="y"]').fill('5');
+    assert.ok(await page.locator('#engApply').isEnabled());
+    await page.keyboard.press('Escape');
+    await closeDialog();
+    fan.dir=0;
+    fan.locked=true;
+    sample.studio.fans.bottom_front.dir=0;
+    await load();
+    await click('#lowerIntake');
+    assert.equal((await draft()).fans.bottom_front.dir,1);
+    assert.equal((await draft()).fans.bottom_mid.dir,0);
+    assert.ok(await page.locator('#lowerIntake').isDisabled());
+    assert.match(await text('#lowerAction'),/2/);
+    assert.doesNotMatch(await page.getAttribute('#lowerIntake','title'),/Alt fanların tümü/);
+  }
   await page.goto(url(site?'./':'Start.html')+'?lang=en');
   assert.match(await page.title(),/Poyraz Flow/);
   const languageLabel = async () => assert.ok((await page.getAttribute('#language','aria-label')).startsWith(await text('#language')));
@@ -174,6 +256,20 @@ try {
     assert.equal(current.fans.bottom_mid?.dir,original.fans.bottom_mid?.dir,file);
     assert.equal(await page.locator('#visionCable').isVisible(),['vm.json','vmd.json'].includes(file),file);
   }
+  await checkLowerRow();
+  // A link opened during an edit should wait for the dialog and ask about the latest selection.
+  const unchanged=await draft();
+  await click('#profiles');
+  await page.goto(editor+'#build/north/950');
+  await page.goto(editor+'#build/o11d/1050/mid-0');
+  assert.ok(await page.locator('#example4').isVisible());
+  await page.keyboard.press('Escape');
+  await page.locator('#gallery #open').waitFor();
+  assert.equal(await text('#gallery #speed'),'1050');
+  assert.equal(await page.getAttribute('#gallery #middle','aria-pressed'),'false');
+  await page.keyboard.press('Escape');
+  await closeDialog();
+  assert.deepEqual(await draft(),unchanged);
   await click('#profiles');
   await click('#example4');
   assert.deepEqual(await bars(),[118.7,81.0]);
@@ -195,7 +291,7 @@ try {
   assert.equal(out.version,8);
   assert.equal(out.studio.fans.rear.rpm,950);
   assert.deepEqual(errors,[]);
-  console.log(`${site || 'Offline'} · Chrome ${browser.version()} · ${files.length} profiles · ${models.length} builds × 19 RPM samples and ${alternate.size} center fan variants · EN/TR, motion, keyboard, draft, A/B, undo/redo and JSON passed`);
+  console.log(`${site || 'Offline'} · Chrome ${browser.version()} · ${files.length} profiles · ${models.length} builds × 19 RPM samples and ${alternate.size} center fan variants · EN/TR, motion, keyboard, draft, cable clearance, A/B, undo/redo and JSON passed`);
 } catch (error) {
   console.error('Browser errors:',errors.map(e=>e.slice(0,320)));
   console.error('Page:',await page.evaluate(()=>({
