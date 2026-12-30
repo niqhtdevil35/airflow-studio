@@ -9,7 +9,7 @@ body:
     id: environment
     attributes:
       label: Version, system and runtime · Sürüm ve ortam
-      placeholder: Studio 6.0, Windows 11, Chrome, offline HTML, 1366 × 768, 125%
+      placeholder: Poyraz Flow 8.0.0-rc.2, Windows 11, Chrome, offline HTML, 1366 × 768, 125%
     validations:
       required: true
   - type: textarea

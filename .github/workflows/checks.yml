@@ -52,8 +52,6 @@ jobs:
         run: node examples/rear-fan.mjs
       - name: Verify residual histories and published figure
         run: python examples/mesh_study.py --check
-      - name: Recompute thermal results from all archived fluxes
-        run: python examples/replay_all.py
       - name: Check documentation links and tutorial values
         run: python examples/check_docs.py
       - name: Test Studio 8 and build Portable on Windows
@@ -62,5 +60,17 @@ jobs:
       - name: Test Studio 8 and build Portable on Linux
         if: runner.os == 'Linux'
         run: python portable/build.py dist --test
+      - name: Install locked browser test runner
+        run: npm ci --prefix portable --ignore-scripts --no-audit --no-fund
+      - name: Exercise the delivered app in offline Chrome
+        run: node portable/check.mjs dist
+      - name: Check exact npm package contents
+        if: runner.os == 'Linux'
+        run: |
+          cp portable/package.json dist/
+          npm pack ./dist --ignore-scripts
+          python portable/check_package.py dist ./*.tgz
+      - name: Recompute thermal results from all archived fluxes
+        run: python examples/replay_all.py
       - name: Build offline HTML in the disposable checkout
         run: npm run build --prefix studio6/pcCaseAirflow/studio

@@ -402,7 +402,7 @@ export function monitoring({ s, modal, apply, sensorReport }, sample) {
   modal(
     'Ölçüm ve kalibrasyon',
     `<div class="choices"><button id="liveRead" class="sub">Canlı okumayı başlat</button><button id="csvRead" class="sub">CSV aç</button></div>
-    <p id="readStatus">Canlı ölçüm için AirflowStudio.exe ve LibreHardwareMonitor WMI veya liquidctl gerekir. Yalnızca okuma yapılır.</p><div id="telemetry"></div><div id="bindings" class="labGrid" hidden></div>
+    <p id="readStatus">Canlı ölçüm için PoyrazFlow.exe ve LibreHardwareMonitor WMI veya liquidctl gerekir. Yalnızca okuma yapılır.</p><div id="telemetry"></div><div id="bindings" class="labGrid" hidden></div>
     <h3>Isıl direnç düzeltmesi</h3><p>Aynı oda sıcaklığında ve aynı donanımla ölçülen kararlı yükleri girin. Her satır: CPU °C; GPU °C; CPU W; GPU W. Ayrı bir kayıtla doğrulayın.</p>
     <textarea id="records" aria-label="Kalibrasyon kayıtları" placeholder="65;72;80;260">${sample?.join(';') ?? ''}</textarea>
     <button class="sub" id="clearCalib" ${s.calibration ? '' : 'disabled'}>Düzeltmeyi kaldır</button>${confirmButton('Düzeltmeyi hesapla')}<div id="fitReport"></div>`,
@@ -432,7 +432,7 @@ export function monitoring({ s, modal, apply, sensorReport }, sample) {
     busy = true;
     try {
       if (location.hostname !== '127.0.0.1')
-        throw Error('Canlı ölçüm için AirflowStudio.exe dosyasını açın. Burada CSV kullanabilirsiniz.');
+        throw Error('Canlı ölçüm için PoyrazFlow.exe dosyasını açın. Burada CSV kullanabilirsiniz.');
       const resp = await fetch('/sensors', {
         headers: { 'X-Airflow': 'studio' },
         cache: 'no-store',

@@ -1,6 +1,6 @@
 import {copy,db,slots,solve,validate,fanPressure,systemPressure,fit} from './engine.js';
 import {library} from './hardware.js';
-import {selectAssembly,assess} from './compatibility.js';
+import {selectAssembly,assess,newCableIssue} from './compatibility.js';
 import {controls,settings,curves,pumps,pressureComparison} from './twin-settings.js';
 import {water,components,spectrum,aging,cables,calibrate,candidates} from './twin.js';
 import {caseInput,sameCaseInput,case8Input} from './case-input.js';
@@ -128,14 +128,19 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
       try{draft=selectAssembly(draft,draft.case);}catch{ /* Show mounting error in the dialog. */ }
     }
   }
-  const t=draft.twin,baseline=solve(s),dialog=$('dialog');
+  const t=draft.twin,baseline=solve(s),mounted=assess(s),dialog=$('dialog');
   modal('Dijital ikiz',`<div class="tTop" id="tTop"></div><div class="tGrid"><div id="tNav">${Object.entries(pages).map(([key,title])=>`<button data-tpage="${key}">${title}</button>`).join('')}</div><div id="tPane"><div id="tFields"></div><div id="tResult"></div></div></div><div class="tFoot"><div id="tError" role="alert"></div><div>${button('tRemove','İkizi kapat')}${button('tReset','Varsayılanlar')}<button id="tApply" class="primary">Profile uygula</button></div></div>`,true);
   dialog.classList.add('twin');
   dialog.addEventListener('close',()=>cancelRead?.(),{once:true});
   const top=$('tTop');
   $('tRemove').hidden=!s.twin;
   $('tRemove').onclick=()=>{const next=copy(s);delete next.twin;delete next.calibration;if(next.panelLayout||db.case[next.case].assembly){delete next.panelLayout;fit(next);}apply(next);};
-  $('tApply').onclick=()=>{if(check())apply(draft);};
+  $('tApply').onclick=()=>{
+    if(!check())return;
+    const conflict=newCableIssue(mounted,assess(draft));
+    if(conflict)return err(conflict);
+    apply(draft);
+  };
   $('tReset').onclick=()=>{Object.assign(t,settings);delete draft.calibration;experiment=null;visualDirty=true;show(page);};
   $('tNav').onclick=e=>{const next=e.target.dataset.tpage;if(next&&check())show(next);};
   function check(){
@@ -195,8 +200,9 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
       }
       $('tSlot').onchange=e=>{fanKey=e.target.value;draw();};
     }else if(page==='routing'){
-      const rows=cables(draft);
+      const rows=cables(draft),contacts=assess(draft).cableIssues;
       panel.innerHTML=`<h3>Güzergâh kontrolü</h3><p>X arkadan öne, Y aşağıdan yukarıya, Z anakarttan cama doğru artar. Ara noktayı sürükleyin veya yüzde girin.</p>`+
+        (contacts.length?`<p class="warm" role="status">${safe(contacts.join(' '))}</p>`:'')+
         (t.wires?`<svg id="tRoute" viewBox="0 0 320 170" aria-label="GPU kablosu ara noktası · şematik"><rect x="1" y="1" width="318" height="168" rx="8" fill="#0a111b" stroke="#36465b"/><path d="M160 96 L${3.2*t.viaX} ${170-1.7*t.viaY} L64 145" stroke="#49ddeb" fill="none" stroke-width="4"/><circle cx="${3.2*t.viaX}" cy="${170-1.7*t.viaY}" r="8" fill="#fff"/></svg>`:'')+
         (rows.length?grid(['Hat','Yol mm','Mevcut mm','Büküm R mm','Pay mm'],rows.map(v=>[v.name,num(v.length),num(v.available),num(v.bend),num(v.margin)]))+`<p class="warm">${rows.some(x=>x.margin<0)?'Kasa dışına taşma. ':''}${rows.some(x=>x.bend!=null&&x.bend<3*x.diameter)?'Tahmini büküm yarıçapı üç çaptan küçük. ':''}${rows.some(x=>x.available&&x.length>x.available)?'Hortum yetersiz. ':''}Üç çap bir ön kontrol varsayımıdır. Üretici sınırlarını kontrol edin.</p>`:'')+
         '<p>AIO hortumları ve etkin güç kabloları tarayıcıdaki 3B akış ağına engel olarak eklenir. Pay, kasa dış sınırına olan mesafedir.</p>';
@@ -341,7 +347,7 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
         if(id&&id!==draft.cpu){$('tDevices').insertAdjacentHTML('beforeend',button('tUseCPU',safe(db.cpu[id].name)+' · taslağa al'));$('tUseCPU').onclick=()=>{draft.cpu=id;delete draft.calibration;experiment=null;draw();};}
       };devices();
       $('tDetect').onclick=async e=>{
-        if(location.origin!=='http://127.0.0.1:17848'){err('Donanım okumak için AirflowStudio.exe içinden açın.');return;}
+        if(location.origin!=='http://127.0.0.1:17848'){err('Donanım okumak için PoyrazFlow.exe içinden açın.');return;}
         const b=e.target;b.disabled=true;
         if($('tAuto'))$('tAuto').disabled=$('tRecord').disabled=true;
         const controller=new AbortController(),cancel=()=>{controller.abort();cancelRead=undefined;};
@@ -373,7 +379,7 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
       $('tGoal').onchange=()=>{$('tOptions').innerHTML='';};
     }else if(page==='report'){
       const h=water(t,r),end=aging(draft).at(-1);
-      const body=`<h2>Airflow Studio 6.0 · Tasarım raporu</h2><p>${new Date().toLocaleDateString('tr-TR')} · ${safe(db.case[draft.case].name)} · Geometri ${safe(db.case[draft.case].grade||'D')} · ${draft.room} °C oda</p><p>${['cpu','cooler','gpu','board','psu','ram'].filter(k=>draft[k]).map(k=>safe(db[k][draft[k]].name)).join(' · ')}</p><h3>Hızlı model · tahmin</h3>`+
+      const body=`<h2>Poyraz Flow ${RELEASE} · Tasarım raporu</h2><p>${new Date().toLocaleDateString('tr-TR')} · ${safe(db.case[draft.case].name)} · Geometri ${safe(db.case[draft.case].grade||'D')} · ${draft.room} °C oda</p><p>${['cpu','cooler','gpu','board','psu','ram'].filter(k=>draft[k]).map(k=>safe(db[k][draft[k]].name)).join(' · ')}</p><h3>Hızlı model · tahmin</h3>`+
         grid(['CPU','GPU','Giriş','Egzoz','Basınç','Fan sesi'],[[`${r.w} W / ${num(r.cpuT)} °C`,`${r.g} W / ${num(r.gpuT)} °C`,num(r.input)+' CFM',num(r.output)+' CFM',num(r.p,3)+' Pa',num(r.noise)+' dBA']])+grid(['Yuva','Model','Yön','RPM','CFM','Eğri'],Object.entries(r.fans).map(([k,f])=>[slots[k],safe(db.fan[f.model].name),f.dir>0?'Giriş':'Çıkış',f.rpm,num(f.q),origin(f)]))+
         `<p>${safe(assess(draft).issues.join(' · ')||'Geçerli montaj kontrollerinde uyarı yok.')} ${r.limited?'Isıl sınır etkin.':''} ${r.unstable?'Kontrol kararsız.':''}</p><p>${t.months} ayda tahmini filtre yükü ${num(end.collected)} g. Bağımsız sıvı devresi: ${h?num(h.q,2)+' L/dk, '+num(h.drop,2)+' kPa':'pompa kapalı'}.</p>${experiment?checkResult():`<p>Bağımsız ölçüm karşılaştırması bu oturumda yok. ${draft.calibration?'Profilde sıcaklık düzeltmesi var.':''}</p>`}<h3>Referans deney · O11D EVO RGB · 510 W</h3>${validationTable()}<p>Sabit arşiv: 4.500 iterasyon, SST, kutu geometrisi ve tek yönlü ısı hesabı. Son 200 iterasyonda 10⁻⁵ eşiğini referansta orta ağ, düşük gevşetme katsayılı kontrol deneyinde ince ağ aşmıştır. Ağ bağımsızlığı gösterilemedi. Blok ortalamaları yonga sıcaklığı olarak yorumlanamaz.</p>`;
       panel.innerHTML=`<div id="tReport">${body}</div>${button('tPrint','Yazdır / PDF kaydet')}${button('tData','Sonuçları JSON indir')}`;

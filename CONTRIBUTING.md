@@ -1,12 +1,19 @@
-# Contributing to Airflow Studio
+# Contributing to Poyraz Flow
 
-[Start with the app](README.md) · [Türkçe başlangıç](docs/TR.md) · [Experiment guide](docs/lab.md)
+[Start with the app](README.md) · [Türkçe başlangıç](docs/guide.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Report a security issue privately](SECURITY.md)
 
 English and Turkish are welcome. Use [Discussions](https://github.com/niqhtdevil35/airflow-studio/discussions) for questions and proposals, [Issues](https://github.com/niqhtdevil35/airflow-studio/issues/new/choose) for reproducible problems. Remove usernames, serial numbers, private file paths and sensor IDs from anything you post. Do not upload someone else's CAD or full hardware logs.
 
-## Studio 8.0 RC
+## Poyraz Flow 8.0 RC
 
-Follow the [Portable build and test instructions](studio8/README.md). Keep changes to the candidate under `studio8/pcCaseAirflow`. Its files take precedence over the shared 6.0 sources during assembly. Review the offline HTML with the [illustrated guide](docs/guide.md). The commands below cover the shared 6.0 baseline.
+Follow the [Portable build and test instructions](studio8/README.md). Edit the [gallery](studio8/gallery/), [profiles](studio8/profiles/) or [editor](studio8/pcCaseAirflow/studio/) in the 8.0 tree. Its files take precedence over the shared 6.0 sources during assembly. Review the offline HTML with the [illustrated guide](docs/guide.md). The commands below cover the shared 6.0 baseline.
+
+### Add a guided build
+
+1. Start with an existing case in the editor. Use public catalogue parts, check the mounting warnings and set a fixed rear exhaust speed from 600 to 1,500 RPM in steps of 50. The fan must support the whole range. Export V8 JSON, remove private data and verify `parts` is empty.
+2. Add `studio8/profiles/<id>.json`, a row in [models.json](studio8/gallery/models.json) and a matching transparent `<id>.webp` in the gallery. Use `front` or `side` with bottom intake for the current diagrams. Include a source and any uncertainties in the PR. [How to refresh renders](studio8/README.md#refresh-gallery-images).
+3. Build again. [prepare.mjs](studio8/gallery/prepare.mjs) verifies component labels, solves each profile, checks guided layouts and samples the fan range. Compare the displayed estimates with the 3D editor at 950 RPM. Update profile counts, the picker layout, docs and screenshots together.
+4. Include an anonymized example or a clear reproduction. A model name alone does not establish supported fan positions, airflow, dimensions or thermal performance.
 
 ## Start small
 

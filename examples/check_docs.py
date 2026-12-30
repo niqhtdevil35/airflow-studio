@@ -4,12 +4,14 @@ import subprocess
 from urllib.parse import unquote, urlsplit
 from mesh_study import ROOT, study
 
-pages = ['README.md', 'CONTRIBUTING.md', 'NOTICE.md', 'docs/TR.md', 'docs/lab.md', 'docs/guide.md', 'studio8/README.md', 'portable/README.md']
+pages = ['README.md', 'CONTRIBUTING.md', 'NOTICE.md', 'docs/TR.md', 'docs/lab.md', 'docs/guide.md',
+         'studio8/README.md', 'portable/README.md', 'docs/builds.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md']
 texts = {page: (ROOT / page).read_text(encoding='utf-8') for page in pages}
 tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
 links = 0
 for page, body in texts.items():
-    for target in re.findall(r'\]\(([^)]+)\)', body):
+    targets = re.findall(r'\]\(([^)]+)\)', body) + re.findall(r'(?:srcset|src|href)="([^"]+)"', body)
+    for target in targets:
         url = urlsplit(target)
         if url.scheme or not url.path:
             continue

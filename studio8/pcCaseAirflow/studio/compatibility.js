@@ -11,15 +11,28 @@ export function apnx(){
   for(const [key,f] of Object.entries(s.fans))f.dir=/^(side|bottom)/.test(key)?1:-1;
   return validate(s);
 }
-export function previewMount(s,key,offset,mode='rail',auto=false){
+// Imported drafts may already have warnings. Allow users to fix them one at a time.
+export function newCableIssue(before,after){
+  return after.cableIssues.find(issue=>!before.cableIssues.includes(issue));
+}
+export function checkMountChange(s,next,mode='rail'){
+  const before=assess(s),after=assess(next);
+  const cable=newCableIssue(before,after);
+  const fresh=after.issues.filter(t=>!before.issues.includes(t));
+  const problem=cable??fresh.find(t=>!t.includes('bilinmiyor'))??fresh[0];
+  // A custom bracket can depart from the rail, but cannot pass through a power lead.
+  const blocked=!!cable || (mode==='rail' && !!problem && !problem.includes('bilinmiyor'));
+  return {problem,blocked};
+}
+export function positionMount(s,key,offset,mode='rail',auto=false){
   const g=layout(s),a=g.fans.find(f=>f.key===key),group=g.fans.filter(f=>f===a||s.fans[key].rad&&s.fans[f.key].rad);
   if(mode==='rail'&&Math.abs(dot(offset,a.normal))>.01)throw Error('Normal kayma için özel braket veya serbest deney seçin.');
   if(auto&&mode==='rail')offset=snap(group,offset);
-  const next=validate(moveGroup(s,key,offset,mode)),geo=layout(next),issues=assess(next).issues;
-  const before=assess(s).issues;
-  const fresh=issues.filter(t=>!before.includes(t));
-  const problem=fresh.find(t=>!t.includes('bilinmiyor'))??fresh[0];
-  return {next,offset,problem,blocked:mode==='rail'&&!!problem&&!problem.includes('bilinmiyor')};
+  return {next:validate(moveGroup(s,key,offset,mode)),offset};
+}
+export function previewMount(s,key,offset,mode='rail',auto=false){
+  const edit=positionMount(s,key,offset,mode,auto);
+  return {...edit,...checkMountChange(s,edit.next,mode)};
 }
 
 export function selectPart(s, k, id, slot, front = s.frontRad, table = s.case===id&&s.panelLayout) {
@@ -115,7 +128,7 @@ export function clearance(s, g = layout(s)) {
     mother = db.board[s.board],
     ram = db.ram[s.ram],
     power = db.psu[s.psu];
-  const issues = [],
+  const issues = [], cableIssues = [],
     checks = [];
   const table=panelTable(s);
   if(s.apnxPanel==='bottom'&&s.design.bottom!==0)issues.push('APNX V2: alt radyatör için alt toz filtresi çıkarılmalı. Filtre oranını sıfırlayın.');
@@ -132,6 +145,11 @@ export function clearance(s, g = layout(s)) {
   }
   for(const a of g.occupied){
     const offset=s.mounts?.[a.key];
+    if (a.panel==='bottom' && s.twin?.wires && routeContacts(s,g,a).includes('Kablo')) {
+      const issue=`${slots[a.key]}: güç kablosuyla çakışıyor. Dijital ikiz → Kablo ve hortum bölümünden güzergâhı değiştirin.`;
+      issues.push(issue);
+      cableIssues.push(issue);
+    }
     if(!offset||a.panel==='aux')continue;
     if(offset.some(v=>Math.abs(v)>.01)){
       for(const part of [s.board&&g.board,s.board&&g.vrm,...(s.ram?g.ram:[])].filter(Boolean)){
@@ -239,11 +257,11 @@ export function clearance(s, g = layout(s)) {
     if (power.watts < db.cpu[s.cpu].tdp_watts + gpu.tdp_watts + 80)
       issues.push('PSU gücü CPU + GPU + 80 W tahmininin altında.');
   }
-  return { checks, issues };
+  return { checks, issues, cableIssues };
 }
 export function assess(s) {
   const error = incompatibility(s);
-  if (error) return { error, issues: [error], checks: [] };
+  if (error) return { error, issues: [error], checks: [], cableIssues: [] };
   const g = layout(s),
     result = clearance(s, g);
   result.issues.unshift(

@@ -4,6 +4,8 @@ Scope: This license applies only to original project-authored source code. Third
 
 The project license is [MIT](LICENSE). The scope above is unchanged from the original project notice. A bundle can contain material from several sources. Check the exact inputs before publishing a modified build or a dataset.
 
+Poyraz Flow is the new name of Airflow Studio. Its Portable gallery uses the application's own simplified renders. The gallery images are cropped, with contrast and saturation adjusted. Brand and model names identify example components; no manufacturer affiliation, endorsement or verified fit is implied. Vendor STEP surfaces and external fan test tables are omitted from the two Portable HTML files and Windows companion. The source archive includes older inputs. Each HTML file embeds dependency and data notices.
+
 | Material | Source and terms | What to keep or verify |
 |---|---|---|
 | Hardware records | Doc Oliver, [PC Part Dataset](https://github.com/docyx/pc-part-dataset), [MIT notice](studio6/pcCaseAirflow/studio/Database/LICENSE.txt) | Keep the copyright and permission notice. Studio filters and normalizes records. |

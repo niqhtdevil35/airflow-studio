@@ -73,10 +73,11 @@ import { diagnosis } from './analysis.js';
 import { openLibrary } from './library-ui.js';
 import demo from '../../O11D_RTX4090.json' with { type: 'json' };
 import { quick, sideIntake, dependencies, restore } from './hardware.js';
-import { assess, selectPart,apnx,previewMount } from './compatibility.js';
+import { assess, selectPart, apnx, positionMount, previewMount, checkMountChange } from './compatibility.js';
 import {layout} from './design.js';
 import {engineeringUI} from './engineering-ui.js';
 import {twinUI} from './twin-ui.js';
+import {explorer, profileAt, selection} from './gallery/explorer.js';
 
 const $ = (id) => document.getElementById(id),
   dialog = $('dialog');
@@ -184,11 +185,14 @@ const presets = loads
   )
   .join('');
 const logo = `<svg class="logo" width="34" height="34" viewBox="-19 -19 38 38" fill="currentColor" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<path transform="rotate(${i * 60})" d="M-1 -4 Q-7 -10 2 -17 Q10 -18 14 -11 Q4 -15 3 -3Z"/>`).join('')}<circle r="2.8"/></svg>`;
-$('studio').innerHTML = `<header><div class="brand">${logo}<strong>Airflow <span>Studio</span></strong></div>
+$('studio').innerHTML = `<header><div class="brand">${logo}<strong>Poyraz <span>Flow</span></strong></div>
 <nav>${btn('home', Box, 'Simülatör', 'nav active')}${btn('lab', SlidersHorizontal, 'Tasarım', 'nav')}${btn('compare', ChartColumn, 'Karşılaştır', 'nav')}${btn('cfd', Layers, 'OpenFOAM', 'nav')}</nav>
 <div class="actions">${btn('help', CircleHelp, 'Model bilgisi')}${btn('profiles', FolderOpen, 'Profiller', 'sub')}${btn('save', Save, 'Kaydet', 'primary')}</div></header>
 <main><aside class="left">
 <section class="hardware">${head(Cpu, 'Donanım', '<button class="badge" id="library">' + ico(Box, 15) + 'Katalog</button>' + btn('reset', RotateCcw, 'Varsayılana dön'))}
+<button id="showBuilds">${ico(Wind,19)}Hazır sistemler${ico(ChevronRight,16)}</button>
+<button id="middleFan" hidden><span></span><b></b></button>
+<p id="visionCable" hidden>Alt fanlarla GPU kablosunu kartın üstünden geçirin. M-ATX anakartın ikinci PCIe yuvasında dört yuva kalınlığında kart varsa alt fan kullanmayın.</p>
 <div class="fields">${parts
   .map(
     ([k, icon, title]) =>
@@ -235,12 +239,12 @@ ${input('room', 'Oda sıcaklığı', s.room, 10, 40, '°C', 0.5)}</section>
 <div id="temps"></div><div id="plot"></div><div id="extra"></div></section>
 <section class="balance">${head(Wind, 'Hava dengesi')}<div id="bars"></div><div id="stats"></div>
 <button class="primary optimize" id="optimize">${ico(Sparkles, 19)} Otomatik optimize et</button></section></aside></main>
-<footer><span>${ico(Box, 14)} <b id="caseLabel"></b><i></i> <span id="volume"></span></span><span id="engine">${ico(Activity, 15)} Hızlı model · Yerel hesaplama</span><span><button id="undo">${ico(Undo2, 14)} Geri al</button><i></i>Airflow Studio ${RELEASE}</span></footer>`;
+<footer><span>${ico(Box, 14)} <b id="caseLabel"></b><i></i> <span id="volume"></span></span><span id="engine">${ico(Activity, 15)} Hızlı model · Yerel hesaplama</span><span><button id="undo">${ico(Undo2, 14)} Geri al</button><i></i>Poyraz Flow ${RELEASE}</span></footer>`;
 let moving = null;
 function dropFan(to) {
   if (moving && to && moving !== to) {
     try {
-      commit(checkedSwap(s, moving, to));
+      commitFans(s, moving, to);
       toast(`${slots[moving]} ve ${slots[to]} yer değiştirdi.`);
     } catch (e) {
       toast(e.message);
@@ -267,13 +271,16 @@ $('undo').insertAdjacentHTML('afterend','<button id="redo">İleri al</button>');
 $('redo').onclick=()=>{if(redo.length){undo.push(copy(s));commit(redo.pop(),false)}};
 $('apnxExample').onclick=()=>{commit(apnx());view.reset();toast('APNX V2 · Sağ ön ve alt giriş, sağ üst ve arka egzoz. Merkezler tahmini.')};
 if(location.hash==='#metrics')Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
-function checkedSwap(profile,from,to){
-  if(from===to)return profile;
-  if(profile.fans[from].locked||profile.fans[to].locked)throw Error('Yer değiştirmeden önce iki yuvanın da kilidini açın.');
-  const next=swap(profile,from,to),old=assess(profile).issues;
-  const warning=assess(next).issues.find(t=>!old.includes(t));
-  if(warning)throw Error(warning);
-  return next;
+function commitFans(next,from,to=from){
+  if(from!==to){
+    if(next.fans[from].locked||next.fans[to].locked)throw Error('Yer değiştirmeden önce iki yuvanın da kilidini açın.');
+    next=swap(next,from,to);
+  }
+  // Compare the final occupied slots with the saved draft, including in-place installs.
+  const inPlace=from && from===to;
+  const check=checkMountChange(s,next,inPlace?next.fans[from].mountMode:'rail');
+  if(check.blocked || (!inPlace && check.problem))throw Error(check.problem);
+  commit(next);
 }
 let comparison,source='Şematik · hızlı model';
 function applyStyle(value){
@@ -553,14 +560,30 @@ function render() {
   $('count').textContent =
     `${Object.values(r.fans).filter((f) => f.rpm).length} / ${Object.keys(s.fans).length} aktif`;
   const lower = bottomRow(s);
+  const middle = s.fans.bottom_mid;
+  const shortcut = $('middleFan');
+  shortcut.hidden = !middle;
+  $('visionCable').hidden = !['vm','vmd'].includes(db.case[s.case].assembly) ||
+    !lower?.keys.some(k=>s.fans[k]?.dir);
+  if (middle) {
+    const row = Object.entries(s.fans).filter(([key])=>key.startsWith('bottom_'));
+    const count = row.filter(([,fan])=>fan.dir).length;
+    shortcut.firstElementChild.textContent = `${lower?.shroud?'PSU üstü':'Alt sıra'} · ${count}/${row.length} fan`;
+    shortcut.lastElementChild.textContent = middle.rad?'Radyatör':middle.locked?'Kilitli':middle.dir?'Orta fanı düzenle':'+ Orta fanı tak';
+    shortcut.title = `${slots.bottom_mid} · ${db.fan[middle.model].size} mm · ${dirName(middle.dir)}`;
+  }
   $('setLower').hidden = !canSetBottom(s);
   $('lowerIntake').hidden = !lower;
   if (lower) {
-    const active = lower.keys.every(k => s.fans[k].dir === 1);
+    const keys=lower.keys.filter(k=>s.fans[k] && !s.fans[k].rad && !s.fans[k].locked);
+    const active = keys.every(k => s.fans[k].dir === 1);
     $('lowerLabel').textContent = `${lower.manual ? 'Özel alt sıra' : lower.shroud ? 'PSU üstü' : 'Alt sıra'} · ${lower.keys.length} × ${lower.size} mm`;
-    $('lowerAction').textContent = active ? 'Girişte' : 'Giriş yap';
+    const status=keys.length<lower.keys.length ? `${keys.length} girişte` : 'Girişte';
+    $('lowerAction').textContent = !keys.length ? 'Sabit' : active ? status : 'Giriş yap';
     $('lowerIntake').disabled = active;
-    $('lowerIntake').title = active ? 'Alt fanların tümü giriş yönünde' : 'Tüm alt yuvalara içeri hava üfleyen fan tak';
+    $('lowerIntake').title = !keys.length ? 'Tüm alt yuvalar kilitli veya radyatöre ayrılmış.' :
+      active ? 'Düzenlenebilir alt fanların hepsi giriş yönünde.' :
+      'Kilitli ve radyatöre ayrılmış yuvaları koruyarak diğer alt fanları girişe ayarla.';
   }
   $('fanList').innerHTML = Object.entries(s.fans)
     .map(
@@ -643,14 +666,28 @@ $('setLower').onclick = () => {
   $('saveLower').onclick=()=>{commit(next);backdrop();};
   preview();
 };
+function addIntakes(keys) {
+  const next = copy(s);
+  for (const key of keys) {
+    const f = next.fans[key];
+    if (!f || f.rad || f.locked) continue;
+    f.dir = 1;
+  }
+  delete next.calibration;
+  try {commitFans(next);} catch(e) {toast(e.message);return false;}
+  return true;
+}
+$('middleFan').onclick = () => {
+  const fan = s.fans.bottom_mid;
+  if (!fan) return;
+  if (fan.dir || fan.locked || fan.rad) return editFan('bottom_mid');
+  if (addIntakes(['bottom_mid'])) toast(`Alt orta · ${db.fan[fan.model].name} · Giriş`);
+};
 $('lowerIntake').onclick = () => {
   const lower = bottomRow(s);
   if (!lower) return;
-  change(next => {
-    for (const key of lower.keys) next.fans[key].dir = 1;
-    delete next.calibration;
-  });
-  toast(`${lower.keys.length} alt fan giriş yönüne ayarlandı.`);
+  const keys = lower.keys.filter(k=>s.fans[k]&&!s.fans[k].rad&&!s.fans[k].locked&&s.fans[k].dir!==1);
+  if (keys.length && addIntakes(keys)) toast(`${keys.length} alt fan giriş yönüne ayarlandı.`);
 };
 function editFan(k) {
   const socket=layout(s).fans.find(a=>a.key===k),m=socket.surface;
@@ -686,7 +723,7 @@ function editFan(k) {
     ${input('rpm', 'Devir sınırı', f.rpm, 400, db.fan[f.model].max_rpm, 'RPM', 1)}
     <label><input id="pwm" type="checkbox" ${f.pwm ? 'checked' : ''}> Yüke göre ayarla · %32–100 PWM</label>
     <details><summary>Basınç–debi eğrisi (P–Q)</summary><p>Maksimum devir için her satıra CFM,Pa girin veya CSV açın. Boş bırakırsanız yaklaşık eğri kullanılır.</p><textarea id="curve" aria-label="CFM ve Pa değerleri" placeholder="0,19&#10;25,14&#10;50,0">${f.curve?.map((x) => x.join(',')).join('\n') ?? ''}</textarea><input type="file" id="curveFile" accept=".csv,.txt"></details>
-    <div class="err" id="error"></div><button class="primary" id="apply">${ico(Check)} Değişiklikleri uygula</button>`,
+    <div class="err" id="error" role="alert"></div><button class="primary" id="apply">${ico(Check)} Değişiklikleri uygula</button>`,
   );
   slider('rpm');
   const coords=()=>[0,1,2].map(i=>$('delta'+i).valueAsNumber);
@@ -718,12 +755,10 @@ function editFan(k) {
       saveControl();
       delete f.curve;
       if ($('curve').value.trim()) f.curve = parseCurve($('curve').value);
-      const edit=previewMount(s,k,coords(),$('mountKind').value);
-      if(edit.blocked&&coords().some((v,i)=>v!==(s.mounts?.[k]?.[i]??0)))throw Error(edit.problem);
-      const next=edit.next;
+      const {next}=positionMount(s,k,coords(),$('mountKind').value);
       Object.assign(f,{mountMode:$('mountKind').value,turn:+$('fanTurn').value,spin:$('spin').checked?-1:1,locked:$('lockFan').checked});
       next.fans[k] = f;
-      commit(f.rad ? next : checkedSwap(next, k, $('target').value));
+      commitFans(next,k,f.rad?k:$('target').value);
       backdrop();
     } catch (e) {
       $('error').textContent = e.message;
@@ -1200,3 +1235,46 @@ for (const [id, fn] of Object.entries({
 render();
 transport();
 updateMode();
+
+function applyBuild(choice) {
+  mode = 'flow';
+  commit(validate(profileAt(choice).studio));
+  for (const el of document.querySelectorAll('[data-layer]')) el.checked = true;
+  view.layers([]);
+  applyStyle('flow');
+  view.reset();
+  comparison = undefined;
+  $('switchAB').disabled = true;
+  $('switchAB').textContent = 'A/B';
+  if (dialog.open) backdrop();
+  toast(`${db.case[s.case].name} · Arka fan ${s.fans.rear.rpm} RPM`);
+}
+
+function showBuilds(start) {
+  dialog.className = 'builds';
+  dialog.setAttribute('aria-label', 'Hazır sistemler');
+  dialog.innerHTML = '<div id="gallery"></div>';
+  const dispose = explorer($('gallery'), {start, apply:applyBuild, close:backdrop});
+  dialog.addEventListener('close', dispose, {once:true});
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+$('showBuilds').onclick=()=>showBuilds();
+function openRequestedBuild() {
+  const requested = selection(location.hash);
+  if (!requested) return;
+  if (dialog.open) {
+    // Re-read the URL on close so only the latest requested layout is offered.
+    dialog.addEventListener('close',openRequestedBuild,{once:true});
+    return;
+  }
+  // Opening a shared link must never silently overwrite a returning user's draft.
+  if (undo.length || store.get('draft', null)) showBuilds(requested);
+  else applyBuild(requested);
+  try { history.replaceState(null, '', location.href.split('#')[0]); } catch { /* file URL */ }
+}
+openRequestedBuild();
+window.addEventListener('hashchange',openRequestedBuild);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e=>{
+  if (e.matches && view.playing) {view.toggle();transport();}
+});
