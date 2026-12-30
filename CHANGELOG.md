@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Hardware Lab on RC8
+
+- Eight [showcase builds](docs/builds.md) with offline product renders, bilingual notes and regenerated fan-network samples. Flagship Gaming opens on first use. Existing drafts, reference URLs and archived catalog IDs remain available.
+- [GPU workshop](docs/hardware/README.md): bracket selection, kit stops, experimental tilt, per-fan glass gaps, obstruction and riser diagnostics. The detailed solvers reject unsupported bracket geometry. Physical clearances and thermal response remain unverified.
+- [Evidence register](docs/hardware/sources.md), local search, opt-in OpenCode tools and offline regression tests. Historical benchmark reports omit device identifiers.
+
 ## Unreleased · Poyraz Flow 8 RC8 candidate
 
 ### Added

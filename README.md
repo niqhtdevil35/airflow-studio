@@ -4,9 +4,17 @@ Place fans in a 3D PC case, compare airflow layouts and see where estimates, sim
 
 **[Try the live O11D](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450)** · **[Download RC2](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2)** · [Türkçe](README.tr.md) · [Resimli kılavuz](docs/guide.md)
 
-![APNX V2 model in the RC8 editor, showing the side intakes, twin tower cooler and bottom fans](docs/rc8/cover.webp)
+![Hardware Lab: RTX 5090 Founders Edition in the O11D EVO RGB editor](docs/hardware/images/cover.webp)
 
-**RC8 is under review.** The live gallery and published downloads are RC2. The images here show the [RC8 candidate](docs/rc8/release-notes.md). [Watch the silent 8-second comparison](docs/rc8/compare.mp4) · [See the stills](docs/rc8/gallery.md)
+**Hardware Lab is a preview built on RC8.** The live gallery and published downloads are RC2. [Build the preview](studio8/README.md) to open eight new systems, from a compact dual-fan desktop card to a professional workstation. [Browse the builds](docs/builds.md) · [RC8 comparison video](docs/rc8/compare.mp4)
+
+## How much room do the GPU fans have?
+
+![Same camera, O11D and RTX 5090 FE: horizontal and VG4v4 vertical](docs/hardware/images/pair.webp)
+
+Open **GPU · Mount orientation**. Choose a bracket or preview an experimental tilt. On the flagship, moving the experimental bracket in by 24 mm increases the estimated minimum glass gap from 18.16 to 42.16 mm. Tilting it 10° at that depth leaves 19.97 mm. The tightest point moves to the fan rim. Bracket anchors and cable bends need physical checks. Detailed CFD is disabled for these mounts.
+
+[Workshop and images](docs/hardware/README.md) · [Manufacturer dimensions](docs/hardware/catalog.md) · [Sources and methods](docs/hardware/sources.md) · [RC8 reference gallery](docs/rc8/gallery.md)
 
 ## What happens when you slow down one case fan?
 
@@ -43,6 +51,6 @@ Extract the whole archive and open `Start.html` in Chrome or Edge. The gallery i
 
 **Published RC2:** [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [SHA-256](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/SHA256SUMS.txt) · [Turkish PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8.mp4)
 
-**RC8:** [Build and test](studio8/README.md) · [Eight examples](docs/builds.md) · [22 profiles](studio8/profiles/) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+**Hardware Lab:** [Build and test](studio8/README.md) · [Gallery](docs/builds.md) · [30 profiles](studio8/profiles/) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Previously Airflow Studio. [MIT](LICENSE) covers original code. [Third-party terms and credits](NOTICE.md).

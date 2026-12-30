@@ -16,7 +16,7 @@ node portable/check.mjs dist
 
 Use a fresh output directory, Python 3.12, npm and Node 24. Add `--windows` on Windows with PowerShell 7 and the .NET Framework 4 compiler. Open `dist/Start.html` for the bilingual walkthrough or `dist/PoyrazFlow.html` for the Turkish editor. The last two commands require installed Chrome and test the **built** HTML offline, including JSON round trips, mobile viewport sizes, saved drafts and A/B comparison.
 
-[Guide](../docs/guide.md) · [22 profiles](profiles/) · [Windows launcher](pcCaseAirflow/studio/Desktop.cs) · [Mount geometry](pcCaseAirflow/studio/mount.js) · [Source tests](pcCaseAirflow/studio/studio8.test.js) · [Browser checks](../portable/check.mjs)
+[Guide](../docs/guide.md) · [30 profiles](profiles/) · [Hardware Lab](../docs/hardware/README.md) · [Windows launcher](pcCaseAirflow/studio/Desktop.cs) · [Mount geometry](pcCaseAirflow/studio/mount.js) · [Source tests](pcCaseAirflow/studio/studio8.test.js) · [Browser checks](../portable/check.mjs)
 
 ## GitHub Packages
 
@@ -36,7 +36,7 @@ python portable/build.py out/updated
 node portable/capture.mjs out/updated out/screens
 ```
 
-Review the images before committing. The [gallery generator](gallery/prepare.mjs) combines the [preset list](gallery/models.json), reduced WebP images, V8 profiles and 19 points per layout. The eight original configurations and four center fan variants give 228 samples. Within each layout only rear exhaust RPM varies. [Explorer](gallery/explorer.js) displays those points; [the editor](pcCaseAirflow/studio/main.js) solves again on every edit. Links contain the language, preset, speed and optional center state: `?lang=en#build/o11d/950/mid-0` opens two bottom intakes. Check `docs/media` against the rendered pages after any UI change.
+Review the images before committing. The [gallery generator](gallery/prepare.mjs) combines [eight showcase builds](gallery/showcase.json), [eight reference builds](gallery/models.json), reduced WebP images, V8 profiles and 19 points per layout. Eleven center fan variants bring the total to 513 samples. Within each layout only rear exhaust RPM varies. [Explorer](gallery/explorer.js) displays those points; [the editor](pcCaseAirflow/studio/main.js) solves again on every edit. `?lang=en#build/o11d/950/mid-0` opens the reference layout with two bottom intakes.
 
 The [illustrative lead](pcCaseAirflow/studio/display-lead.js) keeps lower mounting space free for horizontal GPUs. On [Vision-M](https://lian-li.com/product/o11-vision-m/) it runs above the GPU; check PCIe slot and card thickness before installing fans. When cable modeling is enabled, user routing takes priority. The [clearance check](pcCaseAirflow/studio/compatibility.js) tests modeled cable tubes against lower fan envelopes. These simplified checks cannot certify connector bends or physical fit.
 

@@ -1,4 +1,23 @@
-# Poyraz Flow · Eight builds to try
+# Poyraz Flow · Hardware Lab and reference builds
+
+## Hardware Lab preview
+
+[Build the candidate](../studio8/README.md) and open `Start.html`. The links below open the corresponding profile JSON in this repository. To open a preset locally, append its `#build/…` fragment to `Start.html?lang=en`. These presets are absent from the published RC2 gallery. [Images and workshop](hardware/README.md) · [Component sources and limits](hardware/catalog.md)
+
+| Profile | CPU · GPU | Rear RPM → 950 | Total exhaust (Portable estimate) |
+|---|---|---:|---:|
+| [Flagship Gaming](../studio8/profiles/flagship.json#build/flagship/1450) | 9800X3D · RTX 5090 FE | 1450 | 81.0 → 72.8 CFM |
+| [Collector Edition](../studio8/profiles/collector.json#build/collector/1450) | 9800X3D · Astral RTX 5090 OC | 1450 | 80.8 → 72.4 CFM |
+| [Pro Workstation](../studio8/profiles/pro.json#build/pro/1450) | 9950X · RTX PRO 6000 Blackwell | 1450 | 80.8 → 72.4 CFM |
+| [Popular Desktop](../studio8/profiles/desktop.json#build/desktop/1450) | 9600X · Dual RTX 4060 OC | 1450 | 34.4 → 23.4 CFM |
+| [Radeon Showcase](../studio8/profiles/radeon.json#build/radeon/1450) | 9800X3D · PULSE RX 9070 XT | 1450 | 26.9 → 18.5 CFM |
+| [Intel Performance](../studio8/profiles/intel.json#build/intel/1450) | Ultra 9 285K · RTX 5080 FE | 1450 | 81.0 → 72.8 CFM |
+| [Vertical Gallery](../studio8/profiles/vertical.json#build/vertical/1450) | 9800X3D · RTX 5090 FE · VG4v4 | 1450 | 81.0 → 72.8 CFM |
+| [Airflow Lab](../studio8/profiles/airlab.json#build/airlab/1100) | 9600X · PULSE RX 9070 XT | 1100 | 77.6 → 75.0 CFM |
+
+The fan network uses the same case and fans for Flagship and Vertical. Their total exhaust agrees by construction. Compare local clearance in the [mount study](hardware/mounts.md). Airflow Lab keeps the forward roof slot empty to stay within ten fans.
+
+## Reference experiments
 
 The links below target RC2. In the [RC8 preview](rc8/release-notes.md), choose **Compare two layouts** at 1450 RPM to see the 950 RPM slice at the same depth.
 
