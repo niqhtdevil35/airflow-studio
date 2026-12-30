@@ -1149,7 +1149,7 @@ export function viewer(container, select, drop, move) {
       ctx.save();ctx.font='bold 12px Inter, sans-serif';ctx.textAlign='center';
       const active=projected.find(a=>a.key===(drag?.key??hovered??selectedMount));
       for(const a of projected){
-        const [x,y]=a.xy,{rim,label}=a.guide;
+        const {rim}=a.guide;
         ctx.strokeStyle=a.dir?'#5ce8d1':'#ffd17c';ctx.setLineDash(a.dir?[]:[5,4]);
         ctx.lineWidth=a===active?2:1;ctx.beginPath();
         let prev=rim.at(-1);
@@ -1159,8 +1159,17 @@ export function viewer(container, select, drop, move) {
           prev=p;
         }
         ctx.stroke();
-        if(!label)continue;
-        const text=(a.dir?'Ø':'Boş · ')+a.diameter+' mm';ctx.fillStyle='#0b1727df';ctx.fillRect(x-43,y-10,86,20);ctx.fillStyle=ctx.strokeStyle;ctx.fillText(text,x,y+4);
+      }
+      // Keep every rim selectable. Give the active fan first choice of label space.
+      const labels=[];
+      for(const a of active?[active,...projected.filter(p=>p!==active)]:projected){
+        const [x,y]=a.xy;
+        if(!a.guide.label||x<43||x>width-43||y<10||y>height-10)continue;
+        if(labels.some(([u,v])=>Math.abs(x-u)<88&&Math.abs(y-v)<22))continue;
+        labels.push(a.xy);
+        ctx.fillStyle='#0b1727df';ctx.fillRect(x-43,y-10,86,20);
+        ctx.fillStyle=a.dir?'#5ce8d1':'#ffd17c';
+        ctx.fillText((a.dir?'Ø':'Boş · ')+a.diameter+' mm',x,y+4);
       }
       if(active){
         const {bolts,normal}=active.guide,[x,y]=active.xy;

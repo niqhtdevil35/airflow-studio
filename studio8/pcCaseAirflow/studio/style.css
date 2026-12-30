@@ -1975,7 +1975,8 @@ dialog.builds {width:min(1220px,97vw);max-width:97vw;max-height:95dvh;overscroll
 #visionCable {margin:8px 0;font-size:13px;line-height:1.5;color:#ffd299}
 #workspace,#pairControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0}
 #workspace button{flex:auto;font-size:13px;min-height:38px;padding:0 8px}
-#workspace [aria-pressed=true],#workspace #fieldPair:hover{background:#123036;color:#91f3f2;border-color:#378a8b}
+#workspace [aria-pressed=true],#workspace #fieldPair:hover,.large #mountMode[aria-pressed=true]{background:#123036;color:#91f3f2;border-color:#378a8b}
+.large #mountMode{min-height:38px}
 #workspace #fieldPair{color:#95e6ef}
 #studio main.sceneOnly{grid-template-columns:minmax(0,1fr)}
 .sceneOnly>article{grid-column:1/-1}
@@ -2006,6 +2007,7 @@ dialog.wide.paired{width:min(980px,96vw);max-height:96dvh}
   .stage #sourceLabel{top:88px;bottom:auto;left:10px}
 }
 @media(max-width:860px){
+  .large #mountMode{position:absolute;top:46px;right:0;min-height:34px;padding:0 9px;font-size:12px}
   #workspace{gap:4px}
   #workspace button{min-height:42px}
   #workspace #panels{order:5}
@@ -2020,4 +2022,7 @@ dialog.wide.paired{width:min(980px,96vw);max-height:96dvh}
   #pairControls strong{width:100%}
   #pairOutput label{order:3;width:100%}
   #pairOutput input{vertical-align:middle}
+}
+@media(max-width:500px){
+  .large #mountMode{right:72px}
 }

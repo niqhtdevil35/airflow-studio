@@ -282,7 +282,7 @@ const view = viewer($('view'),(key,choices)=>{
 });
 document.body.insertAdjacentHTML('beforeend','<output id="mountHint" hidden></output>');
 $('undo').insertAdjacentHTML('afterend','<button id="redo">İleri al</button>');
-$('redo').onclick=()=>{if(redo.length){undo.push(copy(s));commit(redo.pop(),false)}};
+$('redo').onclick=()=>restoreHistory(redo,undo);
 $('apnxExample').onclick=()=>{commit(apnx());view.reset();toast('APNX V2 · Sağ ön ve alt giriş, sağ üst ve arka egzoz. Merkezler tahmini.')};
 if(location.hash==='#metrics'){
   Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
@@ -329,13 +329,23 @@ $('panels').onclick=()=>{
 };
 const layers=()=>[...document.querySelectorAll('[data-layer]:not(:checked)')].map(el=>el.dataset.layer);
 for(const el of document.querySelectorAll('[data-layer]'))el.onchange=()=>view.layers(layers());
-$('pinA').onclick=()=>{comparison={s:copy(s),angle:view.camera(),style:$('sceneStyle').value,layers:layers(),mode};$('switchAB').disabled=false;$('switchAB').textContent='A’yı göster';toast('A saklandı. Düzeni değiştirip A/B ile dönüş yapın.')};
+function updateSwitch(){
+  $('switchAB').disabled=!comparison;
+  $('switchAB').textContent=!comparison?'A/B':comparison.a?'B’yi göster':'A’yı göster';
+}
+$('pinA').onclick=()=>{
+  comparison={pin:Symbol(),a:false,s:copy(s),angle:view.camera(),style:$('sceneStyle').value,layers:layers(),mode};
+  updateSwitch();
+  toast('A saklandı. Düzeni değiştirip A/B ile dönüş yapın.');
+};
 $('switchAB').onclick=()=>{
   if(s.case!==comparison.s.case)return toast('A/B için aynı kasayı seçin.');
-  const old=copy(s);mode=comparison.mode;commit(copy(comparison.s));comparison.s=old;
+  const old=copy(s);mode=comparison.mode;commit(copy(comparison.s));
+  // Keep past pairs immutable: history also holds the off-screen layout.
+  comparison={...comparison,s:old,a:!comparison.a};
   applyStyle(comparison.style);view.camera(comparison.angle);
   for(const el of document.querySelectorAll('[data-layer]'))el.checked=!comparison.layers.includes(el.dataset.layer);
-  view.layers(comparison.layers);comparison.a=!comparison.a;$('switchAB').textContent=comparison.a?'B’yi göster':'A’yı göster';
+  view.layers(comparison.layers);updateSwitch();
 };
 $('saveProduct').onclick=()=>{const old=$('sceneStyle').value;try{applyStyle('product');download('airflow-urun.png',view.studioPNG())}catch(e){toast(e.message)}finally{applyStyle(old)}};
 $('saveAnalysis').onclick=()=>{try{download('airflow-analiz.png',view.studioPNG(`${db.case[s.case].name} · ${$('sourceLabel').textContent} · Hızlı tahmin: CPU ${r.cpuT.toFixed(1)} °C / GPU ${r.gpuT.toFixed(1)} °C`))}catch(e){toast(e.message)}};
@@ -390,7 +400,10 @@ const browse = (k, slot) =>
       option,
       json,
       toast,
-      profiles: [s, ...undo, ...saved.map((p) => p.data)],
+      // Deleting a local part must not invalidate Redo or the other side of A/B.
+      profiles: [s, comparison?.s, ...[...undo,...redo].flatMap(entry=>[
+        entry.profile, entry.comparison?.pin===comparison?.pin ? entry.comparison?.s : null,
+      ]), ...saved.map(p=>p.data)].filter(Boolean),
     },
     k,
     slot,
@@ -451,17 +464,28 @@ function slider(id, on, end) {
   el.onchange = () => end?.(+el.value);
   update();
 }
+const historyEntry=()=>({profile:copy(s),comparison});
+function restoreHistory(from,to){
+  if(!from.length)return;
+  to.push(historyEntry());
+  const entry=from.pop();
+  // A later pin or a new case supersedes comparisons from the old session.
+  if(comparison && entry.comparison?.pin===comparison.pin){
+    comparison=entry.comparison;
+    updateSwitch();
+  }
+  commit(entry.profile,false);
+}
 function commit(next, remember = true) {
   validate(next);
   if(comparison && comparison.s.case!==next.case){
     comparison=undefined;
-    $('switchAB').disabled=true;
-    $('switchAB').textContent='A/B';
+    updateSwitch();
   }
   updateMode();
   if (remember) {
     redo.length=0;
-    undo.push(copy(s));
+    undo.push(historyEntry());
     if (undo.length > 32) undo.shift();
   }
   s = next;
@@ -1081,7 +1105,7 @@ function compare() {
     }),
     { name: 'Varsayılan düzen', data: initial() },
   ];
-  if (undo.length) items.splice(1, 0, { name: 'Önceki düzen', data: undo.at(-1) });
+  if (undo.length) items.splice(1, 0, { name: 'Önceki düzen', data: undo.at(-1).profile });
   modal(
     'Profil karşılaştırması',
     `<div class="choices">${['A', 'B'].map((l, i) => `<label class="field">${l}<select id="pick${l}">${items.map(({ name }, j) => option(j, name, i)).join('')}</select></label>`).join('')}</div><div id="comparison"></div><p>Fark = B − A. Tahminler profilin kendi yük ve oda sıcaklığı ayarını kullanır.</p>`,
@@ -1306,6 +1330,8 @@ document
 let speed = 1;
 const enlarge = () => {
   const large = $('stage').classList.toggle('large');
+  if(large)$('stage').querySelector('.tools').prepend($('mountMode'));
+  else $('productMode').after($('mountMode'));
   document.body.classList.toggle('locked', large);
   $('full').innerHTML = ico(large ? Minimize : Maximize);
   $('full').title = large ? 'Küçült' : 'Görünümü büyüt';
@@ -1333,9 +1359,7 @@ for (const [id, fn] of Object.entries({
     view.reset();
     toast('Varsayılan ayarlara dönüldü.');
   },
-  undo: () => {
-    if (undo.length){redo.push(copy(s));commit(undo.pop(), false)}
-  },
+  undo: () => restoreHistory(undo,redo),
   center: () => view.reset(),
   side: () => view.reset(true),
   plus: () => view.magnify(1.15),
@@ -1366,8 +1390,7 @@ function applyBuild(choice) {
   applyStyle('product');
   view.reset();
   comparison = undefined;
-  $('switchAB').disabled = true;
-  $('switchAB').textContent = 'A/B';
+  updateSwitch();
   if (dialog.open) backdrop();
   toast(`${db.case[s.case].name} · Arka fan ${s.fans.rear.rpm} RPM`);
 }

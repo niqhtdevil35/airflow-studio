@@ -16,6 +16,7 @@
 
 - Distinguish projected port overlap from physical contact. Reject incomplete box exports, preserve signed pressure under reverse flow and check the rear disk against its original seat.
 - Keep inlet seeds out of the hub. Close blocked paths, preserve A/B order when switching views and align standard PNG layers at different drawing resolutions.
+- Preserve both layouts through Undo and Redo, and keep local parts available while those layouts need them. Mount stays accessible in the enlarged scene. On narrow screens, the selected fan has priority when diameter labels overlap.
 
 ### Performance
 

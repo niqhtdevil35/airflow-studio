@@ -211,7 +211,15 @@ try {
   assert.deepEqual(await bars(),[117.6,72.8]);
   assert.equal((await draft()).fans.rear.rpm,950);
   const before = await draft();
+  await click('#full');
+  assert.ok(await page.locator('#mountMode').evaluate(button=>{
+    const {x,y,width,height}=button.getBoundingClientRect();
+    return button.contains(document.elementFromPoint(x+width/2,y+height/2));
+  }),'Mount is covered by the enlarged stage');
   await click('#mountMode');
+  assert.equal(await page.getAttribute('#stage.large','data-style'),'mount');
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#workspace #mountMode').isVisible());
   assert.equal(await page.getAttribute('#mountMode','aria-pressed'),'true');
   await click('[data-fan="rear"]');
   await page.locator('#mountDetails summary').press('Enter');
@@ -322,6 +330,14 @@ try {
   await click('#apply');
   await click('#switchAB');
   assert.deepEqual(await bars(),[118.7,81.0]);
+  for(const [action,rpm] of [['undo',950],['redo',1450]]){
+    await click('#'+action);
+    assert.equal((await draft()).fans.rear.rpm,rpm);
+    await click('#fieldPair');
+    await page.waitForSelector('#pairOutput');
+    assert.match(await text('#pairSummary'),/A\s+1450 RPM.*B\s+950 RPM.*-8[.,]2 CFM/);
+    await click('#close');await closeDialog();
+  }
   await click('#switchAB');
   assert.deepEqual(await bars(),[117.6,72.8]);
   await checkEnergy('29.7');
@@ -354,6 +370,46 @@ try {
     await click('#close');await closeDialog();
     console.log(`Gallery comparison: ${action} passed`);
   }
+  // The redo stack still needs a local part even after Undo removes it from the scene.
+  await click('#library');await click('[data-kind="gpu"]');
+  await click('#custom4 > summary');
+  await page.fill('#partName4','RC8 redo GPU');
+  await click('#add4');await page.waitForSelector('#delete4');
+  await click('#apply4');await closeDialog();
+  const localGPU=(await draft()).gpu;
+  assert.match(localGPU,/^local_/);
+  await click('#undo');assert.notEqual((await draft()).gpu,localGPU);
+  await click('#library');await click('[data-kind="gpu"]');
+  await page.selectOption('#origin','local');await click('#custom4 > summary');
+  page.once('dialog',dialog=>dialog.accept());
+  await click('#delete4');
+  assert.match(await text('#editMsg'),/profilde kullanılıyor/);
+  await click('#close');await closeDialog();
+  await click('#redo');assert.equal((await draft()).gpu,localGPU);
+  await page.setViewportSize({width:390,height:844});
+  await click('#full');
+  for(const id of ['mountMode','lbm'])assert.ok(await page.locator('#'+id).evaluate(button=>{
+    const {x,y,width,height}=button.getBoundingClientRect();
+    return button.contains(document.elementFromPoint(x+width/2,y+height/2));
+  }),`Phone: ${id} covered`);
+  // Inspect a real frame at phone width, before the canvas flattens the labels.
+  const screen=page.locator('#view canvas').last();
+  await screen.evaluate(canvas=>{
+    const ctx=canvas.getContext('2d'), {clearRect,fillText}=ctx;
+    ctx.clearRect=function(...args){canvas.labels=[];return clearRect.apply(this,args)};
+    ctx.fillText=function(text,x,y,...rest){
+      if(/^Ø.* mm$/.test(text))canvas.labels.push([x,y]);
+      return fillText.call(this,text,x,y,...rest);
+    };
+  });
+  await click('#mountMode');
+  await page.waitForFunction(()=>document.querySelector('#view canvas:last-child').labels?.length>0);
+  const labels=await screen.evaluate(canvas=>canvas.labels);
+  assert.ok(labels.length>=3);
+  for(const [i,[x,y]] of labels.entries()){
+    assert.ok(labels.slice(i+1).every(([u,v])=>Math.abs(x-u)>=86||Math.abs(y-v)>=20),'Overlapping mount labels');
+  }
+  await page.keyboard.press('Escape');
   assert.deepEqual(errors,[]);
   console.log(`${site || 'Offline'} · Chrome ${browser.version()} · ${files.length} profiles · ${models.length} builds × 19 RPM samples and ${alternate.size} center fan variants · EN/TR, motion, keyboard, draft, cable clearance, A/B, undo/redo and JSON passed`);
 } catch (error) {
