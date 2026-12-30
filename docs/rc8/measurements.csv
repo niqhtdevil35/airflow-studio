@@ -1,0 +1,4 @@
+source,set,case,fan,sensor,load,run,fan_rpm,room_C,sensor_C,cpu_W,gpu_W,steady_min,sensor_bound_K,room_bound_K,model_delta_K,model_bound_K
+synthetic,validation,O11D,rear,Intake probe,game,A1,1450,22,27,65,250,10,0.2,0.1,0.5,1
+synthetic,validation,O11D,rear,Intake probe,game,B,950,23,28.6,65,250,10,0.2,0.1,0.5,1
+synthetic,validation,O11D,rear,Intake probe,game,A2,1450,22,27.2,65,250,10,0.2,0.1,0.5,1

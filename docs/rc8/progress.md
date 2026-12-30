@@ -23,3 +23,7 @@ WSL Ubuntu, OpenFOAM 1912. Kanal 1.536 hücre, 600 iterasyon, artık 2,78e−7 v
 ## RC4.2–3 · birim testleri PASS, fiziksel ölçek PARTIAL
 
 [Fan ve sistem](fans.md): sıfır açıklıkta −8 yerine 0 m³/s, 10 test. [Akış](field.md): beş profilde 475 başlangıç; göbeğe kayan başlangıç düzeltildi. 3 alan testi geçti. Katalog tablosu dağıtılmıyor.
+
+## RC4.4–5 · ısı hesabı PASS / doğrulama PARTIAL
+
+[Enerji ve karşılaştırma](validation.md): O11D 510 W, radyatör yükü bir kez sayılıyor; 11 test. A1/B/A2 şablonu sentetiktir. Sensör deneyi BLOCKED.
