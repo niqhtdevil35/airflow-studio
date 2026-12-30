@@ -4,14 +4,15 @@
   "generated": "2026-12-30",
   "overall": "PARTIAL",
   "tests": {
-    "javascript": {"status": "PASS", "passed": 87, "failed": 0},
-    "python": {"status": "PASS", "passed": 21, "failed": 0},
+    "javascript": {"status": "PASS", "passed": 110, "failed": 0},
+    "python": {"status": "PASS", "passed": 24, "failed": 0},
     "deterministicScenarios": {"status": "PASS", "count": 1000, "seed": 771992, "invalidRpm": 100},
     "mechanicalOffsetScenarios": {"status": "PASS", "count": 85, "clean": 0, "cfdExports": 0}
   },
   "mechanical": {
     "status": "PASS",
     "cfdGate": "CFD_MECHANICAL_BLOCKED",
+    "profileCoverage": {"mechanicalPass": 22, "finiteGrid16": 22, "boxExports": 20, "projectedOverlap": ["apnx", "apnx160"]},
     "o11dSlots": ["rear", "bottom_rear", "bottom_front", "side_high", "side_mid", "side_low"],
     "findingFields": ["code", "level", "actual", "allowed", "unit", "description", "blocksCfd", "status"],
     "radiatorAlignment": {"status": "PASS", "code": "RADIATOR_ALIGNMENT", "actualMm": 2.011, "allowedMm": 0},
@@ -30,22 +31,22 @@
     "responsiveViewports": "PASS",
     "pageErrors": 0
   },
-  "portable": {"status": "PASS", "profiles": 22, "htmlBytes": 10743250, "chrome": "159.0.8154.113"},
+  "portable": {"status": "PASS", "profiles": 22, "htmlBytes": 10751213, "chrome": "159.0.8154.113"},
   "performance": {
     "status": "PARTIAL",
-    "environment": "Windows; Node v26.13.1",
-    "validAssessP50Ms": 0.1814,
-    "validAssessP95Ms": 1.0485,
-    "invalidAssessP50Ms": 1.1356,
-    "invalidAssessP95Ms": 3.3918,
-    "validCaseInputP50Ms": 0.8054,
-    "validCaseInputP95Ms": 3.5404,
-    "grid24P50Ms": 162.0534,
-    "grid24P95Ms": 237.0320,
-    "cpuSimulateMs": {"16": 178.1173, "20": 250.7575, "24": 297.9289},
-    "cpuCacheHitMs": 0.3595,
+    "environment": "Windows; Ryzen 5 7600; Node v26.13.1; O11D rear 1450 RPM",
+    "validAssessP50Ms": 0.1907,
+    "validAssessP95Ms": 0.8280,
+    "invalidAssessP50Ms": 1.1103,
+    "invalidAssessP95Ms": 2.7199,
+    "validCaseInputP50Ms": 0.7169,
+    "validCaseInputP95Ms": 1.6993,
+    "grid24P50Ms": 187.5238,
+    "grid24P95Ms": 235.7175,
+    "cpuSimulateMs": {"16": 176.7515, "20": 217.4865, "24": 293.9465},
+    "cpuCacheHitMs": 0.4382,
     "cpuCacheVerified": true,
-    "caveat": "Yerel işlem süresi; fiziksel hava akışı veya GPU benchmarkı değil."
+    "caveat": "Yerel süreler; diğer işlem yaklaşık %55 CPU kullandı. Fiziksel, GPU veya hızlanma ölçümü yapılmadı."
   },
   "openfoam": {
     "status": "BLOCKED",
@@ -57,8 +58,8 @@
     "configuration": "PASS",
     "schema": "PASS",
     "rc3Review": "PASS",
-    "reviewedCommit": "af73350",
-    "reason": "PR #7 tam incelemesi tamamlandı; üç küçük bulgu düzeltildi ve düzeltme sonrası birleşik testler geçti"
+    "reviewedCommit": "d41f3c8",
+    "reason": "İlk üç bulgu düzeltildi ve takip incelemesi tamamlandı. Sonraki çoklu ajan değişiklikleri için PR #7 üzerindeki commit kapsamına bakın."
   },
   "externalValidation": {
     "physicalHardware": "BLOCKED",
@@ -68,10 +69,13 @@
   },
   "evidence": [
     "docs/rc3/denetim-raporu.md",
+    "docs/rc3/ajan-denetimi.md",
     "docs/rc3/kabul-matrisi.md",
     "portable/build.py --test",
     "portable/check.mjs",
+    "portable/check-mounts.mjs",
     "browser-dpr.json",
-    "performance.json"
+    "performance.json",
+    "performance-raw.json"
   ]
 }

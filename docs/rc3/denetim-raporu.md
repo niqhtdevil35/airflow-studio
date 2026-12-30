@@ -7,6 +7,8 @@
 
 ## Sonuç özeti
 
+[Çoklu ajan denetimi, üretici tabloları ve yöntem kaynakları](ajan-denetimi.md)
+
 RC3 mekanik kapısı kaynak kodunda ve birleşik portable test ağacında doğrulandı.
 Standart `caseInput()` ve tarayıcıdaki `simulate()` geçersiz mekanik montajları
 CFD akışına almıyor. O11D özel braket diski deneyi korunuyor; bu deneyde
@@ -35,7 +37,7 @@ Durum önceliği `FAIL > UNKNOWN > PASS` şeklindedir. Kesin mekanik hata ile
 belirsiz ray bilgisi birlikte varsa rapor `FAIL` olur. Yalnız ray bilgisi
 belirsizse `UNKNOWN` olur ve standart CFD yine engellenir.
 
-`caseInput()` ve `simulate()` için mekanik engeli `blocksCfd` belirler:
+`caseInput()`, `simulate()`, `gridFor()` ve `lattice()` için mekanik engeli `blocksCfd` belirler:
 
 - `MOUNT_*` ve `RADIATOR_*` bulguları, `UNKNOWN` dahil, CFD’yi engeller.
 - `COMPATIBILITY` (kasa ve panel yerleşimi), `BOTTOM_FILTER`, `BRACKET_REQUIRED`,
@@ -74,8 +76,8 @@ merkezinin izin verilen ray aralıklarına uzaklığından en büyüğü. Aralı
 vidanın ray dışı mesafesi sıfırdır. `allowed` mevcut doğrulayıcıdaki 1 mm
 toleransı gösteriyor. O11D arka fanında 21 mm eksenel kayma ray toleransını
 aşmazken, 22 mm kayma 2 mm sapma olarak raporlanıp
-CFD’den engelleniyor. Ayrı testte bu kaymanın VRM ile oluşturduğu çakışma da
-korunuyor.
+CFD’den engelleniyor. Ray içindeki 1 mm hareket başlangıçtaki 3,76 mm VRM
+zarfı örtüşmesini artırmıyor. Ray dışındaki 22 mm harekette VRM bulgusu korunuyor.
 
 Sonlu olmayan veya ±200 mm koordinat aralığını aşan montaj vektörleri
 `MOUNT_INVALID_OFFSET` ile mekanik hata sayılıyor; 3B çözücü bu profilleri
@@ -103,12 +105,12 @@ python -B portable/build.py <boş-dizin> --test
 
 Son kanıt:
 
-- JavaScript: **87 geçti, 0 başarısız**
-- Python: **21 geçti, 0 başarısız**
+- JavaScript: **110 geçti, 0 başarısız**
+- Python: **24 geçti, 0 başarısız**
 - deterministik parametrik senaryo: **1000**
 - bu senaryolarda geçersiz RPM girdisi: **100**
 - mekanik +20 mm panel senaryosu: **85**, temiz kalan **0**, CFD’ye çıkan **0**
-- portable HTML: **10.743.250 bayt**, 22 profil
+- portable HTML: **10.751.213 bayt**, 22 profil
 
 1000 senaryolu test; profil serileştirme, sıralama, SI birimleri, fan ölçüleri,
 fan merkezleri, geçersiz değerler, geometri ve ağ akışlarını kapsıyor.
@@ -121,12 +123,16 @@ node portable/check.mjs <portable-output>
 
 Chrome 159.0.8154.113 ile çevrimdışı galeri, 22 profil, 8 yapı, 19 RPM örneği,
 4 merkez fan varyantı, EN/TR, hareket azaltma, klavye, taslak, kablo açıklığı,
-A/B, geri/ileri alma ve JSON döngüsü geçti.
+montaj önizlemesi, boş/taşan koordinat, sıfırlama, 1 mm ray kaydırması,
+A/B, geri/ileri alma ve JSON döngüsü denetlendi.
 
 ### Tarayıcı, DPR ve 3B etkileşim — PASS
 
-Chromium, Firefox ve WebKit üzerinde DPR 1 ve 2 ile toplam altı kombinasyon
-çalıştırıldı. Her kombinasyonda 3B canvas sürüklemesi görüntüyü değiştirdi,
+`node portable/check-mounts.mjs <portable-output> <sonuç.json>` ile Chromium,
+Firefox ve WebKit üzerinde DPR 1 ve 2 ile toplam altı kombinasyon çalıştırıldı.
+Her kombinasyonda sürükleme kamera açılarını ve görüntüyü değiştirdi.
+Montaj katmanı kamerayı değiştirmeden açıldı. Türkçe ve İngilizce hata metinleri,
+20 mm sapma, 1 mm sınır ve klavyeyle sıfırlama kontrol edildi.
 320×700, 375×812 ve 1024×768 görünümlerinde yatay taşma görülmedi ve sayfa
 hatası kaydedilmedi. Sonuçlar `browser-dpr.json` içinde bulunuyor.
 
@@ -134,25 +140,28 @@ hatası kaydedilmedi. Sonuçlar `browser-dpr.json` içinde bulunuyor.
 
 Ölçüm Node `v26.13.1`, Windows, 60 örnek ve 10 ısınma döngüsü ile yapıldı;
 `gridFor(24)` ölçümü 12 örnek ve 2 ısınma döngüsü kullanıyor. Tek seferlik CPU
-çözümlerinde O11D arka fan devrine çözünürlük kadar RPM eklendi. Her satır
-tek koşudur; çözünürlük etkisi tek başına ölçülmedi. Değiştirilmemiş O11D ile
-16 çözünürlüğünde ilk çağrı 154,0699 ms sürdü. İkinci çağrıdan
+çözümlerinde Studio 6 O11D profilinin arka fanı 1450 RPM’de sabit tutuldu.
+Çözünürlük başına bir koşu yapıldı. Başka bir işlem CPU’nun yaklaşık %55’ini
+kullandığından bu ölçümlerden hızlanma sonucu çıkarılamaz. Ayrı bir modül
+önbelleğinde 16 çözünürlüğünde ilk çağrı 174,9846 ms sürdü. İkinci çağrıdan
 `Önbellek` ilerleme bildirimi ve aynı sonuç nesnesi alındı.
 Bu değerler yazılım işlem süresidir; fiziksel hava akışı, GPU benchmarkı veya
 RTX 4070 sonucu değildir.
 
 | İşlem | P50 ms | P95 ms |
 |---|---:|---:|
-| Geçerli `assess` | 0.1814 | 1.0485 |
-| Geçersiz `assess` | 1.1356 | 3.3918 |
-| Geçerli `caseInput` | 0.8054 | 3.5404 |
-| `gridFor` çözünürlük 24 | 162.0534 | 237.0320 |
-| CPU `simulate`, çözünürlük 16, soğuk | 178.1173 | — |
-| CPU `simulate`, çözünürlük 20, soğuk | 250.7575 | — |
-| CPU `simulate`, çözünürlük 24, soğuk | 297.9289 | — |
-| CPU `simulate`, aynı girdide önbellek isabeti | 0.3595 | — |
+| Geçerli `assess` | 0.1907 | 0.8280 |
+| Geçersiz `assess` | 1.1103 | 2.7199 |
+| Geçerli `caseInput` | 0.7169 | 1.6993 |
+| `gridFor` çözünürlük 24 | 187.5238 | 235.7175 |
+| CPU `simulate`, çözünürlük 16, soğuk | 176.7515 | — |
+| CPU `simulate`, çözünürlük 20, soğuk | 217.4865 | — |
+| CPU `simulate`, çözünürlük 24, soğuk | 293.9465 | — |
+| CPU `simulate`, aynı girdide önbellek isabeti | 0.4382 | — |
 
-Ham performans ölçümleri ve önbellek doğrulaması `performance.json` içindedir.
+Özet süreler ve önbellek doğrulaması `performance.json` içindedir. İlk dört
+satırın milisaniye cinsinden örnekleri `performance-raw.json` dosyasında.
+P50 ve P95, sıralanmış dizide sıfır tabanlı `floor(n × p)` indeksinden alındı.
 
 ### Python ve OpenFOAM — PARTIAL / BLOCKED
 
@@ -168,7 +177,7 @@ kurulu olmadığı için yeni OpenFOAM koşusu ve mesh doğrulaması yapılamad�
 
 Arşiv sonuçları yeni koşu gibi sunulmadı.
 
-### CodeRabbit — PASS
+### CodeRabbit — önceki tur PASS
 
 `.coderabbit.yaml` şema doğrulamasından geçti ve Studio 6, Studio 8, Python ve
 `docs/rc3` yollarını kapsıyor. [PR #7](https://github.com/niqhtdevil35/airflow-studio/pull/7)
@@ -178,7 +187,9 @@ bulgu doğrulandı: özgün radyatör hizalama hatasının korunması, `actual`
 `PUMP_SPEED` bulgusunun CFD kapısından ayrılması. [Ubuntu ve Windows CI](https://github.com/niqhtdevil35/airflow-studio/actions/runs/52795337396)
 `45b5d45` üzerinde geçti. Bu commit için otomatik CodeRabbit incelemesi atlandı.
 Sonraki `6a0f8c8` düzeltmesinde kablo teması ve diğer fiziksel kısıtlar da
-CFD engeline alındı. Yukarıdaki yerel kanıtlar bu düzeltmeyi içerir.
+CFD engeline alındı. `d41f3c8` için [CI](https://github.com/niqhtdevil35/airflow-studio/actions/runs/52800492860)
+geçti ve takip incelemesinde yeni işlem gerektiren bulgu çıkmadı. Yeni ajan
+turunun dış inceleme sonucu PR üzerinde commit bazında izlenir.
 
 ## Açık doğrulamalar
 

@@ -8,7 +8,8 @@
 | CAD rayı kenar mesafesi ve 1 mm tolerans | PASS | O11D arka yuvası `+21` / `+22` mm | Ray içi ölçüm toleransı ayırıyor; mekanik çakışma ayrıca raporlanıyor. |
 | Sonlu olmayan montaj koordinatı | PASS | `MOUNT_INVALID_OFFSET`; `volume.simulate()` | Geçersiz vektör grid kurulumundan ve cache erişiminden önce reddediliyor. |
 | Belirsiz ray bilgisi CFD’yi durdurur | PASS | MINI karma hata ve V100 saf `UNKNOWN` testi | `FAIL` bulgusu varsa öncelik korunuyor; yalnız belirsizlik `UNKNOWN`. |
-| Geçerli profiller korunur | PASS | 87 JS testi; 22 profil portable build | Mevcut arşiv ve geçerli demo yolları engellenmedi. |
+| Geçerli profiller korunur | PASS | 110 JS testi; 22 profil | 22/22 mekanik kabul ve sonlu 3B ızgara. 20 kutu ihracı; iki APNX profilinde üst ve yan fan izdüşümleri çakışıyor. |
+| Kutu yüzleri, CAD ve seçim | PASS | [Ajan denetimi](ajan-denetimi.md) | Taban ve üst sıra, görünür kesit, dış sınır, aynalanmış GLB ve yuvarlatılmış köşe testleri. |
 | Kablo teması ve radyatör yerleşimi | PASS | O11D ve APNX V2 regresyonları | Kablo teması 3B akışı durdurdu; güzergâh düzelince akış çalıştı. Alt filtre ve hortum açığı engelleyici olarak raporlandı. |
 | O11D özel disk deneyi korunur | PASS | Schema 8 testi | Özel braket, deneysel alanlar ve sabit referans kutusu ayrımı korunuyor. |
 | Radyatör hizası doğrulaması | PASS | `RADIATOR_ALIGNMENT` regresyonu | Hassas kayma gerçek vektörlerden hesaplanıyor. |
@@ -17,7 +18,7 @@
 | 3B tarayıcı etkileşimi | PASS | `browser-dpr.json` | 3 motor × 2 DPR; sürükleme, responsive görünüm ve sayfa hatası kontrolü. |
 | Portable çevrimdışı akış | PASS | `portable/check.mjs` | 22 profil, 8 yapı, JSON, A/B, taslak, klavye ve hareket kontrolleri. |
 | Yerel performans ölçümü | PARTIAL | `performance.json` | JS/CPU işlem süreleri ve aynı girdiyle önbellek isabeti doğrulandı; fiziksel veya GPU benchmarkı yapılmadı. |
-| Python doğrulaması | PASS | portable build çıktısı | 21 test geçti. |
+| Python doğrulaması | PASS | portable build çıktısı | 24 test; referans portu ve disk sınırları dahil. |
 | Yeni OpenFOAM koşusu | BLOCKED | Araç yokluğu kaydı | `simpleFoam` ve `checkMesh` ortamda yok. |
 | Arşiv CFD sonuçlarının yorumu | PARTIAL | `docs/results.md` | 11/16 sayısal kabul; mesh bağımsızlığı çözülmemiş. |
 | CodeRabbit yapılandırması | PASS | Şema doğrulaması | Türkçe ve RC3 yolları kapsanıyor. |
