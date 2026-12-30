@@ -107,6 +107,13 @@ class Comparison(unittest.TestCase):
         self.assertRaises(ValueError, e.to_si, 'temperature', 'ΔK', 25)
         self.assertRaises(ValueError, e.to_si, 'flow', 'CFM', None)
 
+    def test_touching_intervals_survive_kelvin_conversion(self):
+        a = dict(self.sample, value=35.0, uncertainty=0.4)
+        b = dict(self.other, value=35.8, uncertainty=0.4)
+        self.assertEqual(e.compare(a, b), 'consistent')
+        self.assertEqual(e.compare(b, a), 'consistent')
+        self.assertEqual(e.compare(a, dict(b, value=35.80000001)), 'conflict')
+
     def test_one_change_blocks_comparison(self):
         a = self.sample
         b = self.other

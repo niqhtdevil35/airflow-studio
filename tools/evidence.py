@@ -179,7 +179,9 @@ def compare(a, b):
             return 'incompatible: siUnit'
         radius = bound * UNITS[variable, unit][1]
         intervals.append((value - radius, value + radius))
-    return 'conflict' if max(lo for lo, _ in intervals) > min(hi for _, hi in intervals) else 'consistent'
+    lower, upper = max(lo for lo, _ in intervals), min(hi for _, hi in intervals)
+    # Touching endpoints can round to adjacent floats during SI conversion.
+    return 'conflict' if lower - upper > max(math.ulp(lower), math.ulp(upper)) else 'consistent'
 
 
 def validate(value, rule, name):

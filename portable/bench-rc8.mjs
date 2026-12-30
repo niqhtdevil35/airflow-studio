@@ -548,10 +548,38 @@ async function main(args) {
   assert.deepEqual(result.errors, []);
 }
 
-export function publicReport(data){
-  const omit=/^(renderer|vendor|architecture|device|description|features|devices|deviceId|driverVersion|driverVendor|subSysId|logicalCpus|memoryBytes|power|background|hostname|os)$/i;
-  const environment=Object.fromEntries(['node','headless','offline','reducedMotion','chrome','renderArgs'].filter(k=>Object.hasOwn(data.environment,k)).map(k=>[k,data.environment[k]]));
-  return JSON.stringify({...data,environment},(k,v)=>omit.test(k)?undefined:
-    typeof v==='string'&&/(?:[a-z]:[\\/]|\/home\/|\/Users\/|file:\/\/)/i.test(v)?'[local]':v,2)+'\n';
+function publicRender(snapshot) {
+  // Legacy snapshots can include a renderer name and a raw GL version string.
+  const numbers = (values, keys) => values == null ? values :
+    Object.fromEntries(keys.filter(k => Number.isFinite(values[k])).map(k => [k,values[k]]));
+  const render = numbers(snapshot, ['dpr','heap']);
+  for (const key of ['viewport','canvas']) {
+    const size = snapshot[key];
+    if (Array.isArray(size) && size.length === 2 && size.every(Number.isFinite)) render[key] = size;
+  }
+  if (snapshot.backend === '2D') render.backend = '2D';
+  else if (typeof snapshot.backend === 'string' && /^WebGL\s*2\b/i.test(snapshot.backend)) render.backend = 'WebGL2';
+  render.resources = numbers(snapshot.resources, ['geometries','textures','programs','calls','triangles','lines','points']);
+  render.camera = numbers(snapshot.camera, ['yaw','pitch','zoom']);
+  return render;
+}
+
+export function publicReport(data) {
+  const omit = /^(renderer|vendor|vendorId|architecture|device|description|features|devices|deviceId|driverVersion|driverVendor|subSysId|logicalCpus|memoryBytes|power|background|hostname|os)$/i;
+  const {fixture, overallCpuBusyPercent, defaultRender} = data.environment;
+  const environment = Object.fromEntries(['node','headless','offline','reducedMotion','chrome','renderArgs']
+    .filter(k => Object.hasOwn(data.environment,k)).map(k => [k,data.environment[k]]));
+  if (typeof fixture === 'string') environment.fixture = fixture;
+  if (Number.isFinite(overallCpuBusyPercent)) environment.overallCpuBusyPercent = overallCpuBusyPercent;
+  if (defaultRender) environment.defaultRender = publicRender(defaultRender);
+  return JSON.stringify({...data,environment}, function(k,v) {
+    // --followup compares the complete mount finding, not an adapter description.
+    const mountDescription = k === 'description' && this === data.inputs?.move?.reject && typeof v === 'string';
+    if (omit.test(k) && !mountDescription) return undefined;
+    if (typeof v !== 'string') return v;
+    // Keep the offline violation and protocol, not private hosts, paths or tokens.
+    const text = v.replace(/(https?:\/\/)\S+/gi, '$1[redacted]');
+    return /(?:\b[a-z]:[\\/]|\/home\/|\/Users\/|file:\/\/)/i.test(text) ? '[local]' : text;
+  },2)+'\n';
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) await main(process.argv.slice(2));
