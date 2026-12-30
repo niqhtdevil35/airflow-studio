@@ -8,12 +8,19 @@ import { layout } from '../design.js';
 import { lowerClearance, leadPath } from '../display-lead.js';
 import { CatmullRomCurve3, Vector3 } from 'three';
 import { curves } from '../twin-settings.js';
-import models from './models.json' with {type:'json'};
+import references from './models.json' with {type:'json'};
+import showcase from './showcase.json' with {type:'json'};
+const models=[...showcase,...references.map(m=>({...m,reference:true}))];
 
 const profiles = process.argv[2];
 const version = process.argv[3];
 const load = file => JSON.parse(readFileSync(join(profiles, file), 'utf8'));
 const files = readdirSync(profiles).filter(name => name.endsWith('.json'));
+function checkFit(s,file){
+  const report=assess(s);
+  const expected=s.design.gpuMount?['GPU_DIMENSIONS','GPU_SOLVER','GPU_INTAKE','GPU_PORT']:[];
+  assert.deepEqual(report.findings.filter(f=>f.status!=='UNKNOWN'||!expected.includes(f.code)),[],file);
+}
 assert.equal(Object.keys(curves).length, 0, 'Pack the Portable model, not vendor curves');
 assert.equal(new Set(models.map(m => m.id)).size, models.length);
 for (const file of files) {
@@ -21,13 +28,14 @@ for (const file of files) {
   assert.equal(profile.version, 8, file);
   assert.deepEqual(profile.parts, [], file);
   const s = validate(profile.studio);
+  if(s.design.gpuMount)checkFit(s,file);
   const r = solve(s);
   assert.ok(!r.unstable && [r.cpuT,r.gpuT,r.output,r.input].every(Number.isFinite),file);
   const mid=s.fans.bottom_mid;
   if (mid && s.fans.bottom_rear?.dir===1 && s.fans.bottom_front?.dir===1) {
     assert.equal(mid.dir,1,`${file}: center intake missing from the example`);
     assert.ok(r.fans.bottom_mid.q>0,file);
-    assert.deepEqual(assess(s).issues,[],file);
+    checkFit(s,file);
   }
   const geo=layout(s), clearance=lowerClearance(geo,db.case[s.case].assembly);
   if (clearance && !s.twin?.wires && !geo.frontCard && !s.design.vertical) {
@@ -67,7 +75,7 @@ const builds = models.map(model => {
   const rear = s.fans.rear;
   assert.ok(rear.dir === -1 && !rear.pwm && db.fan[rear.model].max_rpm >= max, id);
   assert.ok(rear.rpm >= min && rear.rpm <= max && (rear.rpm - min) % step === 0,id);
-  assert.deepEqual(assess(s).issues,[],id);
+  checkFit(s,id);
   assert.equal(db.case[s.case].name, `${model.brand} ${model.model}`, id);
   const gpu = db.gpu[s.gpu].name.toLowerCase();
   for (const word of model.gpu.toLowerCase().split(' ')) assert.ok(gpu.includes(word),`${id}: ${word}`);
@@ -80,12 +88,18 @@ const builds = models.map(model => {
     assert.ok(lower?.keys.includes('bottom_mid'),id);
     const alt=copy(profile);
     alt.studio.fans.bottom_mid.dir=mid.dir?0:1;
-    assert.deepEqual(assess(validate(copy(alt.studio))).issues,[],id);
+    checkFit(validate(copy(alt.studio)),id);
     alternate=variant(`${id}-toggle`,alt);
   }
-  return {...model,...variant(id,profile),alternate,lower,fan:db.fan[rear.model].name,
+  const components=['board','ram','psu'].map(k=>db[k][s[k]]?.name).filter(Boolean);
+  const fans=Object.entries(s.fans).filter(([,f])=>f.dir).map(([key,f])=>`${key} · ${db.fan[f.model].name} · ${f.rpm} RPM ${f.dir===1?'→ IN':'→ OUT'}`);
+  return {...model,...variant(id,profile),alternate,lower,components,fans,fan:db.fan[rear.model].name,
     cpu:db.cpu[s.cpu].name,cooler:db.cooler[s.cooler].name};
 });
 const data = {builds,min,max,step,version,count:files.length};
+for(const m of builds.filter(m=>!m.reference)){
+  const exhaust=rpm=>m.points[(rpm-min)/step][1].toFixed(1);
+  console.log(m.id,exhaust(m.profile.studio.fans.rear.rpm),'→',exhaust(950),'CFM');
+}
 writeFileSync(new URL('./data.json',import.meta.url),JSON.stringify(data));
 console.log(`Portable: ${files.length} profiles solved, ${builds.length} cases, ${samples} RPM samples`);

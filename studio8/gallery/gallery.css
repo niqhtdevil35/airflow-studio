@@ -34,6 +34,10 @@ header {min-height:80px;border-bottom:1px solid var(--edge);gap:12px}
 #download {background:var(--ink);color:#111b26;border:0}
 #download:hover {background:#ceedfa}
 .intro {padding:28px 0 22px;align-items:baseline;flex-wrap:wrap}
+#purpose,.bill {color:var(--muted);font-size:13px;line-height:1.55;margin:5px 0 10px}
+.bill summary {color:var(--ice);cursor:pointer}
+#bill {white-space:pre-line;overflow-wrap:anywhere;padding-block:8px}
+.wrap h3 {margin:24px 0 0;font-size:16px}
 h1 {font-size:clamp(26px,2.6vw,36px);line-height:1.14;letter-spacing:-.047em}
 .intro p,.note,footer,.learn p,#packages p {color:var(--muted)}
 .lab {display:grid;grid-template-columns:minmax(0,1.46fr) minmax(410px,1fr);border:1px solid var(--edge);

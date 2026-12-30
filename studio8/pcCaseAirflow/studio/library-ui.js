@@ -283,15 +283,15 @@ export function openLibrary(
     $('partMesh').value = '';
     const lower = k === 'case' && lowerMounts(trial);
     const report = assess(trial),
-      r = solve(trial);
-    $('apply4').disabled = !!report.error || !!newCableIssue(mounted,report);
+      r = trial.design.gpuMount&&report.status==='FAIL'?null:solve(trial);
+    $('apply4').disabled = !r || !!report.error || !!newCableIssue(mounted,report);
     $('facts4').innerHTML =
       `<h3>${safe(current.name)}</h3><b>${safe(brief(k, current))}</b><p>${safe(explain(k, current))} ${current.source ? `<a href="${safe(current.source)}" target="_blank" rel="noopener">Üretici ↗</a>` : ''}</p>
   ${lower ? `<p>${lower.shroud120 || lower.shroud140 ? 'PSU üstü' : 'Alt sıra'}: ${[120,140].filter(size=>rowCapacity(lower,'bottom',size)).map(size=>`${rowCapacity(lower,'bottom',size)} × ${size} mm`).join(' veya ')}. Fan düzeni bölümünden giriş yönünü seçebilirsiniz.${lower.shroud120 && lower.bottom120?' Ayrı taban sırası modellenmedi.':''}${lower.source&&!current.source?` <a href="${safe(lower.source)}" target="_blank" rel="noopener">Fan desteği ↗</a>`:''}</p>` : ''}
   ${!current.custom?.mesh&&!(k==='gpu'&&trial.mesh)&&!current.step&&['gpu','case'].includes(k)?`<p>Yaklaşık 3B görünüm · ${k==='case'?'Paneller ve iç yerleşim':'Soğutucu, fanlar ve güç girişi'} görsel olarak modellenmiştir. Veri sınıfı dış ölçüleri belirtir.</p>`:''}
   ${current.step?`<p><a href="${current.step}" target="_blank" rel="noopener">LIAN LI STEP ↗</a> · Orta/yüksek ayrıntıda sadeleştirilmiş CAD. İç donanım yerleşimi yaklaşık.</p>`:current.drawing?`<p><a href="${current.drawing}" target="_blank" rel="noopener">ARCTIC çizimi ↗</a> · Dış profil; iç geometri yaklaşık.</p>`:''}
   ${k==='fan'&&current.size!==db.fan[s.fans[slot].model].size?`<p class="warm">Çap değişikliği: Panel ${current.size} mm modele geçer. Özel eğriler korunur; yeni model için kontrol edin. Devir yeni modelin sınırına düşebilir. ${Object.keys(s.fans).filter(key=>!trial.fans[key]).map(key=>slots[key]+' yuvası ve ayarları kaldırılır.').join(' ')}</p>`:''}
-  <div class="libMetrics"><span>Tahmin</span><span>CPU <b>${r.cpuT.toFixed(1)} °C</b></span><span>GPU <b>${r.gpuT.toFixed(1)} °C</b></span><span>Fan <b>${r.noise.toFixed(1)} dBA</b></span></div>
+  ${r?`<div class="libMetrics"><span>Tahmin</span><span>CPU <b>${r.cpuT.toFixed(1)} °C</b></span><span>GPU <b>${r.gpuT.toFixed(1)} °C</b></span><span>Fan <b>${r.noise.toFixed(1)} dBA</b></span></div>`:'Montaj engelli · tahmin kapalı'}
   <div class="libCheck ${report.issues.length ? 'warm' : 'mint'}">${report.issues.map(safe).join('<br>') || 'Şablon kontrollerinde uyarı yok.'}</div>
   ${report.checks.length ? `<details><summary>Montaj boşlukları</summary>${report.checks.map(([t, n]) => `<div class="row">${safe(t)}<b>${n} mm</b></div>`).join('')}</details>` : ''}`;
     preview.show(trial, k, slot);
@@ -324,6 +324,8 @@ export function openLibrary(
       stars = $('stars').getAttribute('aria-pressed') === 'true';
     list = library[k].filter((key) => {
       const m = db[k][key];
+      // Archived GPUs stay available via explicit search, favorites and saved IDs.
+      if(k==='gpu' && /RX\s*VEGA\s*56/i.test(m.chip||m.name) && key!==selected() && !stars && !tokens.some(Boolean) && !filter)return false;
       if (
         (k === 'fan' && m.size !== db.fan[s.fans[slot].model].size && (m.size===170||m.size===160&&!(s.case==='apnx_v2'&&['bottom_rear','bottom_front'].includes(slot))||!adjustableRow(s,slot))) ||
         (stars && !favorites.has(key)) ||
@@ -334,7 +336,7 @@ export function openLibrary(
       const text = [m.name, brief(k, m), m.form ?? '', m.origin ?? ''].map(norm).join(' ');
       return (
         tokens.every((t) => text.includes(t)) &&
-        (!$('fitOnly').checked || !assess(candidate(key)).issues.length)
+        (!$('fitOnly').checked || assess(candidate(key)).status==='PASS')
       );
     });
     if (tokens[0]) {

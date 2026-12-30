@@ -52,7 +52,6 @@ import {
   bottomRow,
   bottomFits,
   canSetBottom,
-  initial,
   fit,
   incompatibility,
   loads,
@@ -65,6 +64,7 @@ import {
   swap,
 } from './engine.js';
 import { viewer } from './view.js';
+import {workshop,sources as showMethods} from './workshop.js';
 import {fanPlot} from './fan-plot.js';
 import {validationUI} from './validation.js';
 import {pairedUI} from './paired.js';
@@ -75,6 +75,8 @@ import { lab, curveEditor, monitoring } from './lab.js';
 import { diagnosis } from './analysis.js';
 import { openLibrary } from './library-ui.js';
 import demo from '../../O11D_RTX4090.json' with { type: 'json' };
+import flagship from '../../flagship.json' with {type:'json'};
+const initial=()=>validate(copy(flagship.studio));
 import { quick, sideIntake, dependencies, restore } from './hardware.js';
 import { assess, selectPart, apnx, positionMount, previewMount, checkMountChange } from './compatibility.js';
 import {moveGroup, offsetIssue} from './mount.js';
@@ -133,6 +135,9 @@ const dirName = (d) => (d === 1 ? 'Giriş' : d === -1 ? 'Egzoz' : 'Boş');
 const dirIcon = (d) => (d === 1 ? ArrowDownLeft : d === -1 ? ArrowUpRight : Minus);
 const dirClass = (d) => (d === 1 ? 'cool' : d === -1 ? 'warm' : 'muted');
 const store = {
+  hasDraft(){
+    try{return ['air8:draft','air2:draft'].some(k=>localStorage.getItem(k)!==null)}catch{return false}
+  },
   get(k, def) {
     try {
       return JSON.parse(localStorage.getItem('air8:' + k)??localStorage.getItem('air2:'+k)) ?? def;
@@ -154,6 +159,14 @@ try {
 } catch {
   console.warn('Yerel katalog okunamadı.');
 }
+function checkedDraft(next){
+  validate(next);
+  if(next.design.gpuMount){
+    const issue=assess(next).findings.find(f=>f.status==='FAIL');
+    if(issue)throw Object.assign(Error(`${issue.code} · ${issue.description}`),{code:'GPU_MOUNT_BLOCKED'});
+  }
+  return next;
+}
 let s = initial(),
   saved = store.get('saved', []),
   undo = [],redo=[],
@@ -161,7 +174,7 @@ let s = initial(),
   mode = 'flow',
   timer;
 try {
-  s = validate(store.get('draft', s));
+  s = checkedDraft(store.get('draft', s));
 } catch {
   s = initial();
 }
@@ -198,6 +211,7 @@ $('studio').innerHTML = `<header><div class="brand">${logo}<strong>Poyraz <span>
 <main><aside class="left">
 <section class="hardware">${head(Cpu, 'Donanım', '<button class="badge" id="library">' + ico(Box, 15) + 'Katalog</button>' + btn('reset', RotateCcw, 'Varsayılana dön'))}
 <button id="showBuilds">${ico(Wind,19)}Hazır sistemler${ico(ChevronRight,16)}</button>
+<div id="labTools"><button id="gpuWorkshop" class="sub">${ui('GPU · Montaj biçimi','GPU · Mount orientation')}</button><button id="showMethods" class="sub">${ui('Kaynaklar','Sources')}</button></div>
 <button id="middleFan" hidden><span></span><b></b></button>
 <p id="visionCable" hidden>Alt fanlarla GPU kablosunu kartın üstünden geçirin. M-ATX anakartın ikinci PCIe yuvasında dört yuva kalınlığında kart varsa alt fan kullanmayın.</p>
 <div class="fields">${parts
@@ -283,9 +297,12 @@ const view = viewer($('view'),(key,choices)=>{
 document.body.insertAdjacentHTML('beforeend','<output id="mountHint" hidden></output>');
 $('undo').insertAdjacentHTML('afterend','<button id="redo">İleri al</button>');
 $('redo').onclick=()=>restoreHistory(redo,undo);
+$('showMethods').onclick=()=>showMethods({modal,safe,ui});
+$('gpuWorkshop').onclick=()=>workshop({s,modal,safe,ui,apply(next){commit(next);backdrop();applyStyle('mount')}});
 $('apnxExample').onclick=()=>{commit(apnx());view.reset();toast('APNX V2 · Sağ ön ve alt giriş, sağ üst ve arka egzoz. Merkezler tahmini.')};
 if(location.hash==='#metrics'){
   Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
+  Object.defineProperty(window,'gpuCenters',{value:()=>view.gpuCenters()});
   Object.defineProperty(window,'sceneCamera',{value:()=>view.camera()});
   Object.defineProperty(window,'baselineAngle',{value:()=>view.camera({yaw:.56,pitch:.27,zoom:1})});
   Object.defineProperty(window,'sceneSlot',{value:key=>view.projectSlot(key)});
@@ -477,7 +494,7 @@ function restoreHistory(from,to){
   commit(entry.profile,false);
 }
 function commit(next, remember = true) {
-  validate(next);
+  checkedDraft(next);
   if(comparison && comparison.s.case!==next.case){
     comparison=undefined;
     updateSwitch();
@@ -1013,9 +1030,11 @@ function profiles(save = false) {
     save ? 'Profili kaydet' : 'Profiller',
     `<form id="saveForm"><input aria-label="Profil adı" id="profileName" maxlength="42" required placeholder="Profil adı" value="${safe('Düzen ' + (saved.length + 1))}"><button class="primary">${ico(Save)} Kaydet</button></form>
     ${saved.map(({ name }, i) => `<div class="row saved"><button data-open="${i}">${ico(FolderOpen)} ${safe(name)}</button>${btn('delete' + i, Trash2, 'Profili sil')}</div>`).join('') || '<p>Henüz kayıtlı profil yok. Profiller bu tarayıcıda saklanır.</p>'}
-    ${btn('example4', Box, 'Örnek sistem · O11D EVO RGB + RTX 4090', 'sub')}
+    ${btn('newShowcase', Box, ui('Yeni vitrin profilini aç','Open the new showcase build'), 'primary')}
+    ${btn('example4', Box, 'Referans deney · O11D EVO RGB + RTX 4090', 'sub')}
     <div class="choices">${btn('import', Upload, 'İçe aktar', 'sub')}${btn('export8', Download, 'V8 JSON indir', 'sub')}${btn('export', Download, 'Eski biçim ↓', 'sub')}</div><input type="file" hidden id="jsonFile" accept=".json"><div id="error" class="err"></div>`,
   );
+  $('newShowcase').onclick=()=>{commit(initial());backdrop()};
   $('example4').onclick = () => {
     try {
       commit(copy(demo.studio));
@@ -1061,6 +1080,9 @@ function profiles(save = false) {
   });
   $('export8').onclick=()=>json('airflow-v8.json',{version:8,studio:copy(s),parts:dependencies(s)});
   $('export').onclick = () => {
+    if(s.design.gpuMount||Object.values(s).some(v=>typeof v==='string'&&v.startsWith('showcase_'))){
+      $('error').textContent='Hardware Lab · V8 JSON indir seçeneğini kullanın.';return;
+    }
     if(s.case==='apnx_v2'||Object.keys(s.fans).some(k=>k.startsWith('floor_')&&s.fans[k].dir)){
       $('error').textContent='Bu düzen eski sürümlerde desteklenmeyen yuvalar içeriyor. V8 JSON indir seçeneğini kullanın.';return;
     }
@@ -1084,12 +1106,12 @@ function profiles(save = false) {
       if (!file || file.size > 16 * 1024 * 1024) throw Error('Profil 16 MB sınırını aşıyor.');
       const data = JSON.parse(await file.text());
       if (![2,3,4,5,6,8].includes(data.version)) throw Error('Geçersiz sürüm');
-      if (data.version >= 4 && data.parts?.length) restore(data.parts, store, () => validate(data.studio));
+      if (data.version >= 4 && data.parts?.length) restore(data.parts, store, () => checkedDraft(data.studio));
       commit(validate(data.studio));
       backdrop();
       toast('Profil yüklendi.');
-    } catch {
-      $('error').textContent = 'Studio 2–6 veya 8 profil JSON dosyasını ve yerel depolamayı kontrol edin.';
+    } catch (e) {
+      $('error').textContent = e.code==='GPU_MOUNT_BLOCKED'?e.message:ui('Studio 2–6 veya 8 profil JSON dosyasını ve yerel depolamayı kontrol edin.','Check the Studio 2–6 or 8 JSON file and local storage.');
     }
   };
 }
@@ -1098,12 +1120,12 @@ function compare() {
     { name: 'Geçerli profil', data: s },
     ...saved.filter(({ data }) => {
       try {
-        return !!validate(copy(data));
+        return !!checkedDraft(copy(data));
       } catch {
         return false;
       }
     }),
-    { name: 'Varsayılan düzen', data: initial() },
+    { name: 'Flagship Gaming v1', data: initial() },
   ];
   if (undo.length) items.splice(1, 0, { name: 'Önceki düzen', data: undo.at(-1).profile });
   modal(
@@ -1282,14 +1304,15 @@ for (const [k] of parts)
       browse(k);
       return;
     }
-    const next = selectPart(s, k, $(k).value);
-    const warning = incompatibility(next);
-    if (warning) {
-      toast(warning);
+    try{
+      const next = selectPart(s, k, $(k).value);
+      const warning = incompatibility(next);
+      if(warning)throw Error(warning);
+      commit(next);
+    }catch(e){
+      toast(e.message);
       render();
-      return;
     }
-    commit(next);
   };
 $('apnxPanel').onchange=()=>{
   const next=copy(s);next.apnxPanel=$('apnxPanel').value;
@@ -1423,7 +1446,7 @@ function openRequestedBuild(compare=false) {
     return;
   }
   // Opening a shared link must never silently overwrite a returning user's draft.
-  if (undo.length || store.get('draft', null)) showBuilds(requested,compare);
+  if (undo.length || store.hasDraft()) showBuilds(requested,compare);
   else {
     applyBuild(requested);
     if(compare)$('fieldPair').click();

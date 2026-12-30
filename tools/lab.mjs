@@ -39,7 +39,11 @@ switch(command){
     for(const {id} of builds){
       if(!/^[a-z0-9-]+$/.test(id))invalid();
       files.push(`studio8/profiles/${id}.json`);
-      if(!existsSync('studio8/gallery/'+id+'.webp')){console.error('Missing image:',id);process.exitCode=1;}
+      const mid=json(`studio8/profiles/${id}.json`).studio.fans.bottom_mid;
+      for(const suffix of mid&&!mid.rad&&!mid.locked?['','-toggle']:['']){
+        const path=`studio8/gallery/${id}${suffix}.webp`;
+        if(!existsSync(path)||readFileSync(path).toString('ascii',8,12)!=='WEBP'){console.error('Missing image:',path);process.exitCode=1;}
+      }
     }
     for(const p of files)if(!existsSync(p)||signatures.test(read(p))){console.error('Inspect:',p);process.exitCode=1;}
     console.log(process.exitCode?'FAIL':'PASS',files.length,'active text files;',builds.length,'builds. Inspect image pixels and saved drafts separately.');break;

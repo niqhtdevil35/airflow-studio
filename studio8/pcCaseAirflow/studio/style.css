@@ -1969,6 +1969,21 @@ dialog.builds {width:min(1220px,97vw);max-width:97vw;max-height:95dvh;overscroll
 #showBuilds {width:100%;min-height:44px;border:1px solid #285965;color:#97eff9;background:#102932}
 #showBuilds:hover {background:#153947;border-color:#4abcce}
 #showBuilds svg:last-child {margin-left:auto}
+#labTools,.poses,#mountControls,.mountStudy {display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#labTools {grid-template-columns:1.6fr 1fr;margin:8px 0}
+#labTools button {font-size:12px;white-space:normal;min-height:42px;height:auto}
+.workshop {display:grid;gap:14px;min-width:0}
+#dialog.wide:has(.workshop){width:min(980px,96vw)}
+#glassSection{margin-top:8px}
+.poses {grid-template-columns:repeat(4,minmax(0,1fr))}
+.poses button {flex-direction:column;height:auto;padding:6px;white-space:normal;min-width:0}
+.poses canvas,#gpuPreview {width:100%;aspect-ratio:16/9;height:auto;background:#0c151f;border-radius:7px;touch-action:none}
+.poses small,.workshop a,#methods a {color:#7be4f2}
+#mountControls {grid-template-columns:repeat(3,minmax(0,1fr))}
+#mountControls label {display:grid;align-items:center;gap:5px}
+#mountControls input,.workshop select {width:100%;min-width:0}
+#gpuReport,#methods {font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:680px){.poses{grid-template-columns:repeat(2,minmax(0,1fr))}.mountStudy,#mountControls{grid-template-columns:1fr}}
 #middleFan {width:100%;min-height:44px;padding:6px 9px;justify-content:space-between;gap:5px;flex-wrap:wrap;background:#152330;border:1px solid #314558;font-size:12px}
 #middleFan:hover {border-color:#4abcce}
 #middleFan b {color:#88eff4;font-weight:600}
