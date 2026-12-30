@@ -210,6 +210,34 @@ try {
   assert.deepEqual(await bars(),[117.6,72.8]);
   assert.equal((await draft()).fans.rear.rpm,950);
   const before = await draft();
+  await click('#mountMode');
+  assert.equal(await page.getAttribute('#mountMode','aria-pressed'),'true');
+  await click('[data-fan="rear"]');
+  await page.locator('#mountDetails summary').press('Enter');
+  const dx=page.locator('#delta0');
+  for(const value of ['', '201', '-201']) {
+    await dx.fill(value);
+    assert.equal(await dx.getAttribute('aria-invalid'),'true');
+    assert.equal(await page.locator('#apply').isDisabled(),true);
+    assert.match(await text('#mountNote'),/MOUNT_INVALID_OFFSET/);
+  }
+  await dx.fill('20');
+  assert.match(await text('#mountNote'),/MOUNT_RAIL_ALIGNMENT.*20 mm.*1 mm.*CFD/);
+  await click('#apply');
+  assert.ok(await page.locator('dialog[open]').isVisible());
+  await page.locator('#zeroMount').press('Enter');
+  assert.equal(await dx.inputValue(),'0');
+  assert.equal(await dx.getAttribute('aria-invalid'),'false');
+  assert.equal(await page.locator('#apply').isEnabled(),true);
+  await page.locator('#delta1').fill('1');
+  assert.deepEqual(await draft(),before);
+  await click('#apply');
+  await closeDialog();
+  assert.deepEqual((await draft()).mounts.rear,[0,1,0]);
+  await click('#undo');
+  await click('#mountMode');
+  assert.deepEqual(await draft(),before);
+  console.log('Mount preview, invalid offsets, reset, rail slide and undo passed.');
   await page.goto(url('PoyrazFlow.html')+'#build/north/945');
   assert.deepEqual(await draft(),before);
   assert.equal(await page.locator('dialog').isVisible(),false);

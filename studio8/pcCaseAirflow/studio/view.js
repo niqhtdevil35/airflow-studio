@@ -7,6 +7,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { db, variant, slots } from './engine.js';
 import { layout } from './design.js';
+import { dot } from './mount.js';
 import { geometryFor,surfaceParts } from './mesh.js';
 import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 import { sidePanel, sideIntake, panelTable, closed } from './hardware.js';
@@ -409,24 +410,14 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
   if (!caseMesh && s.case !== 'open' && (!focus||focus==='case')) {
     if(!shell)box(D / 2, H / 2, panel.sheet/2, D, H, panel.sheet, gray);
     if(detail){
-      // Slotted mounting strips follow the template, independent of a moved fan or edited bolt pitch.
+      // Schematic supports only. No slot length or travel is known for these cases.
       for(const a of geo.fans){
         if(a.panel==='aux')continue;
-        const offset=s.mounts?.[a.key]??[0,0,0],pitch=a.diameter===140?124.5:105;
-        const normal=a.normal.findIndex(Boolean),along=normal===1?0:1,cross=3-normal-along;
+        const {origin,u,v,n,bolt}=a.surface;
         for(const sign of [-1,1]){
-          const p=a.p.map((v,j)=>v-offset[j]-a.normal[j]*(a.thickness+panel.sheet)/2);
-          p[cross]+=sign*pitch/2;
-          const rail=new T.Shape(),end=a.diameter/2;
-          rail.moveTo(-end,-5);rail.lineTo(end,-5);rail.lineTo(end,5);rail.lineTo(-end,5);rail.closePath();
-          for(const x of [-pitch/2,pitch/2]){
-            const slot=new T.Path();slot.absarc(x-3,0,2.3,-pi/2,pi/2,true);slot.absarc(x+3,0,2.3,pi/2,-pi/2,true);
-            slot.closePath();rail.holes.push(slot);
-          }
-          const strip=new T.ExtrudeGeometry(rail,{depth:panel.sheet,bevelEnabled:false,curveSegments:6});
-          strip.translate(0,0,-panel.sheet/2);
-          if(normal===1)strip.rotateX(pi/2);else if(normal===2)strip.rotateZ(pi/2);else strip.rotateZ(pi/2).rotateY(pi/2);
-          mesh(root,strip,...p,metal);
+          const p=V(...origin).addScaledVector(V(...v),sign*bolt/2).addScaledVector(V(...n),-panel.sheet/2);
+          const strip=box(...p.toArray(),a.diameter,10,panel.sheet,metal);
+          strip.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(...u),V(...v),V(...n)));
         }
       }
       if(!shell)for(let j=0;j<(H<350?4:7);j++){
@@ -896,6 +887,40 @@ export function partPreview(canvas) {
   };
 }
 
+// Round in panel coordinates so a tilted drag cannot create a normal offset.
+function dragOffset(delta,previous,{u,v,n},fine){
+  const target=delta.map((x,i)=>previous[i]+x*(fine ? .1 : 1));
+  const tenth=x=>Math.round(x*10)/10;
+  // Preserve XYZ half-step rounding on axis-aligned panels.
+  if(n.some(x=>Math.abs(x)===1))return target.map((x,i)=>n[i]?previous[i]:tenth(x));
+  const along=tenth(dot(target,u)),across=tenth(dot(target,v)),lift=dot(previous,n);
+  return n.map((x,i)=>along*u[i]+across*v[i]+lift*x);
+}
+
+// Project once per camera/scene change. The overlay owns no meshes or pick targets.
+function mountGuide(a,surface,cut,project){
+  const {u,v,n,bolt}=surface,center=a.point;
+  const axisU=V(...u),axisV=V(...v);
+  const rim=[],bolts=[];
+  const local=(x,y)=>center.clone().addScaledVector(axisU,x).addScaledVector(axisV,y);
+  let prev=local(a.R,0);
+  for(let i=1;i<=48;i++){
+    const angle=2*pi*i/48,next=local(a.R*Math.cos(angle),a.R*Math.sin(angle));
+    if((prev.z<=cut)!==(next.z<=cut)){
+      const t=(cut-prev.z)/(next.z-prev.z);
+      rim.push(project(prev.clone().addScaledVector(next.clone().sub(prev),t)));
+    }
+    rim.push(next.z<=cut?project(next):null);
+    prev=next;
+  }
+  for(const x of [-1,1])for(const y of [-1,1]){
+    const hole=local(x*bolt/2,y*bolt/2);
+    if(hole.z<=cut)bolts.push(project(hole));
+  }
+  const tip=center.clone().addScaledVector(V(...n),a.R);
+  return {rim,bolts,label:center.z<=cut,normal:center.z<=cut&&tip.z<=cut?project(tip):null};
+}
+
 export function viewer(container, select, drop, move) {
   const base = document.createElement('canvas'),
     screen = document.createElement('canvas'),
@@ -978,7 +1003,16 @@ export function viewer(container, select, drop, move) {
     occluders=xray?[]:[['gpu',geo.gpu],['cooler',geo.cpu],['board',geo.board],['psu',geo.supply],...geo.ram.map(b=>['ram',b])]
       .filter(([layer,b])=>b&&!hidden.has(layer)).map(([,b])=>new T.Box3().setFromCenterAndSize(V(...b.p),V(...b.size)));
     renderer?.render(scene, camera);
-    projected = anchors.filter(a=>!hidden.has(a.section)).map((a) => ({ ...a, xy: point(a.point) }));
+    const cut=state.twin?.cut<100?geo.W*state.twin.cut/100:Infinity;
+    projected = anchors.filter(a=>!hidden.has(a.section)).map((a) => {
+      const item={...a,xy:point(a.point)};
+      if(mounting){
+        const fan=geo.fans.find(f=>f.key===a.key);
+        item.guide=mountGuide(a,fan.surface,cut,point);
+        item.diameter=fan.diameter;
+      }
+      return item;
+    });
     routes = [];
     for (const a of anchors) {
       if (!a.dir||hidden.has(a.section)) continue;
@@ -1036,7 +1070,7 @@ export function viewer(container, select, drop, move) {
       ctx.fillRect(x, y, D * scale, H * scale);
       ctx.fillStyle = '#95a5bf';
       ctx.fillText('2D · WebGL kapalı', x + 10, y + 20);
-      for (const { xy, dir, R } of projected) {
+      if(!mounting)for (const { xy, dir, R } of projected) {
         ctx.strokeStyle = dir === 1 ? cold : hot;
         ctx.beginPath();
         ctx.arc(...xy, R * scale * 0.67, 0, pi * 2);
@@ -1046,11 +1080,35 @@ export function viewer(container, select, drop, move) {
     if(style==='product')return;
     if(mounting){
       ctx.save();ctx.font='bold 12px Inter, sans-serif';ctx.textAlign='center';
+      const active=projected.find(a=>a.key===(drag?.key??hovered??selectedMount));
       for(const a of projected){
-        const [x,y]=a.xy,b=model.geo.fans.find(f=>f.key===a.key);
-        ctx.strokeStyle=a.dir?'#5ce8d1':'#ffd17c';ctx.setLineDash(a.dir?[]:[5,4]);ctx.beginPath();ctx.arc(x,y,scale*a.R,0,2*pi);ctx.stroke();
-        if(!b)continue;
-        const text=(a.dir?'Ø':'Boş · ')+b.diameter+' mm';ctx.fillStyle='#0b1727df';ctx.fillRect(x-43,y-10,86,20);ctx.fillStyle=ctx.strokeStyle;ctx.fillText(text,x,y+4);
+        const [x,y]=a.xy,{rim,label}=a.guide;
+        ctx.strokeStyle=a.dir?'#5ce8d1':'#ffd17c';ctx.setLineDash(a.dir?[]:[5,4]);
+        ctx.lineWidth=a===active?2:1;ctx.beginPath();
+        let prev=rim.at(-1);
+        if(prev)ctx.moveTo(...prev);
+        for(const p of rim){
+          if(p){if(prev)ctx.lineTo(...p);else ctx.moveTo(...p);}
+          prev=p;
+        }
+        ctx.stroke();
+        if(!label)continue;
+        const text=(a.dir?'Ø':'Boş · ')+a.diameter+' mm';ctx.fillStyle='#0b1727df';ctx.fillRect(x-43,y-10,86,20);ctx.fillStyle=ctx.strokeStyle;ctx.fillText(text,x,y+4);
+      }
+      if(active){
+        const {bolts,normal}=active.guide,[x,y]=active.xy;
+        ctx.setLineDash([]);ctx.lineWidth=2;ctx.strokeStyle='#fff4c2';ctx.fillStyle='#0b1727';
+        for(const p of bolts){ctx.beginPath();ctx.arc(...p,4,0,2*pi);ctx.fill();ctx.stroke();}
+        if(normal){
+          const dx=normal[0]-x,dy=normal[1]-y,length=Math.hypot(dx,dy);
+          // Begin outside the diameter label; omit foreshortened arrows.
+          const start=length/Math.max(Math.abs(dx)/45,Math.abs(dy)/12,1);
+          if(length>start+8){
+            ctx.translate(...normal);ctx.rotate(Math.atan2(dy,dx));ctx.strokeStyle=cold;
+            ctx.beginPath();ctx.moveTo(start-length,0);ctx.lineTo(0,0);
+            ctx.moveTo(-6,-4);ctx.lineTo(0,0);ctx.lineTo(-6,4);ctx.stroke();
+          }
+        }
       }
       ctx.restore();return;
     }
@@ -1195,7 +1253,7 @@ export function viewer(container, select, drop, move) {
   new ResizeObserver(resize).observe(container);
   resize();
   const caster=new T.Raycaster();
-  let mounting=false;
+  let mounting=false,selectedMount=null;
   function pointerRay(e){
     caster.setFromCamera({x:2*e.offsetX/width-1,y:1-2*e.offsetY/height},camera);
     return caster.ray;
@@ -1232,7 +1290,10 @@ export function viewer(container, select, drop, move) {
     if(key&&state.fans[key].dir&&!state.fans[key].locked){
       const a=model.picks.find(f=>f.key===key),plane=new T.Plane().setFromNormalAndCoplanarPoint(V(...a.normal),V(...a.fanCenter));
       const start=pointerRay(e).intersectPlane(plane,V(0,0,0));
-      if(start&&Math.abs(plane.normal.dot(caster.ray.direction))>.07)Object.assign(drag,{key,plane,start});
+      if(start&&Math.abs(plane.normal.dot(caster.ray.direction))>.07){
+        Object.assign(drag,{key,plane,start,surface:a.surface});
+        selectedMount=key;draw();
+      }
     }
   };
   screen.onpointermove = (e) => {
@@ -1249,7 +1310,7 @@ export function viewer(container, select, drop, move) {
     if (!drag.moved) return;
     if(drag.key){
       const p=pointerRay(e).intersectPlane(drag.plane,V(0,0,0));if(!p)return;
-      const offset=p.sub(drag.start).toArray().map((x,i)=>Math.round((x*(e.shiftKey?.1:1)+(state.mounts?.[drag.key]?.[i]??0))*10)/10);
+      const offset=dragOffset(p.sub(drag.start).toArray(),state.mounts?.[drag.key]??[0,0,0],drag.surface,e.shiftKey);
       drag.save=move(drag.key,offset,e.clientX,e.clientY);return;
     }
     yaw = drag.yaw - dx * 0.009;
@@ -1260,9 +1321,11 @@ export function viewer(container, select, drop, move) {
     if(drag?.key&&drag.moved)drag.save?.();
     if(drag&&!drag.moved){
       const choices=hits(e,mounting,true);
+      if(mounting)selectedMount=choices.length===1?choices[0]:null;
       if(choices.length)select(choices[0],choices);
     }
     drag = null;
+    if(mounting)draw();
   };
   screen.onpointercancel = () => {
     if(drag?.key)move(null);
@@ -1363,6 +1426,7 @@ export function viewer(container, select, drop, move) {
       return c.toDataURL('image/png');
     },
     update(s, r) {
+      if(state?.case!==s.case)selectedMount=null;
       state = s;
       result = r;
       const id = [
