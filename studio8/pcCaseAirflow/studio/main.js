@@ -65,6 +65,7 @@ import {
   swap,
 } from './engine.js';
 import { viewer } from './view.js';
+import {fanPlot} from './fan-plot.js';
 import { planeExplorer } from './planes.js';
 import { sensors } from './sensors.js';
 import { startFlow } from './lbm.js';
@@ -756,6 +757,7 @@ function editFan(k) {
     <button type="button" class="sub" id="zeroMount">${t('Reset position','Konumu sıfırla')}</button><p id="mountNote" role="status" aria-live="polite" aria-atomic="true" style="overflow-wrap:anywhere"></p></details>
     ${input('rpm', 'Devir sınırı', f.rpm, 400, db.fan[f.model].max_rpm, 'RPM', 1)}
     <label><input id="pwm" type="checkbox" ${f.pwm ? 'checked' : ''}> Yüke göre ayarla · %32–100 PWM</label>
+    <details id="operatingPoint"><summary>${t('Applied settings · operating point','Uygulanan ayarlar · çalışma noktası')}</summary>${fanPlot(s,k,lang.startsWith('en'))}</details>
     <details><summary>Basınç–debi eğrisi (P–Q)</summary><p>Maksimum devir için her satıra CFM,Pa girin veya CSV açın. Boş bırakırsanız yaklaşık eğri kullanılır.</p><textarea id="curve" aria-label="CFM ve Pa değerleri" placeholder="0,19&#10;25,14&#10;50,0">${f.curve?.map((x) => x.join(',')).join('\n') ?? ''}</textarea><input type="file" id="curveFile" accept=".csv,.txt"></details>
     <div class="err" id="error" role="alert"></div><button class="primary" id="apply">${ico(Check)} Değişiklikleri uygula</button>`,
   );

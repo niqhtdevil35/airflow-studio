@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "desktop": "npm run build && pwsh -NoProfile -File desktop.ps1",
-    "test": "node --test engine.test.js v3.test.js v4.test.js v5.test.js v6.test.js models.test.js regression.test.js studio8.test.js",
+    "test": "node --test engine.test.js v3.test.js v4.test.js v5.test.js v6.test.js models.test.js regression.test.js studio8.test.js field.test.js fan-plot.test.js",
     "catalog": "python update_catalog.py && npm test && npm run desktop"
   },
   "dependencies": {

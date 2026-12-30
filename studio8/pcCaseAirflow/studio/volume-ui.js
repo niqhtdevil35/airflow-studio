@@ -3,8 +3,9 @@ import {slots} from './engine.js';
 import { layout } from './design.js';
 const $ = (id) => document.getElementById(id);
 const names = ['Hız', 'Isı artışı', 'Basınç', 'Girdap', 'Durgun alan', 'Öne taşınan ısı göstergesi'];
-function color(t) {
-  const stops = [
+function color(t,mode) {
+  const stops = mode===2?[[55,125,213],[126,177,211],[232,235,229],[225,159,95],[185,74,26]]:
+    mode===1?[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]]:[
       [12, 25, 57],
       [27, 113, 202],
       [27, 216, 205],
@@ -69,7 +70,7 @@ export function volumeUI({ s, modal, view, backdrop, markField, apply }) {
     <label>Kesit <b id="location"></b><input id="position" type="range" min="0"></label>
     <label><input type="checkbox" id="fixedScale"> Sabit renk aralığı · A/B (birimsiz)</label>
     <canvas id="heatmap" aria-label="Kesit üzerinde duman kaynağı seçin"></canvas>
-    <div class="row"><small id="minimum"></small><div class="heatkey"></div><small id="maximum"></small></div>
+    <div class="row"><small id="minimum"></small><div class="heatkey" id="fieldKey"></div><small id="maximum"></small></div>
     <div class="choices"><label><input type="checkbox" id="vectors" checked> Vektörler</label><label>Opaklık<input id="opacity" type="range" min="10" max="100" value="95"></label></div>
     <p id="probe">Dumanın çıkış noktasını kesitte seçin.</p>
     <div class="choices"><label>Giriş<select id="traceSource"><option value="">Tümü · debi payı</option>${Object.keys(slots).filter(k=>s.fans[k]?.dir===1).map(k=>`<option value="${k}">${slots[k]}</option>`).join('')}</select></label><label><input type="checkbox" id="repeatTrace" checked> Sabit tohum · 77</label></div>
@@ -139,11 +140,13 @@ export function volumeUI({ s, modal, view, backdrop, markField, apply }) {
         pixels.push({ x: x * 14, y: (h - 1 - y) * 14, i, v, tag });
       }
     if($('fixedScale').checked){lo=q===2?-.1:0;hi=[.2,1,.1,.1,1,.1][q]}
+    if(q===2){hi=Math.max(-lo,hi,1e-6);lo=-hi;}
+    $('fieldKey').style.background=`linear-gradient(90deg,${[0,.25,.5,.75,1].map(t=>color(t,q))})`;
     $('minimum').textContent = lo.toFixed(3);
     $('maximum').textContent = hi.toFixed(3);
     for (const { x, y, v, tag } of pixels) {
       ctx.fillStyle =
-        tag > 0 && tag < 5 ? '#384454' : tag >= 6 ? '#91fcff' : color((v - lo) / (hi - lo || 1));
+        tag > 0 && tag < 5 ? '#384454' : tag >= 6 ? '#91fcff' : color((v - lo) / (hi - lo || 1),q);
       ctx.fillRect(x, y, 14, 14);
     }
     canvas.style.opacity = $('opacity').value / 100;
@@ -177,13 +180,13 @@ export function volumeUI({ s, modal, view, backdrop, markField, apply }) {
   }
   function pick(p) {
     const i = g.at(p);
-    if (g.tags[i] && g.tags[i] < 5) {
+    if (g.tags[i] && g.tags[i] <= 5) {
       $('probe').textContent = 'Katı parça seçildi. Hava bölgesine tıklayın.';
       start = null;
     } else {
       start = p;
       $('probe').textContent =
-        `Kaynak: ${p.map((v, j) => Math.round(v * g.cell[j])).join(' / ')} mm · Hız ${fieldValue(g, i, 0).toFixed(3)} · Isı ${fieldValue(g, i, 1).toFixed(3)}`;
+        `${g.backend} · ${p.map((v, j) => Math.round(v * g.cell[j])).join(' / ')} mm · ${names[+$('quantity').value]} ${fieldValue(g,i,+$('quantity').value).toFixed(3)} (birimsiz)`;
     }
     draw();
   }
@@ -210,6 +213,7 @@ export function volumeUI({ s, modal, view, backdrop, markField, apply }) {
     draw();
   };
   for (const id of ['quantity', 'vectors', 'opacity','fixedScale']) $(id).oninput = draw;
+  $('quantity').oninput=()=>start?pick(start):draw();
   $('project').onclick = () => {
     const kind = $('kind').value,
       paths = [];

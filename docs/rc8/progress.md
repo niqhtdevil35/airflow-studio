@@ -15,3 +15,11 @@ Sıra: mekanik karşı örnekler → kanal ve O11D ağları → fan, alan, ısı
 ## RC3.1 · PARTIAL
 
 [Mekanik](mechanical.md): iki APNX profili, 12 ret, gerçek CPU hücreleri ve O11D uçları. Hedefli 22 JS ve 4 Python testi geçti. APNX için ray ölçüsü yok; yazılım modeli ile üretici kapasitesi ayrı tutuldu.
+
+## RC4.0–1 · kanal çözüldü, O11D ayrı izleniyor
+
+WSL Ubuntu, OpenFOAM 1912. Kanal 1.536 hücre, 600 iterasyon, artık 2,78e−7 ve kütle hatası 1,21e−9. Referans arşiv 11/16. Yeni ağların kabulü bağımsız.
+
+## RC4.2–3 · birim testleri PASS, fiziksel ölçek PARTIAL
+
+[Fan ve sistem](fans.md): sıfır açıklıkta −8 yerine 0 m³/s, 10 test. [Akış](field.md): beş profilde 475 başlangıç; göbeğe kayan başlangıç düzeltildi. 3 alan testi geçti. Katalog tablosu dağıtılmıyor.
