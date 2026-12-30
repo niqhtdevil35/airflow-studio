@@ -56,10 +56,27 @@ function wires(s,g){
  if(g.gpuMount&&routes.length)routes.shift();
  return routes;
 }
+// Use the rendered curve and wire diameter, including the outside of the loom.
+export function wireContacts(routes,radius,parts){
+ const hits=new Set();
+ for(const route of routes){
+   const mesh=new TubeGeometry(new CatmullRomCurve3(route.map(p=>new Vector3(...p))),32,radius,7);
+   try{
+     mesh.computeBoundingBox();
+     const {min,max}=mesh.boundingBox;
+     for(const part of parts){
+       if(hits.has(part)||part.p.some((p,i)=>p+part.size[i]/2<min['xyz'[i]]||p-part.size[i]/2>max['xyz'[i]]))continue;
+       const dimensions=part.dimensions??part.size,axes=part.axes??[[1,0,0],[0,1,0],[0,0,1]];
+       if(triangleContact(mesh,{p:part.p,dimensions,axes},0))hits.add(part);
+     }
+   }finally{mesh.dispose()}
+ }
+ return hits;
+}
 export function routeContacts(s,g,part){
  const hits=[];
  const cables=wires(s,g);
- if(g.gpuMount?.power.length&&part!==g.gpu)cables.push(g.gpuMount.power);
+  if(g.gpuMount?.leads?.length&&part!==g.gpu&&wireContacts(g.gpuMount.leads,g.gpuMount.wireRadius,[part]).size)hits.push('Kablo');
  for(const [label,routes,d] of [['Kablo',cables,s.twin?.diameter??12],['Hortum',hoses(s,g),spec(s,'cooler').outer]]){
   for(const route of routes){
    const mesh=new TubeGeometry(new CatmullRomCurve3(route.map(p=>new Vector3(...p))),32,d/2,7);
@@ -118,7 +135,7 @@ export function surfaces(s,g,cell,dims,thickness){
    raster(mountedMesh(s.mesh||db.gpu[s.gpu].custom?.mesh,m),cell,dims,mask,2,budget);
    for(const b of m.support)raster(new BoxGeometry(...b.size).translate(...b.p),cell,dims,mask,7,budget);
    pipes(m.ribbon,7.8,8);
-   if(m.power.length)pipes([m.power],s.twin?.diameter??12,9);
+    pipes(m.leads,2*m.wireRadius,9);
  }else part('gpu',g.gpu,2,s.design.vertical);
  part('cooler',g.cpu,3);part('board',g.board,1);
  if(g.supply)part('psu',g.supply,1);for(const b of g.ram)part('ram',b,1);

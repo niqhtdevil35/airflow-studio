@@ -169,6 +169,16 @@ test('legacy translations cannot bypass kit stops; free offsets stay experimenta
   }
 });
 
+test('CM V3: the outside wires can hit RAM while the straight centreline clears it',()=>{
+  const original=mounted('cmv3');
+  assert.equal(layout(original).gpuMount.blocked,false);
+  for(const depth of [18,20]){
+    const s=mounted('cmv3',{depth});
+    assert.ok(assess(s).findings.some(f=>f.code==='GPU_CABLE'&&f.status==='FAIL'&&/RAM/.test(f.description)));
+    for(const legacy of [false,true])assert.throws(()=>solve(s,legacy),{code:'GPU_MOUNT_BLOCKED'});
+  }
+});
+
 test('twin power path and length follow the mounted connector and ignore the legacy waypoint',()=>{
   const s=mounted();s.twin.wires=1;
   const g=layout(s);

@@ -24,9 +24,11 @@ Geniş aşamada eksenlere paralel kutular, ardından yönlendirilmiş kutular i�
 
 `FAIL` / `ERROR` (örn. `GPU_HOSE`: 1 temas, izin verilen 0) iki hızlı tahmini de durdurur. `UNKNOWN` / `WARNING` eksik ölçüyü, önerilen alanı veya kısıtlı girişi ayrıca gösterir. Tüm açık kitler `GPU_SOLVER` ile CFD, LBM ve OpenFOAM yollarını kapatır. `mountPreviewGrid` yalnız yüzey etiketleri (2 kart, 7 destek, 8 riser, 9 güç) ve fan merkezleri üretir; hız ve sıcaklık alanı içermez.
 
+Güç demetinde 2,7 mm aralıklı altı telin her biri 1,32 mm yarıçapla çizilir. Bağlantı payından sonra yanal dönüş için tahmini 32 mm kullanılır. Ekranda ve CAD denetiminde aynı eğriler vardır. CM V3 pilotunda 0 mm açıkken 18 mm içeri kaydırıldığında dış teller RAM'e temas eder. Riser için sekiz şerit örneklenir. Dış kılıf, ezilme ve asgari kıvrım yarıçapı bilinmiyor.
+
 ## Sabit girişli kontrol
 
-`node --test gpu-mount.test.js` · birleşik Studio 8 ağacı, `flagship`, 22 °C, oyun yükü, aynı fanlar / RPM / filtreler, deterministik. A–D için hızlı model 646,667 W toplam ısı, 80,655 CFM egzoz, 0,359 Pa kasa basıncı verdi. Oda ağı sabit RPM’de iç engelleri çözmez. Enerji kontrolü: hava ısı kapasitesi × (karışık çıkış − giriş) = toplam ısı.
+`node tools/lab.mjs compare-gpu-mounts flagship` · Portable eğrileri, 22 °C, oyun yükü, aynı fanlar / RPM / filtreler, deterministik. A–D için hızlı model 646,667 W toplam ısı, 81,017 CFM egzoz, 0,238 Pa kasa basıncı verdi. Tam geliştirme ağacında farklı fan eğrileriyle alınan 80,655 CFM ve 0,359 Pa ayrı bir koşudur. Oda ağı sabit RPM’de iç engelleri çözmez. Enerji kontrolü: havanın kütlesel debisi × özgül ısı × (karışık çıkış − giriş) = toplam ısı.
 
 | Deneme | Cam min / tipik (mm) | Serbest giriş | Riser yolu (mm) |
 |---|---:|---:|---:|

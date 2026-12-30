@@ -18,7 +18,7 @@
 import db from './catalog.json' with {type:'json'};
 import {spec} from './engineering.js';
 import {dot,penetration} from './mount.js';
-import {routeContacts} from './cad.js';
+import {routeContacts,wireContacts} from './cad.js';
 
 // A slot count is not a measured cooler width or a drawing of an I/O shield.
 // Pilot compatibility is deliberately narrower than the manufacturers' lists.
@@ -179,8 +179,11 @@ export function gpuAssembly(s,g,d,size){
   const riserMm=riser.slice(1).reduce((n,b,i)=>n+distance(b,riser[i]),0);
   const ribbon=Array.from({length:8},(_,i)=>riser.map(q=>shift(q,xyz[0],(i-3.5)*7.8)));
   const plug=point(port,.219*T,B),reserve=card?.power??25;
+  // Allow two nominal loom widths of lateral travel before turning toward the tray.
+  // This routing estimate is independent of the card's straight connector reserve.
   const power=db.gpu[s.gpu].connector==='none'?[]:[plug,shift(plug,axes[2],reserve),
-    point(port+24,.219*T+12,B+reserve+10),[Math.min(D-10,g.board.size[0]+25),y+B+reserve,tray+22]];
+    point(port+32,.219*T+12,B+reserve+10),[Math.min(D-10,g.board.size[0]+25),y+B+reserve,tray+22]];
+  const wireRadius=1.32,leads=Array.from({length:power.length?6:0},(_,i)=>power.map(q=>shift(q,xyz[0],(i-2.5)*2.7)));
   const parts=[body,...support,...screws];
   const installation=card?.space&&T<card.space?box('GPU · montaj alanı',point(L/2,(T-card.space)/2,B/2),[L,card.space,B],axes):null;
   const blockedPorts=ports.filter(a=>[...support,...obstacles].some(b=>hit(a.p,[-1,0,0],b,a.p[0]))).length;
@@ -218,18 +221,16 @@ export function gpuAssembly(s,g,d,size){
   const maxLength=db.case[s.case].maxGPU;
   if(maxLength&&x+L-9>maxLength)add('LENGTH','GPU ve öne kayma kasa sınırını aşıyor.',x+L-9,maxLength);
   if(kit.riserMm!==null&&riserMm>kit.riserMm)add('RISER_SHORT','Önerilen güzergâh riser uzunluğunu aşıyor.',riserMm,kit.riserMm);
-  for(const [label,paths] of [['Riser',[riser,...ribbon]],['GPU · güç',[power]]]){
-    for(const b of obstacles){
-      if(paths.some(path=>path.slice(1).some((end,i)=>hit(path[i],diff(end,path[i]),b,1))))
-        add('CABLE',`${label} / ${b.label} · güzergâh katı hacimden geçiyor.`,1,0,'FAIL','temas');
-    }
+  for(const [label,paths,radius] of [['Riser',ribbon,3.9],['GPU · güç',leads,wireRadius]]){
+    for(const b of wireContacts(paths,radius,obstacles))
+      add('CABLE',`${label} / ${b.label} · güzergâh katı hacimden geçiyor.`,1,0,'FAIL','temas');
     if(paths.some(path=>path.some(q=>q.some((v,j)=>v<0||v>[D,H,glassZ??Infinity][j]))))add('CABLE_BOUNDARY',`${label} · kasa sınırı dışında.`,1,0,'FAIL','temas');
   }
   if(measurements.freeRatio<1)add('INTAKE','GPU · hava girişi kısıtlı (geometrik tahmin).',measurements.freeRatio,1,'UNKNOWN','oran');
   if(m.kit==='vg4v4'&&m.height===20.32)add('PORT','VG4v4 · üst konumda I/O erişimini kontrol edin (kılavuz s. 13).',m.height,null,'UNKNOWN');
   add('DIMENSIONS','Ankraj, I/O, kart taşması ve kablo bükümü doğrulanmadı. Yerleşim tahminidir.',null,null,'UNKNOWN');
   add('SOLVER','Braket, riser ve GPU girişlerini birlikte çözen CFD modeli yok.',null,null,'UNKNOWN',null);
-  return {...m,size,p,axes,rotationX,anchor,body,normal,fans,fanCenters,outlets,support,riser,power,ribbon,
+  return {...m,size,p,axes,rotationX,anchor,body,normal,fans,fanCenters,outlets,support,riser,power,ribbon,leads,wireRadius,
     screws,backplate,fins,ports,installation,hingeAxis:axes[0],
     riserDirections:[xyz[2],axes[2]],measurements,diagnostics,blocked:diagnostics.some(f=>f.status==='FAIL'),blocksCfd:true};
 }
