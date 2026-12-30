@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1060" width="1440" height="1060" role="img" aria-labelledby="title desc" lang="tr">
+  <title id="title">APNX V2: iki ayrı fan düzlemi. O11D EVO RGB: arka fanın montaj sınırları.</title>
+  <desc id="desc">APNX V2 ve V2 160 modellerinde üst ön ile yan üst çerçeve arasında 40 mm boşluk vardır. Yan yüz izdüşümleri 29,598 mm örtüşür. O11D arka fanını X yönünde 20 mm kaldırmak geçersizdir. Y yönünde 20 mm kaydırmak ray içinde kalır.</desc>
+  <defs>
+    <style>
+      text {font-family:'Segoe UI',Arial,sans-serif;fill:#173047;font-size:18px}
+      .title {font-size:32px;fill:white;font-weight:700}
+      .head {font-size:23px;font-weight:700}
+      .label {font-weight:650}
+      .dim {font-size:16px;fill:#425d70}
+      .blue {fill:#185bb9} .teal {fill:#007367} .red {fill:#ac3428}
+      .light {fill:#cfe2f0;font-size:17px}
+      .thin {stroke:#a1b4c1;stroke-width:1;fill:none}
+      .guide {stroke:#758c9e;stroke-width:1.4;stroke-dasharray:5 5;fill:none}
+      .measure {stroke:#173047;stroke-width:1.5;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}
+      .axis {stroke:#173047;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .seat {stroke:#173047;stroke-width:3}
+      .upper {stroke:#185bb9;stroke-width:2.5;fill:#185bb9;fill-opacity:.10}
+      .side {stroke:#007367;stroke-width:2.5;fill:#007367;fill-opacity:.11}
+    </style>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#173047"/></marker>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(35)">
+      <rect width="8" height="8" fill="#ffedbd"/><path d="M0 0V8" stroke="#a76800" stroke-width="3"/>
+    </pattern>
+    <clipPath id="upperDisk"><circle cx="204" cy="282" r="110.4"/></clipPath>
+  </defs>
+  <rect width="1440" height="1060" fill="#f7fafc"/>
+  <rect width="1440" height="88" fill="#102b42"/>
+  <text class="title" x="44" y="55">Fan montajı ve kutu modeli</text>
+  <text class="light" x="1396" y="52" text-anchor="end">POYRAZ FLOW   /   RC3.1      •      Model ölçüleri, mm      •      Tüm kesitler: 2 çizim birimi / mm</text>
+  <path class="thin" d="M720 108V560M44 586H1396M720 608V1010"/>
+
+  <!-- XY: x = 204 + 2(X - 353), y = 282 - 2(Y - 435). -->
+  <g aria-label="APNX yan yüz izdüşümü">
+    <text class="head" x="44" y="133">01   APNX V2 ve V2 160 · Yan yüz (XY)</text>
+    <rect class="upper" x="84" y="162" width="240" height="240"/>
+    <rect class="side" x="180" y="292" width="240" height="240"/>
+    <circle class="upper" cx="204" cy="282" r="110.4"/>
+    <circle class="side" cx="300" cy="412" r="110.4"/>
+    <circle cx="300" cy="412" r="110.4" fill="url(#hatch)" clip-path="url(#upperDisk)"/>
+    <path class="measure" d="M204 282L300 412"/>
+    <circle cx="204" cy="282" r="4" fill="#185bb9"/><circle cx="300" cy="412" r="4" fill="#007367"/>
+    <text class="label blue" x="136" y="236">Sağ üst ön</text>
+    <text class="label teal" x="265" y="464">Yan üst</text>
+    <path class="axis" d="M80 520V457M80 520H143"/>
+    <text class="dim" x="67" y="446">+Y</text><text class="dim" x="145" y="527">+X</text>
+    <text class="label" x="450" y="195">İki rotor da R = 55,2</text>
+    <text x="450" y="225">ΔX = 48  ·  ΔY = −65</text>
+    <text x="450" y="254">Merkez aralığı: 80,802</text>
+    <rect x="450" y="305" width="28" height="21" fill="url(#hatch)"/>
+    <text class="label" x="489" y="322">Örtüşme: 29,598</text>
+    <text class="dim" x="450" y="351">110,4 − 80,802 = 29,598</text>
+    <text class="dim" x="450" y="375">Merkez doğrultusunda</text>
+    <text class="label red" x="450" y="444">Kutu ihracı engellenir</text>
+    <text x="450" y="475">İki port aynı yan yüzeye</text>
+    <text x="450" y="501">düşer. 3B akışı kullanın.</text>
+  </g>
+
+  <!-- ZY: z = 888 + 2Z. Same Y transform as the projection. -->
+  <g aria-label="APNX üst ve yan fan derinlikleri">
+    <text class="head" x="754" y="133">02   APNX V2 ve V2 160 · Çerçeve kesiti (ZY)</text>
+    <rect class="upper" x="896" y="162" width="48" height="240"/>
+    <rect class="side" x="1024" y="292" width="48" height="240"/>
+    <path class="seat" d="M896 153V411M1024 283V541"/>
+    <path class="guide" d="M920 162V402M1048 292V532"/>
+    <path class="axis" d="M920 282H994M1048 412H1122"/>
+    <text class="label" x="951" y="267">n +Z</text><text class="label" x="1081" y="397">n +Z</text>
+    <path class="measure" d="M944 354H1024"/>
+    <text class="label" x="984" y="342" text-anchor="middle">40</text>
+    <text class="dim" x="984" y="378" text-anchor="middle">boşluk</text>
+    <text class="blue label" x="754" y="193">Sağ üst ön</text>
+    <text class="dim" x="754" y="221">Z = 4 … 28</text>
+    <text class="dim" x="754" y="250">Oturma: 4</text>
+    <path class="thin" d="M840 244H894"/>
+    <text class="label teal" x="1150" y="402">Yan üst</text>
+    <text class="dim" x="1150" y="430">Z = 68 … 92</text>
+    <text class="dim" x="1150" y="459">Oturma: 68</text>
+    <path class="thin" d="M1024 467H1134L1142 454"/>
+    <text class="label blue" x="1120" y="193">Üst: (353; 435; 16)</text>
+    <text x="1120" y="219">Arka bölme · akış −Z</text>
+    <text class="label teal" x="1120" y="266">Yan: (401; 370; 80)</text>
+    <text x="1120" y="292">Ana bölme · akış +Z</text>
+    <path class="axis" d="M798 520V457M798 520H861"/>
+    <text class="dim" x="785" y="446">+Y</text><text class="dim" x="866" y="527">+Z</text>
+    <text class="label teal" x="1150" y="522">3B kesişim: 0 mm</text>
+    <text class="dim" x="754" y="564">İki çerçeve de 120 × 120 × 24. Kesikli çizgiler disk merkez düzlemleridir.</text>
+  </g>
+
+  <!-- O11D rear: y = 855 - 2(Y - 325.5). The seat is at X=4, half thickness is 12.5. -->
+  <g aria-label="O11D normal boyunca geçersiz hareket">
+    <text class="head" x="44" y="634">03   O11D EVO RGB · Arka fan (XY)</text>
+    <text class="label red" x="44" y="671">GEÇERSİZ   /   Panelden kaldırma</text>
+    <path class="seat" d="M143 718V992"/>
+    <rect class="guide" x="143" y="735" width="50" height="240"/>
+    <rect x="183" y="735" width="50" height="240" stroke="#ac3428" fill="#ac3428" fill-opacity=".12" stroke-width="2.5"/>
+    <path class="guide" d="M168 717V975M208 717V975"/>
+    <path class="measure" d="M168 723H208"/>
+    <text class="label red" x="188" y="709" text-anchor="middle">+20</text>
+    <path class="axis" d="M168 855H295"/>
+    <text class="label" x="244" y="841">n +X</text>
+    <circle cx="168" cy="855" r="4" fill="#173047"/><circle cx="208" cy="855" r="4" fill="#ac3428"/>
+    <text class="dim" x="47" y="779">X = 4</text><path class="thin" d="M93 773H141"/>
+    <text class="dim" x="47" y="803">Oturma</text>
+    <text class="label" x="330" y="736">Merkez X = 16,5 → 36,5</text>
+    <text x="330" y="769">Fan kalınlığı: 25</text>
+    <text x="330" y="798">Oturma toleransı: ±0,01</text>
+    <text class="label red" x="330" y="853">Normal sapma: 20 mm</text>
+    <text x="330" y="885">Standart CFD durur.</text>
+    <text x="330" y="931">Özel braket deneyinde yalnız disk</text>
+    <text x="330" y="958">0–30 mm ilerler. Referans portu</text>
+    <text x="330" y="985">X = 16,5 konumunda kalır.</text>
+  </g>
+  <g aria-label="O11D ray boyunca geçerli hareket">
+    <text class="head" x="754" y="634">04   O11D EVO RGB · Aynı arka fan (XY)</text>
+    <text class="label teal" x="754" y="671">GEÇERLİ   /   Ray üzerinde kaydırma</text>
+    <path class="seat" d="M881 689V998"/>
+    <rect class="guide" x="881" y="735" width="50" height="240"/>
+    <rect class="side" x="881" y="695" width="50" height="240"/>
+    <path d="M875 709V790M875 920V1001" stroke="#007367" stroke-width="8" stroke-linecap="round"/>
+    <g stroke="#007367" stroke-width="2.5" fill="white"><circle cx="875" cy="710" r="5"/><circle cx="875" cy="920" r="5"/></g>
+    <path class="guide" d="M875 710H947M875 920H947M906 815H987M906 855H987"/>
+    <circle cx="906" cy="855" r="4" fill="#173047"/><circle cx="906" cy="815" r="4" fill="#007367"/>
+    <path class="measure" d="M965 855V815"/>
+    <text class="label teal" x="977" y="841">+20</text>
+    <text class="dim" x="754" y="716">Y = 398</text><path class="thin" d="M818 710H866"/>
+    <text class="dim" x="754" y="926">Y = 293</text><path class="thin" d="M818 920H866"/>
+    <path class="axis" d="M802 865V797"/>
+    <text class="label" x="790" y="783">+Y</text>
+    <text class="label" x="1044" y="736">Merkez Y = 325,5 → 345,5</text>
+    <text x="1044" y="769">X = 16,5 sabit · oturma X = 4</text>
+    <text x="1044" y="798">Vida merkezleri arası: 105</text>
+    <text class="label teal" x="1044" y="853">Ray sapması: 0 mm</text>
+    <text x="1044" y="886">Üst ray: 358 … 398,5</text>
+    <text x="1044" y="915">Alt ray: 252,5 … 293</text>
+    <text class="dim" x="1044" y="962">Tahmini VRM örtüşmesi iki konumda</text>
+    <text class="dim" x="1044" y="985">da 3,76 mm. Fiziksel boşluk belirsiz.</text>
+  </g>
+  <path class="thin" d="M44 1018H1396"/>
+  <text class="dim" x="44" y="1044">Kaynak: Studio 8 · apnx.json, apnx160.json, o11d.json   /   APNX merkezleri tahminidir. O11D rayları STEP modelinden alınmıştır.</text>
+</svg>

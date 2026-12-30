@@ -11,3 +11,7 @@ Windows 11, Python 3.12, Node 26.13.1, Chrome 159, SwiftShader. Studio 6: 581 ka
 Lead Architect koordinasyonu: 12 TOML rolü. Bu oturumda OpenCode general alt ajanlarına açık rol/dosya ataması, eşzamanlı en çok üç. Sayısal yöntem ve ağ görevleri CFD, fiziksel doğrulama termal, GPU hesaplama performans rolünde. Özel Codex rol çağrısı iddia edilmiyor.
 
 Sıra: mekanik karşı örnekler → kanal ve O11D ağları → fan, alan, ısı ve ölçüm → ürün görünümü → kilitli A/B → performans, çevrimdışı paket, vitrin → bağımsız kabul. Her adımın kapsamı ve engelleri aşağıda.
+
+## RC3.1 · PARTIAL
+
+[Mekanik](mechanical.md): iki APNX profili, 12 ret, gerçek CPU hücreleri ve O11D uçları. Hedefli 22 JS ve 4 Python testi geçti. APNX için ray ölçüsü yok; yazılım modeli ile üretici kapasitesi ayrı tutuldu.

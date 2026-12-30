@@ -6,14 +6,169 @@ import {raster} from './cad.js';
 import {importMesh,surfaceParts} from './mesh.js';
 import {solve,copy,validate,fit,initial,incompatibility} from './engine.js';
 import {layout} from './design.js';
-import {assess,apnx,selectPart} from './compatibility.js';
-import {penetration} from './mount.js';
+import {assess,apnx,selectPart,previewMount} from './compatibility.js';
+import {penetration,railDeviation} from './mount.js';
 import {caseInput,case8Input} from './case-input.js';
 import {lattice} from './lbm.js';
 import * as volume from './volume.js';
 import * as analysis from './analysis.js';
 const folder=new URL('../../Airflow_Studio_6_Profiller/',import.meta.url);
 export const profile=id=>validate(JSON.parse(readFileSync(new URL(id+'.json',folder))).studio);
+const studio8=id=>validate(JSON.parse(readFileSync(new URL(`../../profiles/${id}.json`,import.meta.url))).studio);
+
+function cpuField(s){
+  const grid=volume.gridFor(s,32),first=new Float32Array(grid.N*8),second=new Float32Array(grid.N*8);
+  volume.cpuStep(grid,second,first);
+  volume.cpuStep(grid,first,second);
+  return {grid,first,second};
+}
+
+for(const [id,count] of [['apnx',11],['apnx160',10]])test(`RC3.1 ${id}: separated disks share a box projection only`,()=>{
+  const s=studio8(id),g=layout(s),input=case8Input(s);
+  assert.equal(input.mechanical.cfdBlocked,false);
+  assert.equal(input.box,null);
+  assert.equal(input.fans.length,count);
+  const upper=g.occupied.filter(a=>a.panel==='upper'),side=g.occupied.filter(a=>a.panel==='side');
+  assert.deepEqual(upper.map(a=>a.fanCenter),[[113,435,16],[233,435,16],[353,435,16]]);
+  assert.deepEqual(side.map(a=>a.fanCenter),[[401,370,80],[401,250,80],[401,130,80]]);
+  for(const a of [...upper,...side]){
+    assert.deepEqual(a.size,[120,120,24]);
+    assert.deepEqual(a.normal,[0,0,1]);
+    assert.equal(a.surface.origin[2],a.panel==='upper'?4:68);
+    assert.deepEqual(a.surface.chambers,['ambient',a.panel==='upper'?'back':'main']);
+    assert.equal(a.surface.rails,null);
+    assert.equal(input.fans.find(f=>f.key===a.key).radius,55.2);
+  }
+  const overlaps=[];
+  for(const a of upper)for(const b of side){
+    assert.equal(penetration(a,b),0);
+    assert.equal(b.p[2]-b.size[2]/2-(a.p[2]+a.size[2]/2),40);
+    const d=Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1]);
+    if(d<110.4)overlaps.push([a.key,b.key,Number(d.toFixed(3))]);
+  }
+  assert.deepEqual(overlaps,[['upper_front','side_high',80.802]]);
+  const {grid,first}=cpuField(s);
+  assert.equal(grid.fans.length,count);
+  for(const [key,layers,sign] of [['upper_front',[0,1],-1],['side_high',[4,5],1]]){
+    const tag=6+grid.fans.findIndex(a=>a.key===key),seen=new Set();
+    for(let i=0;i<grid.N;i++)if(grid.tags[i]===tag){
+      seen.add(Math.floor(i/grid.stride[2]));
+      assert.equal(Math.sign(first[8*i+2]),sign);
+    }
+    assert.deepEqual([...seen],layers);
+  }
+  assert.throws(()=>caseInput(s),e=>{
+    assert.equal(e.code,'CFD_BOX_PROJECTION_OVERLAP');
+    assert.equal(e.panel,'side');
+    assert.deepEqual(e.fans.toSorted(),['side_high','upper_front']);
+    for(const text of ['Yan panel','Yan üst','Sağ üst ön','3B akış'])assert.ok(e.message.includes(text),e.message);
+    assert.doesNotMatch(e.message,/kapatın/);
+    return true;
+  });
+  // Capacity alone supplies no usable travel. This is a mechanical block,
+  // so a box overlap must not invite the user to run 3D flow either.
+  const shifted={...s,mounts:{upper_front:[2,0,0]}};
+  assert.throws(()=>caseInput(shifted),e=>e.code==='CFD_MECHANICAL_BLOCKED'&&
+    e.findings.some(f=>f.code==='MOUNT_RAIL_UNKNOWN'&&f.blocksCfd)&&!/3B akış/.test(e.message));
+  assert.throws(()=>volume.gridFor(shifted,16),{code:'CFD_MECHANICAL_BLOCKED'});
+});
+
+test('RC3.1 O11D: both signs of a normal lift block six mounted slots before CFD',async()=>{
+  const s=studio8('o11d'),g=layout(s);
+  for(const key of ['rear','bottom_rear','bottom_front','side_high','side_mid','side_low']){
+    const a=g.occupied.find(a=>a.key===key);
+    assert.ok(a,key);
+    for(const d of [-20,20]){
+      const x={...s,mounts:{[a.key]:a.normal.map(n=>n*d)}};
+      const {findings,cfdBlocked}=assess(x);
+      assert.equal(cfdBlocked,true,a.key);
+      for(const [code,limit] of [['MOUNT_RAIL_ALIGNMENT',1],['MOUNT_PANEL_NORMAL',.01]]){
+        const f=findings.find(f=>f.code===code);
+        assert.deepEqual([f.actual,f.allowed,f.unit,f.blocksCfd],[20,limit,'mm',true],a.key);
+      }
+      for(const input of [caseInput,case8Input,volume.gridFor])assert.throws(()=>input(x),{code:'CFD_MECHANICAL_BLOCKED'});
+      await assert.rejects(volume.simulate(x,16,undefined,undefined,true),{code:'CFD_MECHANICAL_BLOCKED'});
+    }
+  }
+});
+
+test('RC3.1 O11D: seated rear slide keeps both bolts in their slots',()=>{
+  const s=studio8('o11d');
+  for(const dy of [-20,20]){
+    const offset=[0,dy,0],{next,blocked}=previewMount(s,'rear',offset,'rail',true);
+    const g=layout(next),rear=g.occupied.find(a=>a.key==='rear');
+    assert.equal(blocked,false);
+    assert.equal(railDeviation(rear,offset),0);
+    assert.ok(Math.abs(penetration(rear,g.vrm)-3.76)<1e-8);
+    assert.deepEqual(caseInput(next).fans[0].center,[16.5,325.5+dy,214.24]);
+  }
+});
+
+test('RC3.1 O11D: seated rear tolerance is independent of explicit bracket travel',()=>{
+  const s=studio8('o11d');
+  for(const dx of [-.010001,-.01,-.009999,0,.009999,.01,.010001]){
+    s.mounts={rear:[dx,0,0]};
+    for(const input of [caseInput,case8Input]){
+      if(Math.abs(dx)>.01)assert.throws(()=>input(s),{code:'CFD_MECHANICAL_BLOCKED'});
+      else {
+        const out=input(s);
+        assert.equal(out.fans[0].center[0],16.5+dx);
+        if(out.schema===8){
+          assert.equal(out.fans[0].mode,'boundary');
+          assert.equal(out.box.fans[0].center[0],16.5+dx);
+        }
+      }
+    }
+  }
+});
+
+test('RC3.1 O11D: explicit disk keeps the fixed reference port even at zero travel',()=>{
+  const s=studio8('o11d'),box=caseInput(s);
+  s.fans.rear.mountMode='bracket';
+  for(const dx of [0,.000001,.01,20,29.999999,30]){
+    if(dx)s.mounts={rear:[dx,0,0]};
+    const result=case8Input(s);
+    assert.equal(result.fans[0].mode,'disk');
+    assert.equal(result.experimental,true);
+    assert.deepEqual(result.fans[0].center,[16.5+dx,325.5,214.24]);
+    assert.deepEqual(result.box,box);
+  }
+  for(const dx of [-.000001,30.000001]){
+    s.mounts={rear:[dx,0,0]};
+    assert.throws(()=>case8Input(s),/0–30 mm/);
+  }
+});
+
+test('RC3.1 O11D: a valid rail slide changes the mask, CPU velocity and adjacent fluid',()=>{
+  const s=studio8('o11d'),offset=[15,0,0];
+  const {next,blocked}=previewMount(s,'bottom_front',offset,'rail',true);
+  assert.equal(blocked,false);
+  const fan=layout(next).occupied.find(a=>a.key==='bottom_front');
+  assert.deepEqual(fan.fanCenter,[364.783,48.1,186.998]);
+  assert.equal(railDeviation(fan,offset),0);
+  assert.equal(assess(next).status,'PASS');
+  const before=cpuField(s),after=cpuField(next);
+  next.fans.bottom_front.dir=-1;
+  const reversed=cpuField(next);
+  // Grid coordinates on the trailing and leading edges, then a free neighbour.
+  for(const [field,types,sign] of [[before,[3,1],1],[after,[1,3],1],[reversed,[1,4],-1]]){
+    const {grid,first}=field;
+    assert.deepEqual(grid.dims,[32,32,19]);
+    for(const [j,x] of [21,26].entries()){
+      const k=8*grid.at([x,2,9]);
+      assert.equal(grid.mask[k+4],types[j]);
+      assert.equal(first[k+1],grid.mask[k+1]);
+      assert.equal(Math.sign(first[k+1]),types[j]===1?0:sign);
+    }
+  }
+  const k=8*before.grid.at([27,3,9]);
+  for(const {grid,first} of [before,after]){
+    assert.equal(grid.mask[k+4],0);
+    assert.equal(first[k+1],0);
+  }
+  assert.equal(before.second[k+1],0);
+  assert.ok(after.second[k+1]>0);
+});
 
 test('ray intersects the mounted fan rather than the empty socket below',async()=>{
   const view=await import('./picking.js');
