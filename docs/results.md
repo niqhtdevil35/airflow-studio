@@ -6,6 +6,8 @@
 
 ## What changes with a finer grid?
 
+This page records the RC2 archive. The [new RC8 runs and controls](rc8/foam.md) have separate input checks and acceptance results.
+
 The graded grid study gave **56.45 °C** at grid 38 and **58.03 °C** at grid 48. The difference was **1.58 °C**, above the 1 °C target. Grid 38 also failed the residual check. These results leave grid independence unresolved.
 
 | Run | Grid | Iterations | GPU block °C | Numerical check |

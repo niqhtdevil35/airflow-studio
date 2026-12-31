@@ -40,6 +40,8 @@ def build(output, windows, test):
         shutil.copytree(SOURCE / 'Airflow_Studio_6_Profiller', base / 'Airflow_Studio_6_Profiller', ignore=shutil.ignore_patterns('4K'))
         env = dict(os.environ, AIRFLOW_BUILD_DIR=str(base), AIRFLOW_VERSION=VERSION, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
         if test:
+            # Exercise the exact V8 inputs in addition to the historical fixtures.
+            shutil.copytree(ROOT / 'studio8/profiles', base / 'profiles')
             subprocess.run(['npm.cmd' if os.name == 'nt' else 'npm', 'test'], cwd=studio, env=env, check=True)
             subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'], cwd=app, env=env, check=True)
         for filename in EXCLUDED:

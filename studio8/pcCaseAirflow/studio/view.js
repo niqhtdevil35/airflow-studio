@@ -20,6 +20,17 @@ const V = (...v) => new T.Vector3(...v),
   pi = Math.PI;
 const cold = '#27e6ff',
   hot = '#ff8548';
+// Render budgets are local to a viewer; never put them in the physical profile.
+const budgets = {
+  low:      {minDpr:1,    maxDpr:1,   shadow:0,    blade:0},
+  balanced: {minDpr:1.25, maxDpr:1.5, shadow:1024, blade:1},
+  high:     {minDpr:1.65, maxDpr:1.875, shadow:1536, blade:2},
+  studio:   {minDpr:2,    maxDpr:2.5, shadow:2048, blade:2},
+};
+const angles = {
+  product:[.49,.235], front:[pi/2,0], rear:[-pi/2,0], side:[0,0],
+  top:[0,pi/2-.0001], iso:[pi/4,Math.asin(1/Math.sqrt(3))],
+};
 function texture(draw, w = 256, h = 256) {
   const canvas = document.createElement('canvas');
   canvas.width = w;
@@ -44,6 +55,15 @@ const halo = texture((c) => {
     g.addColorStop(p, `rgba(255,255,255,${t})`);
   c.fillStyle = g;
   c.fillRect(0, 0, 256, 256);
+});
+// A soft footprint fades to alpha zero. It lives outside the case, picks and STL.
+const footprint = texture((c,w,h)=>{
+  c.fillStyle='#000';
+  for(let i=0;i<24;i++){
+    c.globalAlpha=.057;
+    const pad=4+i*2;
+    c.beginPath();c.roundRect(pad,pad,w-2*pad,h-2*pad,36);c.fill();
+  }
 });
 const fin = texture((c, w, h) => {
   c.fillStyle = '#111720';
@@ -126,10 +146,11 @@ function word(text,ink='#e6eef4') {
 }
 
 // Local axes: rear to front, floor to roof, motherboard to open side, in mm.
-export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
+export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets.high) {
   let section = 'case';
   let display;
   const detail = s.detail ?? 1,
+    bladeDetail = Math.min(detail,budget.blade),
     product = db.case[s.case],
     card = db.gpu[s.gpu],
     cool = db.cooler[s.cooler],
@@ -153,14 +174,21 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
   function mesh(parent, geom, x, y, z, color, lit = true, opts = {}) {
     const layer=section==='case'&&opts.transparent&&opts.opacity<.45&&!opts.map?'glass':section;
     if(studio&&lit){
-      const [metalness,roughness]=layer==='glass'?[.04,.09]:section==='wires'?[.03,.79]:section==='board'?[.16,.62]:
-        color===black?[.01,.84]:color===edge?[.85,.34]:section==='other'?[.03,.56]:color===metal?[.54,.43]:[.24,.48];
+      const [metalness,roughness]=section==='wires'?[.01,.72]:color===board?[.08,.61]:
+        color===black?[.01,.84]:color===edge?[.81,.28]:section==='other'?[.04,.47]:color===metal?[.61,.36]:[.33,.44];
       opts={metalness,roughness,...opts};
-      if(color===black)color=0x1c212a;
-      if(color===gray)color=0x303743;
-      if(color===metal)color=0x414c5b;
+      if(layer==='glass'){
+        // One air/glass interface per box. Keep decals behind the pane and
+        // let opaque geometry occlude it without writing a second depth layer.
+        opts={...opts,metalness:.09,roughness:.105,side:T.FrontSide,depthWrite:false,
+          opacity:Math.min(.1,opts.opacity*.78)};
+        color=0x82b1c7;
+      }
+      if(color===black)color=0x101319;
+      if(color===gray)color=0x252930;
+      if(color===metal)color=0x424853;
     }
-    const key = JSON.stringify([section,color, lit, opts.map?.uuid, opts.opacity, opts.blending, opts.metalness, opts.roughness, opts.alphaTest, opts.transparent, opts.depthWrite]);
+    const key = JSON.stringify([layer,color, lit, opts.map?.uuid, opts.opacity, opts.blending, opts.metalness, opts.roughness, opts.alphaTest, opts.transparent, opts.depthWrite]);
     if (!buckets.has(key))
       buckets.set(key, {
         section:layer,material: lit
@@ -214,7 +242,7 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
       depthWrite: false,
     });
   const disc = (p, x, y, z, r, d, col) => {
-    const m = mesh(p, new T.CylinderGeometry(r, r, d, 48), x, y, z, col);
+    const m = mesh(p, new T.CylinderGeometry(r, r, d, r<5?12:48), x, y, z, col);
     m.rotation.x = pi / 2;
     return m;
   };
@@ -279,7 +307,11 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
       cut(0,0,R);
       for(const x of [-1,1])for(const y of [-1,1]){
         const u=x*bladeSpec.bolt/2,v=y*bladeSpec.bolt/2;cut(u,v,2.2);
-        if(!focus){disc(p,u,v,12,3.4,1,edge);disc(p,u,v,12.5,1.7,.5,black);}
+        if(!focus)for(const face of [-1,1]){
+          disc(p,u,v,12*face,5.8,.6,black);
+          disc(p,u,v,12.45*face,3.5,.7,edge);
+          disc(p,u,v,12.84*face,1.67,.15,black);
+        }
       }
       mesh(p,new T.ExtrudeGeometry(shape,{depth:24,bevelEnabled:false,curveSegments:32}),0,0,-12,frame);
     }else if(section!=='gpu')for (const side of [-1, 1]) {
@@ -294,8 +326,17 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
         box(u*.876,v*.876,0,18,4,20,frame,0,p).rotation.z=b*side*pi/4;
       }
     }
-    for (let i=0;i<4;i++){const a=i*pi/2+.65;box(R*.52*Math.cos(a),R*.52*Math.sin(a),-10.5,R,4,2.5,metal,0,p).rotation.z=a+.24;}
+    for (let i=0;i<4;i++){
+      const a=i*pi/2+.65;
+      box(R*.52*Math.cos(a),R*.52*Math.sin(a),-10.5,R,i?4:6,2.5,frame,0,p).rotation.z=a+.24;
+    }
     disc(p,0,0,0,hub,21,black);disc(p,0,0,10.5,hub*.94,2,gray);ring(p,hub*.86,.5,11.6,edge,true);
+    if(spec&&detail){
+      disc(p,0,0,-11,hub,1.6,frame);
+      disc(p,0,0,-11.91,hub*.83,.25,black);
+      ring(p,hub*.76,.48,-12.08,edge,true);
+      disc(p,0,0,-12.1,hub*.24,.28,metal);
+    }
     if(look){
       disc(p,0,0,11.65,hub*.84,.35,look.white?0x6c737a:0x14161b);
       if(look.hub)plane(0,0,11.96,hub*(look.hub.length>4?1.9:4.85),hub*.70,word(look.hub),p);
@@ -307,7 +348,7 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
     for (let i = 0; i < count; i++) {
       const verts = [],
         ids = [];
-      const rows=[5,10,16][detail],cols=[3,5,9][detail],step=cols+1,N=(rows+1)*step;
+      const rows=[5,10,16][bladeDetail],cols=[3,5,9][bladeDetail],step=cols+1,N=(rows+1)*step;
       const quad=(a,b,c,d)=>ids.push(a,b,c,a,c,d);
       for(let side=0;side<2;side++)for(let j=0;j<=rows;j++)for(let k=0;k<=cols;k++){
         const u=j/rows,v=k/cols,t=side*N+j*step+k,
@@ -332,11 +373,12 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
     const rotor = new T.Mesh(
       mergeGeometries(blades),
       new T.MeshStandardMaterial({
-        color: look ? (look.white?0xd2d7dd:look.family==='hellhound'?0x5c7fc9:0x2c2f37) : frame === 0xc8ae8e ? 0x805039 : spec?.rgb?0xb9d9e5:0x38424f,
+        color: look ? (look.white?0xd2d7dd:look.family==='hellhound'?0x5c7fc9:0x2c2f37) : frame === 0xc8ae8e ? 0x805039 : spec?.rgb?0xaac5d3:0x434b55,
+        roughness:.33,metalness:.09,
         side: T.DoubleSide,
       }),
     );
-    if (!focus || focus === section) rotors.push({ rotor, p, key, dir: spec?s.fans[key]?.spin??1:dir,section });
+    if (!focus || focus === section) rotors.push({ rotor, p, key, count, dir: spec?s.fans[key]?.spin??1:dir,section });
     if(look){
       // A recessed cylindrical wall keeps the fin stack behind the rotor.
       mesh(p,new T.CylinderGeometry(R+.2,R+.2,21.6,56,1,true),0,0,0,frame).rotation.x=pi/2;
@@ -344,16 +386,15 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
     }
     if(!spec||!detail)mesh(p,new T.CylinderGeometry(R,R,22,60,1,true),0,0,0,frame).rotation.x=pi/2;
     for (const sign of [-1, 1]) {
-      ring(p, R+1, 1.2, 10.6 * sign, frame, true);
-      if(spec?.rgb&&design.rgb||!neutral&&!focus)ring(p,R+1,.65,11.6*sign,accent);
-      if (spec?.rgb && design.rgb) ring(p, R * 1.05, 1.5, 10 * sign, 0xa78aff);
-      if (!neutral && detail && !focus)
+      ring(p, R+.72, .88, 11.52 * sign, frame, true);
+      if(spec?.rgb&&design.rgb)ring(p,R+1,.63,12.25*sign,0x84dbe8);
+      if (spec?.rgb && design.rgb && detail && !focus)
         mesh(p, new T.PlaneGeometry(2.92 * R, 2.92 * R), 0, 0, sign * 13, accent, false, {
           map: halo,
           transparent: true,
           blending: T.AdditiveBlending,
           depthWrite: false,
-          opacity: spec?.rgb?.65:.16,
+          opacity:.23,
         });
     }
     if(!spec)disc(p, 0, 0, 11, 4, 1, edge);
@@ -415,8 +456,10 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
         if(a.panel==='aux')continue;
         const {origin,u,v,n,bolt}=a.surface;
         for(const sign of [-1,1]){
-          const p=V(...origin).addScaledVector(V(...v),sign*bolt/2).addScaledVector(V(...n),-panel.sheet/2);
-          const strip=box(...p.toArray(),a.diameter,10,panel.sheet,metal);
+          const deck=a.panel==='bottom'&&n[1]===1&&((product.step&&!product.assembly)||s.case==='apnx_v2');
+          const depth=deck?Math.max(panel.sheet,origin[1]-(shell?1:3)):panel.sheet;
+          const p=V(...origin).addScaledVector(V(...v),sign*bolt/2).addScaledVector(V(...n),-depth/2);
+          const strip=box(...p.toArray(),a.diameter-.1,10,depth,metal);
           strip.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(...u),V(...v),V(...n)));
         }
       }
@@ -430,6 +473,16 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
       if(!shell)for(let i=0;i<3;i++)box(D*.63,H*.25+i*H*.23,geo.tray+5,24,54,5,black,2);
     }
     if(!shell){
+    if(detail&&product.step&&!product.assembly){
+      // Portable O11D: representative folded rim and perforated deck only.
+      for(const y of [3,H-3]){
+        const deck=new T.BoxGeometry(D-12,panel.sheet,W-16);
+        panelUV(deck,'roofMesh',8*panel.pitch);
+        mesh(root,deck,D/2,y,Z,0x626b77,true,{map:grille,metalness:.46,roughness:.51});
+        box(D/2,y<H/2?11:H-11,W-6,D-18,14,10,gray,1);
+        box(D/2,y<H/2?14:H-14,W-.8,D-21,1.3,1.8,design.rgb?0x7ee2e5:edge,0,root,!design.rgb);
+      }
+    }
     if (geo.tray) box((D - 155) / 2, H / 2, geo.tray, D - 155, H - 12, 5, gray, 2);
     for (const y of [4, H - 4]) {
       for (const z of [9, W - 6]) box(D / 2, y, z, D, 9, 12, metal, 2);
@@ -458,7 +511,7 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
     }
     if (/rgb|evo|y70/i.test(product.name) && design.rgb)
       for (const y of [10, H - 10]) box(D / 2, y, W, D - 14, 2, 2, 0x5af4e6, 0, root, false);
-    if (detail === 2)
+    if (detail === 2&&!(product.step&&!product.assembly))
       for (let i = 0; i < 22; i++) box(D / 2, H, 12 + (i * (W - 24)) / 21, D - 20, 1, 2, metal);
   }
   if (!shell && !caseMesh && (closed(s) || sideFront))
@@ -766,6 +819,7 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{}) {
     });
     const merged = mergeGeometries(data);
     const batch=new T.Mesh(merged,material);batch.position.add(shift(k));batch.userData.section=k;group.add(batch);
+    if(k==='glass')batch.renderOrder=2;
     data.forEach((g) => g.dispose());
   }
   for (const { p, rotor,section:k } of rotors) {
@@ -940,15 +994,23 @@ export function viewer(container, select, drop, move) {
   } catch {
     base.hidden = true;
   }
-  scene.add(new T.HemisphereLight(0xe5f2ff, 0x8193af, 1.6));
-  let keyLight,environment;
-  for (const [x, y, z, p] of [
-    [600, 900, 450, 2.35],
-    [-90, 40, 600, 1.3],
-    [-500, 400, -150, 1.3],
+  const contact=new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:footprint,
+    transparent:true,depthWrite:false,toneMapped:false}));
+  contact.rotation.x=-pi/2;
+  contact.renderOrder=-1;
+  scene.add(contact,new T.HemisphereLight(0xe7f3ff,0x788392,.68));
+  let keyLight,environment,lost=false,quality='balanced';
+  for (const [x, y, z, p,color] of [
+    [-520,850,745,3.65,0xfff1e0],
+    [820,130,480,1.21,0xc9e5ff],
+    [160,500,-790,3.8,0xb0e0ff],
   ]) {
-    const light = new T.DirectionalLight(0xffffff, p);
-    if(!keyLight){keyLight=light;light.shadow.mapSize.set(1536,1536);Object.assign(light.shadow.camera,{left:-580,right:580,top:580,bottom:-580,near:1,far:2200});light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=1;}
+    const light = new T.DirectionalLight(color, p);
+    if(!keyLight){
+      keyLight=light;scene.add(light.target);
+      Object.assign(light.shadow.camera,{left:-500,right:500,top:500,bottom:-500,near:1,far:2200});
+      light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.72;
+    }
     light.position.set(x, y, z);
     scene.add(light);
   }
@@ -962,8 +1024,8 @@ export function viewer(container, select, drop, move) {
     height = 0,
     scale = 1,
     zoom = 1,
-    yaw = 0.56,
-    pitch = 0.265,
+    yaw = angles.product[0],
+    pitch = angles.product[1],
     drag,
     mode = 'flow',
     speed = 1,
@@ -982,8 +1044,13 @@ export function viewer(container, select, drop, move) {
   function drawBase() {
     if (!model || !width || !height) return;
     const { D, H, Z, anchors } = model;
-    scale = Math.min(width / (D * 1.48 + 78), height / (H * 1.22 + 123)) * zoom;
-    const mid = V(D / 2, H * 0.545, Z);
+    const mid=model.bounds.getCenter(V());
+    const extent=model.bounds.getSize(V());
+    const c=Math.abs(Math.cos(yaw)),s=Math.abs(Math.sin(yaw));
+    const spanX=extent.x*c+extent.z*s;
+    const spanY=extent.y*Math.abs(Math.cos(pitch))+(extent.x*s+extent.z*c)*Math.abs(Math.sin(pitch));
+    scale=Math.min(width*(width<500?.78:.89)/spanX,height*(height<460?.68:.82)/spanY)*zoom;
+    contact.visible=style==='product'&&!hidden.has('case')&&pitch>0&&!xray&&state.case!=='open';
     camera.position
       .copy(mid)
       .add(
@@ -1002,7 +1069,7 @@ export function viewer(container, select, drop, move) {
     const geo=model.geo;
     occluders=xray?[]:[['gpu',geo.gpu],['cooler',geo.cpu],['board',geo.board],['psu',geo.supply],...geo.ram.map(b=>['ram',b])]
       .filter(([layer,b])=>b&&!hidden.has(layer)).map(([,b])=>new T.Box3().setFromCenterAndSize(V(...b.p),V(...b.size)));
-    renderer?.render(scene, camera);
+    if(!lost)renderer?.render(scene, camera);
     const cut=state.twin?.cut<100?geo.W*state.twin.cut/100:Infinity;
     projected = anchors.filter(a=>!hidden.has(a.section)).map((a) => {
       const item={...a,xy:point(a.point)};
@@ -1014,7 +1081,7 @@ export function viewer(container, select, drop, move) {
       return item;
     });
     routes = [];
-    for (const a of anchors) {
+    if(style!=='product'&&!mounting)for (const a of anchors) {
       if (!a.dir||hidden.has(a.section)) continue;
       const { x, y, z } = a.point,
         sign = a.axis === 'x' ? (x > D / 2 ? 1 : -1) : y > H / 2 ? 1 : -1;
@@ -1064,7 +1131,7 @@ export function viewer(container, select, drop, move) {
     if (!model) return;
     const { D, H, Z, cx, cy, gpuY } = model;
     ctx.clearRect(0, 0, width, height);
-    if (!renderer) {
+    if (!renderer||lost) {
       const [x, y] = point(V(0, H, Z));
       ctx.fillStyle = '#182736';
       ctx.fillRect(x, y, D * scale, H * scale);
@@ -1082,7 +1149,7 @@ export function viewer(container, select, drop, move) {
       ctx.save();ctx.font='bold 12px Inter, sans-serif';ctx.textAlign='center';
       const active=projected.find(a=>a.key===(drag?.key??hovered??selectedMount));
       for(const a of projected){
-        const [x,y]=a.xy,{rim,label}=a.guide;
+        const {rim}=a.guide;
         ctx.strokeStyle=a.dir?'#5ce8d1':'#ffd17c';ctx.setLineDash(a.dir?[]:[5,4]);
         ctx.lineWidth=a===active?2:1;ctx.beginPath();
         let prev=rim.at(-1);
@@ -1092,8 +1159,17 @@ export function viewer(container, select, drop, move) {
           prev=p;
         }
         ctx.stroke();
-        if(!label)continue;
-        const text=(a.dir?'Ø':'Boş · ')+a.diameter+' mm';ctx.fillStyle='#0b1727df';ctx.fillRect(x-43,y-10,86,20);ctx.fillStyle=ctx.strokeStyle;ctx.fillText(text,x,y+4);
+      }
+      // Keep every rim selectable. Give the active fan first choice of label space.
+      const labels=[];
+      for(const a of active?[active,...projected.filter(p=>p!==active)]:projected){
+        const [x,y]=a.xy;
+        if(!a.guide.label||x<43||x>width-43||y<10||y>height-10)continue;
+        if(labels.some(([u,v])=>Math.abs(x-u)<88&&Math.abs(y-v)<22))continue;
+        labels.push(a.xy);
+        ctx.fillStyle='#0b1727df';ctx.fillRect(x-43,y-10,86,20);
+        ctx.fillStyle=a.dir?'#5ce8d1':'#ffd17c';
+        ctx.fillText((a.dir?'Ø':'Boş · ')+a.diameter+' mm',x,y+4);
       }
       if(active){
         const {bolts,normal}=active.guide,[x,y]=active.xy;
@@ -1229,9 +1305,12 @@ export function viewer(container, select, drop, move) {
     if (now - prev >= 15) {
       const dt = (Math.min(80, now - prev) / 1000) * speed;
       time += dt;
-      if (model && renderer && !document.querySelector('dialog[open]')) {
-        for (const { rotor, key, dir } of model.rotors)
-          rotor.rotateZ(dt * (result.fans[key]?.rpm ?? 1000) * dir * 0.002);
+      if (model && renderer && !lost && !document.querySelector('dialog[open]')) {
+        for (const { rotor, key, dir, count } of model.rotors) {
+          // Slow-motion preview: never step through half a blade pitch in a frame.
+          const step=dt*(result.fans[key]?.rpm??1000)*.002;
+          rotor.rotateZ(dir*Math.min(step,.82*pi/count));
+        }
         renderer.render(scene, camera);
       }
       prev = now;
@@ -1239,18 +1318,19 @@ export function viewer(container, select, drop, move) {
     }
     raf = requestAnimationFrame(animate);
   }
-  const resize = () => {
+  const resize = (redraw=true) => {
     width = container.clientWidth;
     height = container.clientHeight;
     const dpr = Math.min(2, devicePixelRatio || 1);
-    renderer?.setPixelRatio(dpr);
+    const {minDpr,maxDpr}=budgets[quality];
+    renderer?.setPixelRatio(Math.min(maxDpr,Math.max(minDpr,devicePixelRatio||1)));
     renderer?.setSize(width, height, false);
     screen.width = width * dpr;
     screen.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawBase();
+    if(redraw)drawBase();
   };
-  new ResizeObserver(resize).observe(container);
+  new ResizeObserver(()=>resize()).observe(container);
   resize();
   const caster=new T.Raycaster();
   let mounting=false,selectedMount=null;
@@ -1314,7 +1394,7 @@ export function viewer(container, select, drop, move) {
       drag.save=move(drag.key,offset,e.clientX,e.clientY);return;
     }
     yaw = drag.yaw - dx * 0.009;
-    pitch = Math.max(-1.3, Math.min(1.44, drag.pitch + dy * 0.008));
+    pitch = Math.max(-pi/2+.0001, Math.min(pi/2-.0001, drag.pitch + dy * 0.008));
     drawBase();
   };
   screen.onpointerup = (e) => {
@@ -1347,13 +1427,36 @@ export function viewer(container, select, drop, move) {
     yaw = pitch = 0;
   }
   if (playing) raf = requestAnimationFrame(animate);
-  return {
+  base.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();lost=true;draw();
+  });
+  base.addEventListener('webglcontextrestored',()=>{
+    lost=false;scene.environment=null;environment?.dispose();environment=null;
+    keyLight.shadow.map?.dispose();keyLight.shadow.map=null;
+    signature=null;resize(false);
+    if(state)api.update(state,result);
+  });
+  const api={
+    quality(level){
+      if(Object.hasOwn(budgets,level)&&level!==quality){
+        quality=level;resize(false);
+        if(state)this.update(state,result);
+      }
+      return quality;
+    },
+    preset(name){
+      if(Object.hasOwn(angles,name)){
+        [yaw,pitch]=angles[name];zoom=1;drawBase();
+      }
+      return this.camera();
+    },
     mounting(on){mounting=on;drawBase();},
     style(value){style=value;mounting=value==='mount';this.update(state,result)},
     layers(excluded){hidden=new Set(excluded);model.hidden=hidden;for(const m of model.group.children)m.visible=!hidden.has(m.userData.section);if(renderer)renderer.shadowMap.needsUpdate=true;drawBase()},
     camera(value){if(value){({yaw,pitch,zoom}=value);drawBase()}return {yaw,pitch,zoom}},
     resources(){return renderer?{...renderer.info.memory,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}:null},
     projectSlot(key){return point(model.anchors.find(a=>a.key===key).point);},
+    traceStats(){return field?.stats;},
     overlay(fn) {
       field = fn;
       draw();
@@ -1390,13 +1493,10 @@ export function viewer(container, select, drop, move) {
       draw();
     },
     reset(side = false) {
-      yaw = side || !renderer ? 0 : 0.56;
-      pitch = side || !renderer ? 0 : 0.265;
-      zoom = 1;
-      drawBase();
+      this.preset(side||!renderer?'side':'product');
     },
     studioPNG(label=''){
-      if(!renderer)throw Error('4K kayıt için WebGL gerekli.');
+      if(!renderer||lost)throw Error('4K kayıt için WebGL gerekli.');
       const old=renderer.getPixelRatio();
       try{
         renderer.setPixelRatio(1);renderer.setSize(3840,2160,false);
@@ -1421,7 +1521,7 @@ export function viewer(container, select, drop, move) {
       const g = c.getContext('2d');
       g.fillStyle = '#0b111a';
       g.fillRect(0, 0, c.width, c.height);
-      if (renderer) g.drawImage(base, 0, 0);
+      if (renderer) g.drawImage(base, 0, 0, c.width, c.height);
       g.drawImage(screen, 0, 0);
       return c.toDataURL('image/png');
     },
@@ -1430,6 +1530,7 @@ export function viewer(container, select, drop, move) {
       state = s;
       result = r;
       const id = [
+        quality,
         style,
         s.case,
         s.cooler,
@@ -1457,18 +1558,30 @@ export function viewer(container, select, drop, move) {
         });
       }
       signature = id;
-      model = chassis(s,null,null,style!=='classic',drawBase);
+      const budget=budgets[quality];
+      model = chassis(s,null,null,style!=='classic',drawBase,budget);
+      model.bounds=new T.Box3().setFromObject(model.group);
+      const center=model.bounds.getCenter(V());
+      keyLight.position.sub(keyLight.target.position).add(center);
+      keyLight.target.position.copy(center);
+      contact.position.set(model.D/2,model.bounds.min.y-.3,model.Z);
+      contact.scale.set(model.D*1.48,model.Z*3.07,1);
       model.hidden=hidden;for(const m of model.group.children)m.visible=!hidden.has(m.userData.section);
       model.display?.(r);
-      if(renderer){
+      if(renderer&&!lost){
         const lit=style!=='classic'||!!s.twin?.studio;
+        const shadows=lit&&budget.shadow>0&&!xray;
+        if(keyLight.shadow.mapSize.x!==budget.shadow){
+          keyLight.shadow.map?.dispose();keyLight.shadow.map=null;
+          keyLight.shadow.mapSize.set(budget.shadow,budget.shadow);
+        }
         if(lit&&!environment){const env=new RoomEnvironment(),generator=new T.PMREMGenerator(renderer);environment=generator.fromScene(env,.04);env.dispose();generator.dispose();}
-        scene.environment=lit?environment.texture:null;scene.environmentIntensity=style==='classic'?.58:.82;
-        renderer.toneMappingExposure=style==='classic'?1:1.13;
+        scene.environment=lit?environment.texture:null;scene.environmentIntensity=.48;
+        renderer.toneMappingExposure=1.04;
         renderer.toneMapping=lit?T.ACESFilmicToneMapping:T.NoToneMapping;
-        renderer.shadowMap.enabled=lit;renderer.shadowMap.type=T.PCFSoftShadowMap;keyLight.castShadow=lit;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+        renderer.shadowMap.enabled=shadows;renderer.shadowMap.type=T.PCFSoftShadowMap;keyLight.castShadow=shadows;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
         renderer.clippingPlanes=s.twin?.cut<100?[new T.Plane(V(0,0,-1),model.geo.W*s.twin.cut/100)]:[];
-        for(const m of model.group.children)m.castShadow=m.receiveShadow=lit&&!m.material.transparent;
+        for(const m of model.group.children)m.castShadow=m.receiveShadow=shadows&&!m.material.transparent;
       }
       if (xray)
         for (const m of model.group.children) {
@@ -1480,4 +1593,5 @@ export function viewer(container, select, drop, move) {
       drawBase();
     },
   };
+  return api;
 }

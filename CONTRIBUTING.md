@@ -10,6 +10,8 @@ Follow the [Portable build and test instructions](studio8/README.md). Edit the [
 
 ### Add a guided build
 
+For RC8, attach the smallest failing V8 profile and a valid counterexample. Include the branch, RPM, units, solver, grid, seed and device. For a camera issue add the viewport, DPR and graphics level. Check the [mount constraints](docs/rc8/mechanical.md) and [new solver study](docs/rc8/foam.md) before revising model assumptions. Keep raw hardware logs private. Record failed checks in the [acceptance log](docs/rc8/acceptance.jsonl).
+
 1. Start with an existing case in the editor. Use public catalogue parts, check the mounting warnings and set a fixed rear exhaust speed from 600 to 1,500 RPM in steps of 50. The fan must support the whole range. Export V8 JSON, remove private data and verify `parts` is empty.
 2. Add `studio8/profiles/<id>.json`, a row in [models.json](studio8/gallery/models.json) and a matching transparent `<id>.webp` in the gallery. Use `front` or `side` with bottom intake for the current diagrams. Include a source and any uncertainties in the PR. [How to refresh renders](studio8/README.md#refresh-gallery-images).
 3. Build again. [prepare.mjs](studio8/gallery/prepare.mjs) verifies component labels, solves each profile, checks guided layouts and samples the fan range. Compare the displayed estimates with the 3D editor at 950 RPM. Update profile counts, the picker layout, docs and screenshots together.

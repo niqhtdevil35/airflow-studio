@@ -5,7 +5,8 @@ import css from './gallery.css';
 
 const {builds, min, max, step, version, count} = data;
 const repo = 'https://github.com/niqhtdevil35/airflow-studio';
-const assets = `${repo}/releases/download/v${version}/Poyraz-Flow-8`;
+const published='8.0.0-rc.2';
+const assets = `${repo}/releases/download/v${published}/Poyraz-Flow-8`;
 const icon = (shape,size=18) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${shape.map(([tag,attrs])=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`).join('')}</svg>`;
 const clean = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const initial = model => model.profile.studio.fans.rear.rpm;
@@ -101,6 +102,7 @@ export function explorer(host, options={}) {
     if (!embedded) {
       const hash = `#build/${model.id}/${rpm}`+(model.changed?`/mid-${model.profile.studio.fans.bottom_mid.dir}`:'');
       el('open').href=`PoyrazFlow.html${hash}`;
+      el('pair').href=`PoyrazFlow.html?compare=1&lang=${tr?'tr':'en'}${hash}`;
       // Share only the preset controls, never a draft.
       if (location.protocol === 'https:') {
         history.replaceState(null, '', `?lang=${tr?'tr':'en'}${hash}`);
@@ -149,7 +151,7 @@ export function explorer(host, options={}) {
     root.innerHTML=`<style>${css}</style><div class="wrap ${embedded?'embedded':''}" lang="${tr?'tr':'en'}">
       <header><div class="logo"><svg width="35" height="35" viewBox="-19 -19 38 38" fill="currentColor" aria-hidden="true">
       ${Array.from({length:6},(_,i)=>`<path transform="rotate(${i*60})" d="M-1 -4 Q-7 -10 2 -17 Q10 -18 14 -11 Q4 -15 3 -3Z"/>`).join('')}<circle r="2.8"/></svg>
-      <span>Poyraz <b>Flow</b></span><small>${clean(version)}</small></div>
+      <span>Poyraz <b>Flow</b></span><small>${clean(version)} · ${t('Preview','Önizleme')}</small></div>
       <nav>${embedded?'':`<a class="repo" href="${repo}">GitHub ${icon(ArrowUpRight,16)}</a>`}
       <button id="language" aria-label="${tr?'EN · Switch to English':'TR · Türkçeye geç'}">${tr?'EN':'TR'}</button>
       ${embedded?`<button id="close" aria-label="${t('Close','Kapat')}">${icon(X)}</button>`:
@@ -185,6 +187,7 @@ export function explorer(host, options={}) {
           <button id="export">${icon(FileJson,18)} V8 JSON</button></div>
         </div>
       </div>
+      ${embedded?'':`<nav class="routes"><a href="PoyrazFlow.html?lang=${tr?'tr':'en'}">${icon(Box)}${t('Build my own PC','Kendi sistemimi kur')}</a><a id="pair">${icon(Wind)}${t('Compare two layouts','İki düzeni karşılaştır')}</a><a href="${repo}/blob/feature/v8-rc8-integration/docs/rc8/validation.md">${t('Validation & limits','Doğrulama ve sınırlar')} ${icon(ArrowUpRight,16)}</a></nav>`}
       <div class="picker" role="group" aria-label="${t('Example PCs','Örnek sistemler')}">
       ${builds.map(m=>`<button data-case="${m.id}" aria-label="${clean(m.brand+' '+m.model)}"><img alt="" src="${m.image}"><span>${clean(m.brand)}</span><i>${icon(Check,13)}</i></button>`).join('')}
       </div>
@@ -226,13 +229,13 @@ export function explorer(host, options={}) {
       'Arka fanı yavaşlatın. Kasa basıncı değiştiği için sabit devirdeki diğer fanların da debisi değişebilir. Arka fandaki farkı toplam egzozdaki farkla karşılaştırın.')}</p></section>
       <section><h2>${t('Take it into 3D','3B görünümde inceleyin')}</h2><p>${t('The Turkish editor opens with your settings. Choose Montaj to move fans. Expand Katmanlar ve karşılaştırma, save A and change one setting. A’yı göster recalls A. Export a 4K PNG or a V8 JSON backup.',
       'Montaj ile fanları taşıyın. Katmanlar ve karşılaştırma bölümünde A’yı saklayın. Tek bir ayarı değiştirin ve A’yı göster ile karşılaştırın. 4K PNG veya V8 JSON yedeği alın.')}</p></section></div>
-      <section id="packages" tabindex="-1"><h2>${t('Run it offline','Çevrimdışı kullanın')}</h2>
+      <section id="packages" tabindex="-1"><h2>${t('Published downloads','Yayımlanmış indirmeler')} · ${published}</h2>
       <p>${t(`Extract either ZIP and open Start.html in Chrome or Edge. Both include ${count} editable profiles. Windows adds the optional unsigned companion for sensor readings.`,
         `ZIP dosyasını çıkarıp Start.html dosyasını Chrome veya Edge ile açın. İki pakette de ${count} düzen bulunur. Windows paketinde sensörler için isteğe bağlı, imzasız EXE vardır.`)}</p>
       <div class="links">${[['Windows ZIP','-Windows.zip'],['Web ZIP','-Web.zip'],[t('Guide · TR','Kılavuz · TR'),'-TR.pdf'],['Video · MP4','.mp4']].map(([title,ext])=>`<a href="${assets+ext}">${icon(Download)}${title}</a>`).join('')}</div></section>
       <footer><p>${t('Release candidate. Simplified geometry, estimated fan curves. Check measurements on hardware.','Sürüm adayı. Geometri temsilî, fan eğrileri tahminidir. Sonucu donanımda ölçerek doğrulayın.')}</p>
       <a href="${repo}/blob/main/NOTICE.md">${t('Credits','Kaynaklar')}</a><a href="${repo}/blob/main/CONTRIBUTING.md">${t('Contribute','Katkı')}</a>
-      <a href="${repo}/releases/tag/v${version}">SHA-256</a></footer>`;
+      <a href="${repo}/releases/tag/v${published}">SHA-256</a></footer>`;
   }
   layout();
   if (!embedded) window.addEventListener('hashchange',()=>{

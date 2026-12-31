@@ -65,6 +65,9 @@ import {
   swap,
 } from './engine.js';
 import { viewer } from './view.js';
+import {fanPlot} from './fan-plot.js';
+import {validationUI} from './validation.js';
+import {pairedUI} from './paired.js';
 import { planeExplorer } from './planes.js';
 import { sensors } from './sensors.js';
 import { startFlow } from './lbm.js';
@@ -180,6 +183,9 @@ function modal(title, body, wide = false) {
 dialog.onclick = (e) => {
   if (e.target === dialog) backdrop();
 };
+const query=new URLSearchParams(location.search);
+const english=query.get('lang')==='en';
+const ui=(tr,en)=>english?en:tr;
 const presets = loads
   .map(
     (l, i) => `<button data-load="${i}" aria-label="${l}">${ico(loadIcons[i], 18)}<span>${l}</span></button>`,
@@ -206,6 +212,8 @@ $('studio').innerHTML = `<header><div class="brand">${logo}<strong>Poyraz <span>
   .join('')}</div>
 <div id="extraHardware"></div>
 <div class="sceneSettings"><label>Görünüm<select id="sceneStyle"><option value="classic">Klasik</option><option value="product">Ürün</option><option value="mount">Montaj</option><option value="flow">Akış</option></select></label>
+<label>${ui('Grafik','Graphics')}<select id="renderBudget"><option value="low">${ui('Düşük','Low')}</option><option value="balanced" selected>${ui('Dengeli','Balanced')}</option><option value="high">${ui('Yüksek','High')}</option><option value="studio">${ui('Ürün çekimi','Studio')}</option></select></label>
+<label>${ui('Kamera','Camera')}<select id="cameraPreset">${['product','front','rear','top','side','iso'].map((key,i)=>`<option value="${key}">${ui(['Ürün','Ön','Arka','Üst','Yan','İzometrik'][i],key)}</option>`).join('')}</select></label>
 <details><summary>Katmanlar ve karşılaştırma</summary>
 ${Object.entries({glass:'Cam',case:'Kasa kapakları',gpu:'GPU',radiator:'Radyatör grubu',wires:'Kablo'}).map(([k,v])=>`<label><input type="checkbox" data-layer="${k}" checked> ${v}</label>`).join('')}
 <p>Katmanlar yalnızca görüntüyü değiştirir. A/B aynı kasada kamera açısını ve görünümü korur.</p>
@@ -223,12 +231,17 @@ ${input('room', 'Oda sıcaklığı', s.room, 10, 40, '°C', 0.5)}</section>
 <button class="linebutton" id="setLower" hidden>${ico(SlidersHorizontal,16)} Alt fan yuvalarını ayarla</button>
 <div id="fanList"></div>
 <button class="linebutton" id="allFans">${ico(Settings2)} Toplu fan ayarları</button></section></aside>
-<article><section class="stage" id="stage">
+<article><div id="workspace" lang="${ui('tr','en')}">
+<button id="panels" aria-expanded="true" class="sub">${ico(PanelLeft,16)}${ui('Paneller','Panels')}</button>
+<button id="productMode" class="sub">${ui('Ürün','Product')}</button><button id="mountMode" class="sub" aria-pressed="false">${ui('Montaj','Mount')}</button>
+<button id="fieldPair" class="sub">${ico(ChartColumn,17)}${ui('A/B kesit','A/B slice')}</button>
+<button id="energyReport" class="sub">${ui('Isı ve ölçüm','Heat & data')}</button></div>
+<section class="stage" id="stage">
 <div class="viewport" id="view"></div>
 <output id="sourceLabel">Şematik · hızlı model</output>
 <div class="tooltop"><div class="modes">${modes.map(([id, icon, name]) => `<button data-mode="${id}">${ico(icon)}${name}</button>`).join('')}</div>
 <div class="tools"><button class="sub" id="lbm" title="2B akış çözümü · WebGL 2">${ico(Waypoints, 16)}2B akış</button>${btn('capture', Camera, 'PNG kaydet')}${btn('full', Maximize, 'Görünümü büyüt')}</div></div>
-<div class="stageTitle"><span class="live" id="live"></span><span id="dimensions"></span><button id="mountMode" class="sub" aria-pressed="false">Montaj</button></div>
+<div class="stageTitle"><span class="live" id="live"></span><span id="dimensions"></span></div>
 <div class="viewTools">${btn('plus', Plus, 'Yakınlaştır')}${btn('minus', Minus, 'Uzaklaştır')}<hr>${btn('side', PanelLeft, 'Yan görünüm')}${btn('angles', Cuboid, 'Üst ve ön görünüm')}${btn('xray', Layers, 'Şeffaf donanım')}${btn('center', Scan, 'Kamerayı sıfırla')}</div>
 <div id="analysisBar">${btn('volumeLab', Waypoints, '3B akış', 'sub')}${btn('editLayout', Move3d, 'Yerleşim', 'sub')}<button class="sub" id="diagnose"></button></div>
 <div class="legend" id="legend"></div><div class="transport">${btn('pause', Pause, 'Duraklat')}<button id="speed" title="Görselleştirme hızı">1×</button></div>
@@ -269,11 +282,14 @@ const view = viewer($('view'),(key,choices)=>{
 });
 document.body.insertAdjacentHTML('beforeend','<output id="mountHint" hidden></output>');
 $('undo').insertAdjacentHTML('afterend','<button id="redo">İleri al</button>');
-$('redo').onclick=()=>{if(redo.length){undo.push(copy(s));commit(redo.pop(),false)}};
+$('redo').onclick=()=>restoreHistory(redo,undo);
 $('apnxExample').onclick=()=>{commit(apnx());view.reset();toast('APNX V2 · Sağ ön ve alt giriş, sağ üst ve arka egzoz. Merkezler tahmini.')};
 if(location.hash==='#metrics'){
   Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
   Object.defineProperty(window,'sceneCamera',{value:()=>view.camera()});
+  Object.defineProperty(window,'baselineAngle',{value:()=>view.camera({yaw:.56,pitch:.27,zoom:1})});
+  Object.defineProperty(window,'sceneSlot',{value:key=>view.projectSlot(key)});
+  Object.defineProperty(window,'traceStats',{value:()=>view.traceStats()});
 }
 function fanChange(next,from,to=from){
   if(from!==to){
@@ -292,19 +308,44 @@ function commitFans(next,from,to){
 }
 let comparison,source='Şematik · hızlı model';
 function applyStyle(value){
+  $('productMode').setAttribute('aria-pressed',String(value==='product'));
+  $('stage').dataset.style=value;
   $('sceneStyle').value=value;$('mountMode').setAttribute('aria-pressed',String(value==='mount'));view.style(value);
   $('sourceLabel').textContent=value==='product'?'Ürün · görsel model':value==='mount'?'Montaj · mm':source;
 }
 $('sceneStyle').onchange=e=>applyStyle(e.target.value);
+$('productMode').onclick=()=>applyStyle('product');
+$('cameraPreset').onchange=e=>view.preset(e.target.value);
+$('renderBudget').onchange=e=>view.quality(e.target.value);
+$('fieldPair').onclick=()=>{
+  // The switch stores the off-screen layout. Keep A and B in acquisition order.
+  const showingA=comparison?.a;
+  pairedUI(showingA?comparison.s:s,modal,download,english,showingA?s:comparison?.s);
+};
+$('energyReport').onclick=()=>validationUI(s,modal,english);
+$('panels').onclick=()=>{
+  const hidden=document.querySelector('#studio>main').classList.toggle('sceneOnly');
+  $('panels').setAttribute('aria-expanded',String(!hidden));
+};
 const layers=()=>[...document.querySelectorAll('[data-layer]:not(:checked)')].map(el=>el.dataset.layer);
 for(const el of document.querySelectorAll('[data-layer]'))el.onchange=()=>view.layers(layers());
-$('pinA').onclick=()=>{comparison={s:copy(s),angle:view.camera(),style:$('sceneStyle').value,layers:layers(),mode};$('switchAB').disabled=false;$('switchAB').textContent='A’yı göster';toast('A saklandı. Düzeni değiştirip A/B ile dönüş yapın.')};
+function updateSwitch(){
+  $('switchAB').disabled=!comparison;
+  $('switchAB').textContent=!comparison?'A/B':comparison.a?'B’yi göster':'A’yı göster';
+}
+$('pinA').onclick=()=>{
+  comparison={pin:Symbol(),a:false,s:copy(s),angle:view.camera(),style:$('sceneStyle').value,layers:layers(),mode};
+  updateSwitch();
+  toast('A saklandı. Düzeni değiştirip A/B ile dönüş yapın.');
+};
 $('switchAB').onclick=()=>{
   if(s.case!==comparison.s.case)return toast('A/B için aynı kasayı seçin.');
-  const old=copy(s);mode=comparison.mode;commit(copy(comparison.s));comparison.s=old;
+  const old=copy(s);mode=comparison.mode;commit(copy(comparison.s));
+  // Keep past pairs immutable: history also holds the off-screen layout.
+  comparison={...comparison,s:old,a:!comparison.a};
   applyStyle(comparison.style);view.camera(comparison.angle);
   for(const el of document.querySelectorAll('[data-layer]'))el.checked=!comparison.layers.includes(el.dataset.layer);
-  view.layers(comparison.layers);comparison.a=!comparison.a;$('switchAB').textContent=comparison.a?'B’yi göster':'A’yı göster';
+  view.layers(comparison.layers);updateSwitch();
 };
 $('saveProduct').onclick=()=>{const old=$('sceneStyle').value;try{applyStyle('product');download('airflow-urun.png',view.studioPNG())}catch(e){toast(e.message)}finally{applyStyle(old)}};
 $('saveAnalysis').onclick=()=>{try{download('airflow-analiz.png',view.studioPNG(`${db.case[s.case].name} · ${$('sourceLabel').textContent} · Hızlı tahmin: CPU ${r.cpuT.toFixed(1)} °C / GPU ${r.gpuT.toFixed(1)} °C`))}catch(e){toast(e.message)}};
@@ -359,7 +400,10 @@ const browse = (k, slot) =>
       option,
       json,
       toast,
-      profiles: [s, ...undo, ...saved.map((p) => p.data)],
+      // Deleting a local part must not invalidate Redo or the other side of A/B.
+      profiles: [s, comparison?.s, ...[...undo,...redo].flatMap(entry=>[
+        entry.profile, entry.comparison?.pin===comparison?.pin ? entry.comparison?.s : null,
+      ]), ...saved.map(p=>p.data)].filter(Boolean),
     },
     k,
     slot,
@@ -420,12 +464,28 @@ function slider(id, on, end) {
   el.onchange = () => end?.(+el.value);
   update();
 }
+const historyEntry=()=>({profile:copy(s),comparison});
+function restoreHistory(from,to){
+  if(!from.length)return;
+  to.push(historyEntry());
+  const entry=from.pop();
+  // A later pin or a new case supersedes comparisons from the old session.
+  if(comparison && entry.comparison?.pin===comparison.pin){
+    comparison=entry.comparison;
+    updateSwitch();
+  }
+  commit(entry.profile,false);
+}
 function commit(next, remember = true) {
   validate(next);
+  if(comparison && comparison.s.case!==next.case){
+    comparison=undefined;
+    updateSwitch();
+  }
   updateMode();
   if (remember) {
     redo.length=0;
-    undo.push(copy(s));
+    undo.push(historyEntry());
     if (undo.length > 32) undo.shift();
   }
   s = next;
@@ -729,7 +789,8 @@ function editFan(k) {
     size = db.fan[f.model].size;
   modal(
     `${slots[k]} · ${size} mm`,
-    `<button id="fanLibrary" class="sub">${ico(Box)} Katalogdan fan seç</button><label class="field">Fan modeli<select id="fanModel">${quick(
+    `<div class="fanInfo"><b>${t(k.replaceAll('_',' '),slots[k])} · ${t(f.dir===1?'Intake':f.dir?'Exhaust':'Empty',dirName(f.dir))} · ${r.fans[k]?.rpm??0} RPM</b><br>XYZ · ${socket.fanCenter.map(n=>n.toFixed(1).replace('.',t('.',','))).join(' / ')} mm · ${confidence}</div>
+    <button id="fanLibrary" class="sub">${ico(Box)} Katalogdan fan seç</button><label class="field">Fan modeli<select id="fanModel">${quick(
       'fan',
       [f.model],
     )
@@ -756,6 +817,7 @@ function editFan(k) {
     <button type="button" class="sub" id="zeroMount">${t('Reset position','Konumu sıfırla')}</button><p id="mountNote" role="status" aria-live="polite" aria-atomic="true" style="overflow-wrap:anywhere"></p></details>
     ${input('rpm', 'Devir sınırı', f.rpm, 400, db.fan[f.model].max_rpm, 'RPM', 1)}
     <label><input id="pwm" type="checkbox" ${f.pwm ? 'checked' : ''}> Yüke göre ayarla · %32–100 PWM</label>
+    <details id="operatingPoint"><summary>${t('Applied settings · operating point','Uygulanan ayarlar · çalışma noktası')}</summary>${fanPlot(s,k,lang.startsWith('en'))}</details>
     <details><summary>Basınç–debi eğrisi (P–Q)</summary><p>Maksimum devir için her satıra CFM,Pa girin veya CSV açın. Boş bırakırsanız yaklaşık eğri kullanılır.</p><textarea id="curve" aria-label="CFM ve Pa değerleri" placeholder="0,19&#10;25,14&#10;50,0">${f.curve?.map((x) => x.join(',')).join('\n') ?? ''}</textarea><input type="file" id="curveFile" accept=".csv,.txt"></details>
     <div class="err" id="error" role="alert"></div><button class="primary" id="apply">${ico(Check)} Değişiklikleri uygula</button>`,
   );
@@ -1043,7 +1105,7 @@ function compare() {
     }),
     { name: 'Varsayılan düzen', data: initial() },
   ];
-  if (undo.length) items.splice(1, 0, { name: 'Önceki düzen', data: undo.at(-1) });
+  if (undo.length) items.splice(1, 0, { name: 'Önceki düzen', data: undo.at(-1).profile });
   modal(
     'Profil karşılaştırması',
     `<div class="choices">${['A', 'B'].map((l, i) => `<label class="field">${l}<select id="pick${l}">${items.map(({ name }, j) => option(j, name, i)).join('')}</select></label>`).join('')}</div><div id="comparison"></div><p>Fark = B − A. Tahminler profilin kendi yük ve oda sıcaklığı ayarını kullanır.</p>`,
@@ -1256,6 +1318,7 @@ document.querySelectorAll('[data-mode]').forEach(
   (b) =>
     (b.onclick = () => {
       mode = b.dataset.mode;
+      if(['product','mount'].includes($('sceneStyle').value))applyStyle('flow');
       updateMode();
     }),
 );
@@ -1267,6 +1330,8 @@ document
 let speed = 1;
 const enlarge = () => {
   const large = $('stage').classList.toggle('large');
+  if(large)$('stage').querySelector('.tools').prepend($('mountMode'));
+  else $('productMode').after($('mountMode'));
   document.body.classList.toggle('locked', large);
   $('full').innerHTML = ico(large ? Minimize : Maximize);
   $('full').title = large ? 'Küçült' : 'Görünümü büyüt';
@@ -1294,9 +1359,7 @@ for (const [id, fn] of Object.entries({
     view.reset();
     toast('Varsayılan ayarlara dönüldü.');
   },
-  undo: () => {
-    if (undo.length){redo.push(copy(s));commit(undo.pop(), false)}
-  },
+  undo: () => restoreHistory(undo,redo),
   center: () => view.reset(),
   side: () => view.reset(true),
   plus: () => view.magnify(1.15),
@@ -1317,46 +1380,58 @@ for (const [id, fn] of Object.entries({
 render();
 transport();
 updateMode();
+applyStyle('product');
 
 function applyBuild(choice) {
   mode = 'flow';
   commit(validate(profileAt(choice).studio));
   for (const el of document.querySelectorAll('[data-layer]')) el.checked = true;
   view.layers([]);
-  applyStyle('flow');
+  applyStyle('product');
   view.reset();
   comparison = undefined;
-  $('switchAB').disabled = true;
-  $('switchAB').textContent = 'A/B';
+  updateSwitch();
   if (dialog.open) backdrop();
   toast(`${db.case[s.case].name} · Arka fan ${s.fans.rear.rpm} RPM`);
 }
 
-function showBuilds(start) {
+function showBuilds(start,compare=false) {
   dialog.className = 'builds';
   dialog.setAttribute('aria-label', 'Hazır sistemler');
   dialog.innerHTML = '<div id="gallery"></div>';
-  const dispose = explorer($('gallery'), {start, apply:applyBuild, close:backdrop});
+  const dispose = explorer($('gallery'), {start, apply(choice){
+    applyBuild(choice);
+    // Wait for the gallery's close event before reusing the dialog for A/B.
+    if(compare)dialog.addEventListener('close',()=>{
+      if(!dialog.open)$('fieldPair').click();
+    },{once:true});
+  }, close:backdrop});
   dialog.addEventListener('close', dispose, {once:true});
   dialog.showModal();
   dialog.scrollTop = 0;
 }
 $('showBuilds').onclick=()=>showBuilds();
-function openRequestedBuild() {
+function openRequestedBuild(compare=false) {
   const requested = selection(location.hash);
-  if (!requested) return;
+  if (!requested) {
+    if(compare&&!dialog.open)$('fieldPair').click();
+    return;
+  }
   if (dialog.open) {
     // Re-read the URL on close so only the latest requested layout is offered.
-    dialog.addEventListener('close',openRequestedBuild,{once:true});
+    dialog.addEventListener('close',()=>openRequestedBuild(compare),{once:true});
     return;
   }
   // Opening a shared link must never silently overwrite a returning user's draft.
-  if (undo.length || store.get('draft', null)) showBuilds(requested);
-  else applyBuild(requested);
+  if (undo.length || store.get('draft', null)) showBuilds(requested,compare);
+  else {
+    applyBuild(requested);
+    if(compare)$('fieldPair').click();
+  }
   try { history.replaceState(null, '', location.href.split('#')[0]); } catch { /* file URL */ }
 }
-openRequestedBuild();
-window.addEventListener('hashchange',openRequestedBuild);
+openRequestedBuild(query.get('compare')==='1');
+window.addEventListener('hashchange',()=>openRequestedBuild());
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e=>{
   if (e.matches && view.playing) {view.toggle();transport();}
 });

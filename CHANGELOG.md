@@ -1,0 +1,35 @@
+# Changelog
+
+## Unreleased · Poyraz Flow 8 RC8 candidate
+
+### Added
+
+- Compare two layouts at one depth with a shared scale, a swipe control and a signed B − A map. Export the [annotated comparison](docs/rc8/both.webp) without changing the saved profile.
+- Inspect a [fan operating point](docs/rc8/fans.md), a heat budget and an [A1/B/A2 worksheet](docs/rc8/validation.md). The included example is synthetic.
+
+### Changed
+
+- The editor opens on the product view. Fold the panels, choose a camera or switch to mounting guides. [Four comparisons](docs/rc8/gallery.md) show the framing and lighting changes.
+- The [gallery](studio8/gallery/) links to the comparison and build tools. Downloads still refer to [RC2](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2).
+
+### Fixed
+
+- Distinguish projected port overlap from physical contact. Reject incomplete box exports, preserve signed pressure under reverse flow and check the rear disk against its original seat.
+- Keep inlet seeds out of the hub. Close blocked paths, preserve A/B order when switching views and align standard PNG layers at different drawing resolutions.
+- Preserve both layouts through Undo and Redo, and keep local parts available while those layouts need them. Mount stays accessible in the enlarged scene. On narrow screens, the selected fan has priority when diameter labels overlap.
+
+### Performance
+
+- Four graphics budgets are independent of solver resolution. [Preview measurements](docs/rc8/performance.md) show faster scene creation and slower page startup on the test PC.
+
+### Validation
+
+- The [new OpenFOAM study](docs/rc8/foam.md) reproduces the channel and tests three O11D grids. The middle grid fails convergence. The GPU block changes by 1.58 °C from middle to fine.
+
+### Known limitations
+
+- APNX rail travel, simultaneous fan fit and sensor accuracy remain unverified. The field preview has no physical velocity calibration. [Acceptance record](docs/rc8/progress.md).
+
+### Migration
+
+- Keep a V8 JSON backup, extract RC8 separately and import a copy. Review mounting warnings before export. To roll back, open the original backup in RC2. [Candidate notes](docs/rc8/release-notes.md).

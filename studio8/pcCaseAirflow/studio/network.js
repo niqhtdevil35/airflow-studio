@@ -3,18 +3,42 @@ export const cfm=0.00047194745,mmWater=9.80665;
 const signedRoot=x=>Math.sign(x)*Math.sqrt(Math.abs(x));
 export function resistanceSI(f){
   const A=f.rotor.area;
-  return {a:(f.core?.linear??0)/A,b:(.598*(1.7+.045*f.loss+f.screen)+(f.core?.quadratic??0))/(A*A)};
+  if(!Number.isFinite(A)||A<=0)throw RangeError('Direnç için pozitif rotor alanı gerekli.');
+  const a=(f.core?.linear??0)/A,b=(.598*(1.7+.045*f.loss+f.screen)+(f.core?.quadratic??0))/(A*A);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<=0)throw RangeError('Geçersiz akış direnci.');
+  return {a,b};
+}
+// The pressure callback takes CFM. No measured reverse branch: hold shutoff head.
+export function fanHeadSI(f,q,pressure){
+  const p=f.rpm===0?0:pressure(f,Math.max(0,q)/cfm)*(f.paired?2:1);
+  if(!Number.isFinite(p)||p<0)throw RangeError('Geçersiz fan basıncı.');
+  return p;
+}
+export const systemHeadSI=({a,b},dp,q)=>dp+q*(a+b*Math.abs(q));
+
+// Validate once per solve. Strictly decreasing tables and positive resistance
+// give one intersection, so a stall hump cannot silently select another root.
+function branchFlow(f,pressure){
+  if(!Number.isFinite(f.rpm)||f.rpm<0)throw RangeError('Geçersiz fan devri.');
+  if(f.rotor.area===0)return ()=>0;
+  if(f.curve?.some(([q,p],i,rows)=>!Number.isFinite(q)||!Number.isFinite(p)||
+    (i>0&&(q<=rows[i-1][0]||p>=rows[i-1][1]))))throw RangeError('P–Q eğrisinde debi artmalı, basınç azalmalı.');
+  const resistance=resistanceSI(f),{a,b}=resistance,shutoff=fanHeadSI(f,0,pressure);
+  return dp=>{
+    if(!Number.isFinite(dp))throw RangeError('Geçersiz basınç farkı.');
+    const x=shutoff-dp;
+    if(x===0)return 0;
+    if(x<0||!f.rpm)return 2*x/(Math.sqrt(a*a+4*b*Math.abs(x))+a);
+    let lo=0,hi=Math.sqrt(x/b);
+    for(let i=0;i<31;i++){
+      const q=(lo+hi)/2;
+      if(fanHeadSI(f,q,pressure)>systemHeadSI(resistance,dp,q))lo=q;else hi=q;
+    }
+    return (lo+hi)/2;
+  };
 }
 export function operatingPoint(f,dp,pressure){
-  const {a,b}=resistanceSI(f),head=q=>pressure(f,Math.max(0,q)/cfm)*(f.paired?2:1);
-  // No measured reverse branch: bound the head at shutoff, use passive drag at zero RPM.
-  if(dp>=head(0)||!f.rpm){const x=head(0)-dp;return Math.sign(x)*2*Math.abs(x)/(Math.sqrt(a*a+4*b*Math.abs(x))+a||1)}
-  let lo=0,hi=Math.sqrt((head(0)-dp)/b);
-  for(let i=0;i<31;i++){
-    const q=(lo+hi)/2;
-    if(head(q)>dp+q*(a+b*q))lo=q;else hi=q;
-  }
-  return (lo+hi)/2;
+  return branchFlow(f,pressure)(dp);
 }
 export function network(geo,fans,leak,pressure){
   const paths=[],nodes=new Set(['main']),P={ambient:0,main:0};
@@ -23,7 +47,7 @@ export function network(geo,fans,leak,pressure){
     const [u,v]=a.surface.chambers;
     for(const k of [u,v])if(k!=='ambient'){nodes.add(k);P[k]=0}
     const [from,to]=f.dir===1?[u,v]:[v,u];
-    paths.push({key:a.key,from,to,f,flow:dp=>operatingPoint(f,dp,pressure)});
+    paths.push({key:a.key,from,to,f,flow:branchFlow(f,pressure)});
   }
   // Unmeasured partition openings: empirical conductances relative to the original case leak.
   const vent=(from,to,factor)=>paths.push({from,to,flow:dp=>-leak*factor*signedRoot(dp)});

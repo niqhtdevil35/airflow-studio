@@ -6,7 +6,11 @@ import {surfaces} from './cad.js';
 import {spec,finPack} from './engineering.js';
 // Experimental, dimensionless artificial-compressibility method. Two vec4s per cell:
 // velocity + excess heat, pressure + padding. Mask: prescribed velocity/heat and type.
+function checkResolution(n) {
+  if (!Number.isInteger(n) || n < 16 || n > 96) throw new RangeError('3B ağ çözünürlüğü: 16–96.');
+}
 export function gridFor(s, resolution = 32) {
+  checkResolution(resolution);
   return buildGrid(volumeProfile(s), resolution);
 }
 function buildGrid(s, resolution = 32) {
@@ -260,8 +264,12 @@ async function gpuRun(grid, n, progress, signal) {
 const cache = new Map();
 export async function simulate(s, res, progress = () => {}, signal, cpuOnly = false) {
   signal?.throwIfAborted();
+  checkResolution(res);
   s = volumeProfile(s);
-  const key = JSON.stringify([s, res, cpuOnly]);
+  // Local catalogue entries can be replaced without changing the profile IDs.
+  const parts=['case','gpu','cpu','cooler','board','psu','ram'].map(k=>db[k]?.[s[k]]);
+  const motors=[...new Set(Object.values(s.fans).map(f=>f.model))].map(id=>db.fan[id]);
+  const key = JSON.stringify(['ac8.1',s,parts,motors,res,cpuOnly]);
   if (cache.has(key)) {
     progress(1, 'Önbellek');
     return cache.get(key);
@@ -295,7 +303,7 @@ export async function simulate(s, res, progress = () => {}, signal, cpuOnly = fa
   }
   signal?.throwIfAborted();
   if (!data.every(Number.isFinite)) throw Error('Hesap kararsız kaldı. Daha kaba ağ seçin.');
-  const result = { ...grid, data, backend };
+  const result = { ...grid, data, backend, iterations:n };
   if (cache.size >= 6) cache.delete(cache.keys().next().value);
   cache.set(key, result);
   return result;
@@ -436,6 +444,7 @@ export function inletCells(g,j){
 }
 export function sampleInlets(g,s,{seed=77,count=95,steps=320,source='',settle=0,audit=false}={}){
   const result=solve(s),groups=[],paths=[],keys=[];
+  const rejected={noInlet:0,outside:0,solid:0,vent:0,stalled:0};
   let total=0,starts=0,long=0,crossings=0;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
   g.fans.forEach((a,j)=>{
@@ -446,21 +455,48 @@ export function sampleInlets(g,s,{seed=77,count=95,steps=320,source='',settle=0,
   });
   let from=0;
   for(const {j,key,cells,end} of groups){
+    const a=g.fans[j],{tip,hub}=result.fans[key].rotor;
+    const onDisk=p=>{
+      const d=p.map((x,k)=>x*g.cell[k]-a.fanCenter[k]);
+      const axial=d.reduce((sum,x,k)=>sum+x*a.normal[k],0);
+      const radius=Math.hypot(...d.map((x,k)=>x-axial*a.normal[k]));
+      return radius>=hub&&radius<=tip&&g.tags[g.at(p)]===6+j;
+    };
     const until=Math.round(count*end/total);
     for(let k=from;k<until;k++){
       const center=cells[Math.floor((k-from+.5)*cells.length/(until-from))];
-      const p=center.map(v=>v+.68*(rand()-.5));
-      if(g.tags[g.at(p)]!==6+j)continue;
+      const jitter=center.map(v=>v+.68*(rand()-.5));
+      const p=onDisk(jitter)?jitter:center;
+      if(!onDisk(p)){rejected.outside++;continue;}
       starts++;
-      const {path}=trace(g,p,settle,steps);
-      if(path.length<3)continue;
+      const {path,tag}=trace(g,p,settle,steps);
+      if(path.length<3){rejected[tag===5?'vent':tag>0&&tag<5?'solid':'stalled']++;continue;}
       if(path.some(pt=>Math.hypot(...pt.map((v,i)=>(v-p[i])*g.cell[i]))>=30))long++;
       if(audit)for(let i=1;i<path.length;i++)if(blocked(g,path[i-1],path[i]))crossings++;
       paths.push(path);keys.push(key);
     }
     from=until;
   }
-  return {starts,valid:paths.length,long,crossings,paths,keys};
+  rejected.noInlet=count-from;
+  return {attempted:count,starts,valid:paths.length,long,crossings,paths,keys,rejected};
+}
+// Speed in lattice units on the same XY cell centres. A masked cell in either
+// run is missing data, not a speed of zero. Never resample across enclosures.
+export function compareSlice(a,b,z){
+  if(!Number.isInteger(z)||z<0||z>=a.dims[2]||a.iterations!==b.iterations||
+     a.dims.some((v,k)=>v!==b.dims[k]||a.mm[k]!==b.mm[k]))
+    throw new RangeError('A/B için aynı ızgara, kesit ve çözüm adımı gerekli.');
+  const speed=(g,i)=>Math.hypot(g.data[i],g.data[i+1],g.data[i+2]);
+  const cells=[];
+  let max=0,span=0;
+  for(let j=0;j<a.stride[2];j++){
+    const i=j+z*a.stride[2];
+    if(a.tags[i]||b.tags[i]){cells.push(null);continue;}
+    const A=speed(a,i*8),B=speed(b,i*8),delta=B-A;
+    max=Math.max(max,A,B);span=Math.max(span,Math.abs(delta));
+    cells.push({A,B,delta});
+  }
+  return {cells,max,span};
 }
 export function dustTest(grid, s) {
   const r = solve(s),

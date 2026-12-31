@@ -599,12 +599,12 @@ export function removeLocal(k, id, store, profiles) {
   const part = db[k][id]?.custom;
   if (!part) throw Error('Yalnız yerel parçalar silinebilir.');
   if (
-    profiles.some((s) =>
-      k === 'fan' ? Object.values(s.fans ?? {}).some((f) => f.model === id) : s[k] === id,
+    profiles.some((s) => Object.hasOwn(s.tuning ?? {}, id) ||
+      (k === 'fan' ? Object.values(s.fans ?? {}).some((f) => f.model === id) : s[k] === id),
     )
   )
     throw Error(
-      'Bu parça geçerli, kayıtlı veya geri alınabilir bir profilde kullanılıyor. Önce profilden çıkarın. Geri alma geçmişi sayfa yenilenince silinir.',
+      'Bu parça bir profilde kullanılıyor. Parçanın mühendislik ayarlarını sıfırlayın ve kayıtlı düzenleri kontrol edin. Geri alma ve yineleme geçmişi sayfa yenilenince silinir.',
     );
   if (
     !store.set(

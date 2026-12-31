@@ -4,6 +4,8 @@
 
 ## One change, three readings
 
+In the RC8 candidate, **Heat & data / Isı ve ölçüm** reads the [CSV template](rc8/measurements.csv). The included readings are synthetic. Follow the [field definitions and uncertainty rules](rc8/validation.md) for independent trials. RC8 örnek verileri sentetiktir; gerçek ölçümleri ayrı bir dosyada tutun.
+
 The gallery changes a simulation. For a hardware comparison, use settings you already know are safe for your PC. Keep thermal protection enabled. Stop if a temperature warning appears.
 
 1. **A1 · Baseline.** Identify the case, fan position, load and sensor. Wait for readings to settle. Record averages over a fixed interval, including room temperature and actual RPM.

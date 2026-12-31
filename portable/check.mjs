@@ -132,10 +132,11 @@ try {
   await click('#pause');
   const links = await page.locator('#packages a').evaluateAll(all=>all.map(a=>a.href));
   assert.equal(links.length,4);
-  for(const link of links) assert.ok(link.includes(`/releases/download/v${pkg.version}/Poyraz-Flow-8`),link);
+  assert.equal(await text('.logo small'),pkg.version+' · Preview');
+  for(const link of links) assert.ok(link.includes('/releases/download/v8.0.0-rc.2/Poyraz-Flow-8'),link);
   await click('#download');
   assert.ok(await page.locator('#packages').evaluate(el=>el.matches(':focus')));
-  for (const [width,height] of [[320,700],[375,812],[812,375],[875,768],[1024,768],[1440,900]]) {
+  for (const [width,height] of [[320,700],[375,812],[571,768],[681,768],[812,375],[875,768],[1024,768],[1440,900]]) {
     await page.setViewportSize({width,height});
     await click('[data-case="masterbox"]');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width}`);
@@ -210,7 +211,15 @@ try {
   assert.deepEqual(await bars(),[117.6,72.8]);
   assert.equal((await draft()).fans.rear.rpm,950);
   const before = await draft();
+  await click('#full');
+  assert.ok(await page.locator('#mountMode').evaluate(button=>{
+    const {x,y,width,height}=button.getBoundingClientRect();
+    return button.contains(document.elementFromPoint(x+width/2,y+height/2));
+  }),'Mount is covered by the enlarged stage');
   await click('#mountMode');
+  assert.equal(await page.getAttribute('#stage.large','data-style'),'mount');
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#workspace #mountMode').isVisible());
   assert.equal(await page.getAttribute('#mountMode','aria-pressed'),'true');
   await click('[data-fan="rear"]');
   await page.locator('#mountDetails summary').press('Enter');
@@ -301,6 +310,18 @@ try {
   await click('#profiles');
   await click('#example4');
   assert.deepEqual(await bars(),[118.7,81.0]);
+  async function checkEnergy(temp){
+    await click('#energyReport');
+    const card=await text('dialog');
+    assert.match(card,/510 W/);
+    assert.ok(card.replaceAll(',','.').includes(temp+' °C'),card.slice(0,240));
+    const csv=await page.getAttribute('a[download="measurements.csv"]','href');
+    await page.setInputFiles('#validationCSV',{name:'example.csv',mimeType:'text/csv',buffer:Buffer.from(decodeURIComponent(csv.split(',')[1]))});
+    await page.waitForFunction(()=>document.getElementById('validationResult').textContent.length>0);
+    assert.match(await text('#validationResult'),/Sentetik|Synthetic/);
+    await click('#close');await closeDialog();
+  }
+  await checkEnergy('29.6');
   await click('.sceneSettings summary');
   await click('#pinA');
   await click('[data-fan="rear"]');
@@ -309,8 +330,17 @@ try {
   await click('#apply');
   await click('#switchAB');
   assert.deepEqual(await bars(),[118.7,81.0]);
+  for(const [action,rpm] of [['undo',950],['redo',1450]]){
+    await click('#'+action);
+    assert.equal((await draft()).fans.rear.rpm,rpm);
+    await click('#fieldPair');
+    await page.waitForSelector('#pairOutput');
+    assert.match(await text('#pairSummary'),/A\s+1450 RPM.*B\s+950 RPM.*-8[.,]2 CFM/);
+    await click('#close');await closeDialog();
+  }
   await click('#switchAB');
   assert.deepEqual(await bars(),[117.6,72.8]);
+  await checkEnergy('29.7');
   await click('#undo');
   assert.equal((await draft()).fans.rear.rpm,1450);
   await click('#redo');
@@ -318,6 +348,68 @@ try {
   const out = await download('#export8');
   assert.equal(out.version,8);
   assert.equal(out.studio.fans.rear.rpm,950);
+  const saved=await draft();
+  for(const action of ['cancel','confirm','clean']){
+    if(action==='clean')await page.evaluate(()=>localStorage.removeItem('air8:draft'));
+    await page.goto(url(site?'./':'Start.html')+'?lang=en#build/o11d/1450');
+    await click('#pair');
+    await page.waitForSelector('#showBuilds');
+    if(action!=='clean'){
+      await page.waitForSelector('#gallery');
+      assert.deepEqual(await draft(),saved);
+      if(action==='cancel'){
+        await page.keyboard.press('Escape');await closeDialog();
+        assert.deepEqual(await draft(),saved);
+        continue;
+      }
+      await click('#open');
+    }
+    await page.waitForSelector('#pairOutput',{timeout:15000});
+    assert.match(await text('#pairSummary'),/A\s+1450 RPM.*B\s+950 RPM.*-8\.2 CFM/);
+    assert.equal((await draft()).fans.rear.rpm,1450);
+    await click('#close');await closeDialog();
+    console.log(`Gallery comparison: ${action} passed`);
+  }
+  // The redo stack still needs a local part even after Undo removes it from the scene.
+  await click('#library');await click('[data-kind="gpu"]');
+  await click('#custom4 > summary');
+  await page.fill('#partName4','RC8 redo GPU');
+  await click('#add4');await page.waitForSelector('#delete4');
+  await click('#apply4');await closeDialog();
+  const localGPU=(await draft()).gpu;
+  assert.match(localGPU,/^local_/);
+  await click('#undo');assert.notEqual((await draft()).gpu,localGPU);
+  await click('#library');await click('[data-kind="gpu"]');
+  await page.selectOption('#origin','local');await click('#custom4 > summary');
+  page.once('dialog',dialog=>dialog.accept());
+  await click('#delete4');
+  assert.match(await text('#editMsg'),/profilde kullanılıyor/);
+  await click('#close');await closeDialog();
+  await click('#redo');assert.equal((await draft()).gpu,localGPU);
+  await page.setViewportSize({width:390,height:844});
+  await click('#full');
+  for(const id of ['mountMode','lbm'])assert.ok(await page.locator('#'+id).evaluate(button=>{
+    const {x,y,width,height}=button.getBoundingClientRect();
+    return button.contains(document.elementFromPoint(x+width/2,y+height/2));
+  }),`Phone: ${id} covered`);
+  // Inspect a real frame at phone width, before the canvas flattens the labels.
+  const screen=page.locator('#view canvas').last();
+  await screen.evaluate(canvas=>{
+    const ctx=canvas.getContext('2d'), {clearRect,fillText}=ctx;
+    ctx.clearRect=function(...args){canvas.labels=[];return clearRect.apply(this,args)};
+    ctx.fillText=function(text,x,y,...rest){
+      if(/^Ø.* mm$/.test(text))canvas.labels.push([x,y]);
+      return fillText.call(this,text,x,y,...rest);
+    };
+  });
+  await click('#mountMode');
+  await page.waitForFunction(()=>document.querySelector('#view canvas:last-child').labels?.length>0);
+  const labels=await screen.evaluate(canvas=>canvas.labels);
+  assert.ok(labels.length>=3);
+  for(const [i,[x,y]] of labels.entries()){
+    assert.ok(labels.slice(i+1).every(([u,v])=>Math.abs(x-u)>=86||Math.abs(y-v)>=20),'Overlapping mount labels');
+  }
+  await page.keyboard.press('Escape');
   assert.deepEqual(errors,[]);
   console.log(`${site || 'Offline'} · Chrome ${browser.version()} · ${files.length} profiles · ${models.length} builds × 19 RPM samples and ${alternate.size} center fan variants · EN/TR, motion, keyboard, draft, cable clearance, A/B, undo/redo and JSON passed`);
 } catch (error) {

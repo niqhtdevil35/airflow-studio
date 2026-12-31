@@ -1,4 +1,8 @@
-# Poyraz Flow 8.0.0-rc.2 · source and results
+# Poyraz Flow 8.0.0-rc.8 · review candidate
+
+[RC8 evidence and limits](../docs/rc8/progress.md) · [New OpenFOAM experiments](../docs/rc8/foam.md) · [Published RC2](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2)
+
+`engine.js` supplies the pressure network, `validation.js` accounts for heat, `volume.js` samples the dimensionless field and `paired.js` compares two snapshots. `case-input.js` checks whether the chosen export can represent the fan geometry. `view.js` handles presentation and picking. See the [source and unit table](../docs/rc8/field.md).
 
 The files under `pcCaseAirflow` build on the shared [Airflow Studio 6 sources](../studio6/). [The build script](../portable/build.py) combines both trees in a temporary directory, runs the candidate source tests with `--test`, removes restricted inputs and builds Portable. The original 6.0 tree stays intact.
 

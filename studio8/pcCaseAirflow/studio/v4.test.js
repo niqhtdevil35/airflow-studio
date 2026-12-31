@@ -182,6 +182,12 @@ test('Mixed imports are atomic on invalid inputs, quota failure or profile misma
   assert.throws(() => foamLayout(s));
   const store = { set: () => true };
   assert.throws(() => removeLocal('gpu', id, store, [s]));
+  // Switching cards leaves the previous card's engineering settings in the profile.
+  const draft = validate({ ...initial(), tuning: { [id]: { angle: 5 } } });
+  assert.notEqual(draft.gpu, id);
+  assert.deepEqual(dependencies(draft), [record]);
+  assert.throws(() => removeLocal('gpu', id, store, [draft]), /profilde kullanılıyor/);
+  validate(JSON.parse(JSON.stringify(draft)));
   removeLocal('gpu', id, store, [initial()]);
   assert.equal(library.gpu.length, count);
   assert.equal(db.gpu[id], undefined);
