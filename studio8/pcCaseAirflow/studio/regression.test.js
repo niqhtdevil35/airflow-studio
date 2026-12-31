@@ -1,11 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {Ray,Vector3} from 'three';
-import {solve,copy,validate} from './engine.js';
+import {Ray,Vector3,BufferGeometry,Float32BufferAttribute} from 'three';
+import {raster} from './cad.js';
+import {importMesh,surfaceParts} from './mesh.js';
+import {solve,copy,validate,fit,initial,incompatibility} from './engine.js';
 import {layout} from './design.js';
-import {assess} from './compatibility.js';
-import {caseInput} from './case-input.js';
+import {assess,apnx,selectPart} from './compatibility.js';
+import {penetration} from './mount.js';
+import {caseInput,case8Input} from './case-input.js';
 import {lattice} from './lbm.js';
 import * as volume from './volume.js';
 import * as analysis from './analysis.js';
@@ -22,10 +25,68 @@ test('ray intersects the mounted fan rather than the empty socket below',async()
   assert.ok(view.pickFans(ray,g.fans,s,{empty:true}).includes('bottom_mid'));
   assert.deepEqual(view.pickFans(ray,g.fans,s,{cut:p[2]-5}),[]);
 });
+test('O11D cut through side_mid leaves the visible fan selectable',async()=>{
+  const {pickFans}=await import('./picking.js');
+  const s=profile('o11d'),fans=layout(s).fans;
+  const ray=new Ray(new Vector3(369.926,233.966,450),new Vector3(0,0,-1));
+  assert.equal(pickFans(ray,fans,s)[0],'side_mid');
+  assert.deepEqual(pickFans(ray,fans,s,{cut:0}),[]);
+  assert.equal(pickFans(ray,fans,s,{cut:58})[0],'side_mid');
+});
+test('O11D side_mid rounded corner is selectable only at detail 0',async()=>{
+  const {pickFans}=await import('./picking.js');
+  const s=profile('o11d'),fans=layout(s).fans;
+  const ray=new Ray(new Vector3(429.826,293.866,450),new Vector3(0,0,-1));
+  for(const detail of [0,1,2,0])
+    assert.equal(pickFans(ray,fans,{...s,detail}).includes('side_mid'),detail===0,`detail ${detail}`);
+});
+test('CAD triangle on the outer z face covers three cells in the last layer',()=>{
+  const mesh=new BufferGeometry(),mask=new Uint8Array(8);
+  mesh.setAttribute('position',new Float32BufferAttribute([1,1,20,18,1,20,1,18,20],3));
+  raster(mesh,[10,10,10],[2,2,2],mask,1,{n:8});
+  assert.deepEqual([...mask],[0,0,0,0,1,1,1,0]);
+});
+test('mirrored GLB triangle winding agrees with transformed vertex normals',()=>{
+  const n=[0,-Math.SQRT1_2,Math.SQRT1_2];
+  const data=Buffer.from(new Float32Array([0,0,0,.1,0,0,0,.1,.1,...n,...n,...n]).buffer);
+  const json=JSON.stringify({asset:{version:'2.0'},buffers:[{byteLength:data.length}],
+    bufferViews:[0,36].map(byteOffset=>({buffer:0,byteOffset,byteLength:36})),
+    accessors:[0,1].map(bufferView=>({bufferView,count:3,componentType:5126,type:'VEC3'})),
+    meshes:[{primitives:[{attributes:{POSITION:0,NORMAL:1}}]}],nodes:[{mesh:0,scale:[-1,1,1]}],scenes:[{nodes:[0]}]});
+  const len=Math.ceil(json.length/4)*4,b=Buffer.alloc(len+28+data.length);
+  [0x46546c67,2,b.length,len,0x4e4f534a].forEach((x,i)=>b.writeUInt32LE(x,4*i));
+  b.write(json.padEnd(len),20);b.writeUInt32LE(data.length,len+20);b.writeUInt32LE(0x004e4942,len+24);data.copy(b,len+28);
+  const m=importMesh(b.buffer,true),[{geom}]=surfaceParts(m.data,m.size,m.skin);
+  const {position,normal}=geom.attributes,[a,p,q]=[0,1,2].map(i=>new Vector3().fromBufferAttribute(position,i));
+  const face=p.sub(a).cross(q.sub(a));
+  for(let i=0;i<3;i++){
+    const v=new Vector3().fromBufferAttribute(normal,i);
+    assert.ok(v.dot(new Vector3(...n))>.999);
+    assert.ok(face.dot(v)>.999*face.length());
+  }
+  geom.dispose();
+});
+for(const [name,edit] of [
+  ['rear standard_140',s=>s.fans.rear.model='standard_140'],
+  ['rear dir 2',s=>s.fans.rear.dir=2],
+  ['missing top_mid',s=>delete s.fans.top_mid],
+])for(const api of ['simulate','gridFor'])test(`O11D ${api} rejects ${name}`,async()=>{
+  const s=profile('o11d');edit(s);
+  const invalid=e=>e.code==='CFD_MECHANICAL_BLOCKED'||/Profil değerleri veya fan yerleşimi geçersiz/.test(e.message);
+  if(api==='simulate')await assert.rejects(volume.simulate(s,16,undefined,undefined,true),invalid);
+  else assert.throws(()=>volume.gridFor(s,16),invalid);
+});
+for(const dx of [NaN,20])for(const api of ['gridFor','lattice'])test(`O11D direct ${api} rejects rear offset ${dx}`,()=>{
+  const s=profile('o11d'),r=solve(s);
+  s.mounts={rear:[dx,0,0]};
+  assert.throws(()=>api==='gridFor'?volume.gridFor(s,16):lattice(s,r),{code:'CFD_MECHANICAL_BLOCKED'});
+});
 test('every active panel mount: unsupported +20 mm must stop standard CFD',()=>{
   let count=0,clean=0,exports=0;
   for(const file of readdirSync(folder).filter(x=>x.endsWith('.json'))){
     const s=profile(file.slice(0,-5));
+    assert.equal(assess(s).status,'PASS',file);
+    assert.doesNotThrow(()=>caseInput(copy(s)),file);
     for(const f of layout(s).occupied.filter(a=>a.panel!=='aux'&&!s.fans[a.key].rad)){
       const x=copy(s);count++;
       x.mounts={...x.mounts,[f.key]:f.normal.map((n,i)=>n*20+(s.mounts?.[f.key]?.[i]||0))};
@@ -34,6 +95,173 @@ test('every active panel mount: unsupported +20 mm must stop standard CFD',()=>{
     }
   }
   console.log({count,clean,exports});assert.ok(count>80);assert.deepEqual([clean,exports],[0,0]);
+});
+test('mechanical reports carry codes, measurements and a CFD gate for six O11D slots',()=>{
+  const s=profile('o11d');
+  assert.equal(assess(s).status,'PASS');
+  assert.deepEqual(caseInput(s).fans[0].center,[16.5,325.5,214.24]);
+  for(const key of ['rear','bottom_rear','bottom_front','side_high','side_mid','side_low']){
+    const x=copy(s),a=layout(x).fans.find(f=>f.key===key);
+    x.mounts={...x.mounts,[key]:a.normal.map(n=>20*n)};
+    const report=assess(x),finding=report.findings.find(f=>f.code==='MOUNT_RAIL_ALIGNMENT');
+    assert.equal(report.status,'FAIL');
+    assert.equal(report.cfdBlocked,true);
+    assert.ok(finding);
+    assert.deepEqual(Object.keys(finding).sort(),['actual','allowed','blocksCfd','code','description','level','status','unit']);
+    assert.equal(finding.actual,20);assert.equal(finding.allowed,1);assert.equal(finding.unit,'mm');
+    assert.equal(finding.blocksCfd,true);assert.equal(finding.status,'FAIL');
+    assert.throws(()=>caseInput(x),error=>error.code==='CFD_MECHANICAL_BLOCKED'&&error.findings[0].code==='MOUNT_RAIL_ALIGNMENT');
+  }
+});
+test('negative displacement preserves the collision diagnostic and mechanical evidence',async()=>{
+  const s=profile('o11d');s.mounts={rear:[-20,0,0]};
+  const report=assess(s),normal=report.findings.find(f=>f.code==='MOUNT_PANEL_NORMAL');
+  assert.deepEqual([normal.actual,normal.allowed,normal.unit],[20,.01,'mm']);
+  assert.ok(report.issues.some(x=>x.includes('kasa sınırı')));
+  const boundary=report.findings.find(f=>f.description.includes('kasa sınırı'));
+  assert.deepEqual([boundary.actual,boundary.allowed,boundary.unit],[16,.1,'mm']);
+  assert.throws(()=>caseInput(s),e=>e.code==='CFD_MECHANICAL_BLOCKED'&&/önce montaj çakışmalarını giderin/.test(e.message)&&e.report.status==='FAIL');
+  await assert.rejects(volume.simulate(s,16),{code:'CFD_MECHANICAL_BLOCKED'});
+});
+test('O11D rear rail slide preserves existing VRM overlap without blocking CFD',()=>{
+  const s=profile('o11d');
+  s.mounts={rear:[20,0,0]};
+  assert.equal(assess(s).cfdBlocked,true);
+  assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+  // VRM ends at z=158; rear frame starts at z=154.24 for both rail positions.
+  for(const dy of [0,1]){
+    s.mounts.rear=[0,dy,0];
+    const g=layout(s),rear=g.occupied.find(a=>a.key==='rear');
+    assert.ok(Math.abs(penetration(rear,g.vrm)-3.76)<1e-8);
+    assert.equal(assess(s).cfdBlocked,false,`rear dy=${dy}`);
+    assert.deepEqual(caseInput(s).fans[0].center,[16.5,325.5+dy,214.24]);
+  }
+});
+test('O11D free aux fan entering the motherboard blocks CFD',()=>{
+  const s=profile('o11d');s.design.aux=true;fit(s);
+  Object.assign(s.fans.aux,{dir:1,mountMode:'free'});
+  s.mounts={aux:[-100,-20,-80]};
+  assert.equal(assess(s).cfdBlocked,false);
+  s.mounts.aux=[-200,-20,-80];
+  const g=layout(s),aux=g.occupied.find(a=>a.key==='aux');
+  assert.equal(penetration(aux,g.board),28.5);
+  assert.equal(assess(s).cfdBlocked,true);
+});
+for(const [name,id,sizes] of [
+  ['207','lian_li_lancool_207',[140,140]],['217 INF','v6_inf217',[170,170]],['217','v4_126r7o0_mw1sgo',[120,120,120]],
+])test(`LANCOOL ${name} standard front row rejects unsupported front AIO`,()=>{
+  const s=selectPart(initial(),'case',id);
+  assert.deepEqual(layout(s).fans.filter(f=>f.panel==='front').map(f=>f.diameter),sizes);
+  s.cooler='asus_rog_ryujin_360';s.frontRad=true;fit(s);
+  assert.match(incompatibility(s),/radyatör desteği yok/);
+  assert.throws(()=>validate(s));
+});
+test('APNX all-fan side projection overlap blocks the box export but allows a 3D grid',()=>{
+  const s=apnx();
+  assert.equal(layout(s).occupied.length,11);
+  assert.equal(assess(s).cfdBlocked,false);
+  assert.throws(()=>caseInput(s),/izdüşümleri kesişiyor/);
+  assert.equal(volume.gridFor(s,16).geo.occupied.length,11);
+});
+test('Flux Pro floor supports 120 and 140 mm fans',()=>{
+  const s=selectPart(initial(),'case','antec_flux_pro');
+  assert.deepEqual(layout(s).fans.find(a=>a.key==='floor_front').surface.diameters,[120,140]);
+});
+for(const [key,normal,panel] of [['floor_front',[0,1,0],'bottom'],['upper_rear',[0,0,1],'side']])
+  test(`box CFD maps isolated ${key} to ${panel}`,()=>{
+    const s=key==='floor_front'?selectPart(initial(),'case','antec_flux_pro'):apnx();
+    for(const f of Object.values(s.fans))f.dir=0;
+    s.fans[key].dir=1;
+    assert.deepEqual(layout(s).occupied.find(a=>a.key===key).normal,normal);
+    assert.deepEqual(caseInput(s).fans.map(f=>f.panel),[panel]);
+  });
+test('rail tolerance measures the nearest slot edge independently of travel',()=>{
+  const s=profile('o11d');
+  // Bolt centres 273 and 378 can both move 20 mm up the rear rail, plus 1 mm tolerance.
+  s.mounts={rear:[0,21,0]};
+  assert.ok(!assess(s).findings.some(f=>f.code==='MOUNT_RAIL_ALIGNMENT'));
+  s.mounts.rear=[0,22,0];
+  const rail=assess(s).findings.find(f=>f.code==='MOUNT_RAIL_ALIGNMENT');
+  assert.deepEqual([rail.actual,rail.allowed],[2,1]);
+  const collision=assess(s).findings.find(f=>f.description.includes('VRM'));
+  assert.equal(collision.allowed,1);
+  assert.ok(Math.abs(collision.actual-3.76)<1e-8);
+  s.mounts.rear=[2,22,0];
+  assert.equal(assess(s).findings.find(f=>f.code==='MOUNT_RAIL_ALIGNMENT').actual,2);
+  s.mounts={bottom_front:[-2,0,0]};
+  assert.equal(assess(s).status,'PASS');
+  assert.deepEqual(caseInput(s).fans.filter(f=>f.panel==='bottom').at(-1).center,[347.783,48.1,186.998]);
+});
+test('non-finite mount data must not reach the volume grid or the cache',async()=>{
+  const s=profile('o11d');s.mounts={rear:[NaN,0,0]};
+  assert.equal(assess(s).findings[0]?.code,'MOUNT_INVALID_OFFSET');
+  await assert.rejects(volume.simulate(s,16),{code:'CFD_MECHANICAL_BLOCKED'});
+  for(const mounts of [null,[],{rear:[0,201,0]},{rear:[0,0]},{rear:[0,,0]}]){
+    s.mounts=mounts;
+    assert.equal(assess(s).findings[0]?.code,'MOUNT_INVALID_OFFSET');
+    assert.throws(()=>caseInput(s),e=>e.code==='CFD_MECHANICAL_BLOCKED'&&e.findings[0].code==='MOUNT_INVALID_OFFSET');
+  }
+});
+test('3D solver rejects unsupported offsets even without a box collision',async()=>{
+  const s=profile('o11d');s.mounts={rear:[20,0,0]};
+  assert.deepEqual(layout(s).collisions,[]);
+  await assert.rejects(volume.simulate(s,24,()=>{},undefined,true),{code:'CFD_MECHANICAL_BLOCKED'});
+  s.fans.rear.mountMode='bracket';
+  const experiment=case8Input(s);
+  assert.equal(experiment.experimental,true);
+  assert.equal(experiment.mechanical.cfdBlocked,true);
+  assert.deepEqual(experiment.fans[0].center,[36.5,325.5,214.24]);
+  assert.deepEqual(experiment.box.fans[0].center,[16.5,325.5,214.24]);
+});
+test('unknown rail travel and split radiator offsets cannot authorize CFD',()=>{
+  const mixed=profile('mini2');mixed.mounts={rear:[0,2,0]};
+  assert.equal(assess(mixed).status,'FAIL');
+  assert.ok(assess(mixed).findings.some(f=>f.status==='UNKNOWN'));
+  const s=profile('v100');s.mounts={rear:[0,2,0]};
+  assert.equal(assess(s).status,'UNKNOWN');
+  assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+  assert.equal(case8Input(s).box,null);
+  const split=profile('o11d'),rad=Object.keys(split.fans).filter(key=>split.fans[key].rad);
+  split.mounts={...split.mounts,[rad[0]]:[-.011,0,0],[rad[1]]:[2,0,0]};
+  const report=assess(split),finding=report.findings.find(f=>f.code==='RADIATOR_ALIGNMENT');
+  assert.equal(report.status,'FAIL');assert.equal(finding.actual,2.011);assert.equal(finding.allowed,0);assert.equal(finding.unit,'mm');
+  assert.throws(()=>caseInput(split),error=>error.code==='CFD_MECHANICAL_BLOCKED'&&error.findings.some(f=>f.code==='RADIATOR_ALIGNMENT'));
+});
+test('radiator alignment diagnosis survives an unknown rear fan model in both CFD inputs',()=>{
+  for(const input of [caseInput,case8Input]){
+    const s=profile('o11d'),rad=Object.keys(s.fans).filter(key=>s.fans[key].rad);
+    s.mounts={[rad[0]]:[0,0,0],[rad[1]]:[2,0,0]};
+    assert.throws(()=>input(s),error=>error.code==='CFD_MECHANICAL_BLOCKED'&&error.findings.some(f=>f.code==='RADIATOR_ALIGNMENT'&&f.actual===2));
+    s.fans.rear.model='unlisted-but-otherwise-valid';
+    assert.throws(()=>input(s),error=>error.code==='RADIATOR_ALIGNMENT'&&/Radyatör fanlarının konum farkları/.test(error.message));
+  }
+});
+test('pump-speed compatibility finding alone permits standard CFD and 3D flow',async()=>{
+  const s=profile('o11d');s.design.pump=3000;
+  const pump=assess(s).findings.find(f=>f.code==='PUMP_SPEED');
+  assert.ok(pump);assert.equal(pump.status,'FAIL');assert.equal(pump.blocksCfd,false);
+  assert.equal(caseInput(s).schema,6);
+  const result=await volume.simulate(s,16,()=>{},undefined,true);
+  assert.equal(result.backend,'CPU');assert.ok(result.data.length>0);
+});
+test('a routed power lead touching a stationary fan blocks 3D flow until rerouted',async()=>{
+  const s=profile('o11d');s.fans.bottom_mid.dir=1;
+  Object.assign(s.twin,{wires:1,viaX:49,viaY:10,viaZ:65});
+  assert.deepEqual(assess(s).findings.map(f=>f.code),['CABLE_PATH_INTERFERENCE']);
+  await assert.rejects(volume.simulate(s,16,undefined,undefined,true),e=>e.code==='CFD_MECHANICAL_BLOCKED'&&e.findings[0].blocksCfd);
+  s.twin.viaY=28;
+  assert.equal(assess(s).cfdBlocked,false);
+  assert.equal((await volume.simulate(s,16,undefined,undefined,true)).backend,'CPU');
+});
+test('APNX lower radiator filter and hose clearance independently flag mechanical interference',async()=>{
+  const s=apnx();s.cooler='asus_rog_ryujin_360';s.apnxPanel='bottom';fit(s);s.design.bottom=75;
+  assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+  assert.ok(assess(s).findings.some(f=>f.code==='BOTTOM_FILTER'&&f.blocksCfd));
+  s.design.bottom=0;
+  assert.deepEqual(assess(s).findings.map(f=>f.code),['CLEARANCE_DEFICIT']);
+  await assert.rejects(volume.simulate(s,16),{code:'CFD_MECHANICAL_BLOCKED'});
+  s.apnxPanel='rear';fit(s);
+  assert.ok(assess(s).findings.some(f=>f.code==='COMPATIBILITY'&&f.blocksCfd));
 });
 test('production annulus sampler starts on the external rear inlet grid',async()=>{
   const s=profile('sup01'),g=await volume.simulate(s,32,()=>{},undefined,true);

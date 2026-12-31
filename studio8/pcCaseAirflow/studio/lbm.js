@@ -3,8 +3,10 @@
 import { db } from './engine.js';
 import { layout } from './design.js';
 import { sidePanel, closed } from './hardware.js';
+import { flowProfile } from './case-input.js';
 
 export function lattice(s, r) {
+  s = flowProfile(s);
   const { depth, height } = db.case[s.case],
     w = Math.round(depth / 4),
     h = Math.round(height / 4);

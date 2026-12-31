@@ -73,6 +73,7 @@ function glb(buffer) {
         new Vector3(...(node.scale ?? [1, 1, 1])),
       );
     m.premultiply(parent);
+    const vertexOrder = m.determinant() < 0 ? [0, 2, 1] : [0, 1, 2];
     if (node.mesh != null)
       for (const part of json.meshes[node.mesh].primitives) {
         if ((part.mode ?? 4) !== 4||part.targets||skin.length>=64)throw Error('En çok 64 statik üçgen grubu desteklenir.');
@@ -92,7 +93,9 @@ function glb(buffer) {
           surface.png=encode(new Uint8Array(buffer,offset+(b.byteOffset??0),b.byteLength));
         }
         for (let i = 0; i < count; i++) {
-          const k = index ? index.get(i) : i;
+          // Reverse each reflected triangle before fetching all vertex attributes.
+          const vertex = i - i % 3 + vertexOrder[i % 3];
+          const k = index ? index.get(vertex) : vertex;
           if(normal)ns.push(...new Vector3(normal.get(k),normal.get(k,1),normal.get(k,2)).applyNormalMatrix(transform).toArray());
           if(uv)us.push(uv.get(k),uv.get(k,1));
           points.push(

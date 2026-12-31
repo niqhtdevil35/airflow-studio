@@ -1,0 +1,81 @@
+{
+  "release": "8.0.0-RC3",
+  "branch": "feature/v8-rc3-mechanical-integrity",
+  "generated": "2026-12-30",
+  "overall": "PARTIAL",
+  "tests": {
+    "javascript": {"status": "PASS", "passed": 110, "failed": 0},
+    "python": {"status": "PASS", "passed": 24, "failed": 0},
+    "deterministicScenarios": {"status": "PASS", "count": 1000, "seed": 771992, "invalidRpm": 100},
+    "mechanicalOffsetScenarios": {"status": "PASS", "count": 85, "clean": 0, "cfdExports": 0}
+  },
+  "mechanical": {
+    "status": "PASS",
+    "cfdGate": "CFD_MECHANICAL_BLOCKED",
+    "profileCoverage": {"mechanicalPass": 22, "finiteGrid16": 22, "boxExports": 20, "projectedOverlap": ["apnx", "apnx160"]},
+    "o11dSlots": ["rear", "bottom_rear", "bottom_front", "side_high", "side_mid", "side_low"],
+    "findingFields": ["code", "level", "actual", "allowed", "unit", "description", "blocksCfd", "status"],
+    "radiatorAlignment": {"status": "PASS", "code": "RADIATOR_ALIGNMENT", "actualMm": 2.011, "allowedMm": 0},
+    "railEdgeTolerance": {"status": "PASS", "code": "MOUNT_RAIL_ALIGNMENT", "actualMm": 2, "allowedMm": 1},
+    "invalidCoordinates": {"status": "PASS", "code": "MOUNT_INVALID_OFFSET", "blockedBeforeGrid": true},
+    "cableContact": {"status": "PASS", "blockedBeforeRerouting": true, "solvedAfterRerouting": true},
+    "apnxLowerRadiator": {"status": "PASS", "blockingCodes": ["BOTTOM_FILTER", "CLEARANCE_DEFICIT"]},
+    "pumpSpeedOnly": {"status": "PASS", "rpm": 3000, "blocksCfd": false}
+  },
+  "browser": {
+    "status": "PASS",
+    "engines": ["chromium", "firefox", "webkit"],
+    "dpr": [1, 2],
+    "cases": 6,
+    "threeDDrag": "PASS",
+    "responsiveViewports": "PASS",
+    "pageErrors": 0
+  },
+  "portable": {"status": "PASS", "profiles": 22, "htmlBytes": 10751213, "chrome": "159.0.8154.113"},
+  "performance": {
+    "status": "PARTIAL",
+    "environment": "Windows; Ryzen 5 7600; Node v26.13.1; O11D rear 1450 RPM",
+    "validAssessP50Ms": 0.1907,
+    "validAssessP95Ms": 0.8280,
+    "invalidAssessP50Ms": 1.1103,
+    "invalidAssessP95Ms": 2.7199,
+    "validCaseInputP50Ms": 0.7169,
+    "validCaseInputP95Ms": 1.6993,
+    "grid24P50Ms": 187.5238,
+    "grid24P95Ms": 235.7175,
+    "cpuSimulateMs": {"16": 176.7515, "20": 217.4865, "24": 293.9465},
+    "cpuCacheHitMs": 0.4382,
+    "cpuCacheVerified": true,
+    "caveat": "Yerel süreler; diğer işlem yaklaşık %55 CPU kullandı. Fiziksel, GPU veya hızlanma ölçümü yapılmadı."
+  },
+  "openfoam": {
+    "status": "BLOCKED",
+    "reason": "simpleFoam ve checkMesh ortamda bulunamadı",
+    "archivedRuns": {"status": "PARTIAL", "passed": 11, "total": 16},
+    "meshIndependence": {"status": "PARTIAL", "differenceC": 1.58, "targetC": 1.0}
+  },
+  "coderabbit": {
+    "configuration": "PASS",
+    "schema": "PASS",
+    "rc3Review": "PASS",
+    "reviewedCommit": "c132d55",
+    "reason": "İnceleme tamamlandı. O11D ±0,01 mm sınır bulgusu dört başarısız alt testle doğrulandı ve düzeltildi. Sonraki commitlerin inceleme kapsamı PR #7 üzerinde izlenir."
+  },
+  "externalValidation": {
+    "physicalHardware": "BLOCKED",
+    "realWindowsDpi": "BLOCKED",
+    "rtx4070Benchmark": "BLOCKED",
+    "newMeshStudy": "BLOCKED"
+  },
+  "evidence": [
+    "docs/rc3/denetim-raporu.md",
+    "docs/rc3/ajan-denetimi.md",
+    "docs/rc3/kabul-matrisi.md",
+    "portable/build.py --test",
+    "portable/check.mjs",
+    "portable/check-mounts.mjs",
+    "browser-dpr.json",
+    "performance.json",
+    "performance-raw.json"
+  ]
+}

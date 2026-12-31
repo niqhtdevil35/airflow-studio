@@ -15,10 +15,31 @@ def residuals(log,steps):
     peak={k:max(row[-200:]) for k,row in series.items()}
     return peak,steps>=200 and max(peak.values())<1e-5
 
+def check_disk(cfg,fan):
+    port=cfg['fans'][0]
+    def number(x):
+        return type(x) in (int,float) and math.isfinite(x)
+    def point(p):
+        return isinstance(p,list) and len(p)==3 and all(map(number,p))
+    depth,normal=fan.get('thickness'),fan.get('normal')
+    if not number(depth) or not 0<depth<=100 or not point(normal) or normal!=[1,0,0]:
+        raise ValueError('Disk ekseni veya kalınlığı')
+    origin,center=port.get('center'),fan.get('center')
+    # Independent O11D rear seat (design.js) and two 105 mm bolt rows
+    # (mount.js rails120.rear, each slot extended by the 1 mm fit tolerance).
+    # Compare coordinates directly: subtracting the seat can round ±0.01 out of range.
+    seat=4+depth/2
+    if (port.get('panel')!='rear' or not point(origin) or
+            not seat-.01<=origin[0]<=seat+.01 or abs(origin[2]-214.24)>1 or
+            not 304.5<=origin[1]<=346.5):
+        raise ValueError('O11D arka referans portu montaj rayında değil.')
+    if not point(center) or center[1:]!=origin[1:] or not origin[0]<=center[0]<=origin[0]+30:
+        raise ValueError('Arka disk yalnız referans portundan +X yönünde 0–30 mm kaydırılabilir.')
+
 def disk(cfg,res,fan):
+    check_disk(cfg,fan)
     dims,h,air,solid=case6.cells(cfg,res)
     n=fan['normal'];center=fan['center'];depth=fan['thickness']
-    if abs(math.hypot(*n)-1)>1e-6 or not 0<depth<=100:raise ValueError('Disk ekseni veya kalınlığı')
     ids=[];centroid=[0.]*3;overlap=0
     for table in (air,solid):
         for p,i in table.items():
@@ -77,7 +98,7 @@ def solve(mode,out,res,steps,config=None):
         cfg=copy.deepcopy(config['box']);fan=config['fans'][0]
         if config['schema']!=8 or fan['key']!='rear' or fan['normal']!=[1,0,0] or cfg['name']!='Lian Li O11D EVO RGB':raise ValueError('Bu deney yalnız O11D arka diski içindir')
         if any(f['mode']!='boundary' for f in config['fans'][1:]):raise ValueError('İkinci iç disk desteklenmiyor')
-        cfg['fans'][0]['center']=fan['center']
+        check_disk(cfg,fan)  # Keep the reference opening fixed while the disk moves.
     def prepare(folder,ranges,faces):
         if isDuct:channel(folder,mode)
         if config:

@@ -1,10 +1,9 @@
 import { db, fit, incompatibility, slots, adjustableRow,mountLimits,rowCapacity } from './engine.js';
 import { layout } from './design.js';
 import { lowerMounts, panelTable, sideIntake } from './hardware.js';
-import {spec} from './engineering.js';
 import {mountContacts,routeContacts} from './cad.js';
 
-import {rails120,moveGroup,snap,dot,penetration} from './mount.js';
+import {finding,fixedFront,offsetIssue,radiatorIssue,railDeviation,moveGroup,snap,dot,penetration} from './mount.js';
 import {initial,validate} from './engine.js';
 export function apnx(){
   const s=selectPart(initial(),'case','apnx_v2');
@@ -15,13 +14,27 @@ export function apnx(){
 export function newCableIssue(before,after){
   return after.cableIssues.find(issue=>!before.cableIssues.includes(issue));
 }
+function reportOf(findings,checks=[],cableIssues=[],error=null){
+  // Keep the legacy display order while prioritizing mount failures for CFD callers.
+  const issues=findings.map(f=>f.description);
+  const order={MOUNT_RAIL_ALIGNMENT:0,MOUNT_PANEL_NORMAL:1,MOUNT_CLEARANCE_COLLISION:2};
+  findings.sort((a,b)=>(order[a.code]??10)-(order[b.code]??10));
+  const status=findings.some(f=>f.status==='FAIL')?'FAIL':findings.some(f=>f.status==='UNKNOWN')?'UNKNOWN':'PASS';
+  return {error,issues,checks,cableIssues,findings,status,cfdBlocked:findings.some(f=>f.blocksCfd)};
+}
+export function mechanicalError(report,message){
+  const error=Error(message??'CFD montaj denetimi: '+report.issues.join(' · '));
+  error.code='CFD_MECHANICAL_BLOCKED';error.findings=report.findings;error.report=report;
+  return error;
+}
 export function checkMountChange(s,next,mode='rail'){
   const before=assess(s),after=assess(next);
   const cable=newCableIssue(before,after);
-  const fresh=after.issues.filter(t=>!before.issues.includes(t));
-  const problem=cable??fresh.find(t=>!t.includes('bilinmiyor'))??fresh[0];
+  const fresh=after.findings.filter(f=>!before.issues.includes(f.description));
+  const failure=fresh.find(f=>f.status==='FAIL');
+  const problem=cable??failure?.description??fresh[0]?.description;
   // A custom bracket can depart from the rail, but cannot pass through a power lead.
-  const blocked=!!cable || (mode==='rail' && !!problem && !problem.includes('bilinmiyor'));
+  const blocked=!!cable || (mode==='rail' && !!failure);
   return {problem,blocked};
 }
 export function positionMount(s,key,offset,mode='rail',auto=false){
@@ -128,65 +141,68 @@ export function clearance(s, g = layout(s)) {
     mother = db.board[s.board],
     ram = db.ram[s.ram],
     power = db.psu[s.psu];
-  const issues = [], cableIssues = [],
-    checks = [];
+  const findings=[], cableIssues=[], checks=[];
+  const add=(...args)=>findings.push(finding(...args));
   const table=panelTable(s);
-  if(s.apnxPanel==='bottom'&&s.design.bottom!==0)issues.push('APNX V2: alt radyatör için alt toz filtresi çıkarılmalı. Filtre oranını sıfırlayın.');
+  if(s.apnxPanel==='bottom'&&s.design.bottom!==0)add('BOTTOM_FILTER','APNX V2: alt radyatör için alt toz filtresi çıkarılmalı. Filtre oranını sıfırlayın.',s.design.bottom,0,'%');
   if(shape.step&&!shape.assembly){
     const row=g.occupied.filter(a=>a.panel==='side'&&a.diameter===140);
-    if(row.length===3&&!row.every(a=>/UNI FAN/i.test(db.fan[s.fans[a.key].model].name)))issues.push('Yan 3 × 140 mm için birbirine bağlı UNI FAN gerekli; dış vida noktaları eksik.');
-    if(!s.frontRad&&cool.radiator_size===420&&s.bracket420!==true)issues.push('Üst 420 mm için ayrı braket gerekli.');
+    if(row.length===3&&!row.every(a=>/UNI FAN/i.test(db.fan[s.fans[a.key].model].name)))add('MOUNT_LINK_REQUIRED','Yan 3 × 140 mm için birbirine bağlı UNI FAN gerekli; dış vida noktaları eksik.',false,true,'UNI FAN');
+    if(!s.frontRad&&cool.radiator_size===420&&s.bracket420!==true)add('BRACKET_REQUIRED','Üst 420 mm için ayrı braket gerekli.',false,true,'braket');
     const low=s.boardLow===true;
     for(const a of g.occupied){
       const limit=a.panel==='top'?(cool.radiator_size===420&&!s.frontRad?low?83.4:63.1:low?103.8:83.5):a.panel==='bottom'&&low&&a.diameter===140?25:Infinity;
-      if(a.thickness+a.extra>limit)issues.push(`${slots[a.key]}: anakart konumu için ${limit} mm kalınlık sınırı aşıldı.`);
+      if(a.thickness+a.extra>limit)add('MOUNT_THICKNESS',`${slots[a.key]}: anakart konumu için ${limit} mm kalınlık sınırı aşıldı.`,a.thickness+a.extra,limit,'mm');
     }
-    if(!s.frontRad&&cool.radiator_size===280)issues.push('Üst 280 mm: üretici çizimi ve özet tablosu çelişiyor. Anakart yüksekliğini ve rayı kontrol edin.');
+    if(!s.frontRad&&cool.radiator_size===280)add('RADIATOR_SUPPORT_UNKNOWN','Üst 280 mm: üretici çizimi ve özet tablosu çelişiyor. Anakart yüksekliğini ve rayı kontrol edin.',280,null,'mm','UNKNOWN');
   }
   for(const a of g.occupied){
     const offset=s.mounts?.[a.key];
     if (a.panel==='bottom' && s.twin?.wires && routeContacts(s,g,a).includes('Kablo')) {
       const issue=`${slots[a.key]}: güç kablosuyla çakışıyor. Dijital ikiz → Kablo ve hortum bölümünden güzergâhı değiştirin.`;
-      issues.push(issue);
+      add('CABLE_PATH_INTERFERENCE',issue,1,0,'temas');
       cableIssues.push(issue);
     }
-    if(!offset||a.panel==='aux')continue;
-    if(offset.some(v=>Math.abs(v)>.01)){
+    const moved=offset?.some(v=>Math.abs(v)>.01);
+    if(moved||a.panel==='aux'){
+      const old=moved?layout({...s,mounts:undefined}):g,base=old.occupied.find(b=>b.key===a.key);
       for(const part of [s.board&&g.board,s.board&&g.vrm,...(s.ram?g.ram:[])].filter(Boolean)){
         const depth=penetration(a,part);
-        if(depth>1)issues.push(`${slots[a.key]} / ${part.label} · ${depth.toFixed(1)} mm çakışma`);
+        // The nominal VRM envelope may already intersect a seated rear fan.
+        // Only a valid slide that does not deepen that contact inherits it.
+        if(part===g.vrm&&a.panel==='rear'&&a.surface.mode==='rail'&&a.surface.rails&&moved&&
+          Math.abs(dot(offset,a.normal))<=.01&&railDeviation(a,offset)<=1&&depth<=penetration(base,old.vrm))continue;
+        if(depth>1)add('MOUNT_CLEARANCE_COLLISION',`${slots[a.key]} / ${part.label} · ${depth.toFixed(1)} mm çakışma`,depth,1,'mm');
       }
-      const old=layout({...s,mounts:undefined}),base=old.occupied.find(b=>b.key===a.key);
-      const contact=(geo,b)=>[...mountContacts(s,geo,b),...routeContacts(s,geo,b)];
+      if(!moved)continue;
+      // A free internal fan has no panel seating surface to compare with CAD.
+      const contact=(geo,b)=>a.panel==='aux'?routeContacts(s,geo,b):[...mountContacts(s,geo,b),...routeContacts(s,geo,b)];
       const original=contact(old,base);
-      for(const label of contact(g,a))if(!original.includes(label))issues.push(`${slots[a.key]} / ${label} · yeni yüzey teması`);
+      for(const label of contact(g,a))if(!original.includes(label))add('MOUNT_CLEARANCE_COLLISION',`${slots[a.key]} / ${label} · yeni yüzey teması`,1,0,'temas');
     }
-    const separation=offset.reduce((v,x,j)=>v+x*a.normal[j],0);
-    if(Math.abs(separation)>.01)issues.push(`${slots[a.key]}: panelden ${separation.toFixed(2)} mm sapma · ${a.surface.mode==='bracket'?'özel braket, doğrulanmadı':a.surface.mode==='free'?'serbest deney':'özel braket gerekli'}.`);
-    else if(offset.some(v=>Math.abs(v)>.01)&&(!shape.step||shape.assembly||a.panel==='side'&&a.diameter!==120))
-      issues.push(`${slots[a.key]}: ray aralığı bilinmiyor, kaydırılmış montaj doğrulanamadı.`);
+    if(!offset||a.panel==='aux')continue;
+    const separation=dot(offset,a.normal);
+    if(Math.abs(separation)>.01)add('MOUNT_PANEL_NORMAL',`${slots[a.key]}: panelden ${separation.toFixed(2)} mm sapma · ${a.surface.mode==='bracket'?'özel braket, doğrulanmadı':a.surface.mode==='free'?'serbest deney':'özel braket gerekli'}.`,Math.abs(separation),.01,'mm');
+    else if(offset.some(v=>Math.abs(v)>.01)&&!a.surface.rails)
+      add('MOUNT_RAIL_UNKNOWN',`${slots[a.key]}: ray aralığı bilinmiyor, kaydırılmış montaj doğrulanamadı.`,Math.hypot(...offset),null,'mm','UNKNOWN');
   }
   for(const panel of ['top','front','bottom','side','bank','rear','upper'])for(const size of [120,140,160,170]){
     const published=s.twin?shape.limits?.[panel+size]??(panel==='bottom'?shape.limits?.['shroud'+size]:null):null;
-    const limits=panel==='bottom'?lowerMounts(s)??table:table;
+    const limits=panel==='bottom'?lowerMounts(s)??table:panel==='front'?fixedFront(s)??table:table;
     const n=limits?rowCapacity(limits,panel,size):published??shape[panel+size];
-    if(n!=null && g.occupied.filter(a=>a.panel===panel&&a.diameter===size).length>n)
-      issues.push(`${({top:'Üst',front:'Ön',bottom:'Alt',side:'Yan',bank:'Yan 1',rear:'Arka'})[panel]}: üretici en çok ${n} × ${size} mm fan belirtiyor.`);
+    const count=g.occupied.filter(a=>a.panel===panel&&a.diameter===size).length;
+    if(n!=null && count>n)
+      add('MOUNT_CAPACITY',`${({top:'Üst',front:'Ön',bottom:'Alt',side:'Yan',bank:'Yan 1',rear:'Arka',upper:'Üst'})[panel]}: üretici en çok ${n} × ${size} mm fan belirtiyor.`,count,n,'fan');
   }
-  if(shape.step&&!shape.assembly)for(const a of g.occupied){
-    if(a.panel==='aux'||(a.panel==='side'&&a.diameter!==120))continue;
-    const offset=s.mounts?.[a.key]??[0,0,0],pitch=spec(s,'fan',s.fans[a.key].model).bolt;
-    const n=a.normal.findIndex(Boolean),along=n===1?0:1,cross=3-n-along;
-    // Opposed slot axes: 105 mm or 125 mm. Ignore sub-mm tolerances.
-    const ends=rails120[a.panel],onRail=x=>ends.some((lo,i)=>i%2===0&&lo-1<=x&&x<=ends[i+1]+1);
-    if(Math.abs(offset[n])>1||Math.abs(offset[cross])>1||Math.abs(pitch-(a.diameter===140?125:105))>1||
-        !onRail(a.p[along]-pitch/2)||!onRail(a.p[along]+pitch/2))
-      issues.push(`${slots[a.key]}: vida merkezi veya oturma düzlemi seçilen ${a.diameter} mm CAD rayıyla uyuşmuyor.`);
+  for(const a of g.occupied){
+    if(!a.surface.rails)continue;
+    const deviation=railDeviation(a,s.mounts?.[a.key]??[0,0,0]);
+    if(deviation>1)add('MOUNT_RAIL_ALIGNMENT',`${slots[a.key]}: vida merkezi veya oturma düzlemi seçilen ${a.diameter} mm CAD rayıyla uyuşmuyor.`,deviation,1,'mm');
   }
   const margin = (label, n) => {
     const v = Math.round(n * 10) / 10;
     checks.push([label, v]);
-    if (v < 0) issues.push(`${label}: ${-v} mm eksik.`);
+    if (v < 0) add('CLEARANCE_DEFICIT',`${label}: ${-v} mm eksik.`,-n,0,'mm');
   };
   const end = g.gpu.p[0] + g.gpu.size[0] / 2;
   const front = g.occupied.filter(
@@ -215,12 +231,12 @@ export function clearance(s, g = layout(s)) {
   if (cool.type === 'aio') {
     const supported=s.frontRad?shape.front:shape.roof;
     if(supported&&!supported.includes(cool.radiator_size)&&!(shape.step&&!shape.assembly&&!s.frontRad&&cool.radiator_size===280))
-      issues.push(`Üretici bu panelde ${cool.radiator_size} mm radyatör desteği belirtmiyor.`);
+      add('RADIATOR_SUPPORT',`Üretici bu panelde ${cool.radiator_size} mm radyatör desteği belirtmiyor.`,cool.radiator_size,supported,'mm');
     if(s.design.pump<(cool.pumpMin??500)||s.design.pump>(cool.pumpMax??4500))
-      issues.push(`Pompa devri üretici sınırı dışında: ${cool.pumpMin?cool.pumpMin+'–':'en çok '}${cool.pumpMax} RPM.`);
+      add('PUMP_SPEED',`Pompa devri üretici sınırı dışında: ${cool.pumpMin??500}–${cool.pumpMax??4500} RPM.`,s.design.pump,[cool.pumpMin??500,cool.pumpMax??4500],'RPM');
     const rad = g.occupied.filter((a) => s.fans[a.key].rad).at(-1);
     if (rad) {
-      if(shape.assembly==='inf217'&&rad.thickness+rad.extra>=85)issues.push('Üst radyatör ve fanların toplam kalınlığı 85 mm altında olmalı.');
+      if(shape.assembly==='inf217'&&rad.thickness+rad.extra>=85)add('RADIATOR_THICKNESS','Üst radyatör ve fanların toplam kalınlığı 85 mm altında olmalı.',rad.thickness+rad.extra,85,'mm');
       const dist = Math.hypot(...rad.p.map((v, j) => v - g.cpu.p[j]));
       margin('Hortum (yaklaşık)', (cool.hosePair?.[0] ?? cool.hose ?? 400) - 1.2 * dist);
     }
@@ -233,43 +249,49 @@ export function clearance(s, g = layout(s)) {
         : s.cpu === 'intel_i9_14900hx'
           ? 'BGA'
           : null;
-    if (socket && mother.socket !== socket) issues.push(`CPU ${socket}, anakart ${mother.socket}.`);
+    if (socket && mother.socket !== socket) add('SOCKET_MISMATCH',`CPU ${socket}, anakart ${mother.socket}.`,mother.socket,socket,'socket');
     if (mother.form === 'EATX' && !/Full|E-ATX/.test(shape.form || shape.name))
-      issues.push('E-ATX montaj genişliğini kontrol edin.');
+      add('BOARD_FIT','E-ATX montaj genişliğini kontrol edin.',mother.form,shape.form,'form');
     if (
       (shape.form?.startsWith('Micro') || /a3_matx|jonsbo|AP201|A3-mATX/i.test(s.case + ' ' + shape.name)) &&
       ['ATX', 'EATX'].includes(mother.form)
     )
-      issues.push('Kasa için daha küçük anakart gerekli.');
+      add('BOARD_FIT','Kasa için daha küçük anakart gerekli.',mother.form,shape.form,'form');
     if ((shape.form?.startsWith('Mini') || s.case === 'itx') && mother.form !== 'Mini ITX')
-      issues.push('Mini ITX anakart gerekli.');
-    if (ram && mother.slots < ram.count) issues.push('RAM yuvası yetersiz.');
+      add('BOARD_FIT','Mini ITX anakart gerekli.',mother.form,'Mini ITX','form');
+    if (ram && mother.slots < ram.count) add('RAM_SLOT_COUNT','RAM yuvası yetersiz.',ram.count,mother.slots,'yuva');
     const ddr =
       mother.socket === 'AM5' ? 5 : mother.socket === 'AM4' || /D4\b|DDR4/i.test(mother.name) ? 4 : null;
-    if (ddr && ram && ram.ddr !== ddr) issues.push(`Anakart DDR${ddr}, bellek DDR${ram.ddr}.`);
+    if (ddr && ram && ram.ddr !== ddr) add('MEMORY_GENERATION',`Anakart DDR${ddr}, bellek DDR${ram.ddr}.`,ram.ddr,ddr,'DDR');
   }
   if (power) {
     if ((s.case === 'itx' || shape.form?.startsWith('Mini')) && power.form !== 'SFX')
-      issues.push('Bu küçük kasa şablonu SFX gerektiriyor.');
+      add('PSU_FORMAT','Bu küçük kasa şablonu SFX gerektiriyor.',power.form,'SFX','form');
     margin('PSU uzunluğu', Math.min(g.D - 45,shape.maxPSU??Infinity) - power.length);
-    if(shape.step&&(!shape.assembly||shape.twinLimits||shape.strictPSU)&&shape.maxPSU===power.length)issues.push('PSU üreticinin belirttiği üst sınırdan kısa olmalı.');
-    if(gpu.recommended>power.watts)issues.push(`Kart üreticisi ${gpu.recommended} W güç kaynağı öneriyor.`);
+    if(shape.step&&(!shape.assembly||shape.twinLimits||shape.strictPSU)&&shape.maxPSU===power.length)add('PSU_LENGTH', 'PSU üreticinin belirttiği üst sınırdan kısa olmalı.',power.length,shape.maxPSU,'mm');
+    if(gpu.recommended>power.watts)add('PSU_RECOMMENDATION',`Kart üreticisi ${gpu.recommended} W güç kaynağı öneriyor.`,power.watts,gpu.recommended,'W');
     if (power.watts < db.cpu[s.cpu].tdp_watts + gpu.tdp_watts + 80)
-      issues.push('PSU gücü CPU + GPU + 80 W tahmininin altında.');
+      add('PSU_CAPACITY','PSU gücü CPU + GPU + 80 W tahmininin altında.',power.watts,db.cpu[s.cpu].tdp_watts+gpu.tdp_watts+80,'W');
   }
-  return { checks, issues, cableIssues };
+  return {findings,issues:findings.map(f=>f.description),checks,cableIssues};
 }
 export function assess(s) {
+  const invalid=offsetIssue(s);
+  if(invalid)return reportOf([invalid]);
   const error = incompatibility(s);
-  if (error) return { error, issues: [error], checks: [], cableIssues: [] };
+  if (error) {
+    return reportOf([finding('COMPATIBILITY',error)],[],[],error);
+  }
   const g = layout(s),
     result = clearance(s, g);
-  result.issues.unshift(
-    ...g.collisions.map(
-      (v) => 'Çakışma: ' + v.replace(/\b\w+\b/g, (k) => (Object.hasOwn(slots, k) ? slots[k] : k)),
-    ),
-  );
-  return result;
+  const findings=g.collisionDetails.map(({label,actual,allowed})=>{
+    const description='Çakışma: '+label.replace(/\b\w+\b/g,k=>Object.hasOwn(slots,k)?slots[k]:k);
+    return finding('MOUNT_CLEARANCE_COLLISION',description,actual,allowed,'mm');
+  });
+  findings.push(...result.findings);
+  const radiator=radiatorIssue(s);
+  if(radiator)findings.push(radiator);
+  return reportOf(findings,result.checks,result.cableIssues);
 }
 
 export function compactFit(s, c, config) {

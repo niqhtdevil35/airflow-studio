@@ -1,0 +1,5 @@
+# Project limits; keep the user's provider, permissions and model selection.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+max_depth = 1

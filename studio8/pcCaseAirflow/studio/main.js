@@ -74,6 +74,7 @@ import { openLibrary } from './library-ui.js';
 import demo from '../../O11D_RTX4090.json' with { type: 'json' };
 import { quick, sideIntake, dependencies, restore } from './hardware.js';
 import { assess, selectPart, apnx, positionMount, previewMount, checkMountChange } from './compatibility.js';
+import {moveGroup, offsetIssue} from './mount.js';
 import {layout} from './design.js';
 import {engineeringUI} from './engineering-ui.js';
 import {twinUI} from './twin-ui.js';
@@ -270,8 +271,11 @@ document.body.insertAdjacentHTML('beforeend','<output id="mountHint" hidden></ou
 $('undo').insertAdjacentHTML('afterend','<button id="redo">İleri al</button>');
 $('redo').onclick=()=>{if(redo.length){undo.push(copy(s));commit(redo.pop(),false)}};
 $('apnxExample').onclick=()=>{commit(apnx());view.reset();toast('APNX V2 · Sağ ön ve alt giriş, sağ üst ve arka egzoz. Merkezler tahmini.')};
-if(location.hash==='#metrics')Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
-function commitFans(next,from,to=from){
+if(location.hash==='#metrics'){
+  Object.defineProperty(window,'sceneResources',{value:()=>view.resources()});
+  Object.defineProperty(window,'sceneCamera',{value:()=>view.camera()});
+}
+function fanChange(next,from,to=from){
   if(from!==to){
     if(next.fans[from].locked||next.fans[to].locked)throw Error('Yer değiştirmeden önce iki yuvanın da kilidini açın.');
     next=swap(next,from,to);
@@ -279,8 +283,12 @@ function commitFans(next,from,to=from){
   // Compare the final occupied slots with the saved draft, including in-place installs.
   const inPlace=from && from===to;
   const check=checkMountChange(s,next,inPlace?next.fans[from].mountMode:'rail');
-  if(check.blocked || (!inPlace && check.problem))throw Error(check.problem);
-  commit(next);
+  return {next,problem:check.problem,blocked:check.blocked || !!(!inPlace && check.problem)};
+}
+function commitFans(next,from,to){
+  const change=fanChange(next,from,to);
+  if(change.blocked)throw Error(change.problem);
+  commit(change.next);
 }
 let comparison,source='Şematik · hızlı model';
 function applyStyle(value){
@@ -689,8 +697,34 @@ $('lowerIntake').onclick = () => {
   const keys = lower.keys.filter(k=>s.fans[k]&&!s.fans[k].rad&&!s.fans[k].locked&&s.fans[k].dir!==1);
   if (keys.length && addIntakes(keys)) toast(`${keys.length} alt fan giriş yönüne ayarlandı.`);
 };
+function mountFeedback(issue,t) {
+  const {code,level,actual,allowed,unit,description}=issue;
+  const advice={
+    MOUNT_RAIL_ALIGNMENT:t('Screw centres or seating plane miss the rail. Reset the position and slide along the rail.','Konumu sıfırlayıp ray boyunca kaydırın.'),
+    MOUNT_PANEL_NORMAL:t('Fan is off the panel. Reset the position to seat it on the rail.','Fanın panele oturması için konumu sıfırlayın.'),
+    MOUNT_RAIL_UNKNOWN:t('Rail travel is unknown. Reset the position or verify screw locations.','Konumu sıfırlayın veya vida yerlerini kontrol edin.'),
+    MOUNT_CLEARANCE_COLLISION:t('Parts overlap. Reset the position or move the interfering part.','Konumu sıfırlayın veya çakışan parçayı taşıyın.'),
+    CABLE_PATH_INTERFERENCE:t('Power cable interference. Reroute the cable in Digital twin.',''),
+    MOUNT_CAPACITY:t('Panel capacity exceeded. Remove an extra fan.','Paneldeki fazla fanı çıkarın.'),
+    MOUNT_THICKNESS:t('Thickness limit exceeded. Choose a thinner fan.','Daha ince bir fan seçin.'),
+    MOUNT_LINK_REQUIRED:t('Use linked UNI FAN units or remove a side fan.','Bağlı UNI FAN kullanın veya bir yan fanı çıkarın.'),
+    CLEARANCE_DEFICIT:t('Insufficient clearance. Move the obstructing part or use a smaller one.','Engel oluşturan parçayı taşıyın veya daha küçük bir parça seçin.'),
+    RADIATOR_ALIGNMENT:t('Reset the radiator fans together to align them.','Radyatör fanlarının konumunu birlikte sıfırlayın.'),
+    RADIATOR_SUPPORT_UNKNOWN:t('Radiator support is uncertain. Check the board height and rail.',''),
+    RADIATOR_SUPPORT:t('Choose a radiator size supported on this panel.','Panelin desteklediği bir radyatör boyutu seçin.'),
+    RADIATOR_THICKNESS:t('Use a thinner radiator or fan.','Daha ince bir radyatör veya fan kullanın.'),
+  }[code]??t('Check the listed component and its limits.','Belirtilen parçayı ve sınırlarını kontrol edin.');
+  const measure=n=>`${+n.toFixed(4)} ${t(({temas:'contact',yuva:'slot'})[unit]??unit,unit)??''}`;
+  const affected=Object.keys(slots).filter(key=>description.includes(slots[key])).join(' / ').replaceAll('_',' ');
+  return [`${code} · ${level}`,t(affected,description),
+    Number.isFinite(actual)?`${t('Actual','Ölçü')}: ${measure(actual)}`:'',
+    Number.isFinite(allowed)?`${t('Limit','Sınır')}: ${measure(allowed)}`:'',advice].filter(Boolean).join(' · ');
+}
 function editFan(k) {
   const socket=layout(s).fans.find(a=>a.key===k),m=socket.surface;
+  const lang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang;
+  const t=(en,tr)=>lang.startsWith('en')?en:tr;
+  const confidence=t(m.rails?'CAD rail':m.confidence==='Tahmini'?'Estimated':'Capacity only · rail unknown',m.confidence);
   const f = copy(s.fans[k]),
     size = db.fan[f.model].size;
   modal(
@@ -714,21 +748,67 @@ function editFan(k) {
             .join('')}</select></label>`
         : ''
     }
-    <details id="mountDetails"><summary>Fiziksel montaj · ${m.confidence}</summary><p>${m.geometry} · ${m.chambers.join(' ↔ ')} · ${m.bolt} mm vida aralığı · ${Math.round(m.area*1e6)} mm²</p>
-    <label class="field">Bağlantı<select id="mountKind">${['Ray','Özel braket','Serbest deney'].map((t,i)=>option(['rail','bracket','free'][i],t,m.mode)).join('')}</select></label>
-    <div class="mountXYZ">${socket.p.map((_,i)=>`<label>Δ${'XYZ'[i]} · mm<input required type="number" step="0.1" min="-200" max="200" id="delta${i}" value="${s.mounts?.[k]?.[i]??0}"></label>`).join('')}</div>
-    <label class="field">Montaj açısı<select id="fanTurn">${[0,90,180,270].map(t=>option(t,t+'°',f.turn??0)).join('')}</select></label>
-    <label><input type="checkbox" id="spin" ${f.spin===-1?'checked':''}> Rotoru ters döndür</label><label><input type="checkbox" id="lockFan" ${f.locked?'checked':''}> Konumu ve ayarları kilitle</label>
-    <button class="sub" id="zeroMount">Konumu sıfırla</button><p id="mountNote" role="status"></p></details>
+    <details id="mountDetails" lang="${t('en','tr')}"><summary>${t('Physical mounting','Fiziksel montaj')} · ${confidence}</summary><p>${t(m.geometry.startsWith('STEP')?'STEP · approximate seating plane':'Estimated centre',m.geometry)} · ${m.chambers.join(' ↔ ')} · ${m.bolt} mm ${t('screw spacing','vida aralığı')} · ${Math.round(m.area*1e6)} mm²</p>
+    <label class="field">${t('Mount','Bağlantı')}<select id="mountKind" aria-describedby="mountNote">${[t('Rail','Ray'),t('Custom bracket','Özel braket'),t('Free experiment','Serbest deney')].map((label,i)=>option(['rail','bracket','free'][i],label,m.mode)).join('')}</select></label>
+    <div class="mountXYZ">${socket.p.map((_,i)=>`<label>Δ${'XYZ'[i]} · mm<input required type="number" step="any" min="-200" max="200" aria-describedby="mountNote" id="delta${i}" value="${s.mounts?.[k]?.[i]??0}"></label>`).join('')}</div>
+    <label class="field">${t('Mount angle','Montaj açısı')}<select id="fanTurn" aria-describedby="mountNote">${[0,90,180,270].map(t=>option(t,t+'°',f.turn??0)).join('')}</select></label>
+    <label><input type="checkbox" id="spin" ${f.spin===-1?'checked':''}> ${t('Reverse rotor','Rotoru ters döndür')}</label><label><input type="checkbox" id="lockFan" ${f.locked?'checked':''}> ${t('Lock position and settings','Konumu ve ayarları kilitle')}</label>
+    <button type="button" class="sub" id="zeroMount">${t('Reset position','Konumu sıfırla')}</button><p id="mountNote" role="status" aria-live="polite" aria-atomic="true" style="overflow-wrap:anywhere"></p></details>
     ${input('rpm', 'Devir sınırı', f.rpm, 400, db.fan[f.model].max_rpm, 'RPM', 1)}
     <label><input id="pwm" type="checkbox" ${f.pwm ? 'checked' : ''}> Yüke göre ayarla · %32–100 PWM</label>
     <details><summary>Basınç–debi eğrisi (P–Q)</summary><p>Maksimum devir için her satıra CFM,Pa girin veya CSV açın. Boş bırakırsanız yaklaşık eğri kullanılır.</p><textarea id="curve" aria-label="CFM ve Pa değerleri" placeholder="0,19&#10;25,14&#10;50,0">${f.curve?.map((x) => x.join(',')).join('\n') ?? ''}</textarea><input type="file" id="curveFile" accept=".csv,.txt"></details>
     <div class="err" id="error" role="alert"></div><button class="primary" id="apply">${ico(Check)} Değişiklikleri uygula</button>`,
   );
   slider('rpm');
-  const coords=()=>[0,1,2].map(i=>$('delta'+i).valueAsNumber);
-  $('mountDetails').oninput=()=>{try{$('mountNote').textContent=previewMount(s,k,coords(),$('mountKind').value).problem||m.confidence}catch(e){$('mountNote').textContent=e.message}};
-  $('zeroMount').onclick=()=>{for(let i=0;i<3;i++)$('delta'+i).value=0;$('fanTurn').value=0;$('mountKind').value='rail';$('mountDetails').oninput()};
+  const fields=[0,1,2].map(i=>$('delta'+i)),note=$('mountNote');
+  const target=()=>f.rad?k:$('target').value;
+  const slotName=key=>t(key.replaceAll('_',' '),slots[key]);
+  function previewPosition(reset=false){
+    const mode=$('mountKind').value,to=target(),offset=fields.map(field=>field.valueAsNumber);
+    const label=`${slotName(k)}${to!==k?' → '+slotName(to):''} · ${reset?t('Position reset','Konum sıfırlandı'):t('Preview','Önizleme')}`;
+    $('error').textContent='';
+    fields.forEach(field=>field.setAttribute('aria-invalid',String(!field.validity.valid)));
+    // Validate before grouping: a vector containing only zeroes and NaN could be discarded as a reset.
+    const invalid=offsetIssue({fans:s.fans,mounts:{[k]:offset}});
+    $('apply').disabled=!!invalid;
+    if(invalid){
+      const axes=fields.map((field,i)=>field.validity.valid?'':`Δ${'XYZ'[i]}`).filter(Boolean).join(', ');
+      note.textContent=`${label} · ${invalid.code} · ${invalid.level} · ${axes}: ${t('Enter a number within','Bir sayı girin:')} ±${invalid.allowed} mm. ${t('CFD blocked','CFD engellendi')}.`;
+      return;
+    }
+    try{
+      let next,positionError;
+      try{({next}=positionMount(s,k,offset,mode))}catch(e){
+        // A rail lift is rejected before positionMount returns. Assess the attempted geometry for its measurements.
+        positionError=e;
+        next=moveGroup(s,k,offset,mode);
+      }
+      next.fans[k]={...f,rpm:+$('rpm').value,pwm:$('pwm').checked,mountMode:mode,turn:+$('fanTurn').value,
+        spin:$('spin').checked?-1:1,locked:$('lockFan').checked};
+      const change=fanChange(next,k,to),report=assess(change.next);
+      const issue=report.findings.find(x=>x.description===change.problem)??report.findings.find(x=>x.blocksCfd)??report.findings[0];
+      const blocked=!!positionError||change.blocked;
+      const status=[label,blocked?t('Cannot apply','Uygulanamaz'):'',
+        !f.dir?t('Empty slot: fan fit not checked','Boş yuva: fan uyumu denetlenmedi'):'',
+        issue?`${report.status} · ${mountFeedback(issue,t)}`:positionError?t('Check the panel offset or reset the position.',positionError.message):t('No mechanical issues detected.','Mekanik sorun saptanmadı.'),
+        report.findings.length>1?`${t('Other findings','Diğer bulgular')}: ${report.findings.length-1}`:'',
+        report.cfdBlocked?t('CFD blocked','CFD engellendi'):positionError?t('CFD not checked','CFD denetlenmedi'):t('No mechanical CFD block','Mekanik CFD engeli yok')];
+      note.textContent=status.filter(Boolean).join(' · ');
+      return {...change,blocked,problem:positionError?.message??change.problem};
+    }catch(e){
+      note.textContent=`${label} · ${t('Cannot check the mount. Check slot locks and fan settings.',e.message)} · ${t('CFD not checked','CFD denetlenmedi')}`;
+      return {blocked:true,problem:e.message};
+    }
+  }
+  $('mountDetails').oninput=()=>previewPosition();
+  if(!f.rad)$('target').onchange=()=>previewPosition();
+  $('zeroMount').onclick=()=>{
+    for(const field of fields)field.value=0;
+    $('fanTurn').value=0;
+    $('mountKind').value='rail';
+    previewPosition(true);
+  };
+  previewPosition();
   $('fanLibrary').onclick = () => browse('fan', k);
   const saveControl = curveEditor(f);
   $('fanModel').onchange = () => {
@@ -737,6 +817,7 @@ function editFan(k) {
     $('rpm').max = db.fan[f.model].max_rpm;
     slider('rpm');
     $('rpm').dispatchEvent(new Event('input'));
+    previewPosition();
   };
   $('curveFile').onchange = async (e) => {
     if (e.target.files.length) $('curve').value = await e.target.files[0].text();
@@ -746,6 +827,7 @@ function editFan(k) {
       (b.onclick = () => {
         f.dir = +b.dataset.dir;
         document.querySelectorAll('[data-dir]').forEach((a) => a.setAttribute('aria-pressed', a === b));
+        previewPosition();
       }),
   );
   $('apply').onclick = () => {
@@ -755,10 +837,10 @@ function editFan(k) {
       saveControl();
       delete f.curve;
       if ($('curve').value.trim()) f.curve = parseCurve($('curve').value);
-      const {next}=positionMount(s,k,coords(),$('mountKind').value);
-      Object.assign(f,{mountMode:$('mountKind').value,turn:+$('fanTurn').value,spin:$('spin').checked?-1:1,locked:$('lockFan').checked});
-      next.fans[k] = f;
-      commitFans(next,k,f.rad?k:$('target').value);
+      const change=previewPosition();
+      if(!change)return;
+      if(change.blocked)throw Error(t(note.textContent,change.problem));
+      commit(change.next);
       backdrop();
     } catch (e) {
       $('error').textContent = e.message;

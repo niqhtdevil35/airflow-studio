@@ -1,11 +1,15 @@
 import { layout,filterRate } from './design.js';
 import { closed, sidePanel, sideIntake, panelTable } from './hardware.js';
 import { solve, copy, db } from './engine.js';
+import { flowProfile } from './case-input.js';
 import {surfaces} from './cad.js';
 import {spec,finPack} from './engineering.js';
 // Experimental, dimensionless artificial-compressibility method. Two vec4s per cell:
 // velocity + excess heat, pressure + padding. Mask: prescribed velocity/heat and type.
 export function gridFor(s, resolution = 32) {
+  return buildGrid(volumeProfile(s), resolution);
+}
+function buildGrid(s, resolution = 32) {
   const geo = layout(s),
     r = solve(s),
     d = s.design,
@@ -256,12 +260,13 @@ async function gpuRun(grid, n, progress, signal) {
 const cache = new Map();
 export async function simulate(s, res, progress = () => {}, signal, cpuOnly = false) {
   signal?.throwIfAborted();
+  s = volumeProfile(s);
   const key = JSON.stringify([s, res, cpuOnly]);
   if (cache.has(key)) {
     progress(1, 'Önbellek');
     return cache.get(key);
   }
-  const grid = gridFor(s, res),
+  const grid = buildGrid(s, res),
     n = res * 5;
   let data,
     backend = 'WebGPU';
@@ -333,13 +338,33 @@ export function fieldErrors(prediction, reference) {
   }
   return err.map((x, i) => (magnitude[i] ? x / magnitude[i] : null));
 }
+// Training points can run below the editable profile minimum of 400 RPM.
+// Only restore exact, internally generated low speeds after profile validation.
+const trainingSpeeds = new WeakMap();
+function volumeProfile(s) {
+  const speeds = trainingSpeeds.get(s);
+  if (!speeds) return flowProfile(s);
+  const input = structuredClone(s);
+  const restore = [];
+  for (const [key, rpm] of speeds) {
+    if (input.fans[key]?.rpm !== rpm) continue;
+    input.fans[key].rpm = 400;
+    restore.push([key, rpm]);
+  }
+  const checked = flowProfile(input);
+  for (const [key, rpm] of restore) checked.fans[key].rpm = rpm;
+  return checked;
+}
 export function scaled(s, pct) {
   const x = copy(s);
-  for (const f of Object.values(x.fans)) {
+  const low = [];
+  for (const [key, f] of Object.entries(x.fans)) {
     delete f.control;
     f.pwm = false;
     f.rpm = Math.round((db.fan[f.model].max_rpm * pct) / 100);
+    if (pct >= 20 && f.rpm < 400) low.push([key, f.rpm]);
   }
+  if (low.length) trainingSpeeds.set(x, low);
   return x;
 }
 

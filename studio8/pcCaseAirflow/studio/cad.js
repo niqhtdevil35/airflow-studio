@@ -66,12 +66,21 @@ export function routeContacts(s,g,part){
 export function raster(mesh,cell,dims,out,tag,budget){
  const tri=new Triangle(),box=new Box3(),min=new Vector3(),max=new Vector3(),[w,h,l]=dims;
  const vertices=mesh.attributes.position,index=mesh.index;
+ // Compare in the source precision so e.g. a Float32 panel at 273.3 mm
+ // lands exactly on the grid face. Never clamp an outside triangle onto it.
+ const outer=dims.map((n,j)=>vertices.array instanceof Float32Array?Math.fround(n*cell[j]):n*cell[j]);
+ const coord=(v,j)=>v===outer[j]?dims[j]:v/cell[j];
  for(let i=0;i<(index?.count??vertices.count);i+=3){
   for(let j=0;j<3;j++){
    const v=[tri.a,tri.b,tri.c][j].fromBufferAttribute(vertices,index?index.getX(i+j):i+j);
-   v.set(v.x/cell[0],v.y/cell[1],v.z/cell[2]);
+   v.set(coord(v.x,0),coord(v.y,1),coord(v.z,2));
   }
-  min.copy(tri.a).min(tri.b).min(tri.c).floor();max.copy(tri.a).max(tri.b).max(tri.c).floor();
+  min.copy(tri.a).min(tri.b).min(tri.c);max.copy(tri.a).max(tri.b).max(tri.c).floor();
+  // The final cell includes its positive outer face.
+  if(min.x===w)min.x--;
+  if(min.y===h)min.y--;
+  if(min.z===l)min.z--;
+  min.floor();
   for(let z=Math.max(0,min.z);z<=Math.min(l-1,max.z);z++)for(let y=Math.max(0,min.y);y<=Math.min(h-1,max.y);y++)for(let x=Math.max(0,min.x);x<=Math.min(w-1,max.x);x++){
    if(--budget.n<0)throw Error('Üçgen kesişim sınırı aşıldı. Daha kaba ağ veya sadeleştirilmiş model seçin.');
    const p=x+w*(y+h*z);if(out[p]===tag)continue;

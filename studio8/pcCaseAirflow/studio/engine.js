@@ -1,5 +1,6 @@
 import db from './catalog.json' with { type: 'json' };
 import {layout} from './design.js';
+import {fixedFront,radiatorIssue} from './mount.js';
 import {network,localSupply,cfm,exterior} from './network.js';
 import {assess} from './compatibility.js';
 import { defaults, checkDesign, duty, temperature, panelLoss, filterRate } from './design.js';
@@ -143,6 +144,7 @@ function basePositions(s) {
     target = s.case==='apnx_v2' ? s.apnxPanel??(s.frontRad?'side':'upper') : s.frontRad ? (side ? 'side' : 'front') : 'top';
   const table=panelTable(s);
   if(table)return tablePositions(s,table,cooler,target);
+  const front=fixedFront(s);
   const lower=bottomRow(s);
   const rowSize=panel=>{
     const anchor={side:'side_mid',front:'front_high',top:'top_rear',bottom:'bottom_rear',rear:'rear'}[panel];
@@ -153,7 +155,7 @@ function basePositions(s) {
     if(/^(floor|upper)_/.test(k))return false;
     if(lower&&k.startsWith('bottom_'))return lower.keys.includes(k);
     if(k.startsWith('bank_'))return ['bank_high','bank_mid','bank_low'].includes(k)?modern==='sup01':modern==='vm'||modern==='vmd';
-    if(modern==='inf217'&&k.startsWith('front_'))return k==='front_mid'||k==='front_low';
+    if(front&&k.startsWith('front_'))return k==='front_mid'||k==='front_low';
     if (k === 'aux') return !!s.design?.aux;
     if(k==='rear_low')return !!modern&&c.rear120===2;
     // Legacy 280 mm profiles use top_rear and top_front, including on newer cases.
@@ -204,7 +206,7 @@ function basePositions(s) {
     const panel=key.split('_')[0],onRad=rad&&panel===target;
     if(lower&&panel==='bottom')return {key,size:lower.size,rad:false};
     if((modern==='vm'||modern==='vmd')&&!onRad)return {key,size:key==='bank_rear'?140:120,rad:false};
-    if(modern==='inf217'&&panel==='front')return {key,size:170,rad:false};
+    if(front&&panel==='front')return {key,size:front.front170?170:140,rad:false};
     if(modern==='inf217'&&panel==='rear')return {key,size:rowSize('rear')??140,rad:false};
     const size=onRad?db.fan[cooler.fan_model].size:
       rowSize(panel)??
@@ -259,6 +261,7 @@ export function fit(s, reset = false) {
 export function incompatibility(s) {
   const c = mountLimits(s),
     cooler = db.cooler[s.cooler];
+  if(cooler.type==='aio'&&s.frontRad&&fixedFront(s))return 'Bu kasada ön radyatör desteği yok. Üst montajı deneyin.';
   const table=panelTable(s);
   if(table&&cooler.type==='aio'){
     const panel=s.apnxPanel??(s.frontRad?(sideIntake(s)?'side':'front'):s.case==='apnx_v2'?'upper':'top'),size=db.fan[cooler.fan_model].size;
@@ -631,8 +634,8 @@ export function validate(s) {
   checkDesign(s, check);
   checkTwin(s.twin,check);
   checkTuning(s,check);
-  const offsets=Object.keys(s.fans).filter(k=>s.fans[k].rad).map(k=>s.mounts?.[k]??[0,0,0]);
-  if(offsets.some(v=>v.some((x,i)=>x!==offsets[0][i])))throw Error('Radyatör fanlarının konum farkları aynı olmalı.');
+  const alignment=radiatorIssue(s);
+  if(alignment)throw Object.assign(Error(alignment.description),alignment);
   // Added holes in a mounting row must not silently install extra fans in old profiles.
   const lower=bottomRow(s);
   const expected=positions(s);
