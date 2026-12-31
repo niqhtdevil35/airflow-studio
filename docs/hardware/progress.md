@@ -28,7 +28,7 @@ OpenCode 2.7.0: `debug agents`, `plugin list` ve `poyraz_lab` üzerinden `resear
 
 | Windows · komut | Gözlenen sonuç |
 |---|---|
-| `python -B -X utf8 portable/build.py <boş> --windows --test` | 164 JS, 25 Python; 11.959.008 bayt HTML (sınır 12.000.000), EXE gömülü HTML eşleşti. Başlangıç HTML'i 10.788.653 bayttı. |
+| `python -B -X utf8 portable/build.py <boş> --windows --test` | 165 JS, 25 Python; 11.959.032 bayt HTML (sınır 12.000.000), EXE gömülü HTML eşleşti. Başlangıç HTML'i 10.788.653 bayttı. |
 | `node portable/check.mjs <paket>` | Chrome 159, ağ kapalı. 16 sistem × 19 RPM, 11 alternatif, Türkçe/İngilizce, azaltılmış hareket, klavye, JSON. |
 | `node portable/check-lab.mjs <paket>` | Temiz, bozuk ve eski taslak; eski kimlik; kayıtlı taslakla URL; engelli JSON reddi; yeniden açma; 10° fan merkezleri <0,001 mm fark; 1366 × 768 ve 390 × 844. |
 | `node portable/check-pages.mjs <paket>` | Yerel Pages düzeninde yeni kayıtta 0 worker. Yapay eski worker eski yanıtı gösterebildi. İzole tarayıcıdaki test kaydı kaldırılıp yeni sayfa açıldığında 16 sistem geri geldi. Canlı RC2 değiştirilmedi. |
@@ -66,3 +66,7 @@ Yazılım tabanlı çizimde kare aralığı yaklaşık bir saniye. Çizim çağr
 `045ec24` · Tarayıcı matrisi 6/6 geçti. İzole klonda `node tools/lab.mjs capture-showcase` ile üretilen 21 PNG, belge ve galeri çekimlerinin özgün PNG dosyalarıyla birebir eşleşti. Aynı SwiftShader protokolünde çizim P50/P95 yatay 1,0/1,7 ve eğimli 1,0/1,8 ms; kare aralığı 891,7/933,5 ve 916,7/975,1 ms. Üçgen sayıları değişmedi.
 
 `release-qa` ek karşı örneği: 1,4 ± 0,4 ve 2,2 ± 0,4 Pa aralıkları 1,8 Pa'da kesişir. İlk düzeltmede ikili yuvarlama nedeniyle `conflict` çıktı. Karşılaştırma artık okunan sayıların ondalık gösterimlerini kesre çevirerek iki sınırı SI biriminde hesaplar. İki sırada da `consistent`; 2,21 ± 0,4 Pa için `conflict`. Farklı basınç birimleriyle de sınandı. Değişiklikten sonra iki HTML dosyası `045ec24` ile bayt bayt aynı kaldı. Windows EXE dosyalarının derleme zamanları farklı; ikisinin gömülü HTML'i doğrulandı.
+
+`3b97bb8` · [Windows ve Ubuntu](https://github.com/niqhtdevil35/airflow-studio/actions/runs/52865922372) geçti. [İkinci incelemede](https://github.com/niqhtdevil35/airflow-studio/pull/9#pullrequestreview-6568198913) bildirilen Core Ultra 9 285K + AM5 uyuşmazlığı tekrarlandı. Katalog soketi öncelikli hale getirildi. İşlemciler yer değiştirince iki yönde de `SOCKET_MISMATCH` görülüyor; özgün Flagship ve Intel sistemlerinde bu bulgu yok.
+
+Windows WebKit 27.2'de yoldan verilen bir `apnx160.json` dosyasını okurken aralıklı `File.text()` / `NotFoundError` gözlendi. JSON aynı baytlarla başka bir dizinde açıldı. Son matris 6/6 geçti: Windows WebKit'e paket dosyası okunup aynı yükleme alanından bayt olarak verildi. Chromium ve Firefox dosya yolunu kullandı. Windows WebKit'te yerel dosya yolunun her seferinde okunabildiği doğrulanmadı.

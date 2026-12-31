@@ -256,13 +256,13 @@ export function clearance(s, g = layout(s)) {
     }
   }
   if (mother) {
-    const socket = s.cpu.startsWith('ryzen')
+    const socket = db.cpu[s.cpu]?.socket ?? (s.cpu.startsWith('ryzen')
       ? 'AM5'
       : s.cpu === 'intel_i9_14900k'
         ? 'LGA1700'
         : s.cpu === 'intel_i9_14900hx'
           ? 'BGA'
-          : null;
+          : null);
     if (socket && mother.socket !== socket) add('SOCKET_MISMATCH',`CPU ${socket}, anakart ${mother.socket}.`,mother.socket,socket,'socket');
     if (mother.form === 'EATX' && !/Full|E-ATX/.test(shape.form || shape.name))
       add('BOARD_FIT','E-ATX montaj genişliğini kontrol edin.',mother.form,shape.form,'form');

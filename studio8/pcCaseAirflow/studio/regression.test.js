@@ -16,6 +16,15 @@ const folder=new URL('../../Airflow_Studio_6_Profiller/',import.meta.url);
 export const profile=id=>validate(JSON.parse(readFileSync(new URL(id+'.json',folder))).studio);
 const studio8=id=>validate(JSON.parse(readFileSync(new URL(`../../profiles/${id}.json`,import.meta.url))).studio);
 
+test('catalog socket detects Core Ultra on AM5 and legacy Ryzen on LGA1851',()=>{
+  const flagship=studio8('flagship'),intel=studio8('intel');
+  const mismatch=s=>assess(s).findings.find(f=>f.code==='SOCKET_MISMATCH');
+  assert.equal(mismatch(intel),undefined);
+  assert.equal(mismatch(flagship),undefined);
+  assert.match(mismatch({...flagship,cpu:intel.cpu})?.description??'',/LGA1851.*AM5/);
+  assert.match(mismatch({...intel,cpu:flagship.cpu})?.description??'',/AM5.*LGA1851/);
+});
+
 test('shipped V8 profiles: separate APNX planes and unsupported bracket CFD',()=>{
   const names=readdirSync(new URL('../../profiles/',import.meta.url)).filter(n=>n.endsWith('.json'));
   const rejected=[],reference=[];
