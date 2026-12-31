@@ -10,12 +10,21 @@ const [root, out, channel = 'chrome'] = process.argv.slice(2);
 assert.ok(root && out && ['chrome','chromium'].includes(channel), 'Expected portable-dir empty-output-dir [chrome|chromium]');
 await mkdir(out, {recursive:true});
 assert.deepEqual(await readdir(out), [], 'Use an empty snapshot directory');
-const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
 const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
   front:[Math.PI/2,0], side:[0,0], top:[0,Math.PI/2-.0001]};
 
+// Start with cold renderer caches for both passes. A second context sharing
+// the first browser changed the rasterization of the editor's bottom tile.
 async function capture(pass) {
+  const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+  try {
+    console.log(channel, browser.version());
+    return await capturePage(browser,pass);
+  } finally { await browser.close(); }
+}
+
+async function capturePage(browser,pass) {
   const page = await browser.newPage({offline:true, locale:'tr-TR', timezoneId:'UTC',
     reducedMotion:'reduce', deviceScaleFactor:1});
   page.setDefaultTimeout(60000);
@@ -214,8 +223,7 @@ async function capture(pass) {
   } finally { await page.close(); }
 }
 
-try {
-  console.log(channel, browser.version());
+{
   const first = await capture(1), repeat = await capture(2);
   const mismatches = [];
   for (const [name,png] of first) {
@@ -231,4 +239,4 @@ try {
   assert.deepEqual(mismatches,[]);
   for (const [name,png] of first) await writeFile(join(out,name),png,{flag:'wx'});
   console.log(`${first.size} byte-identical pairs`);
-} finally { await browser.close(); }
+}
