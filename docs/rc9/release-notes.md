@@ -4,7 +4,7 @@
 
 Open [O11D with three bottom fans](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450) and choose **Remove center fan**. The empty slot now exposes the shared panel. The old drawing put a raised block under each fan and could leave gaps between the frame and the case. The gallery, editor and [Turkish guide](../guide.md) show the corrected geometry.
 
-The fix uses the mounting planes already stored in the model. It leaves fan centers, airflow inputs, saved profiles and the source STEP surfaces unchanged. Seven [regression tests](../../studio8/pcCaseAirflow/studio/regression.test.js) check contact against rendered triangles. These are software checks. Verify screw positions, clearance and cable bends on the actual case.
+The fix uses the mounting planes already stored in the model. It leaves fan centers, airflow inputs, saved profiles and the source STEP surfaces unchanged. Ten new [regression tests](../../studio8/pcCaseAirflow/studio/regression.test.js) cover contact, clearance and screw holes. The O11D rear fan also stays supported when moved 20 mm up or down. These are software checks. Verify screw positions, clearance and cable bends on the actual case.
 
 ## Try it offline
 

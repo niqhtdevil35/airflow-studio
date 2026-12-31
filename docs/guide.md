@@ -2,6 +2,8 @@
 
 **8.0.0-rc.9 · Fan montaj yüzeyleri** — [GPU montaj atölyesi](hardware/README.md) · [Derleme adımları](../studio8/README.md)
 
+RC9 dağıtımı doğrulanana kadar aşağıdaki indirmeler RC8 sürümüne aittir.
+
 [Tarayıcıda dene](https://niqhtdevil35.github.io/airflow-studio/?lang=tr) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Windows.zip) · [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Web.zip) · [PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8.mp4) · [English](builds.md)
 
 ## 1. Bir kasa seçin

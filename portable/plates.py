@@ -1,4 +1,5 @@
 """Prepare release artwork from promo.mjs Chrome captures, preserving camera aspect."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -71,3 +72,7 @@ for record in inventory:
         record['camera'] = 'workshop rear' if record['file']=='bracket.webp' else 'workshop preview'
         record['lighting'] = 'workshop'
 (dest/'media.json').write_text(json.dumps(inventory,indent=2)+'\n',encoding='utf8',newline='\n')
+video = inventory[-1]
+data = (src/video['file']).read_bytes()
+(src/'video.json').write_text(json.dumps([dict(video, sha256=hashlib.sha256(data).hexdigest())], indent=2)+'\n',
+                              encoding='utf8', newline='\n')

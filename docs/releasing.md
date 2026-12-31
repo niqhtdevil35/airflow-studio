@@ -24,6 +24,8 @@ python -B portable/release.py verify BUILD MEDIA
 
 Use the actual package version or omit the last parameter. Arguments after MEDIA select the profile, camera preset, language, scene lighting and version. The two covers use the product and flow layers. `media.json` records the profile, scene style (including its lighting), camera, seed, language, dimensions and size. Inspect both at 480 px. Keep the frames outside Git. Check extracted ZIPs, offline edit, A/B and JSON restore, plus the unsigned launcher. Review the exact diff and licenses. Push a feature branch, reuse the corresponding PR if present, request one review, check the latest head and retest a clean checkout. Stop here in preview.
 
+`plates.py` also writes `MEDIA/video.json` with the capture version, size and SHA-256 of the encoded MP4. Keep this local record with the tested build. Copy it into the fresh download directory before running `verify` on the five downloaded assets. The preview in `docs/rcN/tour/media.json` can have a different video size. Verify each Windows archive against its own build; recompiling the launcher can change its bytes.
+
 ## `/poyraz-release publish`
 
 Requires a direct user request. Load github-publishing and live-verification. Complete preview. Recheck ancestry and required checks after each dependent PR moves to main. Never force, bypass rules, delete base branches or merge unrelated changes. Record the final tested main SHA, both OS jobs and actual review coverage. Regenerate the files from that SHA. Stop on failure. Create a tag at that commit and a draft prerelease only once. Compare every uploaded asset name, size and SHA-256 to the originals. Reuse identical files; halt on conflicts. Publish as prerelease. Keep earlier downloads available.

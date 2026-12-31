@@ -65,6 +65,39 @@ test('sheets clear the side and rear fans and the front-mounted PSU',async()=>{
   assert.deepEqual(blocked,[]);
 });
 
+test('recessed roof clears motherboard and side returns clear upper intakes',async()=>{
+  const blocked=[];
+  for(const id of ['l217','radeon','apnx','apnx160','airlab']){
+    const s=studio8(id);s.detail=0;
+    const ray=['l217','radeon'].includes(id)
+      ?new Raycaster(new Vector3(131,465.7,13),new Vector3(0,-1,0),0,2)
+      :new Raycaster(new Vector3(340,400,16),new Vector3(1,0,0),0,3);
+    if(ray.intersectObjects(await caseScene(s)).length)blocked.push(id);
+  }
+  assert.deepEqual(blocked,[]);
+});
+
+test('transverse fan banks keep the rotor openings clear',async()=>{
+  for(const id of ['vm','vmd','sup01']){
+    const s=studio8(id);s.detail=0;
+    const bodies=await caseScene(s);
+    for(const a of layout(s).fans.filter(a=>a.panel==='bank')){
+      const start=new Vector3(...a.surface.origin);start.z++;
+      assert.equal(new Raycaster(start,new Vector3(0,0,-1),0,2).intersectObjects(bodies).length,0,`${id}/${a.key}`);
+    }
+  }
+});
+
+test('tuned screw holes stay inside the quadratic frame corners',async()=>{
+  await caseScene(studio8('o11d'));
+  const {frameRadius}=await import('./view.js');
+  for(const size of [120,140])for(const bolt of [size-15,size-6]){
+    const r=frameRadius(size,size,bolt);
+    assert.ok(size/2-r/4>bolt/2+2.2/Math.SQRT2);
+    if(bolt===size-15)assert.equal(r,7);
+  }
+});
+
 async function checkSeats(s,id){
   s.detail=0;
   const bodies=await caseScene(s);
@@ -203,7 +236,7 @@ test('RC3.1 O11D: both signs of a normal lift block six mounted slots before CFD
   }
 });
 
-test('RC3.1 O11D: seated rear slide keeps both bolts in their slots',()=>{
+test('RC3.1 O11D: seated rear slide keeps both bolts in their slots',async()=>{
   const s=studio8('o11d');
   for(const dy of [-20,20]){
     const offset=[0,dy,0],{next,blocked}=previewMount(s,'rear',offset,'rail',true);
@@ -212,6 +245,7 @@ test('RC3.1 O11D: seated rear slide keeps both bolts in their slots',()=>{
     assert.equal(railDeviation(rear,offset),0);
     assert.ok(Math.abs(penetration(rear,g.vrm)-3.76)<1e-8);
     assert.deepEqual(caseInput(next).fans[0].center,[16.5,325.5+dy,214.24]);
+    await checkSeats(next,`O11D rear ${dy} mm`);
   }
 });
 

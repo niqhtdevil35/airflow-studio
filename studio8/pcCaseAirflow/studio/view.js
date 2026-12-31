@@ -121,6 +121,12 @@ function panelUV(g,kind,period){
   g.setAttribute('uv',new T.BufferAttribute(uv,2));
 }
 
+// The quadratic corner recedes by r/4 on the diagonal. Leave room for
+// the 2.2 mm screw hole even at the minimum centre-to-edge distance (3 mm).
+export function frameRadius(width,height,bolt){
+  return Math.min(width,height)-bolt<7?4:7;
+}
+
 // Portable and low-detail cases have no STEP shell. Give each coplanar row one
 // sheet, fixed to the case even when a slot is empty or a fan is moved off it.
 function mountingSheets(geo,panel,shell,mesh,root,metal){
@@ -131,7 +137,10 @@ function mountingSheets(geo,panel,shell,mesh,root,metal){
     const normal=V(...n),face=V(...origin);
     // The SUP01 rear fan is outside; its opposite face meets the enclosure.
     if(a.exterior){face.addScaledVector(normal,a.thickness);normal.negate()}
-    const d=face.dot(normal),key=a.panel+':'+d.toFixed(5);
+    const d=face.dot(normal);
+    // VM banks run across v. Each bolt column needs its own pair of rails.
+    const column=a.panel==='bank'?dot(origin,v).toFixed(5):'';
+    const key=a.panel+':'+d.toFixed(5)+':'+column;
     if(!rows.has(key))rows.set(key,{axis:a.panel,normal,d,u:V(...u),v:a.exterior?V(...v).negate():V(...v),slots:[]});
     rows.get(key).slots.push(a);
   }
@@ -159,7 +168,11 @@ function mountingSheets(geo,panel,shell,mesh,root,metal){
       }
       // A tilted floor uses the same normal as its fan frames. Project the
       // enclosure edges onto that plane instead of flattening the row.
-      const near=n.z?Math.max(5,Math.min(tray,...slots.map(a=>a.surface.origin[2]-a.dimensions[1]/2-5))):5;
+      let near=n.z?Math.max(5,Math.min(tray,...slots.map(a=>a.surface.origin[2]-a.dimensions[1]/2-5))):5;
+      // On a recessed roof (217), the board rises past the mounting plane.
+      const board=geo.board;
+      if(top&&board.p[1]+board.size[1]/2>-d)
+        near=Math.max(near,Math.min(board.p[2]+board.size[2]/2+1,...slots.map(a=>a.surface.base[2]-a.size[2]/2)));
       // VM/VMD have a recessed roof alongside the upper rear exhaust.
       let far=W-5;
       if(top)for(const a of geo.fans){
@@ -203,7 +216,11 @@ function mountingSheets(geo,panel,shell,mesh,root,metal){
         return [Math.min(...slots.map((a,j)=>centers[j]-a.dimensions[i]/2)),
           Math.max(...slots.map((a,j)=>centers[j]+a.dimensions[i]/2))];
       };
-      const [x0,x1]=extent(u,0),[y0,y1]=extent(v,1);
+      const [start,end]=extent(u,0),[y0,y1]=extent(v,1);
+      // CAD slots can extend past the nominal frame. Keep the same 4 mm
+      // strip of metal around each bolt at both ends of its travel.
+      const stops=slots.flatMap(a=>a.surface.rails??[]);
+      const x0=Math.min(start,Math.min(...stops)-4),x1=Math.max(end,Math.max(...stops)+4);
       const x=(x0+x1)/2,w=x1-x0;
       if(axis==='rear'&&!shell){
         // Tie the carrier to the rear posts where there is no exterior grille.
@@ -216,7 +233,16 @@ function mountingSheets(geo,panel,shell,mesh,root,metal){
         const edge=sign<0?y0:y1;
         const rail=Math.max(...slots.map(a=>sign*(edge-dot(a.surface.origin,v.toArray()))-a.surface.bolt/2+4));
         if(rail>0)plate(x,edge-sign*rail/2,d-t/2,w,rail,t);
-        if(gap>0)plate(x,edge-sign*t/2,d-t-gap/2,w,t,gap);
+        if(gap>0){
+          // APNX upper fans sit behind the side row. End the fold below
+          // their frames while keeping the full rail on the mounting face.
+          let stop=x1;
+          if(axis==='side'&&u.y===1&&n.z===1)for(const a of geo.fans){
+            if(a.panel==='upper'&&Math.abs(-edge-a.surface.base[0])<=a.size[0]/2+t)
+              stop=Math.min(stop,a.surface.base[1]-a.size[1]/2-1);
+          }
+          if(stop>x0)plate((x0+stop)/2,edge-sign*t/2,d-t-gap/2,stop-x0,t,gap);
+        }
       }
     }
   }
@@ -399,7 +425,8 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
         ? 0xc8ae8e
         : gray;
     if(spec&&detail){
-      const across=spec.frameWidth??size,a=(axis==='y'?size:across)/2,b=(axis==='y'?across:size)/2,r=7;
+      const across=spec.frameWidth??size,a=(axis==='y'?size:across)/2,b=(axis==='y'?across:size)/2;
+      const r=frameRadius(size,across,bladeSpec.bolt);
       const shape=new T.Shape();shape.moveTo(-a+r,-b);
       shape.lineTo(a-r,-b);shape.quadraticCurveTo(a,-b,a,-b+r);
       shape.lineTo(a,b-r);shape.quadraticCurveTo(a,b,a-r,b);
