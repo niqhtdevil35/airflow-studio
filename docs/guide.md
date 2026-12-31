@@ -1,5 +1,7 @@
 # Poyraz Flow 8 · Resimli kullanım kılavuzu
 
+**Hardware Lab önizlemesi:** [GPU montaj atölyesini açın](hardware/README.md). Yeni paket 30 profil içerir. Temiz açılışta Flagship Gaming gelir. Aşağıdaki RC2 deneyini tekrarlamak için **Referans deneyler → Lian Li** veya **Profiller → Referans deney** seçin.
+
 [Tarayıcıda dene](https://niqhtdevil35.github.io/airflow-studio/?lang=tr) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8.mp4) · [English](builds.md)
 
 ## 1. Bir kasa seçin

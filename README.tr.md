@@ -4,9 +4,17 @@
 
 **[O11D’yi tarayıcıda aç](https://niqhtdevil35.github.io/airflow-studio/?lang=tr#build/o11d/1450)** · **[RC2’yi indir](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2)** · [Resimli kılavuz](docs/guide.md) · [English](README.md)
 
-![RC8 ürün görünümünde yan ve alt fanlarıyla APNX V2 modeli](docs/rc8/cover.webp)
+![Hardware Lab editöründe O11D EVO RGB ve RTX 5090 Founders Edition](docs/hardware/images/cover.webp)
 
-**RC8 inceleme aşamasında.** Canlı galeri ve yayımlanmış indirmeler RC2’dir. Buradaki görüntüler [RC8 adayından](docs/rc8/release-notes.md) alındı. [8 saniyelik sessiz karşılaştırma](docs/rc8/compare.mp4) · [Sabit görüntüler](docs/rc8/gallery.md)
+**Hardware Lab, RC8 üzerine kurulu bir önizlemedir.** Canlı galeri ve yayımlanmış indirmeler RC2'dir. [Önizlemeyi derleyerek](studio8/README.md) çift fanlı masaüstü kartından profesyonel iş istasyonuna uzanan sekiz yeni sistemi açabilirsiniz. [Sistemler](docs/builds.md) · [RC8 karşılaştırma videosu](docs/rc8/compare.mp4)
+
+## GPU fanlarıyla cam arasında ne kadar boşluk var?
+
+![Aynı kamerayla yatay ve VG4v4 dikey montaj: O11D ve RTX 5090 FE](docs/hardware/images/pair.webp)
+
+**GPU · Montaj biçimi** bölümünden braket seçin veya deneysel eğimi önizleyin. İlk sistemde deneysel braketi 24 mm içeri almak en dar cam aralığını 18,16 mm’den 42,16 mm’ye çıkarıyor. Aynı derinlikte 10° eğimle 19,97 mm kalıyor. En dar nokta fanın kenarına kayıyor. Bu değerler tahminidir. Ankrajları ve kablo bükümünü fiziksel olarak kontrol edin. Bu montajlarda ayrıntılı CFD kapalıdır.
+
+[Atölye ve görüntüler](docs/hardware/README.md) · [Üretici ölçüleri](docs/hardware/catalog.md) · [Kaynaklar ve yöntemler](docs/hardware/sources.md) · [RC8 referans galerisi](docs/rc8/gallery.md)
 
 ## Arka fan yavaşlayınca ne değişiyor?
 
@@ -43,6 +51,6 @@ Arşivin tamamını çıkarıp `Start.html` dosyasını Chrome veya Edge’de a�
 
 **Yayımlanmış RC2:** [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [SHA-256](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/SHA256SUMS.txt) · [PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8.mp4)
 
-**RC8:** [Derleme ve test](studio8/README.md) · [Sekiz örnek](docs/builds.md) · [22 profil](studio8/profiles/) · [Değişiklikler](CHANGELOG.md) · [Katkı](CONTRIBUTING.md) · [Güvenlik](SECURITY.md)
+**Hardware Lab:** [Derleme ve test](studio8/README.md) · [Galeri](docs/builds.md) · [30 profil](studio8/profiles/) · [Değişiklikler](CHANGELOG.md) · [Katkı](CONTRIBUTING.md) · [Güvenlik](SECURITY.md)
 
 Önceki adı Airflow Studio. Özgün kod [MIT](LICENSE) kapsamındadır. [Üçüncü taraf koşulları ve atıflar](NOTICE.md).

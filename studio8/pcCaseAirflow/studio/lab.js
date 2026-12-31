@@ -151,7 +151,7 @@ export function layoutEditor({ s, modal, apply }) {
     `<div class="choices">${pick('enclosure', 'Kasa', s.case, Object.fromEntries(choices('case', [s.case]).map(([k, v]) => [k, v.name])))}${pick('type', 'GPU soğutması', d.type, gpuTypes)}</div>
     <p>Yan görünüm · Sağ taraf ön panel. Parçaları sürükleyin veya merkez ofsetlerini girin. Boyutta 0, şablon ölçüsünü kullanır.</p>
     <svg id="blueprint" aria-label="Milimetre cinsinden kasa yerleşimi"></svg><div id="collision" role="status"></div>
-    <h3>GPU</h3>${group([...offsets('g'), ...dims(['length', 'Uzunluk mm', 0, 550], ['thick', 'Kalınlık mm', 0, 120], ['breadth', 'Genişlik mm', 0, 250]), flag('vertical', 'Dikey montaj', d.vertical)])}
+    <h3>GPU · Montaj biçimi için Donanım panelini kullanın</h3>${group([...offsets('g'), ...dims(['length', 'Uzunluk mm', 0, 550], ['thick', 'Kalınlık mm', 0, 120], ['breadth', 'Genişlik mm', 0, 250])])}
     <details><summary>GPU modeli · STL / GLB</summary><p>STL mm, GLB metre · X uzunluk, Y kalınlık, Z genişlik. En çok 30.000 üçgen. 3B akışta üçgenlerin kestiği hücreler katı kabul edilir. Çakışma testi dış kutuyu kullanır.</p><input id="meshFile" aria-label="GPU modeli" type="file" accept=".stl,.glb"><p id="meshNote">${mesh ? 'Özel model yüklü.' : ''}</p><button id="removeMesh" class="sub">Standart modele dön</button></details>
     <h3>CPU soğutucu</h3>${group([...offsets('c'), ...dims(['cpuSize', 'Kenar mm', 0, 200], ['cpuDepth', 'Derinlik mm', 0, 230]), pick('turn', 'Dönüş', d.turn, { 0: '0°', 90: '90°', 180: '180°', 270: '270°' })])}
     <details><summary>Yardımcı fan ve aydınlatma</summary>${group([flag('aux', '120 mm fan', d.aux), flag('rgb', 'Fan ışığı', d.rgb), ...dims(['angle', 'Fan açısı °', -75, 75]), ...offsets('a')])}</details>

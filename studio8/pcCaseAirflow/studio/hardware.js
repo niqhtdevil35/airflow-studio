@@ -1,5 +1,11 @@
 import data from './Database/hardware.json' with { type: 'json' };
 import db from './catalog.json' with { type: 'json' };
+import {installShowcase} from './showcase-parts.js';
+const showcaseIds=new Set();
+export function needsShowcaseCatalog(s){
+  return [...Object.values(s),...Object.values(s.fans).map(f=>f.model),
+    ...Object.keys(s.tuning??{}),...dependencies(s).map(p=>p.base)].some(id=>showcaseIds.has(id));
+}
 import {annotate} from './evidence.js';
 import cards from './Database/gpu5.json' with {type:'json'};
 
@@ -434,6 +440,13 @@ export function install() {
     published:['size','max_rpm','max_cfm','pressure','pwm'],calculated:['thick']},'v6_sup120');
   const custom = cooler(['480 mm · dört fanlı AIO', 480, 1500]);
   add('cooler', { ...custom, origin: 'Studio', grade: 'D' }, 'v4_aio480');
+  const additions={gpu:{},psu:{},ram:{},cpu:{},board:{},case:{},cooler:{},fan:{}};
+  installShowcase(additions);
+  for(const [kind,items] of Object.entries(additions))for(const [id,item] of Object.entries(items)){
+    if(!Object.hasOwn(db[kind],id))showcaseIds.add(id);
+    if(kind==='cpu')db.cpu[id]??=item; // CPUs use the compact selector only.
+    else add(kind,item,id);
+  }
 }
 
 // A local part is a restricted set of overrides on one bundled base, never executable content.

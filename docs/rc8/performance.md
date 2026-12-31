@@ -1,12 +1,12 @@
 # RC7 / RC8 · Performans ve GPU
 
-**PARTIAL · Performans ve GPU mühendisi.** O11D, arka fan 1.450 RPM, seed 771992. Radeon RX Vega’da Dengeli kamera dönüşü 16,67 ms hedefi içinde kaldı. İlk açılış ve yeniden yükleme geriledi. [Ham örnekler ve özetler](performance.json) · [Betik](../../portable/bench-rc8.mjs).
+**PARTIAL · Performans ve GPU mühendisi.** O11D, arka fan 1.450 RPM, seed 771992. RC8-A’da Dengeli kamera dönüşü 16,67 ms hedefi içinde kaldı. İlk açılış ve yeniden yükleme geriledi. [Ham örnekler ve özetler](performance.json) · [Betik](../../portable/bench-rc8.mjs).
 
 ## Kapsam ve tekrar
 
 2026-12-30, `feature/v8-rc8-integration`, görev tabanı `962f9ba`, ölçüm başlangıcı `d52f248` ve yerel UI/grafik değişiklikleri. Karşılaştırılan HTML dosyalarını `inputs.baseline` ve `candidate` SHA-256 değerleri tanımlar. Aday `rc8-integ2` (79849ac1…), başlangıç `rc8-base` (9fc4b50b…). Profil baytları aynı. Sonraki paketler ayrıca ölçülmelidir.
 
-Windows 11 (26300), Ryzen 5 7600, 12 mantıksal işlemci, 31,7 GiB, Dengeli güç planı, Node 26.13.1, playwright-core 1.66.1, Chrome 159.0.8154.113 headless, çevrimdışı, azaltılmış hareket, tr-TR, DPR 1. WebGL 2: **ANGLE D3D11 Radeon RX Vega**, AMD 31.0.21927.6001. WebGPU: AMD gcn-5, fallback=false, 22 özellik (`browserSolves[].adapter`); tarayıcı aygıt açıklamasını boş verdi. Sistemde Microsoft Basic Render Driver da kayıtlı. Arka plan izole edilmedi; ana koşuda toplam CPU kullanımı %56,4 (ölçüm dahil). Ek yan görünüm ve termal kontroller daha sonra, başka tarayıcı süreçleri varken yapıldı.
+RC8-A · Windows, Chrome 159 headless, WebGL 2, DPR 1, tr-TR, çevrimdışı, azaltılmış hareket. Tarihsel süreler yalnız bu test ortamına aittir. Arka plan izole edilmedi; ana koşuda toplam CPU kullanımı %56,4 (ölçüm dahil). Ek yan görünüm ve termal kontroller daha sonra, başka tarayıcı süreçleri varken yapıldı.
 
 ```powershell
 $p = "$env:TEMP/opencode"

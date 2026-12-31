@@ -639,7 +639,7 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
   }
   section = 'wires';
   if(!focus)for(const [i,route] of wiring(geo,s.twin).entries()){
-    if(i===0&&card.connector==='none')continue;
+    if(i===0&&(card.connector==='none'||geo.gpuMount))continue;
     tube(route,s.twin.diameter/2,0x30333b);
   }
   if (detail && !focus&&!s.twin?.wires)
@@ -745,28 +745,61 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
   const len = geo.gpu.size[geo.frontCard?1:0],
     gpuStart = root.children.length;
   if (!focus||focus==='gpu') {
-  const vertical=design.vertical&&!geo.frontCard,
-    thick=geo.gpu.size[geo.frontCard?0:vertical?2:1],breadth=geo.gpu.size[vertical?1:2];
+  const mount=geo.gpuMount,vertical=design.vertical&&!geo.frontCard,
+    thick=mount?.size[1]??geo.gpu.size[geo.frontCard?0:vertical?2:1],breadth=mount?.size[2]??geo.gpu.size[vertical?1:2];
   let port=len*.635;
   if (s.mesh || card.custom?.mesh) {
     const [l, t, b] = geo.gpu.size;
-    const custom = imported(root,s.mesh?s:card.custom,geo.frontCard?[t,l,b]:design.vertical?[l,b,t]:[l,t,b],geo.gpu.p,0x8296a7);
+    const custom = imported(root,s.mesh?s:card.custom,mount?.size??(geo.frontCard?[t,l,b]:design.vertical?[l,b,t]:[l,t,b]),geo.gpu.p,0x8296a7);
     if(geo.frontCard)custom.rotation.z=pi/2;
-    else if (design.vertical) custom.rotation.x = -pi / 2;
+    else if (design.vertical) custom.rotation.x = mount?.rotationX??-pi/2;
   } else {
     port=cardBody({card,gpu,design,detail,len,thick,breadth,root,mesh,box,disc,fan,word,plane,tube,
       wired:!!s.twin?.wires,vertical});
     moveParts(gpuStart,[len/2,0,breadth/2],geo.gpu.p,[1,1,1],
-      geo.frontCard?pi/2:vertical?-pi/2:0,geo.frontCard?'z':'x');
+      geo.frontCard?pi/2:mount?.rotationX??(vertical?-pi/2:0),geo.frontCard?'z':'x');
+  }
+  if(mount){
+    for(const {p,size} of mount.support){
+      const [x,y,z]=p,[w,h,d]=size;
+      box(...p,...size,metal,1);
+      if(detail&&w>32){
+        for(const sign of [-1,1]){
+          const u=x+sign*(w/2-8);
+          disc(root,u,y,z+d/2,3.1,2,0xaeb9c4);
+          box(u,y,z+d/2+1.1,3.7,.85,.3,black);
+        }
+        for(let i=-1;i<=1;i++)box(x+w*i*.2,y,z+d/2+.12,Math.min(19,w*.13),Math.min(2,h*.4),.3,black,.12);
+      }
+    }
+    const [a,b,c]=mount.anchor;
+    disc(root,a,b,c,5,9,edge).rotation.set(0,0,pi/2);
+    const socket=mount.riser.at(-1);
+    box(...socket,86,7,10,black,1).rotation.x=mount.rotationX+pi/2;
+    if(!focus)section='wires';
+    const cable=(path,count,pitch,radius)=>{
+      for(let i=0;i<count;i++)tube(path.map(([x,y,z])=>[x+(i-(count-1)/2)*pitch,y,z]),radius,i%4?0x202832:0x414a56);
+    };
+    cable(mount.riser,detail?24:8,detail?2.6:7.8,detail?1.3:3.9);
+    if(mount.power.length>1){
+      box(...mount.power[0],19,12,9,black,1).rotation.x=mount.rotationX+pi/2;
+      const [px,py,pz]=mount.power.at(-1);
+      if(!focus){
+        box(px,py,(pz+geo.tray)/2,32,18,Math.abs(pz-geo.tray),metal,2);
+        box(px,py,pz,25,12,3,black,1);
+      }
+      mount.leads.forEach((path,i)=>tube(path,mount.wireRadius,i%4?0x202832:0x414a56));
+    }
   }
   section = 'wires';
-  if(detail&&!focus&&!s.twin?.wires&&!geo.frontCard&&card.connector!=='none'){
+  if(!mount&&detail&&!focus&&!s.twin?.wires&&!geo.frontCard&&card.connector!=='none'){
     const x=geo.gpu.p[0]+port-len/2,y=gpuY+(vertical?breadth/2:thick*.219),
       z=geo.gpu.p[2]+(vertical?-thick*.219:breadth/2),out=Math.max(z+3,Math.min(z+24,W-8));
     const lower=lowerClearance(geo,product.assembly);
     const returnY=lower?.y??Math.max(floor+14,gpuY-thick*.5-36);
     const through=lower?lower.room:!!shell&&(floor<=20||['torrent','ap201'].includes(shell.family)||/focus 2|z20/i.test(product.name));
     if(through&&!vertical)box(x+21,returnY,geo.tray+3,35,16,6,black,2);
+    if(!through&&!vertical&&!lower)box(x+19,floor+1,Math.max(22,z-38),34,4,14,black,1);
     for(let i=0;i<6;i++){
       const u=x+(i-2.5)*3.1;
       if(lower&&!vertical){
@@ -902,7 +935,7 @@ export function partPreview(canvas) {
   const observer = new ResizeObserver(draw);
   observer.observe(canvas);
   return {
-    show(s, k, slot) {
+    show(s, k, slot, locked=false) {
       clear();
       const model = chassis(s, k, slot);
       object = model.group;
@@ -919,7 +952,18 @@ export function partPreview(canvas) {
           : k === 'fan' && model.geo.fans.find((f) => f.key === slot)?.normal[1]
             ? 1.23
             : 0.29;
+      if(locked){
+        object.position.copy(V(...model.geo.gpu.p)).negate();
+        span=Math.max(model.geo.gpu.size[0],300);zoom=1.28;yaw=.42;pitch=-.25;
+      }
       draw();
+    },
+    reverse(){yaw=2.54;pitch=-.33;zoom=1.25;draw()},
+    photo(){
+      try{
+        renderer.setSize(2560,1440,false);renderer.render(scene,camera);
+        return canvas.toDataURL('image/png');
+      }finally{draw()}
     },
     save() {
       if (!object) return;
@@ -1162,6 +1206,31 @@ export function viewer(container, select, drop, move) {
       }
       // Keep every rim selectable. Give the active fan first choice of label space.
       const labels=[];
+      const mount=model.geo.gpuMount;
+      if(mount&&!hidden.has('gpu')&&!state.twin?.spread){
+        ctx.save();ctx.setLineDash([]);ctx.lineWidth=2;ctx.strokeStyle=cold;
+        for(const fan of mount.fans){
+          const center=V(...fan.p),[x,y]=point(center);
+          const [u,v]=point(center.clone().addScaledVector(V(...mount.normal),44));
+          ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(x,y);ctx.stroke();
+          ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(y-v,x-u));
+          ctx.beginPath();ctx.moveTo(-8,-4);ctx.lineTo(0,0);ctx.lineTo(-8,4);ctx.stroke();ctx.restore();
+        }
+        const nearest=mount.fans.filter(f=>f.min!=null).sort((a,b)=>a.min-b.min)[0];
+        if(nearest){
+          const p=V(...nearest.closest),glass=p.clone();glass.z=mount.measurements.glassZ;
+          const [x,y]=point(p),[u,v]=point(glass);
+          ctx.strokeStyle='#ffc574';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);
+          ctx.moveTo(u,v-34);ctx.lineTo(u,v+34);
+          for(let i=0;i<=nearest.min;i+=5){
+            const [tx,ty]=point(p.clone().add(V(0,0,i)));
+            ctx.moveTo(tx,ty-4);ctx.lineTo(tx,ty+4);
+          }
+          ctx.stroke();ctx.fillStyle='#0b1727';ctx.fillRect(u-44,v-26,88,20);
+          ctx.fillStyle='#ffc574';ctx.fillText(nearest.min.toFixed(1)+' mm',u,v-12);labels.push([u,v-16]);
+        }
+        ctx.restore();
+      }
       for(const a of active?[active,...projected.filter(p=>p!==active)]:projected){
         const [x,y]=a.xy;
         if(!a.guide.label||x<43||x>width-43||y<10||y>height-10)continue;
@@ -1454,6 +1523,8 @@ export function viewer(container, select, drop, move) {
     style(value){style=value;mounting=value==='mount';this.update(state,result)},
     layers(excluded){hidden=new Set(excluded);model.hidden=hidden;for(const m of model.group.children)m.visible=!hidden.has(m.userData.section);if(renderer)renderer.shadowMap.needsUpdate=true;drawBase()},
     camera(value){if(value){({yaw,pitch,zoom}=value);drawBase()}return {yaw,pitch,zoom}},
+    gpuCenters(){return {expected:model.geo.gpuMount?.fanCenters,
+      actual:model.rotors.filter(r=>r.section==='gpu').map(r=>r.rotor.position.toArray())}},
     resources(){return renderer?{...renderer.info.memory,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}:null},
     projectSlot(key){return point(model.anchors.find(a=>a.key===key).point);},
     traceStats(){return field?.stats;},

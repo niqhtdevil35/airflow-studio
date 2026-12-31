@@ -23,7 +23,7 @@ def update(path, before, after):
     path.write_text(text.replace(before, after), encoding='utf8')
 
 
-def build(output, windows, test):
+def build(output, windows, test, capture_source=False):
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         raise SystemExit('Use an empty output directory')
@@ -35,6 +35,10 @@ def build(output, windows, test):
         shutil.copytree(APP, app, ignore=shutil.ignore_patterns('__pycache__', 'pc_airflow_studio.html', 'AirflowStudio*.exe', 'runs'))
         shutil.copytree(ROOT / 'studio8' / 'pcCaseAirflow', app, dirs_exist_ok=True)
         shutil.copytree(GALLERY, studio / 'gallery')
+        if capture_source:
+            # Bootstrap product photos without bundling stale thumbnails in a release.
+            (studio / 'gallery/showcase.json').write_text('[]', encoding='utf8')
+        shutil.copy2(ROOT / 'studio8/profiles/flagship.json', base / 'flagship.json')
         for name in ['O11D_RTX4090.json','O11D_RTX4090_Studio6.json']:
             shutil.copy2(SOURCE / name, base / name)
         shutil.copytree(SOURCE / 'Airflow_Studio_6_Profiller', base / 'Airflow_Studio_6_Profiller', ignore=shutil.ignore_patterns('4K'))
@@ -111,5 +115,6 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--windows', action='store_true')
     parser.add_argument('--test', action='store_true')
+    parser.add_argument('--capture-source', action='store_true', help='Temporary editor for generating the new gallery images')
     args = parser.parse_args()
-    build(args.output.resolve(), args.windows, args.test)
+    build(args.output.resolve(), args.windows, args.test, args.capture_source)

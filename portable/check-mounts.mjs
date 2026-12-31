@@ -112,8 +112,15 @@ async function openProfile(page,file) {
   await page.locator('#jsonFile').setInputFiles(file);
   await closed(page);
 }
-async function checkAPNX(page,id,lang) {
-  const file = join(root,'profiles',`${id}.json`);
+async function profileInput(browser,id) {
+  const name=`${id}.json`, file=join(root,'profiles',name);
+  // Windows WebKit intermittently fails File.text() on path-backed test uploads.
+  // Supply the same packaged bytes through the file input; keep native paths elsewhere.
+  return browser==='webkit' && process.platform==='win32'
+    ? {name,mimeType:'application/json',buffer:await readFile(file)} : file;
+}
+async function checkAPNX(page,id,lang,browser) {
+  const file = await profileInput(browser,id);
   await openProfile(page,file);
   const initial = await draft(page);
   assert.ok(await page.locator('#switchAB').isDisabled(),'A pinned for another case survived import');
@@ -257,15 +264,26 @@ async function checkBrowser(name,browser) {
       const apnx = [];
       let wideScene;
       for (const id of ['apnx','apnx160']) {
-        apnx.push(await checkAPNX(page,id,lang));
+        apnx.push(await checkAPNX(page,id,lang,name));
         for (const [width,height] of apnxViewports) {
           await checkViewport(page,width,height);
           if (width === 2560 && id==='apnx160') wideScene = await checkWideScene(page,canvas,camera);
         }
         await page.setViewportSize({width:1440,height:900});
       }
+      await openProfile(page,await profileInput(name,'vertical'));
+      await page.locator('#gpuWorkshop').press('Enter');
+      assert.equal(await page.inputValue('#gpuKit'),'vg4v4');
+      await page.selectOption('#gpu-height','20.32');
+      assert.ok(await page.isDisabled('#applyGpu'));
+      await page.click('[data-pose="tilt"]');
+      assert.match(await page.innerText('#gpuReport'),/19\.97 mm/);
+      await page.click('#applyGpu');
+      assert.equal((await draft(page)).design.gpuMount.angle,10);
+      await page.locator('#undo').click();
+      assert.equal((await draft(page)).design.gpuMount.kit,'vg4v4');
       assert.deepEqual(errors, []);
-      const row = {browser:name,version:browser.version(),dpr,lang,threeDDrag:'PASS',mountPreview:'PASS',
+      const row = {browser:name,version:browser.version(),dpr,lang,threeDDrag:'PASS',mountPreview:'PASS',gpuWorkshop:'PASS',
         responsiveViewports:'PASS',o11dViewports,apnxViewports,wideScene,pair,apnx,errors};
       results.push(row);
       console.log(row);

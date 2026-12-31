@@ -80,6 +80,8 @@ export function explorer(host, options={}) {
   function measure() {
     const [input,output,rear,p] = at(model,rpm);
     const baseline = initial(model);
+    el('bill').textContent=[...(model.bom??model.components).filter(name=>!model.changed||!/^\d+× /.test(name)),
+      ...model.fans.map(f=>f.startsWith('rear ·')?f.replace(/\d+ RPM/,`${rpm} RPM`):f)].join('\n');
     const change = output - at(model,baseline)[1];
     el('speed').textContent = rpm;
     el('rpm').value = rpm;
@@ -101,7 +103,7 @@ export function explorer(host, options={}) {
     el('target').textContent = rpm === 950 ? t(`Restore ${baseline} RPM`,`${baseline} RPM’e dön`) : t('Try 950 RPM','950 RPM dene');
     if (!embedded) {
       const hash = `#build/${model.id}/${rpm}`+(model.changed?`/mid-${model.profile.studio.fans.bottom_mid.dir}`:'');
-      el('open').href=`PoyrazFlow.html${hash}`;
+      el('open').href=`PoyrazFlow.html${model.reference?'':`?lang=${tr?'tr':'en'}`}${hash}`;
       el('pair').href=`PoyrazFlow.html?compare=1&lang=${tr?'tr':'en'}${hash}`;
       // Share only the preset controls, never a draft.
       if (location.protocol === 'https:') {
@@ -115,7 +117,8 @@ export function explorer(host, options={}) {
     rpm=speed;
     const index=builds.indexOf(baseFor(model));
     el('title').textContent=model.model;
-    el('brand').textContent=model.brand;
+    el('brand').textContent=model.brand+' · '+(model.reference?t('Reference experiment','Referans deney'):model.id);
+    el('purpose').textContent=model.reference?'':[t(model.en,model.tr),t(model.limitations.en,model.limitations.tr)].join(' ');
     el('index').textContent=`${small(index+1)} / ${small(builds.length)}`;
     el('cpu').textContent=model.cpu;
     el('gpu').textContent=model.gpu;
@@ -169,8 +172,10 @@ export function explorer(host, options={}) {
         </div>
         <div class="panel">
           <div aria-live="polite" aria-atomic="true"><div id="brand"></div><h2 id="title"></h2></div>
+          <p id="purpose"></p>
           <div class="parts"><span>${icon(Cpu,16)}<span id="cpu"></span></span><span>${icon(Box,16)}<span id="gpu"></span></span>
           <span>${icon(Fan,16)}<span id="cooler"></span></span></div>
+          <details class="bill"><summary>${t('Components and fan positions','Bileşenler ve fan konumları')}</summary><div id="bill"></div></details>
           <button id="middle"><span id="row"></span><b id="midText"></b></button>
           <div id="mountInfo"></div>
           <div class="control"><label for="rpm">${icon(Fan,18)}${t('Rear fan','Arka fan')}</label>
@@ -188,9 +193,9 @@ export function explorer(host, options={}) {
         </div>
       </div>
       ${embedded?'':`<nav class="routes"><a href="PoyrazFlow.html?lang=${tr?'tr':'en'}">${icon(Box)}${t('Build my own PC','Kendi sistemimi kur')}</a><a id="pair">${icon(Wind)}${t('Compare two layouts','İki düzeni karşılaştır')}</a><a href="${repo}/blob/feature/v8-rc8-integration/docs/rc8/validation.md">${t('Validation & limits','Doğrulama ve sınırlar')} ${icon(ArrowUpRight,16)}</a></nav>`}
-      <div class="picker" role="group" aria-label="${t('Example PCs','Örnek sistemler')}">
-      ${builds.map(m=>`<button data-case="${m.id}" aria-label="${clean(m.brand+' '+m.model)}"><img alt="" src="${m.image}"><span>${clean(m.brand)}</span><i>${icon(Check,13)}</i></button>`).join('')}
-      </div>
+      ${[false,true].map(reference=>`<h3>${reference?t('Reference experiments','Referans deneyler'):t('Showcase builds','Vitrin sistemleri')}</h3><div class="picker" role="group" aria-label="${reference?'RC8':'Hardware Lab'}">
+      ${builds.filter(m=>!!m.reference===reference).map(m=>`<button data-case="${m.id}" aria-label="${clean(m.id+' · '+m.brand+' '+m.model)}"><img alt="" src="${m.image}"><span>${clean(reference?m.brand:m.id)}</span><i>${icon(Check,13)}</i></button>`).join('')}
+      </div>`).join('')}
       <p class="note">${t('Quick estimates · Illustrative paths · CFM = cubic feet per minute. A preset is not a fit guarantee or manufacturer endorsement.',
       'Hızlı tahmin · Çizgiler temsilîdir · CFM = dakikada fit küp. Örnekler fiziksel uyum veya üretici onayı anlamına gelmez.')}</p>
       ${embedded?'':more()}
@@ -230,8 +235,8 @@ export function explorer(host, options={}) {
       <section><h2>${t('Take it into 3D','3B görünümde inceleyin')}</h2><p>${t('The Turkish editor opens with your settings. Choose Montaj to move fans. Expand Katmanlar ve karşılaştırma, save A and change one setting. A’yı göster recalls A. Export a 4K PNG or a V8 JSON backup.',
       'Montaj ile fanları taşıyın. Katmanlar ve karşılaştırma bölümünde A’yı saklayın. Tek bir ayarı değiştirin ve A’yı göster ile karşılaştırın. 4K PNG veya V8 JSON yedeği alın.')}</p></section></div>
       <section id="packages" tabindex="-1"><h2>${t('Published downloads','Yayımlanmış indirmeler')} · ${published}</h2>
-      <p>${t(`Extract either ZIP and open Start.html in Chrome or Edge. Both include ${count} editable profiles. Windows adds the optional unsigned companion for sensor readings.`,
-        `ZIP dosyasını çıkarıp Start.html dosyasını Chrome veya Edge ile açın. İki pakette de ${count} düzen bulunur. Windows paketinde sensörler için isteğe bağlı, imzasız EXE vardır.`)}</p>
+      <p>${t(`This preview has ${count} profiles. The downloads below are the earlier RC2 release. Extract the ZIP and open Start.html.`,
+        `Bu önizlemede ${count} profil var. Aşağıdaki indirmeler önceki RC2 sürümüdür. ZIP dosyasını çıkarıp Start.html dosyasını açın.`)}</p>
       <div class="links">${[['Windows ZIP','-Windows.zip'],['Web ZIP','-Web.zip'],[t('Guide · TR','Kılavuz · TR'),'-TR.pdf'],['Video · MP4','.mp4']].map(([title,ext])=>`<a href="${assets+ext}">${icon(Download)}${title}</a>`).join('')}</div></section>
       <footer><p>${t('Release candidate. Simplified geometry, estimated fan curves. Check measurements on hardware.','Sürüm adayı. Geometri temsilî, fan eğrileri tahminidir. Sonucu donanımda ölçerek doğrulayın.')}</p>
       <a href="${repo}/blob/main/NOTICE.md">${t('Credits','Kaynaklar')}</a><a href="${repo}/blob/main/CONTRIBUTING.md">${t('Contribute','Katkı')}</a>

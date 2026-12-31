@@ -1,5 +1,5 @@
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
-import { Box3, Vector3, Matrix3, Matrix4, Quaternion, BufferGeometry, Float32BufferAttribute } from 'three';
+import { Box3, BoxGeometry, Vector3, Matrix3, Matrix4, Quaternion, BufferGeometry, Float32BufferAttribute } from 'three';
 
 const encode=bytes=>{let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)};
 const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -165,4 +165,11 @@ export function geometryFor(data, size) {
   mesh.setAttribute('position', new Float32BufferAttribute(v, 3));
   mesh.computeVertexNormals();
   return mesh;
+}
+
+// Imported vertices are normalized in card-local coordinates. Never scale by
+// the world bounding box of a tilted card, which would stretch both cross axes.
+export function mountedMesh(data,mount){
+  const mesh=data?geometryFor(data,mount.size):new BoxGeometry(...mount.size);
+  return mesh.rotateX(mount.rotationX).translate(...mount.p);
 }

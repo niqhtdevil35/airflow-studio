@@ -375,7 +375,14 @@ function flow(f, pressure) {
   return (a + b) / 2;
 }
 export function solve(s,legacy=false) {
-  const geo=legacy?null:layout(s);
+  // Both pressure models must check the same geometry before computing power,
+  // fan curves or temperatures. Legacy fan-plot callers also pass mounted drafts.
+  const geometry=legacy&&!s.design?.gpuMount?null:layout(s);
+  if(geometry?.gpuMount?.blocked){
+    const failures=geometry.gpuMount.diagnostics.filter(f=>f.status==='FAIL');
+    throw Object.assign(Error(failures.map(f=>f.description).join(' · ')),{code:'GPU_MOUNT_BLOCKED',findings:failures});
+  }
+  const geo=legacy?null:geometry;
   const requested = watts(s),
     d = s.design ?? defaults,
     controlled = Object.entries(s.fans).filter(([, f]) => f.dir && f.control);
@@ -404,6 +411,7 @@ export function solve(s,legacy=false) {
     if (!change) break;
   }
   r.requested = requested;
+  if(d.gpuMount)r.mountEstimate=true;
   r.caps = caps;
   r.limited = power.some((v, i) => v < requested[i]);
   r.unstable = controlled.some(([k, f]) => Math.abs(r.fans[k].rpm - duty(f, temperature(f.control, r))) > 5);
@@ -474,7 +482,12 @@ function estimate(s, [w, g], overrides, d,geo) {
   const fresh = Math.max(net?net.fresh/cfm:Math.max(input,output),8),
     rad = Object.values(fans).filter((f) => f.rad);
   const radFlow = rad.reduce((a, f) => a + f.q, 0) * cfm;
-  const nearGPU = geo?localSupply(geo,fans,geo.gpu):
+  // The chamber network already accounts for filters and external return air.
+  // Apply the geometric area proxy only to the local supply term, once.
+  const nearGPU = geo?.gpuMount?geo.gpuMount.fans.reduce((sum,f)=>{
+    const aperture={p:f.p,size:f.normal.map(n=>2*f.radius*Math.sqrt(Math.max(0,1-n*n)))};
+    return sum+f.freeRatio*localSupply(geo,fans,aperture);
+  },0)/geo.gpuMount.fans.length:geo?localSupply(geo,fans,geo.gpu):
     entering('bottom_rear') +
     entering('bottom_mid') +
     entering('side_low') +
@@ -513,7 +526,7 @@ function estimate(s, [w, g], overrides, d,geo) {
         resistance(gpu,gpuSpec,'gpu') *
           (0.04 / gpu.flow) ** 0.45 *
           { single: 1.25, quad: 0.97, dual: 1.12, triple: 1, blower: 1.3, hybrid: 0.72, pass: 0.94 }[d.type] *
-          (d.vertical && !d.glass && !(s.twin&&shape.assembly==='sup01') ? 1.1 : 1) +
+          (!d.gpuMount && d.vertical && !d.glass && !(s.twin&&shape.assembly==='sup01') ? 1.1 : 1) +
           (s.calibration?.[1] ?? 0),
       );
   const cpuT =
@@ -669,6 +682,7 @@ export function validate(s) {
 }
 export function foamLayout(s) {
   validate(s);
+  if(s.design.gpuMount)throw Error('GPU braketi OpenFOAM kutu modeline aktarılamıyor.');
   if (s.twin || s.tuning || s.mounts || s.lowerOverride || s.pull != null || extended(s) || (s.frontRad && db.cooler[s.cooler].radiator_size !== 360))
     throw Error('Genişletilmiş donanım için tarayıcıdaki 3B çözümü kullanın.');
   if (s.mesh) throw Error('Özel GPU modeliyle tarayıcıdaki 3B akışı kullanın.');

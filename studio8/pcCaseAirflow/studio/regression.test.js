@@ -16,12 +16,26 @@ const folder=new URL('../../Airflow_Studio_6_Profiller/',import.meta.url);
 export const profile=id=>validate(JSON.parse(readFileSync(new URL(id+'.json',folder))).studio);
 const studio8=id=>validate(JSON.parse(readFileSync(new URL(`../../profiles/${id}.json`,import.meta.url))).studio);
 
-test('shipped V8 profiles: only the two APNX layouts need separate depth planes',()=>{
+test('catalog socket detects Core Ultra on AM5 and legacy Ryzen on LGA1851',()=>{
+  const flagship=studio8('flagship'),intel=studio8('intel');
+  const mismatch=s=>assess(s).findings.find(f=>f.code==='SOCKET_MISMATCH');
+  assert.equal(mismatch(intel),undefined);
+  assert.equal(mismatch(flagship),undefined);
+  assert.match(mismatch({...flagship,cpu:intel.cpu})?.description??'',/LGA1851.*AM5/);
+  assert.match(mismatch({...intel,cpu:flagship.cpu})?.description??'',/AM5.*LGA1851/);
+});
+
+test('shipped V8 profiles: separate APNX planes and unsupported bracket CFD',()=>{
   const names=readdirSync(new URL('../../profiles/',import.meta.url)).filter(n=>n.endsWith('.json'));
   const rejected=[],reference=[];
-  assert.equal(names.length,22,'Update the shipped profile matrix when changing the catalogue');
+  assert.equal(names.length,30,'Update the shipped profile matrix when changing the catalogue');
   for(const file of names.sort()){
     const id=file.slice(0,-5),s=studio8(id);
+    if(id==='vertical'){
+      assert.ok(!layout(s).gpuMount.blocked && assess(s).cfdBlocked);
+      assert.throws(()=>volume.gridFor(s,16));assert.throws(()=>case8Input(s));assert.throws(()=>caseInput(s));
+      rejected.push(id);continue;
+    }
     assert.equal(assess(s).cfdBlocked,false,id);
     const grid=volume.gridFor(s,16);
     assert.ok(grid.N>0&&grid.mask.length===grid.N*8&&grid.mask.every(Number.isFinite),id);
@@ -30,8 +44,8 @@ test('shipped V8 profiles: only the two APNX layouts need separate depth planes'
       assert.equal(e.code,'CFD_BOX_PROJECTION_OVERLAP',id);rejected.push(id);
     }
   }
-  assert.deepEqual(reference,['o11d']);
-  assert.deepEqual(rejected,['apnx','apnx160']);
+  assert.deepEqual(reference,['flagship','intel','o11d']);
+  assert.deepEqual(rejected,['apnx','apnx160','vertical']);
   console.log({shipped:names.length,exported:names.length-rejected.length,rejected});
 });
 

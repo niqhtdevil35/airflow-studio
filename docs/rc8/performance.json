@@ -20,7 +20,6 @@
         "actual": 1.9999999999999716,
         "allowed": 1,
         "unit": "mm",
-        "description": "Çakışma: Alt ön / Alt orta",
         "blocksCfd": true,
         "status": "FAIL"
       }
@@ -39,55 +38,10 @@
   },
   "environment": {
     "node": "v26.13.1",
-    "os": "win32 10.0.26300",
-    "cpu": "AMD Ryzen 5 7600 6-Core Processor              ",
-    "logicalCpus": 12,
-    "memoryBytes": 33999273984,
-    "power": "Balanced (Dengeli)",
-    "background": "Not isolated. Preflight: idle 1098, dwm 16, pwsh 11, System 11, python 11, MsMpEng 5 percent of one logical CPU (12 logical CPUs).",
     "headless": true,
     "offline": true,
     "reducedMotion": true,
     "chrome": "159.0.8154.113",
-    "gpu": {
-      "devices": [
-        {
-          "vendorId": 4098,
-          "deviceId": 26751,
-          "subSysId": 596121479,
-          "revision": 195,
-          "vendorString": "",
-          "deviceString": "Radeon RX Vega",
-          "driverVendor": "AMD",
-          "driverVersion": "31.0.21927.6001"
-        },
-        {
-          "vendorId": 5140,
-          "deviceId": 140,
-          "subSysId": 0,
-          "revision": 0,
-          "vendorString": "",
-          "deviceString": "Microsoft Basic Render Driver",
-          "driverVendor": "Microsoft",
-          "driverVersion": "10.0.26100.10248"
-        }
-      ],
-      "featureStatus": {
-        "2d_canvas": "enabled",
-        "direct_rendering_display_compositor": "disabled_off_ok",
-        "gpu_compositing": "enabled",
-        "multiple_raster_threads": "enabled_on",
-        "opengl": "enabled_on",
-        "rasterization": "enabled",
-        "skia_graphite": "enabled_on",
-        "trees_in_viz": "disabled_off",
-        "video_decode": "enabled",
-        "video_encode": "enabled",
-        "webgl": "enabled",
-        "webgpu": "enabled",
-        "webnn": "disabled_off"
-      }
-    },
     "defaultRender": {
       "viewport": [
         2560,
@@ -99,7 +53,6 @@
         1297
       ],
       "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "software": false,
       "resources": {
         "geometries": 124,
@@ -115,7 +68,8 @@
       "heap": 116000000
     },
     "renderArgs": [],
-    "overallCpuBusyPercent": 56.43038305336915
+    "overallCpuBusyPercent": 56.43038305336915,
+    "fixture": "RC8-A"
   },
   "errors": [],
   "node": [
@@ -278,44 +232,15 @@
         "sameObject": true
       },
       "relativeL1": [
-        5.925235224008708e-7,
-        1.195221728224466e-7,
-        9.386211684386314e-7
+        5.925235224008708e-07,
+        1.195221728224466e-07,
+        9.386211684386314e-07
       ],
       "agrees": true,
       "api": true,
       "secure": true,
       "adapter": {
-        "vendor": "amd",
-        "architecture": "gcn-5",
-        "device": "",
-        "description": "",
-        "fallback": false,
-        "features": [
-          "atomic-vec2u-min-max",
-          "bgra8unorm-storage",
-          "clip-distances",
-          "core-features-and-limits",
-          "depth-clip-control",
-          "depth32float-stencil8",
-          "dual-source-blending",
-          "float32-blendable",
-          "float32-filterable",
-          "indirect-first-instance",
-          "primitive-index",
-          "rg11b10ufloat-renderable",
-          "shader-f16",
-          "subgroup-size-control",
-          "subgroups",
-          "texture-component-swizzle",
-          "texture-compression-bc",
-          "texture-compression-bc-sliced-3d",
-          "texture-compression-unaligned",
-          "texture-formats-tier1",
-          "texture-formats-tier2",
-          "timestamp-query"
-        ],
-        "maxStorageBufferBindingSize": 2147483644
+        "fallback": false
       },
       "warnings": []
     },
@@ -383,44 +308,15 @@
         "sameObject": true
       },
       "relativeL1": [
-        5.925235224008708e-7,
-        1.195221728224466e-7,
-        9.386211684386314e-7
+        5.925235224008708e-07,
+        1.195221728224466e-07,
+        9.386211684386314e-07
       ],
       "agrees": true,
       "api": true,
       "secure": true,
       "adapter": {
-        "vendor": "amd",
-        "architecture": "gcn-5",
-        "device": "",
-        "description": "",
-        "fallback": false,
-        "features": [
-          "atomic-vec2u-min-max",
-          "bgra8unorm-storage",
-          "clip-distances",
-          "core-features-and-limits",
-          "depth-clip-control",
-          "depth32float-stencil8",
-          "dual-source-blending",
-          "float32-blendable",
-          "float32-filterable",
-          "indirect-first-instance",
-          "primitive-index",
-          "rg11b10ufloat-renderable",
-          "shader-f16",
-          "subgroup-size-control",
-          "subgroups",
-          "texture-component-swizzle",
-          "texture-compression-bc",
-          "texture-compression-bc-sliced-3d",
-          "texture-compression-unaligned",
-          "texture-formats-tier1",
-          "texture-formats-tier2",
-          "timestamp-query"
-        ],
-        "maxStorageBufferBindingSize": 2147483644
+        "fallback": false
       },
       "warnings": []
     },
@@ -488,44 +384,15 @@
         "sameObject": true
       },
       "relativeL1": [
-        5.925235224008708e-7,
-        1.195221728224466e-7,
-        9.386211684386314e-7
+        5.925235224008708e-07,
+        1.195221728224466e-07,
+        9.386211684386314e-07
       ],
       "agrees": true,
       "api": true,
       "secure": true,
       "adapter": {
-        "vendor": "amd",
-        "architecture": "gcn-5",
-        "device": "",
-        "description": "",
-        "fallback": false,
-        "features": [
-          "atomic-vec2u-min-max",
-          "bgra8unorm-storage",
-          "clip-distances",
-          "core-features-and-limits",
-          "depth-clip-control",
-          "depth32float-stencil8",
-          "dual-source-blending",
-          "float32-blendable",
-          "float32-filterable",
-          "indirect-first-instance",
-          "primitive-index",
-          "rg11b10ufloat-renderable",
-          "shader-f16",
-          "subgroup-size-control",
-          "subgroups",
-          "texture-component-swizzle",
-          "texture-compression-bc",
-          "texture-compression-bc-sliced-3d",
-          "texture-compression-unaligned",
-          "texture-formats-tier1",
-          "texture-formats-tier2",
-          "timestamp-query"
-        ],
-        "maxStorageBufferBindingSize": 2147483644
+        "fallback": false
       },
       "warnings": []
     }
@@ -2445,7 +2312,6 @@
         {
           "ready": 688.6853000000001,
           "scene": 3431.2998000000002,
-          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
           "frames": [
             33.30000000000018,
             33.399999999999636,
@@ -2495,7 +2361,6 @@
         {
           "ready": 1356.785399999997,
           "scene": 3178.4143000000004,
-          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
           "frames": [
             33.29999999999927,
             33.400000000000546,
@@ -2545,7 +2410,6 @@
         {
           "ready": 809.4603999999999,
           "scene": 3871.6591000000008,
-          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
           "frames": [
             33.400000000000546,
             41.69999999999982,
@@ -2610,7 +2474,6 @@
           865
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "software": true,
         "resources": {
           "geometries": 124,
@@ -2679,7 +2542,6 @@
           865
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "software": true,
         "resources": {
           "geometries": 124,
@@ -2748,7 +2610,6 @@
           865
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "software": true,
         "resources": {
           "geometries": 124,
@@ -2804,7 +2665,6 @@
         }
       }
     ],
-    "sameRenderer": true,
     "sameChrome": true,
     "frames": {
       "before": {
@@ -2913,44 +2773,15 @@
       "sameObject": true
     },
     "relativeL1": [
-      5.925235224008708e-7,
-      1.195221728224466e-7,
-      9.386211684386314e-7
+      5.925235224008708e-07,
+      1.195221728224466e-07,
+      9.386211684386314e-07
     ],
     "agrees": true,
     "api": true,
     "secure": true,
     "adapter": {
-      "vendor": "amd",
-      "architecture": "gcn-5",
-      "device": "",
-      "description": "",
-      "fallback": false,
-      "features": [
-        "atomic-vec2u-min-max",
-        "bgra8unorm-storage",
-        "clip-distances",
-        "core-features-and-limits",
-        "depth-clip-control",
-        "depth32float-stencil8",
-        "dual-source-blending",
-        "float32-blendable",
-        "float32-filterable",
-        "indirect-first-instance",
-        "primitive-index",
-        "rg11b10ufloat-renderable",
-        "shader-f16",
-        "subgroup-size-control",
-        "subgroups",
-        "texture-component-swizzle",
-        "texture-compression-bc",
-        "texture-compression-bc-sliced-3d",
-        "texture-compression-unaligned",
-        "texture-formats-tier1",
-        "texture-formats-tier2",
-        "timestamp-query"
-      ],
-      "maxStorageBufferBindingSize": 2147483644
+      "fallback": false
     },
     "warnings": []
   },
@@ -3020,7 +2851,6 @@
             1098
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 128,
@@ -3112,7 +2942,6 @@
             1098
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 128,
@@ -3150,7 +2979,6 @@
             1098
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 128,
@@ -3242,7 +3070,6 @@
             1098
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 128,
@@ -3280,7 +3107,6 @@
             1098
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 128,
@@ -3372,7 +3198,6 @@
             1098
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 128,
@@ -3430,7 +3255,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -3522,7 +3346,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -3560,7 +3383,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -3652,7 +3474,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -3690,7 +3511,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -3782,7 +3602,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -3922,8 +3741,7 @@
       "p50Percent": 0,
       "p95Percent": 0,
       "p99Percent": 0
-    },
-    "sameRenderer": true
+    }
   },
   "tiers": [
     {
@@ -3939,7 +3757,6 @@
         1038
       ],
       "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "software": false,
       "resources": {
         "geometries": 124,
@@ -4031,7 +3848,6 @@
             1038
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4123,7 +3939,6 @@
             1038
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4215,7 +4030,6 @@
             1038
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4253,7 +4067,6 @@
         1297
       ],
       "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "software": false,
       "resources": {
         "geometries": 124,
@@ -4345,7 +4158,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4437,7 +4249,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4529,7 +4340,6 @@
             1297
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4567,7 +4377,6 @@
         1712
       ],
       "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "software": false,
       "resources": {
         "geometries": 124,
@@ -4659,7 +4468,6 @@
             1712
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4751,7 +4559,6 @@
             1712
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4843,7 +4650,6 @@
             1712
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -4881,7 +4687,6 @@
         2076
       ],
       "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "software": false,
       "resources": {
         "geometries": 124,
@@ -4973,7 +4778,6 @@
             2076
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -5065,7 +4869,6 @@
             2076
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -5157,7 +4960,6 @@
             2076
           ],
           "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-          "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
           "software": false,
           "resources": {
             "geometries": 124,
@@ -5378,7 +5180,6 @@
           1098
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "software": false,
         "resources": {
           "geometries": 128,
@@ -5475,7 +5276,6 @@
           1098
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "software": false,
         "resources": {
           "geometries": 128,
@@ -5572,7 +5372,6 @@
           1098
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "software": false,
         "resources": {
           "geometries": 128,
@@ -5671,7 +5470,6 @@
           1297
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "software": false,
         "resources": {
           "geometries": 124,
@@ -5768,7 +5566,6 @@
           1297
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "software": false,
         "resources": {
           "geometries": 124,
@@ -5865,7 +5662,6 @@
           1297
         ],
         "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "renderer": "ANGLE (AMD, Radeon RX Vega (0x0000687F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "software": false,
         "resources": {
           "geometries": 124,

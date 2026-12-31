@@ -32,7 +32,9 @@ export function score(r, w = weights) {
     ),
   };
 }
-export function gpuGap(s,g=layout(s),r=solve(s)){
+export function gpuGap(s,g=layout(s),r){
+  if(g.gpuMount)return {axis:2,sign:1,mm:g.gpuMount.measurements.min,label:'yan cam',feeding:false};
+  r??=solve(s);
   const axis=g.frontCard?0:s.design.vertical?2:1, sign=axis===1?-1:1;
   const face=g.gpu.p[axis]+sign*g.gpu.size[axis]/2;
   let result={axis,sign,mm:sign*([g.D,g.floor,g.W][axis]-face),label:['ön sınır','taban','yan sınır'][axis],feeding:false};
@@ -59,7 +61,7 @@ export function diagnosis(s, r) {
   if (upper?.dir === 1 && upper.rpm && r.fans.top_front?.dir === -1 && r.fans.top_front.rpm)
     issues.push('Üst ön egzoz, taze havayı CPU’ya ulaşmadan çekebilir. Üst fan kapalıyken karşılaştırın.');
   const gap=gpuGap(s,g,r);
-  if(gap.mm<24)issues.push(`GPU emişi · ${gap.label}: ${gap.mm.toFixed(1)} mm. ${gap.feeding?'Besleme fanı; çerçeve ve türbülans etkisini kontrol edin.':'Engel açıklığını kontrol edin.'} 24 mm uygulama içi uyarı eşiğidir.`);
+  if(gap.mm!==null&&gap.mm<24)issues.push(`GPU emişi · ${gap.label}: ${gap.mm.toFixed(1)} mm. ${gap.feeding?'Besleme fanı; çerçeve ve türbülans etkisini kontrol edin.':'Engel açıklığını kontrol edin.'} 24 mm uygulama içi uyarı eşiğidir.`);
   if (r.limited || r.cpuT > r.caps[0] || r.gpuT > r.caps[1])
     issues.push(
       `Isıl sınır riski: talep ${r.requested.join(' / ')} W, hesaplanan ${r.w} / ${r.g} W. Soğutmayı artırın.`,

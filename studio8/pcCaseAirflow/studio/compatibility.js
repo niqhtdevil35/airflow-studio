@@ -1,5 +1,7 @@
 import { db, fit, incompatibility, slots, adjustableRow,mountLimits,rowCapacity } from './engine.js';
 import { layout } from './design.js';
+import {mountAllowed,mountCards} from './gpu-mount.js';
+import {spec} from './engineering.js';
 import { lowerMounts, panelTable, sideIntake } from './hardware.js';
 import {mountContacts,routeContacts} from './cad.js';
 
@@ -92,6 +94,10 @@ export function selectPart(s, k, id, slot, front = s.frontRad, table = s.case===
   }
   x[k] = id;
   if(k==='case'){
+    if(x.design.gpuMount&&!mountAllowed(x,x.design.gpuMount.kit)){
+      delete x.design.gpuMount;
+      x.design.vertical=false;
+    }
     if(s.case!==id){delete x.boardLow;delete x.bracket420;}
     if(s.twin&&s.case!==id&&db.case[id].assembly==='inf217')delete x.fans.rear;
     if(s.case!==id||!!s.panelLayout!==!!table){
@@ -221,12 +227,20 @@ export function clearance(s, g = layout(s)) {
   );
   margin('GPU uzunluğu',g.frontCard?shape.maxGPU-g.gpu.size[1]:limit-end);
   margin('CPU / kapak', Math.min(g.W - g.tray - 25, shape.maxCPU ?? Infinity) - g.cpu.size[2] - s.design.cz);
-  if (gpu.connector !== 'none' && (!s.design.vertical||g.frontCard) && !s.design.glass)
+  if (gpu.connector !== 'none' && !g.gpuMount && (!s.design.vertical||g.frontCard) && !s.design.glass){
+    const reserve=mountCards[s.gpu]?.power??25;
     margin(
-      'Kablo payı (25 mm)',
-      (gpu.plug === 'rear' ? g.frontCard?g.H-g.gpu.p[1]-g.gpu.size[1]/2:limit - end : g.W - g.gpu.p[2] - g.gpu.size[2] / 2) - 25,
+      `Kablo payı (${reserve} mm)`,
+      (gpu.plug === 'rear' ? g.frontCard?g.H-g.gpu.p[1]-g.gpu.size[1]/2:limit - end : g.W - (mountCards[s.gpu]?.power?spec(s,'case').glassMM:0) - g.gpu.p[2] - g.gpu.size[2] / 2) - reserve,
     );
-  if (s.design.vertical && !g.frontCard && !s.design.glass)
+  }
+  if(g.gpuMount){
+    const {measurements:m,diagnostics}=g.gpuMount;
+    findings.push(...diagnostics);
+    if(m.min!==null)checks.push(['GPU / cam · min',m.min]);
+    if(m.riserSlack!==null)checks.push(['Riser · kalan',m.riserSlack]);
+    cableIssues.push(...diagnostics.filter(f=>f.code.startsWith('GPU_CABLE')).map(f=>f.description));
+  }else if (s.design.vertical && !g.frontCard && !s.design.glass)
     margin('GPU emiş payı (24 mm)', g.W - g.gpu.p[2] - g.gpu.size[2] / 2 - 24);
   if (cool.type === 'aio') {
     const supported=s.frontRad?shape.front:shape.roof;
@@ -242,13 +256,13 @@ export function clearance(s, g = layout(s)) {
     }
   }
   if (mother) {
-    const socket = s.cpu.startsWith('ryzen')
+    const socket = db.cpu[s.cpu]?.socket ?? (s.cpu.startsWith('ryzen')
       ? 'AM5'
       : s.cpu === 'intel_i9_14900k'
         ? 'LGA1700'
         : s.cpu === 'intel_i9_14900hx'
           ? 'BGA'
-          : null;
+          : null);
     if (socket && mother.socket !== socket) add('SOCKET_MISMATCH',`CPU ${socket}, anakart ${mother.socket}.`,mother.socket,socket,'socket');
     if (mother.form === 'EATX' && !/Full|E-ATX/.test(shape.form || shape.name))
       add('BOARD_FIT','E-ATX montaj genişliğini kontrol edin.',mother.form,shape.form,'form');
@@ -284,7 +298,7 @@ export function assess(s) {
   }
   const g = layout(s),
     result = clearance(s, g);
-  const findings=g.collisionDetails.map(({label,actual,allowed})=>{
+  const findings=g.collisionDetails.filter(({label})=>!g.gpuMount?.diagnostics.some(f=>f.description===label)).map(({label,actual,allowed})=>{
     const description='Çakışma: '+label.replace(/\b\w+\b/g,k=>Object.hasOwn(slots,k)?slots[k]:k);
     return finding('MOUNT_CLEARANCE_COLLISION',description,actual,allowed,'mm');
   });
