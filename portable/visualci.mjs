@@ -10,8 +10,9 @@ const [root, out, channel = 'chrome'] = process.argv.slice(2);
 assert.ok(root && out && ['chrome','chromium'].includes(channel), 'Expected portable-dir empty-output-dir [chrome|chromium]');
 await mkdir(out, {recursive:true});
 assert.deepEqual(await readdir(out), [], 'Use an empty snapshot directory');
-// Use Skia's baseline CPU path for SVG edges; keep WebGL on SwiftShader.
-const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-skia-runtime-opts']});
+// Chromium's pixel-test setting: reusing oversized backing textures can change
+// rounding on the final row of tiles (cc/trees/layer_tree_settings.h).
+const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disallow-non-exact-resource-reuse']});
 const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
   front:[Math.PI/2,0], side:[0,0], top:[0,Math.PI/2-.0001]};
