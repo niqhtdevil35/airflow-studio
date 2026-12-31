@@ -1,4 +1,4 @@
-# Poyraz Flow · 8.0.0-rc.8 Portable (review candidate)
+# Poyraz Flow · 8.0.0-rc.8 Portable · Hardware Lab
 
 Back up your V8 JSON before switching builds. For the O11D reference, choose **A/B slice** (A/B kesit) and compare 1450 and 950 RPM. CFM and Pa come from the fan network. The slice shows dimensionless speed; grey cells are excluded. **Heat & data** separates energy accounting from sensor trials. A synthetic worksheet cannot validate a PC.
 
