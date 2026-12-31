@@ -11,7 +11,7 @@ import { curves } from '../twin-settings.js';
 import references from './models.json' with {type:'json'};
 import showcase from './showcase.json' with {type:'json'};
 const featured=['flagship','desktop','vertical'];
-const models=[...featured.map(id=>showcase.find(m=>m.id===id)),
+const models=[...featured.flatMap(id=>showcase.filter(m=>m.id===id)),
   ...showcase.filter(m=>!featured.includes(m.id)),...references.map(m=>({...m,reference:true}))];
 
 const profiles = process.argv[2];

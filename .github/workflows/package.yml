@@ -6,9 +6,12 @@ on:
 permissions:
   contents: read
   packages: write
+concurrency:
+  group: portable-packages
+  cancel-in-progress: false
 jobs:
   publish:
-    if: github.repository == 'niqhtdevil35/airflow-studio' && github.ref == 'refs/tags/v8.0.0-rc.2'
+    if: github.repository == 'niqhtdevil35/airflow-studio' && github.ref_type == 'tag' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && github.event.release.prerelease && !github.event.release.draft))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,13 +26,33 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - run: npm ci --prefix studio6/pcCaseAirflow/studio --no-audit --no-fund
-      - run: python portable/build.py dist
+      - name: Verify published RC, tag commit and lockfile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" --json tagName,isPrerelease,isDraft,assets > release.json
+          python -B portable/release.py event release.json
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$(git rev-parse HEAD)"
+          npm ci --prefix portable --ignore-scripts --no-audit --no-fund
+          zip=Poyraz-Flow-8-Web.zip
+          gh release download "$GITHUB_REF_NAME" --pattern "$zip"
+          digest=$(jq -er '.assets[] | select(.name == "Poyraz-Flow-8-Web.zip") | .digest' release.json)
+          echo "${digest#sha256:}  $zip" | sha256sum --check
+          python -B portable/release.py web "$zip" dist
       - run: cp portable/package.json dist/
-      - run: npm publish --ignore-scripts --tag rc
+      - name: Publish only an absent version to GitHub Packages
         working-directory: dist
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          registry=https://npm.pkg.github.com
+          name=$(jq -r .name package.json)
+          version=$(jq -r .version package.json)
+          npm view "$name" versions --json --registry="$registry" --prefer-online > ../versions.json
+          jq -e 'type == "array"' ../versions.json
+          if ! jq -e --arg v "$version" 'index($v) != null' ../versions.json; then
+            npm publish --ignore-scripts --tag rc --registry="$registry"
+          fi
       - name: Download and verify the published version with a fresh cache
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -37,3 +60,4 @@ jobs:
           spec=$(jq -r '.name + "@" + .version' dist/package.json)
           npm pack "$spec" --ignore-scripts --registry=https://npm.pkg.github.com --cache "$RUNNER_TEMP/verify-npm"
           python portable/check_package.py dist ./*.tgz
+          test "$(npm view @niqhtdevil35/airflow-studio@rc version --prefer-online --registry=https://npm.pkg.github.com)" = "$(jq -r .version dist/package.json)"
