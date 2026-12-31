@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {checkPixels, checkRepeat, checkScene} from './visualci-checks.mjs';
+import {checkPixels, checkRepeat, checkScene, checkFlow} from './visualci-checks.mjs';
+
+test('two-color airflow requires visible intake and exhaust even at full peak brightness', () => {
+  const cold = [39,230,255,160], hot = [255,133,72,160];
+  const paths = color => Array(200).fill(color).flat();
+  checkFlow([...paths(cold),...paths(hot)]);
+  for (const color of [cold,hot,[0,0,0,255],[0,0,0,0]])
+    assert.throws(() => checkFlow(paths(color)), /airflow/);
+});
 
 test('missing canvas layers and cloned GPU poses fail', () => {
   const a = Array.from({length:1024}, (_,i) => i%4 === 3 ? 255 : i%256);

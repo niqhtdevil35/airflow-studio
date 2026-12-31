@@ -65,14 +65,15 @@ async function capture(pass) {
         const src = document.querySelector(selector);
         if (!src?.clientWidth || !src.clientHeight) throw Error(`Missing ${selector}`);
         const sample = document.createElement('canvas');
-        sample.width = sample.height = 96;
+        const n = src === layers[1] ? 256 : 96;
+        sample.width = sample.height = n;
         const ctx = sample.getContext('2d');
-        ctx.drawImage(src,0,0,96,96);
-        return [...ctx.getImageData(0,0,96,96).data];
+        ctx.drawImage(src,0,0,n,n);
+        return [...ctx.getImageData(0,0,n,n).data];
       });
       return {samples,layers:layers.length};
     },{extra,editor,preview});
-    if (editor) checkScene(layers, samples);
+    if (editor) checkScene(layers, samples, id==='airflow');
     const {width,height} = page.viewportSize();
     const name = `${id}-${width}x${height}.png`;
     const png = await page.screenshot({animations:'disabled',caret:'hide'});
@@ -187,6 +188,11 @@ async function capture(pass) {
     await click('[data-pose="tilt"]');
     await click('#applyGpu');
     await size(1920,1080);
+    // Reopen the saved pose at its final size. Avoid capturing the compositor
+    // rescaling the previous 2560px workshop surface during a resize.
+    await page.reload();
+    await page.waitForFunction(() => window.sceneResources?.()?.triangles > 0);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage['air8:draft']).design.gpuMount.angle),10);
     await page.selectOption('#sceneStyle','product');
     await preset('product');
     await page.locator('aside.left').evaluate(el => el.scrollTop = 0);
