@@ -14,10 +14,8 @@ const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
   front:[Math.PI/2,0], side:[0,0], top:[0,Math.PI/2-.0001]};
 
-// Keep tile scheduling consistent: parallel raster tasks can round the SVG
-// edges in the bottom tile differently, even across cold browser launches.
 async function capture(pass) {
-  const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--num-raster-threads=1']});
+  const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
   try {
     console.log(channel, browser.version());
     return await capturePage(browser,pass);
@@ -53,6 +51,20 @@ async function capturePage(browser,pass) {
       await document.fonts.ready;
       const root = editor ? document : document.querySelector('#explorer').shadowRoot;
       await Promise.all([...root.querySelectorAll('img')].filter(i => i.clientWidth).map(i => i.decode()));
+      // Invalidate the whole UI before capture. Partial tile updates sometimes
+      // round SVG edges differently. Preserve layout, then restore the exact
+      // style before checking canvases and taking the unmodified screenshot.
+      if (editor) {
+        const html = document.documentElement;
+        const style = html.getAttribute('style');
+        try {
+          html.style.visibility = 'hidden';
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        } finally {
+          if (style === null) html.removeAttribute('style');
+          else html.setAttribute('style',style);
+        }
+      }
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       if (document.documentElement.scrollWidth > innerWidth + 1) throw Error('Horizontal page overflow');
       const layers = document.querySelectorAll('#view > canvas');
