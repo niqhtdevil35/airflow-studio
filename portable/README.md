@@ -1,4 +1,6 @@
-# Poyraz Flow · 8.0.0-rc.8 Portable · Hardware Lab
+# Poyraz Flow · 8.0.0-rc.9 Portable · Fan mounting surfaces
+
+Keep the previous folder and extract RC9 separately. Importing a profile replaces the current layout immediately. Save a V8 JSON backup first, open a copy and check fan direction, speed, position and power. In the simplified 3D view, removing a bottom fan now reveals the shared mounting panel.
 
 Back up your V8 JSON before switching builds. For the O11D reference, choose **A/B slice** (A/B kesit) and compare 1450 and 950 RPM. CFM and Pa come from the fan network. The slice shows dimensionless speed; grey cells are excluded. **Heat & data** separates energy accounting from sensor trials. A synthetic worksheet cannot validate a PC.
 
@@ -18,7 +20,7 @@ Portable uses simplified case shells and estimated or user-supplied fan curves. 
 
 ## Türkçe
 
-RC8 bir ön sürümdür. Geçişten önce V8 JSON yedeği alın. **A/B kesit** ortak ölçekte birimsiz hızı, **Isı ve ölçüm** enerji hesabını ve ölçüm formunu açar. APNX V2 ray ölçüleri doğrulanmadı. Kaydırma yerine eş boyutlu yuvaları değiştirin.
+RC9 ön sürümünü ayrı klasöre çıkarın. Eski klasörü ve V8 JSON yedeğini koruyun. İçe aktarma düzeni hemen değiştirir. Yedeğin kopyasını açıp fan yönlerini, devri, konumu ve gücü kontrol edin. **A/B kesit** ortak ölçekte birimsiz hızı, **Isı ve ölçüm** enerji hesabını ve ölçüm formunu açar. APNX V2 ray ölçüleri doğrulanmadı. Kaydırma yerine eş boyutlu yuvaları değiştirin.
 
 ZIP arşivini bir klasöre çıkarın. **`Start.html`** dosyasını Chrome veya Edge ile açın. Gerekirse **TR** düğmesine basın. Bir kasa seçin, **950 RPM dene** ile toplam egzozu karşılaştırın. **3B stüdyoda aç** seçeneği ayarlarınızı `PoyrazFlow.html` dosyasına taşır. Açık bir taslağınız varsa **Düzeni uygula** ile onaylayın.
 
@@ -28,6 +30,6 @@ O11D örneğinde üç alt fan takılıdır. **Orta fanı çıkar** ve **Orta fan
 
 **GPU · Montaj biçimi** yatay kartı üç deneysel konumla karşılaştırır. İlk sistemde VG4v4 seçip 20,32 mm yüksekliği deneyin. Hortum teması nedeniyle bu ayar engellenir. 10,16 mm önerisini önizleyin. Eksik ölçüleri donanımda doğrulayın. Braketli montajda ayrıntılı CFD kapalıdır. **Kaynaklar** çevrimdışı yöntem notlarını açar.
 
-**Hazır sistemler** ile sekiz yeni sisteme ve sekiz referans deneye, **Profiller → İçe aktar** ile 30 JSON dosyasına ulaşabilirsiniz. **Geri al** son değişikliği kaldırır. Yedek için **Profiller → V8 JSON indir** seçeneğini kullanın. Windows paketindeki imzasız EXE isteğe bağlıdır. Kasa yüzeyleri temsilîdir. Tahmini veya kendi girdiğiniz fan eğrileri kullanılır. Sonuçları donanımda doğrulayın.
+**Hazır sistemler** ile sekiz vitrin sistemine ve sekiz referans deneye, **Profiller → İçe aktar** ile 30 JSON dosyasına ulaşabilirsiniz. **Geri al** son değişikliği kaldırır. Yedek için **Profiller → V8 JSON indir** seçeneğini kullanın. Windows paketindeki imzasız EXE isteğe bağlıdır. Kasa yüzeyleri temsilîdir. Alt fanı çıkarınca ortak montaj panelini görebilirsiniz. Tahmini veya kendi girdiğiniz fan eğrileri kullanılır. Sonuçları donanımda doğrulayın.
 
 [Resimli kılavuz](https://github.com/niqhtdevil35/airflow-studio/blob/main/docs/guide.md) · [Downloads and video](https://github.com/niqhtdevil35/airflow-studio/releases)

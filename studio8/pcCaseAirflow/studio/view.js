@@ -111,6 +111,7 @@ function panelUV(g,kind,period){
   g.computeBoundingBox();const span=g.boundingBox.getSize(V());
   for(let i=0;i<v.count;i++){
     let a=v.getZ(i),b=kind==='roofMesh'?v.getX(i):v.getY(i);
+    if(kind==='tray')a=v.getX(i);
     if(kind==='wood'){
       const vertical=span.y>span.z;
       a=vertical?v.getZ(i):v.getY(i);b=vertical?v.getY(i):v.getZ(i);
@@ -118,6 +119,133 @@ function panelUV(g,kind,period){
     uv[i*2]=a/period;uv[i*2+1]=b/period;
   }
   g.setAttribute('uv',new T.BufferAttribute(uv,2));
+}
+
+// The quadratic corner recedes by r/4 on the diagonal. Leave room for
+// the 2.2 mm screw hole even at the minimum centre-to-edge distance (3 mm).
+export function frameRadius(width,height,bolt){
+  return Math.min(width,height)-bolt<7?4:7;
+}
+
+// Portable and low-detail cases have no STEP shell. Give each coplanar row one
+// sheet, fixed to the case even when a slot is empty or a fan is moved off it.
+function mountingSheets(geo,panel,shell,mesh,root,metal){
+  const {D,H,W,tray}=geo,t=panel.sheet,rows=new Map();
+  for(const a of geo.fans){
+    if(a.panel==='aux')continue;
+    const {origin,u,v,n}=a.surface;
+    const normal=V(...n),face=V(...origin);
+    // The SUP01 rear fan is outside; its opposite face meets the enclosure.
+    if(a.exterior){face.addScaledVector(normal,a.thickness);normal.negate()}
+    const d=face.dot(normal);
+    // VM banks run across v. Each bolt column needs its own pair of rails.
+    const column=a.panel==='bank'?dot(origin,v).toFixed(5):'';
+    const key=a.panel+':'+d.toFixed(5)+':'+column;
+    if(!rows.has(key))rows.set(key,{axis:a.panel,normal,d,u:V(...u),v:a.exterior?V(...v).negate():V(...v),slots:[]});
+    rows.get(key).slots.push(a);
+  }
+  for(const {axis,normal:n,d,u,v,slots} of rows.values()){
+    const basis=new T.Matrix4().makeBasis(u,v,n);
+    const place=(g,x,y,z,vent=false)=>{
+      if(vent)panelUV(g,'tray',12*panel.pitch);
+      const p=u.clone().multiplyScalar(x).addScaledVector(v,y).addScaledVector(n,z);
+      const m=mesh(root,g,...p.toArray(),vent?0x626b77:metal,true,vent?{map:grille,metalness:.46,roughness:.51}:{});
+      m.quaternion.setFromRotationMatrix(basis);
+    };
+    const plate=(x,y,z,w,h,depth,vent=false)=>place(new T.BoxGeometry(w,h,depth),x,y,z,vent);
+    const sheet=shape=>new T.ExtrudeGeometry(shape,{depth:t,bevelEnabled:false,curveSegments:24});
+    if(Math.abs(n.y)>.98){
+      const top=n.y<0,shroud=axis==='bottom'&&geo.floor>20;
+      // Stop the cover at a short PSU compartment (V100, 217) or before a
+      // front-mounted supply (207). Flux has a second row under the cover.
+      let end=D-5;
+      if(shroud){
+        if(!geo.fans.some(a=>a.panel==='floor'))end=Math.min(end,geo.psu.size[0]);
+        for(const a of geo.fans)if(a.panel==='front')end=Math.min(end,a.surface.origin[0]-a.dimensions[2]-2);
+        const supply=geo.supply;
+        if(supply&&supply.p[0]>D/2&&supply.p[1]+supply.size[1]/2>d-t)
+          end=Math.min(end,supply.p[0]-supply.size[0]/2-2);
+      }
+      // A tilted floor uses the same normal as its fan frames. Project the
+      // enclosure edges onto that plane instead of flattening the row.
+      let near=n.z?Math.max(5,Math.min(tray,...slots.map(a=>a.surface.origin[2]-a.dimensions[1]/2-5))):5;
+      // On a recessed roof (217), the board rises past the mounting plane.
+      const board=geo.board;
+      if(top&&board.p[1]+board.size[1]/2>-d)
+        near=Math.max(near,Math.min(board.p[2]+board.size[2]/2+1,...slots.map(a=>a.surface.base[2]-a.size[2]/2)));
+      // VM/VMD have a recessed roof alongside the upper rear exhaust.
+      let far=W-5;
+      if(top)for(const a of geo.fans){
+        if(a.panel==='rear'&&a.surface.base[1]+a.size[1]/2>-d&&a.surface.base[2]-a.size[2]/2>Math.max(...slots.map(b=>b.surface.base[2]+b.size[2]/2)))
+          far=Math.min(far,a.surface.base[2]-a.size[2]/2-1);
+      }
+      const span=(far-near)/Math.abs(v.z);
+      const center=((near+far)/2-n.z*d)/v.z;
+      const x=(end+5)/2,w=end-5;
+      // Match the clipped front corner of the panoramic case-body footprint.
+      const cut=shell?.family==='hyte'?Math.min(84,W*.28,D*.18):shell?.family==='king'?Math.min(53,W*.17):0;
+      if(cut){
+        const outline=new T.Shape();
+        outline.moveTo(5,near/v.z);outline.lineTo(end,near/v.z);
+        outline.lineTo(end,(far-cut)/v.z);
+        if(shell.family==='king')for(let j=1;j<12;j++){
+          const angle=j*pi/24;
+          outline.lineTo(end-cut+cut*Math.cos(angle),(far-cut+cut*Math.sin(angle))/v.z);
+        }
+        outline.lineTo(end-cut,far/v.z);
+        outline.lineTo(5,far/v.z);outline.closePath();
+        place(sheet(outline),0,0,d-t,true);
+      }else plate(x,center,d-t/2,w,span,t,true);
+      // Fold only the perimeter down to the chassis rim. No solid pedestals
+      // below individual fans; the space under a PSU cover stays open.
+      if(!shell&&shroud&&d>t+4)plate(end-t/2,center,(4+d-t)/2,t,span,d-t-4);
+      if(!shell)for(const sign of [-1,1]){
+        const edge=center+sign*(span-t)/2;
+        const gap=(n.y*d+v.y*edge-(top?H-4:4))/n.y-t;
+        if(gap>0){
+          const fold=shroud?Math.min(6,gap):gap;
+          plate(x,edge,d-t-fold/2,w,t,fold);
+          if(!shroud&&!n.z)plate(x+sign*(w-t)/2,center,d-t-gap/2,t,span-2*t,gap);
+        }
+      }
+    }else{
+      // Leave the intake open behind the exterior grille. A continuous rail
+      // along each row edge reaches all bolt lines, including mixed diameters.
+      const extent=(dir,i)=>{
+        const centers=slots.map(a=>dot(a.surface.origin,dir.toArray()));
+        return [Math.min(...slots.map((a,j)=>centers[j]-a.dimensions[i]/2)),
+          Math.max(...slots.map((a,j)=>centers[j]+a.dimensions[i]/2))];
+      };
+      const [start,end]=extent(u,0),[y0,y1]=extent(v,1);
+      // CAD slots can extend past the nominal frame. Keep the same 4 mm
+      // strip of metal around each bolt at both ends of its travel.
+      const stops=slots.flatMap(a=>a.surface.rails??[]);
+      const x0=Math.min(start,Math.min(...stops)-4),x1=Math.max(end,Math.max(...stops)+4);
+      const x=(x0+x1)/2,w=x1-x0;
+      if(axis==='rear'&&!shell){
+        // Tie the carrier to the rear posts where there is no exterior grille.
+        plate(x,v.z*W/2,Math.min(0,d-t)-t/2,w,W-12,t,true);
+      }
+      // Narrow returns on the two edges connect the fan carrier to the skin.
+      const wall=n.x<0?(slots[0].exterior?0:-D):n.z<0?-W:0;
+      const gap=d-wall-t;
+      for(const sign of [-1,1]){
+        const edge=sign<0?y0:y1;
+        const rail=Math.max(...slots.map(a=>sign*(edge-dot(a.surface.origin,v.toArray()))-a.surface.bolt/2+4));
+        if(rail>0)plate(x,edge-sign*rail/2,d-t/2,w,rail,t);
+        if(gap>0){
+          // APNX upper fans sit behind the side row. End the fold below
+          // their frames while keeping the full rail on the mounting face.
+          let stop=x1;
+          if(axis==='side'&&u.y===1&&n.z===1)for(const a of geo.fans){
+            if(a.panel==='upper'&&Math.abs(-edge-a.surface.base[0])<=a.size[0]/2+t)
+              stop=Math.min(stop,a.surface.base[1]-a.size[1]/2-1);
+          }
+          if(stop>x0)plate((x0+stop)/2,edge-sign*t/2,d-t-gap/2,stop-x0,t,gap);
+        }
+      }
+    }
+  }
 }
 const labels = new Map();
 function word(text,ink='#e6eef4') {
@@ -297,7 +425,8 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
         ? 0xc8ae8e
         : gray;
     if(spec&&detail){
-      const across=spec.frameWidth??size,a=(axis==='y'?size:across)/2,b=(axis==='y'?across:size)/2,r=4;
+      const across=spec.frameWidth??size,a=(axis==='y'?size:across)/2,b=(axis==='y'?across:size)/2;
+      const r=frameRadius(size,across,bladeSpec.bolt);
       const shape=new T.Shape();shape.moveTo(-a+r,-b);
       shape.lineTo(a-r,-b);shape.quadraticCurveTo(a,-b,a,-b+r);
       shape.lineTo(a,b-r);shape.quadraticCurveTo(a,b,a-r,b);
@@ -447,24 +576,26 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
     }
   }
   const shell=!caseMesh&&caseStyle(product,s.case);
-  if(shell&&(!focus||focus==='case'))caseBody({product,style:shell,design,panel,geo,root,mesh,box,disc,plane,word,texture,timber,detail});
+  if(shell&&(!focus||focus==='case')){
+    // The archived Meshify grille has inward folds. Keep the faceted skin
+    // outside the front rail; its vertices are already in chassis coordinates.
+    const skin=(parent,g,...args)=>{
+      if(shell.family==='meshify'&&g.type==='BufferGeometry'&&args[0]===0){
+        const pos=g.attributes.position;
+        for(let i=0;i<pos.count;i++)if(pos.getX(i)>D-10)pos.setX(i,Math.max(D-1,pos.getX(i)));
+        g.computeVertexNormals();
+      }
+      return mesh(parent,g,...args);
+    };
+    caseBody({product,style:shell,design,panel,geo,root,mesh:skin,box,disc,plane,word,texture,timber,detail});
+  }
   if (!caseMesh && s.case !== 'open' && (!focus||focus==='case')) {
     if(!shell)box(D / 2, H / 2, panel.sheet/2, D, H, panel.sheet, gray);
+    mountingSheets(geo,panel,shell,mesh,root,metal);
     if(detail){
-      // Schematic supports only. No slot length or travel is known for these cases.
-      for(const a of geo.fans){
-        if(a.panel==='aux')continue;
-        const {origin,u,v,n,bolt}=a.surface;
-        for(const sign of [-1,1]){
-          const deck=a.panel==='bottom'&&n[1]===1&&((product.step&&!product.assembly)||s.case==='apnx_v2');
-          const depth=deck?Math.max(panel.sheet,origin[1]-(shell?1:3)):panel.sheet;
-          const p=V(...origin).addScaledVector(V(...v),sign*bolt/2).addScaledVector(V(...n),-depth/2);
-          const strip=box(...p.toArray(),a.diameter-.1,10,depth,metal);
-          strip.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(...u),V(...v),V(...n)));
-        }
-      }
       if(!shell)for(let j=0;j<(H<350?4:7);j++){
         const y=floor+16+j*20.32;
+        if(geo.fans.some(a=>a.panel==='bottom'&&y-9<a.surface.origin[1]))continue;
         box(5,y,geo.tray+80,3,17,116,metal,1);
         for(let h=0;h<12;h++)box(7,y,geo.tray+33+8*h,1,11,4,black);
         disc(root,7,y,geo.tray+142,3,2,edge);
@@ -473,16 +604,6 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
       if(!shell)for(let i=0;i<3;i++)box(D*.63,H*.25+i*H*.23,geo.tray+5,24,54,5,black,2);
     }
     if(!shell){
-    if(detail&&product.step&&!product.assembly){
-      // Portable O11D: representative folded rim and perforated deck only.
-      for(const y of [3,H-3]){
-        const deck=new T.BoxGeometry(D-12,panel.sheet,W-16);
-        panelUV(deck,'roofMesh',8*panel.pitch);
-        mesh(root,deck,D/2,y,Z,0x626b77,true,{map:grille,metalness:.46,roughness:.51});
-        box(D/2,y<H/2?11:H-11,W-6,D-18,14,10,gray,1);
-        box(D/2,y<H/2?14:H-14,W-.8,D-21,1.3,1.8,design.rgb?0x7ee2e5:edge,0,root,!design.rgb);
-      }
-    }
     if (geo.tray) box((D - 155) / 2, H / 2, geo.tray, D - 155, H - 12, 5, gray, 2);
     for (const y of [4, H - 4]) {
       for (const z of [9, W - 6]) box(D / 2, y, z, D, 9, 12, metal, 2);
@@ -511,7 +632,7 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
     }
     if (/rgb|evo|y70/i.test(product.name) && design.rgb)
       for (const y of [10, H - 10]) box(D / 2, y, W, D - 14, 2, 2, 0x5af4e6, 0, root, false);
-    if (detail === 2&&!(product.step&&!product.assembly))
+    if (detail === 2&&!geo.fans.some(a=>a.panel==='top'))
       for (let i = 0; i < 22; i++) box(D / 2, H, 12 + (i * (W - 24)) / 21, D - 20, 1, 2, metal);
   }
   if (!shell && !caseMesh && (closed(s) || sideFront))
@@ -557,7 +678,8 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
     plane(D * 0.71, floor * 0.52, W - 5, D * 0.43, floor * 0.55, holes);
     for (let i = 0; i < 26; i++)
       box(20 + i * 5, floor * 0.5, W - 5, 2.4, floor * 0.52, 2, black).rotation.z = -0.27;
-    for (let j = 0; j < 16; j++) box(160, floor + 1, 28 + j * 9, 258, 1, 4, black);
+    if(!geo.fans.some(a=>a.panel==='bottom'))
+      for (let j = 0; j < 16; j++) box(160, floor + 1, 28 + j * 9, 258, 1, 4, black);
   }
   const [cx, cy] = geo.cpu.p;
   section = 'board';

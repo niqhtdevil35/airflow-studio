@@ -1,4 +1,6 @@
-# Poyraz Flow 8.0.0-rc.8 · Hardware Lab prerelease
+# Poyraz Flow 8.0.0-rc.9 · Fan mounting surfaces
+
+[RC9 release notes](../docs/rc9/release-notes.md)
 
 [RC8 evidence and limits](../docs/rc8/progress.md) · [New OpenFOAM experiments](../docs/rc8/foam.md) · [RC8 prerelease](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.8)
 
@@ -30,7 +32,7 @@ From the repository root, use a working Portable build and the locked browser to
 
 ```sh
 node portable/render.mjs dist/PoyrazFlow.html out/renders
-python -m pip install Pillow
+python -m pip install --only-binary=:all: -r portable/media-requirements.txt
 python portable/images.py out/renders
 python portable/build.py out/updated
 node portable/capture.mjs out/updated out/screens
@@ -40,7 +42,7 @@ Review the images before committing. The [gallery generator](gallery/prepare.mjs
 
 The [illustrative lead](pcCaseAirflow/studio/display-lead.js) keeps lower mounting space free for horizontal GPUs. On [Vision-M](https://lian-li.com/product/o11-vision-m/) it runs above the GPU; check PCIe slot and card thickness before installing fans. When cable modeling is enabled, user routing takes priority. The [clearance check](pcCaseAirflow/studio/compatibility.js) tests modeled cable tubes against lower fan envelopes. These simplified checks cannot certify connector bends or physical fit.
 
-After updating `docs/guide.md` and the images in `docs/media`, run `node portable/guide.mjs out/Poyraz-Flow-8-TR.pdf` to print the Turkish guide. It uses the same numbered sections and checks for page overflow.
+After updating `docs/guide.md` and the images in `docs/rc9/tour`, run `node portable/guide.mjs out/Poyraz-Flow-8-TR.pdf` to print the Turkish guide. It uses the same numbered sections and checks for page overflow.
 
 ## Numerical limits
 

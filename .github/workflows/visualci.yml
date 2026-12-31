@@ -1,4 +1,4 @@
-name: RC8 visual tests
+name: Poyraz Flow visual tests
 
 on:
   pull_request:
@@ -49,4 +49,4 @@ jobs:
           path: out/visualci-differences/*.png
           retention-days: 2
       # Only a complete, reproducible set is eligible for review. OIDC, no shared secret.
-      - uses: DocSpring/visualci-action@v1
+      - uses: DocSpring/visualci-action@c831e7f557da1c1968adb079d7663b522f713b28 # v1, CLI 0.2.105

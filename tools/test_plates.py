@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import sys
@@ -17,8 +18,11 @@ class Plates(unittest.TestCase):
                 Image.new('RGB',(64,36),'blue').save(root/(name+'.png'))
                 meta[name] = {'style':'product'}
             (root/'capture.json').write_text(json.dumps(meta))
-            (root/'Poyraz-Flow-8.mp4').touch()
+            (root/'Poyraz-Flow-8.mp4').write_bytes(b'new capture')
             font = 'C:/Windows/Fonts/segoeuib.ttf' if sys.platform=='win32' else 'DejaVuSans-Bold.ttf'
             subprocess.run([sys.executable,'portable/plates.py',tmp,root/'art',font],check=True)
+            record, = json.loads((root/'video.json').read_bytes())
+            self.assertEqual(record['bytes'], 11)
+            self.assertEqual(record['sha256'], hashlib.sha256(b'new capture').hexdigest())
             with Image.open(root/'art/social.png') as social:
                 self.assertEqual(social.size,(1280,640))

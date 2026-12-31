@@ -9,7 +9,8 @@ pages = ['README.md', 'CONTRIBUTING.md', 'NOTICE.md', 'docs/TR.md', 'docs/lab.md
          'docs/results.md', 'docs/measurement.md',
          'studio8/README.md', 'portable/README.md', 'docs/builds.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md']
 pages += ['README.tr.md', 'CHANGELOG.md']
-pages += sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'docs/rc8').glob('*.md'))
+for release in ('rc8', 'rc9'):
+    pages += sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'docs' / release).glob('*.md'))
 pages += sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'docs/hardware').glob('*.md'))
 texts = {page: (ROOT / page).read_text(encoding='utf-8') for page in pages}
 tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))

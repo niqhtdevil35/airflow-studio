@@ -127,6 +127,10 @@ try {
   assert.match(await page.title(),/Poyraz Flow/);
   const languageLabel = async () => assert.ok((await page.getAttribute('#language','aria-label')).startsWith(await text('#language')));
   await languageLabel();
+  assert.deepEqual(await page.locator('.picker[role=group]').evaluateAll(groups=>groups.map(g=>g.getAttribute('aria-label'))),
+    ['Showcase builds','Reference experiments']);
+  assert.equal(await page.getAttribute('footer a:last-child','href'),
+    `https://github.com/niqhtdevil35/airflow-studio/releases/download/v${pkg.version}/SHA256SUMS.txt`);
   assert.equal(await page.locator('[data-case]').count(),models.length);
   assert.equal(await page.getAttribute('[data-case][aria-pressed=true]','data-case'),'flagship');
   assert.equal(await page.locator('.trail').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused');

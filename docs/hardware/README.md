@@ -2,11 +2,11 @@
 
 ![O11D EVO RGB · RTX 5090 Founders Edition](images/cover.webp)
 
-**RC8 inceleme adayı / review build.** [Kurulum / Build](../../studio8/README.md) · [8 yeni sistem + 8 referans / Builds](../builds.md) · [Parçalar / Parts](catalog.md) · [Kit ölçüleri / Dimensions](mounts.md) · [Kaynaklar ve yöntemler / Sources and methods](sources.md)
+**RC9 · Hardware Lab.** [Kurulum / Build](../../studio8/README.md) · [8 vitrin sistemi + 8 referans / Builds](../builds.md) · [Parçalar / Parts](catalog.md) · [Kit ölçüleri / Dimensions](mounts.md) · [Kaynaklar ve yöntemler / Sources and methods](sources.md)
 
 ## İlk deneme
 
-1. Portable klasöründe `Start.html` → **Flagship Gaming** → **3B aç**. Editörün temiz başlangıcı da bu profildir. Eski oturumunuz varsa önce **Profiller → V8 JSON** ile yedekleyin. **Yeni vitrin profilini aç** ayrı bir seçimdir. Bağlantı açmak saklı taslağı değiştirmez.
+1. Portable klasöründe `Start.html` → **Flagship Gaming** → **3B stüdyoda aç**. Editörün temiz başlangıcı da bu profildir. Eski oturumunuz varsa önce **Profiller → V8 JSON indir** ile yedekleyin. **Yeni vitrin profilini aç** ayrı bir seçimdir. Bağlantı açmak saklı taslağı değiştirmez.
 2. **GPU · Montaj biçimi** içinde A yataydır. B, C ve D aynı deneysel braketi kullanır. Gerçek kit için **Braket seç → VG4v4**. Yüksekliği 10,16 mm ve sonra 20,32 mm yapın. Bu profilde ikinci konum hortuma çarpar. **Yakın ayarı önizle** ile 10,16 mm'ye dönün. Öneri, denenen konumlar arasından seçilir.
 3. **Arka yüz** riseri gösterir. Kesitte turkuaz çizgi emiş yüzü, dik çizgi cam, sarı ölçü en dar aralıktır. Cam açıkken uzaklık tanımsızdır. **Uygula** seçilene kadar taslak değişmez. **Geri al / Yinele** ile geçiş yapın. V8 JSON dışa aktarımı kit ve konumu korur.
 4. **Uygun** yalnız modellenen sınırları kapsar. **Mekanik olarak engelli** konumda uygulama ve hesap kapanır. **Hava girişi kısıtlı**, **Ölçü eksik** ve **Çözücü desteklemiyor** birlikte görülebilir. Bir öneriyi gerçek montajdan önce kart, kablo ve kit kılavuzlarıyla kontrol edin.
@@ -67,7 +67,7 @@ LIAN LI kasa listesi, kart ve hortum uyumunu garanti etmez. Gerçek ankraj ve me
 
 [Flagship Gaming](images/flagship.webp) · [Pro Workstation](images/pro.webp) · [Radeon Showcase](images/radeon.webp) · [Intel Performance](images/intel.webp) · [Vertical Gallery](images/vertical.webp) · [Airflow Lab](images/airlab.webp) · [Atölye / Workshop](images/workshop.webp) · [10°](images/angled.webp)
 
-2560 × 1440 · Chrome, seed 771992. Ürünler uygulamanın parametrik 3B sahnesinden alınmıştır. Kablo geçişleri, küçük bağlantılar ve yüzeyler temsilidir. [Önceki RC8 kadrajları](../rc8/gallery.md) ve performans ortamı RC8-A ayrı tutulur. Yeni açılışta 8 vitrin + 8 referans, toplam 30 profil ve 513 RPM örneği bulunur. Önceki paket 8 örnek, 22 profil ve 228 RPM noktası içeriyordu. Eski kimlikler katalog araması, favoriler ve kayıtlı profiller için korunur. Ekran kartı sürücüsü varsayılanı belirlemez.
+2560 × 1440 · Chrome, seed 771992. Ürünler uygulamanın parametrik 3B sahnesinden alınmıştır. Kablo geçişleri, küçük bağlantılar ve yüzeyler temsilidir. [Önceki RC8 kadrajları](../rc8/gallery.md) ve performans ortamı RC8-A ayrı tutulur. Yeni açılışta 8 vitrin + 8 referans, toplam 30 profil ve 513 RPM örneği bulunur. Hardware Lab öncesindeki paket 8 örnek, 22 profil ve 228 RPM noktası içeriyordu. Eski kimlikler katalog araması, favoriler ve kayıtlı profiller için korunur. Ekran kartı sürücüsü varsayılanı belirlemez.
 
 ## Yerel araçlar / Local commands
 

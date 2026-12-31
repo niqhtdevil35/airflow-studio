@@ -1,8 +1,20 @@
+import hashlib
 import unittest
 from portable import release as r
 
 
 class ReleaseChecks(unittest.TestCase):
+    def test_media_identity(self):
+        video = b'final capture'
+        records = [dict(file=r.VIDEO, version=r.VERSION, bytes=len(video), sha256=hashlib.sha256(video).hexdigest())]
+        r.check_media(records, video)
+        for invalid in [[], records * 2, [records[0] | dict(version='old')],
+                        [records[0] | dict(bytes=124)]]:
+            with self.assertRaises(ValueError):
+                r.check_media(invalid, video)
+        with self.assertRaises(ValueError):
+            r.check_media(records, b'Final capture')
+
     def test_delayed_publish(self):
         for current in ['8.0.0-rc.9','8.0.0-rc.10','8.1.0-rc.1','latest']:
             with self.assertRaises(ValueError):

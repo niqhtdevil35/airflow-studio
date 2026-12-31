@@ -1,6 +1,6 @@
 {
   "name": "@niqhtdevil35/airflow-studio",
-  "version": "8.0.0-rc.8",
+  "version": "8.0.0-rc.9",
   "description": "Poyraz Flow: an interactive case airflow lab, 3D PC editor and offline profiles",
   "repository": "git+https://github.com/niqhtdevil35/airflow-studio.git",
   "license": "SEE LICENSE IN NOTICE.md",

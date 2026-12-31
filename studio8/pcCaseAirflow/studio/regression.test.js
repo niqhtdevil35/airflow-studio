@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {Ray,Vector3,BufferGeometry,Float32BufferAttribute} from 'three';
+import {Ray,Raycaster,Vector3,BufferGeometry,Float32BufferAttribute} from 'three';
 import {raster} from './cad.js';
 import {importMesh,surfaceParts} from './mesh.js';
 import {solve,copy,validate,fit,initial,incompatibility} from './engine.js';
@@ -15,6 +15,117 @@ import * as analysis from './analysis.js';
 const folder=new URL('../../Airflow_Studio_6_Profiller/',import.meta.url);
 export const profile=id=>validate(JSON.parse(readFileSync(new URL(id+'.json',folder))).studio);
 const studio8=id=>validate(JSON.parse(readFileSync(new URL(`../../profiles/${id}.json`,import.meta.url))).studio);
+
+// Only texture painting requires a canvas. Probe the actual batched case triangles.
+async function caseScene(s){
+  const ctx=new Proxy({createRadialGradient:()=>({addColorStop(){}})}, {get:(o,k)=>o[k]??(()=>{})});
+  const previous=globalThis.document;
+  globalThis.document={createElement:()=>({getContext:()=>ctx})};
+  try{
+    const {chassis}=await import('./view.js');
+    const {group}=chassis(s,'case');
+    group.updateMatrixWorld(true);
+    return group.children.filter(m=>m.userData.section==='case');
+  }finally{
+    if(previous===undefined)delete globalThis.document;else globalThis.document=previous;
+  }
+}
+
+test('bottom tray continues beyond fan frames without deep blocks, even in empty slots',async()=>{
+  for(const [id,y,detail] of [['airlab',11,2],['flagship',35.6,0],['collector',45,0],['radeon',122.7,0],['flux',95,1]]){
+    const s=studio8(id);s.detail=detail;s.fans.bottom_mid.dir=0;
+    const bodies=await caseScene(s),a=layout(s).fans.find(f=>f.key==='bottom_mid');
+    for(const dz of [a.diameter/2+6,a.surface.bolt/2,0]){
+      const hits=new Raycaster(new Vector3(a.p[0],y+2,a.p[2]+dz),new Vector3(0,-1,0)).intersectObjects(bodies);
+      const faces=hits.map(h=>h.point.y);
+      assert.ok(Math.abs(faces[0]-y)<.001,`${id}: tray expected ${y} mm, got ${faces}`);
+      assert.ok(faces.some(v=>Math.abs(v-(y-1))<.001),`${id}: expected 1 mm sheet, got ${faces}`);
+    }
+  }
+});
+
+test('O11D tray closes at the rim and stays fixed when the middle fan is moved',async()=>{
+  const s=studio8('flagship');s.detail=0;
+  s.mounts={bottom_mid:[0,6,0]};
+  const bodies=await caseScene(s);
+  const height=new Raycaster(new Vector3(230,43,187),new Vector3(0,-1,0)).intersectObjects(bodies);
+  assert.ok(Math.abs(height[0].point.y-35.6)<.001);
+  const rim=new Raycaster(new Vector3(478,20,187),new Vector3(-1,0,0),0,7).intersectObjects(bodies);
+  assert.ok(rim.length,'front end of the tray is open');
+});
+
+test('sheets clear the side and rear fans and the front-mounted PSU',async()=>{
+  const blocked=[];
+  for(const [id,x,y,z] of [['v100',303.8,122.2,30.5],['vm',12,377.2,148],['vmd',12,377.2,148],
+    ['l207',350,69.1,100],['d207',350,69.1,100]]){
+    const s=studio8(id);s.detail=0;
+    const hits=new Raycaster(new Vector3(x,y+2,z),new Vector3(0,-1,0),0,4).intersectObjects(await caseScene(s));
+    if(hits.length)blocked.push(id);
+  }
+  assert.deepEqual(blocked,[]);
+});
+
+test('recessed roof clears motherboard and side returns clear upper intakes',async()=>{
+  const blocked=[];
+  for(const id of ['l217','radeon','apnx','apnx160','airlab']){
+    const s=studio8(id);s.detail=0;
+    const ray=['l217','radeon'].includes(id)
+      ?new Raycaster(new Vector3(131,465.7,13),new Vector3(0,-1,0),0,2)
+      :new Raycaster(new Vector3(340,400,16),new Vector3(1,0,0),0,3);
+    if(ray.intersectObjects(await caseScene(s)).length)blocked.push(id);
+  }
+  assert.deepEqual(blocked,[]);
+});
+
+test('transverse fan banks keep the rotor openings clear',async()=>{
+  for(const id of ['vm','vmd','sup01']){
+    const s=studio8(id);s.detail=0;
+    const bodies=await caseScene(s);
+    for(const a of layout(s).fans.filter(a=>a.panel==='bank')){
+      const start=new Vector3(...a.surface.origin);start.z++;
+      assert.equal(new Raycaster(start,new Vector3(0,0,-1),0,2).intersectObjects(bodies).length,0,`${id}/${a.key}`);
+    }
+  }
+});
+
+test('tuned screw holes stay inside the quadratic frame corners',async()=>{
+  await caseScene(studio8('o11d'));
+  const {frameRadius}=await import('./view.js');
+  for(const size of [120,140])for(const bolt of [size-15,size-6]){
+    const r=frameRadius(size,size,bolt);
+    assert.ok(size/2-r/4>bolt/2+2.2/Math.SQRT2);
+    if(bolt===size-15)assert.equal(r,7);
+  }
+});
+
+async function checkSeats(s,id){
+  s.detail=0;
+  const bodies=await caseScene(s);
+  for(const a of layout(s).fans){
+    if(a.panel==='aux')continue;
+    const n=new Vector3(...a.normal).multiplyScalar(a.exterior?-1:1);
+    const face=new Vector3(...a.p).addScaledVector(n,-a.thickness/2);
+    for(const side of [-1,1])for(const along of [-1,0,1]){
+      const start=face.clone().addScaledVector(new Vector3(...a.surface.v),side*a.surface.bolt/2)
+        .addScaledVector(new Vector3(...a.surface.u),along*a.surface.bolt/2).addScaledVector(n,1);
+      const [hit]=new Raycaster(start,n.clone().negate(),0,2).intersectObjects(bodies);
+      assert.ok(hit&&Math.abs(hit.distance-1)<.001,`${id}/${a.key} at ${along},${side}: ${hit?.distance} mm, expected 1 mm`);
+    }
+  }
+}
+
+test('first contact at all bolt lines, including empty slots and radiator rows',async()=>{
+  for(const file of readdirSync(new URL('../../profiles/',import.meta.url)).filter(f=>f.endsWith('.json')))
+    await checkSeats(studio8(file.slice(0,-5)),file);
+  const s=studio8('flagship');s.design.pushPull=true;
+  await checkSeats(s,'push-pull');
+  s.design.pushPull=false;s.pull=s.frontRad;
+  await checkSeats(s,'pull');
+});
+
+for(const id of ['lian_li_lancool_207','full','v4_1pl7koc_ifdgdw'])test(`${id}: grille clears the mounting face`,async()=>{
+  await checkSeats(selectPart(initial(),'case',id),id);
+});
 
 test('catalog socket detects Core Ultra on AM5 and legacy Ryzen on LGA1851',()=>{
   const flagship=studio8('flagship'),intel=studio8('intel');
@@ -125,7 +236,7 @@ test('RC3.1 O11D: both signs of a normal lift block six mounted slots before CFD
   }
 });
 
-test('RC3.1 O11D: seated rear slide keeps both bolts in their slots',()=>{
+test('RC3.1 O11D: seated rear slide keeps both bolts in their slots',async()=>{
   const s=studio8('o11d');
   for(const dy of [-20,20]){
     const offset=[0,dy,0],{next,blocked}=previewMount(s,'rear',offset,'rail',true);
@@ -134,6 +245,7 @@ test('RC3.1 O11D: seated rear slide keeps both bolts in their slots',()=>{
     assert.equal(railDeviation(rear,offset),0);
     assert.ok(Math.abs(penetration(rear,g.vrm)-3.76)<1e-8);
     assert.deepEqual(caseInput(next).fans[0].center,[16.5,325.5+dy,214.24]);
+    await checkSeats(next,`O11D rear ${dy} mm`);
   }
 });
 

@@ -33,7 +33,8 @@ let html = `<!doctype html><html lang="tr"><meta charset="utf-8"><title>Poyraz F
 const pad = n => String(n).padStart(2,'0');
 for (const [i,section] of pages.entries()) {
   const [title,...lines] = section.trim().split('\n');
-  const image = section.match(/!\[([^\]]+)\]\((rc8\/tour\/[\w-]+\.webp)\)/);
+  const image = section.match(/!\[([^\]]+)\]\((rc\d+\/tour\/[\w-]+\.webp)\)/);
+  if (image) assert.equal(image[2].split('/')[0], 'rc'+pkg.version.split('.').at(-1));
   const numbered = /^\d+\. /.test(title);
   assert.equal(!!image,numbered,title);
   const text = lines.filter(line=>numbered?line && !line.startsWith('!['):line.startsWith('- '))

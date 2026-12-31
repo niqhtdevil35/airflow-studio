@@ -193,7 +193,7 @@ export function explorer(host, options={}) {
         </div>
       </div>
       ${embedded?'':`<nav class="routes"><a href="PoyrazFlow.html?lang=${tr?'tr':'en'}">${icon(Box)}${t('Build my own PC','Kendi sistemimi kur')}</a><a id="pair">${icon(Wind)}${t('Compare two layouts','İki düzeni karşılaştır')}</a><a href="${repo}/blob/main/docs/rc8/validation.md">${t('Validation & limits','Doğrulama ve sınırlar')} ${icon(ArrowUpRight,16)}</a></nav>`}
-      ${[false,true].map(reference=>`<h3>${reference?t('Reference experiments','Referans deneyler'):t('Showcase builds','Vitrin sistemleri')}</h3><div class="picker" role="group" aria-label="${reference?'RC8':'Hardware Lab'}">
+      ${[false,true].map(reference=>`<h3>${reference?t('Reference experiments','Referans deneyler'):t('Showcase builds','Vitrin sistemleri')}</h3><div class="picker" role="group" aria-label="${reference?t('Reference experiments','Referans deneyler'):t('Showcase builds','Vitrin sistemleri')}">
       ${builds.filter(m=>!!m.reference===reference).map(m=>`<button data-case="${m.id}" aria-label="${clean(m.id+' · '+m.brand+' '+m.model)}"><img alt="" src="${m.image}"><span>${clean(reference?m.brand:m.id)}</span><i>${icon(Check,13)}</i></button>`).join('')}
       </div>`).join('')}
       <p class="note">${t('Quick estimates · Illustrative paths · CFM = cubic feet per minute. A preset is not a fit guarantee or manufacturer endorsement.',
@@ -240,7 +240,7 @@ export function explorer(host, options={}) {
       <div class="links">${[['Windows ZIP','-Windows.zip'],['Web ZIP','-Web.zip'],[t('Guide · TR','Kılavuz · TR'),'-TR.pdf'],['Video · MP4','.mp4']].map(([title,ext])=>`<a href="${assets+ext}">${icon(Download)}${title}</a>`).join('')}</div></section>
       <footer><p>${t('Release candidate. Simplified geometry, estimated fan curves. Check measurements on hardware.','Sürüm adayı. Geometri temsilî, fan eğrileri tahminidir. Sonucu donanımda ölçerek doğrulayın.')}</p>
       <a href="${repo}/blob/main/NOTICE.md">${t('Credits','Kaynaklar')}</a><a href="${repo}/blob/main/CONTRIBUTING.md">${t('Contribute','Katkı')}</a>
-      <a href="${repo}/releases/tag/v${published}">SHA-256</a></footer>`;
+      <a href="${repo}/releases/download/v${published}/SHA256SUMS.txt">SHA-256</a></footer>`;
   }
   layout();
   if (!embedded) window.addEventListener('hashchange',()=>{

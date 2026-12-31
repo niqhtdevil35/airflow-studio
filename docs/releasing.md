@@ -14,7 +14,7 @@ Run check first. Load product-copy and release-packaging. Isolate work in a clea
 python -m pip install --only-binary=:all: -r portable/media-requirements.txt
 python -B -m unittest tools.test_plates tools.test_release
 node --test portable/promo.test.mjs
-node portable/promo.mjs BUILD MEDIA flagship product tr product 8.0.0-rc.8
+node portable/promo.mjs BUILD MEDIA flagship product tr product
 ffmpeg -v error -framerate 12 -i MEDIA/frames/%03d.jpg -an -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart MEDIA/Poyraz-Flow-8.mp4
 python -B portable/plates.py MEDIA ART C:/Windows/Fonts/segoeuib.ttf
 node portable/guide.mjs MEDIA/Poyraz-Flow-8-TR.pdf
@@ -23,6 +23,8 @@ python -B portable/release.py verify BUILD MEDIA
 ```
 
 Use the actual package version or omit the last parameter. Arguments after MEDIA select the profile, camera preset, language, scene lighting and version. The two covers use the product and flow layers. `media.json` records the profile, scene style (including its lighting), camera, seed, language, dimensions and size. Inspect both at 480 px. Keep the frames outside Git. Check extracted ZIPs, offline edit, A/B and JSON restore, plus the unsigned launcher. Review the exact diff and licenses. Push a feature branch, reuse the corresponding PR if present, request one review, check the latest head and retest a clean checkout. Stop here in preview.
+
+`plates.py` also writes `MEDIA/video.json` with the capture version, size and SHA-256 of the encoded MP4. Keep this local record with the tested build. Copy it into the fresh download directory before running `verify` on the five downloaded assets. The preview in `docs/rcN/tour/media.json` can have a different video size. Verify each Windows archive against its own build; recompiling the launcher can change its bytes.
 
 ## `/poyraz-release publish`
 
