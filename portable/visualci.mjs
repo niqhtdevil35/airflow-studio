@@ -78,7 +78,18 @@ async function capture(pass) {
     else checkPixels(samples[0]);
     const {width,height} = page.viewportSize();
     const name = `${id}-${width}x${height}.png`;
-    const png = await page.screenshot({animations:'disabled',caret:'hide'});
+    const captureFrame = () => page.screenshot({animations:'disabled',caret:'hide'});
+    let png = await captureFrame();
+    if (id==='editor-tr') {
+      // On first paint the bottom tile can still be compositing SVG icon edges.
+      // Require consecutive identical frames before comparing independent contexts.
+      for(let i=0;i<5;i++){
+        const next = await captureFrame();
+        if(png.equals(next)) break;
+        if(i===4) throw Error('Editor did not reach a stable frame');
+        png=next;
+      }
+    }
     // The part previews discard their WebGL buffer. Read the composited image instead.
     if (preview || !editor) checkPixels(await page.evaluate(async ({preview,url}) => {
       const img = new Image(); img.src = url; await img.decode();
