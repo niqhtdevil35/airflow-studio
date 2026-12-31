@@ -34,7 +34,7 @@ node portable/visualci.mjs out/visual-app out/visualci chromium
 
 İki çevrimdışı oturumda `771992` seed, sabit UTC tarihi, SwiftShader, sabit kamera ve azaltılmış hareket kullanılır. Fan ve parçacıklar uygulamanın ilk karesinde kalır. Test fontları, görselleri, iki çizim karesini ve WebGL işlemlerini bekler. Sahne, akış katmanı, önizlemeler ve A/B haritasında piksel çeşitliliğini sınar. GPU yönü değiştiğinde kasanın üç fan ankrajı ekranda sabit kalmalı ve sahne pikselleri değişmelidir. Bu denetimler görsel incelemeyi tamamlar; fiziksel montaj veya akış doğruluğu ölçmez.
 
-İki tur aynı ortamda bayt düzeyinde eşleşirse yalnız 19 PNG yazılır. Farklı işletim sistemi ve tarayıcılar arasında eşitlik beklenmez. `visualci.yml` yalnız `out/visualci` klasörünü yükler. Studio 6 PDF'leri, önceki ürün çekimleri, ikinci tur ve yerel test dosyaları gönderilmez.
+İki tur aynı ortamda bayt düzeyinde eşleşirse yalnız 19 PNG yazılır. Farklı işletim sistemi ve tarayıcılar arasında eşitlik beklenmez. `visualci.yml` yalnız `out/visualci` klasörünü yükler. Studio 6 PDF'leri, önceki ürün çekimleri, ikinci tur ve yerel test dosyaları VisualCI'a gönderilmez. Eşleşmeyen çiftler ayrı bir `-differences` dizinine yazılır; CI bu çiftleri GitHub Actions üzerinde `unstable-pairs` adıyla iki gün saklar ve VisualCI yüklemesini durdurur.
 
 ## İnceleme
 

@@ -42,7 +42,8 @@ async function capture(pass) {
     const {samples, layers} = await page.evaluate(async ({extra,editor,preview}) => {
       document.activeElement?.blur();
       await document.fonts.ready;
-      await Promise.all([...document.images].filter(i => i.clientWidth).map(i => i.decode()));
+      const root = editor ? document : document.querySelector('#explorer').shadowRoot;
+      await Promise.all([...root.querySelectorAll('img')].filter(i => i.clientWidth).map(i => i.decode()));
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       if (document.documentElement.scrollWidth > innerWidth + 1) throw Error('Horizontal page overflow');
       const layers = document.querySelectorAll('#view > canvas');
@@ -62,7 +63,7 @@ async function capture(pass) {
         gl.finish();
       }
       const samples = extra.map(selector => {
-        const src = document.querySelector(selector);
+        const src = root.querySelector(selector);
         if (!src?.clientWidth || !src.clientHeight) throw Error(`Missing ${selector}`);
         const sample = document.createElement('canvas');
         const n = src === layers[1] ? 256 : 96;
@@ -74,13 +75,15 @@ async function capture(pass) {
       return {samples,layers:layers.length};
     },{extra,editor,preview});
     if (editor) checkScene(layers, samples, id==='airflow');
+    else checkPixels(samples[0]);
     const {width,height} = page.viewportSize();
     const name = `${id}-${width}x${height}.png`;
     const png = await page.screenshot({animations:'disabled',caret:'hide'});
     // The part previews discard their WebGL buffer. Read the composited image instead.
-    if (preview) checkPixels(await page.evaluate(async ({preview,url}) => {
+    if (preview || !editor) checkPixels(await page.evaluate(async ({preview,url}) => {
       const img = new Image(); img.src = url; await img.decode();
-      const {x,y,width,height} = document.querySelector(preview).getBoundingClientRect();
+      const target = preview ? document.querySelector(preview) : document.querySelector('#explorer').shadowRoot.querySelector('#case');
+      const {x,y,width,height} = target.getBoundingClientRect();
       const sample = document.createElement('canvas');
       const ctx = sample.getContext('2d');
       ctx.drawImage(img,x+width*.2,y+height*.2,width*.6,height*.6,0,0,96,96);
@@ -99,7 +102,7 @@ async function capture(pass) {
       await page.goto(url('Start.html')+'?lang='+lang);
       await visible('[data-case="flagship"][aria-pressed="true"]');
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
-      await snap(`${id}-${lang}`);
+      await snap(`${id}-${lang}`,['#case']);
     }
     await size(1920,1080);
     await page.goto(url('PoyrazFlow.html')+'?lang=tr#metrics');
@@ -159,8 +162,13 @@ async function capture(pass) {
     await visible('#mountMode[aria-pressed="true"]');
     await snap('fan-mounts');
     for (const [slot,dir,label] of [['bottom_mid',1,'intake'],['rear',-1,'exhaust']]) {
-      await click(`[data-fan="${slot}"]`);
+      // The row's mouseenter highlights the rotor behind the modal. Activate
+      // by keyboard and keep the same scroll position for both directions.
+      const row = page.locator(`[data-fan="${slot}"]`);
+      await row.evaluate(el => el.focus({preventScroll:true}));
+      await page.keyboard.press('Enter');
       await visible(`[data-dir="${dir}"][aria-pressed="true"]`);
+      await page.locator('aside.left').evaluate(el => el.scrollTop = el.scrollHeight);
       await snap(`fan-${label}`);
       await click('#close');
     }
@@ -209,7 +217,18 @@ async function capture(pass) {
 try {
   console.log(channel, browser.version());
   const first = await capture(1), repeat = await capture(2);
-  for (const [name,png] of first) checkRepeat(name,png,repeat.get(name));
+  const mismatches = [];
+  for (const [name,png] of first) {
+    try { checkRepeat(name,png,repeat.get(name)); }
+    catch (error) {
+      mismatches.push(error.message);
+      const diagnostics = `${out}-differences`;
+      await mkdir(diagnostics,{recursive:true});
+      await writeFile(join(diagnostics,`first-${name}`),png,{flag:'wx'});
+      if (repeat.has(name)) await writeFile(join(diagnostics,`repeat-${name}`),repeat.get(name),{flag:'wx'});
+    }
+  }
+  assert.deepEqual(mismatches,[]);
   for (const [name,png] of first) await writeFile(join(out,name),png,{flag:'wx'});
   console.log(`${first.size} byte-identical pairs`);
 } finally { await browser.close(); }

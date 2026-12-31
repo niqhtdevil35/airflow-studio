@@ -41,5 +41,12 @@ jobs:
         run: |
           node --test portable/visualci.test.mjs
           node portable/visualci.mjs dist out/visualci chromium
+      - name: Save unstable pairs for diagnosis
+        if: failure() && hashFiles('out/visualci-differences/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unstable-pairs
+          path: out/visualci-differences/*.png
+          retention-days: 2
       # Only a complete, reproducible set is eligible for review. OIDC, no shared secret.
       - uses: DocSpring/visualci-action@v1
