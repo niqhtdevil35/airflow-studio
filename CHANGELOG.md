@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.0.0-rc.8 · Hardware Lab (prerelease candidate)
+## 8.0.0-rc.8 · Hardware Lab (prerelease, 2026-12-31)
 
 - Eight [showcase builds](docs/builds.md) with offline product renders, bilingual notes and regenerated fan-network samples. Flagship Gaming opens on first use. Existing drafts, reference URLs and archived catalog IDs remain available.
 - [GPU workshop](docs/hardware/README.md): bracket selection, kit stops, experimental tilt, per-fan glass gaps, obstruction and riser diagnostics. The detailed solvers reject unsupported bracket geometry. Physical clearances and thermal response remain unverified.
@@ -40,4 +40,4 @@
 
 ### Migration
 
-- Keep a V8 JSON backup, extract RC8 separately and import a copy. Review mounting warnings before export. To roll back, open the original backup in RC2. [Candidate notes](docs/rc8/release-notes.md).
+- Keep a V8 JSON backup, extract RC8 separately and import a copy. Review mounting warnings before export. To roll back, open the original backup in RC2. [Release notes](docs/rc8/release-notes.md).

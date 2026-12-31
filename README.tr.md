@@ -2,11 +2,11 @@
 
 Fanların yerini değiştirin, hava akışını 3B kasada izleyin ve iki düzeni tarayıcıda veya çevrimdışı olarak yan yana karşılaştırın.
 
-**[Canlı dene](https://niqhtdevil35.github.io/airflow-studio/?lang=tr)** · [Windows](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [Çevrimdışı Web](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [English](README.md) · [Sürüm notları](docs/rc8/release-notes.md)
+**[Canlı dene](https://niqhtdevil35.github.io/airflow-studio/?lang=tr)** · [Windows](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Windows.zip) · [Çevrimdışı Web](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Web.zip) · [English](README.md) · [Sürüm notları](docs/rc8/release-notes.md)
 
-![RC8 önizlemesi: RTX 5090 FE takılı O11D EVO RGB kasasında temsili hava akışı](docs/rc8/tour/hero.webp)
+![RC8: RTX 5090 FE takılı O11D EVO RGB kasasında temsili hava akışı](docs/rc8/tour/hero.webp)
 
-**Hardware Lab, RC8 üzerine kurulu bir önizlemedir.** Canlı galeri ve yayımlanmış indirmeler RC2'dir. [Önizlemeyi derleyerek](studio8/README.md) çift fanlı masaüstü kartından profesyonel iş istasyonuna uzanan sekiz yeni sistemi açabilirsiniz. [Sistemler](docs/builds.md) · [RC8 karşılaştırma videosu](docs/rc8/compare.mp4)
+**RC8 ön sürümünde Hardware Lab’i deneyin.** Kompakt masaüstünden profesyonel iş istasyonuna kadar sekiz yeni sistemi inceleyin. [Dikey GPU sistemini açın](https://niqhtdevil35.github.io/airflow-studio/?lang=tr#build/vertical/1450) · [Sistemler](docs/builds.md) · [10 saniyelik tur](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8.mp4)
 
 ## Arka fanı yavaşlatınca ne değişiyor?
 
@@ -51,7 +51,7 @@ APNX V2’de iki disk düz izdüşümde kesişiyor. Modelde aralarında 40 mm bo
 
 Arşivin tamamını çıkarıp `Start.html` dosyasını Chrome veya Edge’de açın. Galeri iki dilli, düzenleyici ağırlıklı olarak Türkçedir. Windows’ta sensör izlemek için isteğe bağlı imzasız başlatıcı bulunur. Geçişten önce **Profiller → V8 JSON indir** ile yedek alın.
 
-**Yayımlanmış RC2:** [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [SHA-256](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/SHA256SUMS.txt) · [PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8.mp4)
+**RC8 ön sürümü:** [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Web.zip) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Windows.zip) · [SHA-256](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/SHA256SUMS.txt) · [PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8.mp4)
 
 **Hardware Lab:** [Derleme ve test](studio8/README.md) · [Galeri](docs/builds.md) · [30 profil](studio8/profiles/) · [Değişiklikler](CHANGELOG.md) · [Katkı](CONTRIBUTING.md) · [Güvenlik](SECURITY.md)
 

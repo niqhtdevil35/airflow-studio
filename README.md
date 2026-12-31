@@ -2,11 +2,11 @@
 
 Move fans inside a 3D PC case and compare two airflow layouts side by side, in your browser or offline.
 
-**[Try it live](https://niqhtdevil35.github.io/airflow-studio/?lang=en)** · [Windows](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [Offline Web](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [Türkçe](README.tr.md) · [Release notes](docs/rc8/release-notes.md)
+**[Try it live](https://niqhtdevil35.github.io/airflow-studio/?lang=en)** · [Windows](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Windows.zip) · [Offline Web](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Web.zip) · [Türkçe](README.tr.md) · [Release notes](docs/rc8/release-notes.md)
 
-![RC8 preview: simulated airflow through an O11D EVO RGB with an RTX 5090 FE](docs/rc8/tour/hero.webp)
+![RC8: simulated airflow through an O11D EVO RGB with an RTX 5090 FE](docs/rc8/tour/hero.webp)
 
-**Hardware Lab is a preview built on RC8.** The live gallery and published downloads are RC2. [Build the preview](studio8/README.md) to open eight new systems, from a compact dual-fan desktop card to a professional workstation. [Browse the builds](docs/builds.md) · [RC8 comparison video](docs/rc8/compare.mp4)
+**Hardware Lab is available in the RC8 prerelease.** Explore eight new systems, from a compact desktop to a professional workstation. [Open the vertical GPU build](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/vertical/1450) · [Browse the builds](docs/builds.md) · [10-second tour](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8.mp4)
 
 ## What happens when you slow down one case fan?
 
@@ -51,7 +51,7 @@ On APNX V2, two fan disks overlap in a flat projection but have a 40 mm gap in t
 
 Extract the whole archive and open `Start.html` in Chrome or Edge. The gallery is bilingual. The editor is mainly Turkish. Windows adds an optional unsigned launcher for sensor monitoring. Export **Profiller → V8 JSON indir** before switching versions.
 
-**Published RC2:** [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [SHA-256](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/SHA256SUMS.txt) · [Turkish PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8.mp4)
+**RC8 prerelease:** [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Web.zip) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Windows.zip) · [SHA-256](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/SHA256SUMS.txt) · [Turkish PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8.mp4)
 
 **Hardware Lab:** [Build and test](studio8/README.md) · [Gallery](docs/builds.md) · [30 profiles](studio8/profiles/) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 

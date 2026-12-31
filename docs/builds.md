@@ -4,7 +4,7 @@
 
 Start with [Flagship Gaming](rc8/tour/editor.webp), try the 4000D desktop, then inspect the [vertical GPU](rc8/tour/workshop.webp). Flagship Gaming and Vertical Gallery use a 646.67 W example load. The separate `o11d` reference below uses 510 W. The network estimates do not resolve bracket airflow. Check the cable path, side panel and mounting points on the actual hardware.
 
-[Build the candidate](../studio8/README.md) and open `Start.html`. The links below open the corresponding profile JSON in this repository. To open a preset locally, append its `#build/…` fragment to `Start.html?lang=en`. These presets are absent from the published RC2 gallery. [Images and workshop](hardware/README.md) · [Component sources and limits](hardware/catalog.md)
+Open the [live gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) or extract the Web ZIP and open `Start.html`. The links below open the corresponding profile JSON in this repository. To open a preset locally, append its `#build/…` fragment to `Start.html?lang=en`. [Images and workshop](hardware/README.md) · [Component sources and limits](hardware/catalog.md)
 
 | Profile | CPU · GPU | Rear RPM → 950 | Total exhaust (Portable estimate) |
 |---|---|---:|---:|
@@ -21,9 +21,9 @@ The fan network uses the same case and fans for Flagship and Vertical. Their tot
 
 ## Reference experiments
 
-The links below target RC2. In the [RC8 preview](rc8/release-notes.md), choose **Compare two layouts** at 1450 RPM to see the 950 RPM slice at the same depth.
+In the [RC8 prerelease](rc8/release-notes.md), choose **Compare two layouts** at 1450 RPM to see the 950 RPM slice at the same depth.
 
-[Open the gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) · [Downloads](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2) · [Türkçe](guide.md) · [Source](../studio8/)
+[Open the gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) · [Downloads](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.8) · [Türkçe](guide.md) · [Source](../studio8/)
 
 Pick a case below. Each link opens a starting layout at its original rear fan speed. The gallery and editor use the same Portable model. The editor has additional controls for individual fans, components, loads and placement.
 

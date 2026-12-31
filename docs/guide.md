@@ -1,8 +1,8 @@
 # Poyraz Flow 8 · Resimli kullanım kılavuzu
 
-**8.0.0-rc.8 · Hardware Lab** — [GPU montaj atölyesi](hardware/README.md). Aşağıdaki canlı bağlantılar ve indirmeler henüz RC2 içindir. RC8 için [derleme adımları](../studio8/README.md).
+**8.0.0-rc.8 · Hardware Lab ön sürümü** — [GPU montaj atölyesi](hardware/README.md) · [Derleme adımları](../studio8/README.md)
 
-[Tarayıcıda dene](https://niqhtdevil35.github.io/airflow-studio/?lang=tr) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8.mp4) · [English](builds.md)
+[Tarayıcıda dene](https://niqhtdevil35.github.io/airflow-studio/?lang=tr) · [Windows ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Windows.zip) · [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Web.zip) · [PDF](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-TR.pdf) · [Video](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8.mp4) · [English](builds.md)
 
 ## 1. Bir kasa seçin
 
