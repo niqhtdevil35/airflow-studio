@@ -48,9 +48,11 @@ jobs:
           registry=https://npm.pkg.github.com
           name=$(jq -r .name package.json)
           version=$(jq -r .version package.json)
-          npm view "$name" versions --json --registry="$registry" --prefer-online > ../versions.json
+          npm view "$name@rc" versions --json --registry="$registry" --prefer-online > ../versions.json
           jq -e 'type == "array"' ../versions.json
           if ! jq -e --arg v "$version" 'index($v) != null' ../versions.json; then
+            npm view "$name@rc" version --json --registry="$registry" --prefer-online > ../current.json
+            python -B ../portable/release.py channel ../current.json
             npm publish --ignore-scripts --tag rc --registry="$registry"
           fi
       - name: Download and verify the published version with a fresh cache

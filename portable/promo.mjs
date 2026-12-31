@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import pkg from './package.json' with {type:'json'};
+import {exportStyle} from './export-style.mjs';
 
 const [root,out,hero='flagship',camera='product',lang='tr',lighting='product',version=pkg.version]=process.argv.slice(2);
 assert.equal(version,pkg.version);
@@ -32,6 +33,7 @@ async function snap(name){
 }
 async function download(name,id){
   await ready();await record(name);
+  records[name].style=exportStyle(id,records[name].style);
   const [file]=await Promise.all([p.waitForEvent('download'),p.locator(id).evaluate(b=>b.click())]);
   await file.saveAs(join(out,name+'.png'));
 }

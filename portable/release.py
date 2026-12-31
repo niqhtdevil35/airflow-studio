@@ -33,6 +33,14 @@ def identity(repo, tag, prerelease, draft):
     require(lock['packages']['']['devDependencies'] == PKG['devDependencies'], 'Stale dependencies')
 
 
+def check_channel(current, candidate=VERSION):
+    def order(value):
+        match = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)-rc\.([1-9]\d*)',value)
+        require(match, 'Unknown registry channel version')
+        return tuple(map(int,match.groups()))
+    require(order(current)<=order(candidate),'Refusing to roll back the rc tag')
+
+
 def members(windows):
     profiles = {'profiles/'+p.name for p in (ROOT/'studio8/profiles').glob('*.json')}
     return profiles | {'LICENSE','NOTICE.md','README.md','Start.html','PoyrazFlow.html', PDF} | (
@@ -118,13 +126,15 @@ def archives(dist, out, pack):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['check','pack','verify','event','web'])
+    parser.add_argument('action', choices=['check','pack','verify','event','web','channel'])
     parser.add_argument('dist',type=Path)
     parser.add_argument('output',type=Path,nargs='?')
     parser.add_argument('--public',default=(ROOT/'docs/public-version.txt').read_text().strip())
     parser.add_argument('--windows',action='store_true')
     args = parser.parse_args()
-    if args.action == 'event':
+    if args.action == 'channel':
+        check_channel(json.loads(args.dist.read_bytes()))
+    elif args.action == 'event':
         import os
         event = json.loads(args.dist.read_bytes())
         identity(os.environ['GITHUB_REPOSITORY'],event['tagName'],event['isPrerelease'],event['isDraft'])

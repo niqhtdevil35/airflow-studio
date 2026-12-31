@@ -3,6 +3,13 @@ from portable import release as r
 
 
 class ReleaseChecks(unittest.TestCase):
+    def test_delayed_publish(self):
+        for current in ['8.0.0-rc.9','8.0.0-rc.10','8.1.0-rc.1','latest']:
+            with self.assertRaises(ValueError):
+                r.check_channel(current,'8.0.0-rc.8')
+        r.check_channel('8.0.0-rc.8','8.0.0-rc.10')
+        r.check_channel(r.VERSION,r.VERSION)
+
     def test_mismatched_release(self):
         args = dict(repo=r.REPO, tag='v'+r.VERSION, prerelease=True, draft=False)
         r.identity(**args)

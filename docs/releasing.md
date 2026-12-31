@@ -11,6 +11,9 @@ Read-only, also used for empty or invalid arguments. Load release-inventory. Ver
 Run check first. Load product-copy and release-packaging. Isolate work in a clean branch and use fresh directories. Install the locked dependencies from `.github/workflows/checks.yml`. Run every applicable step, including archive replay, plus `python -B portable/build.py BUILD --windows --test` on Windows. Use `node portable/check.mjs BUILD`, `node portable/check-lab.mjs BUILD`, `node portable/check-pages.mjs BUILD` and `node portable/visualci.mjs BUILD SNAPSHOTS chrome`. Run `/audit-showcase` and `/capture-showcase` only with the new build in the isolated checkout's `dist`. Inspect actual Chrome captures for privacy and fit. No personal telemetry or vendor CAD in Portable.
 
 ```sh
+python -m pip install --only-binary=:all: -r portable/media-requirements.txt
+python -B -m unittest tools.test_plates tools.test_release
+node --test portable/promo.test.mjs
 node portable/promo.mjs BUILD MEDIA flagship product tr product 8.0.0-rc.8
 ffmpeg -v error -framerate 12 -i MEDIA/frames/%03d.jpg -an -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart MEDIA/Poyraz-Flow-8.mp4
 python -B portable/plates.py MEDIA ART C:/Windows/Fonts/segoeuib.ttf
