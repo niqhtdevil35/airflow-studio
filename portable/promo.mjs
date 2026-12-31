@@ -47,10 +47,11 @@ async function load(id){
 try{
   await p.addInitScript(()=>{let seed=771992;Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)});
   for(const file of ['Start.html','PoyrazFlow.html'])assert.ok((await readFile(join(root,file),'utf8')).includes(version));
-  await p.setViewportSize({width:1500,height:1410});
+  await p.setViewportSize({width:1500,height:1360});
   await p.goto(pathToFileURL(join(root,'Start.html')).href+'?lang='+lang+'#build/'+hero+'/1450');
   await p.locator(`[data-case="${hero}"][aria-pressed=true]`).waitFor();await snap('gallery');
   await click('[data-case="o11d"]');profile='o11d';
+  await p.setViewportSize({width:1500,height:1300});
   for(const rpm of [1450,950]){
     if(rpm===950)await click('#target');
     console.log(rpm,await p.locator('.metrics strong').allTextContents());await snap('rpm'+rpm);
@@ -67,7 +68,9 @@ try{
   await p.setViewportSize({width:1920,height:1080});
   await load('o11d');await click('#profiles');await snap('profiles');await click('#close');
   await click('#mountMode');await snap('mount');await click('[data-fan=rear]');
+  await p.setViewportSize({width:1600,height:1550});
   await click('#operatingPoint summary');await snap('point');await click('#operatingPoint summary');
+  await p.setViewportSize({width:1920,height:1080});
   await p.locator('#mountDetails summary').press('Enter');await p.fill('#delta0','20');await snap('limit');
   await p.keyboard.press('Escape');await p.selectOption('#sceneStyle','flow');await click('[data-mode=flow]');
   await p.setViewportSize({width:1600,height:900});await ready();

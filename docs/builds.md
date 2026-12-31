@@ -1,27 +1,27 @@
 # Poyraz Flow · Hardware Lab and reference builds
 
-## Hardware Lab · 8.0.0-rc.8
+## Hardware Lab · 8.0.0-rc.9
 
-Start with [Flagship Gaming](rc8/tour/editor.webp), try the 4000D desktop, then inspect the [vertical GPU](rc8/tour/workshop.webp). Flagship Gaming and Vertical Gallery use a 646.67 W example load. The separate `o11d` reference below uses 510 W. The network estimates do not resolve bracket airflow. Check the cable path, side panel and mounting points on the actual hardware.
+Start with [Flagship Gaming](rc9/tour/editor.webp), try the 4000D desktop, then inspect the [vertical GPU](rc9/tour/workshop.webp). Flagship Gaming and Vertical Gallery use a 646.67 W example load. The separate `o11d` reference below uses 510 W. The network estimates do not resolve bracket airflow. Check the cable path, side panel and mounting points on the actual hardware.
 
-Open the [live gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) or extract the Web ZIP and open `Start.html`. The links below open the corresponding profile JSON in this repository. To open a preset locally, append its `#build/…` fragment to `Start.html?lang=en`. [Images and workshop](hardware/README.md) · [Component sources and limits](hardware/catalog.md)
+Open the [live gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) or extract the Web ZIP and open `Start.html`. Select a build below to open it in the gallery. The [profile JSON files](../studio8/profiles/) are also available separately. To open a preset locally, append its `#build/…` fragment to `Start.html?lang=en`. [Images and workshop](hardware/README.md) · [Component sources and limits](hardware/catalog.md)
 
 | Profile | CPU · GPU | Rear RPM → 950 | Total exhaust (Portable estimate) |
 |---|---|---:|---:|
-| [Flagship Gaming](../studio8/profiles/flagship.json#build/flagship/1450) | 9800X3D · RTX 5090 FE | 1450 | 81.0 → 72.8 CFM |
-| [Collector Edition](../studio8/profiles/collector.json#build/collector/1450) | 9800X3D · Astral RTX 5090 OC | 1450 | 80.8 → 72.4 CFM |
-| [Pro Workstation](../studio8/profiles/pro.json#build/pro/1450) | 9950X · RTX PRO 6000 Blackwell | 1450 | 80.8 → 72.4 CFM |
-| [Popular Desktop](../studio8/profiles/desktop.json#build/desktop/1450) | 9600X · Dual RTX 4060 OC | 1450 | 34.4 → 23.4 CFM |
-| [Radeon Showcase](../studio8/profiles/radeon.json#build/radeon/1450) | 9800X3D · PULSE RX 9070 XT | 1450 | 26.9 → 18.5 CFM |
-| [Intel Performance](../studio8/profiles/intel.json#build/intel/1450) | Ultra 9 285K · RTX 5080 FE | 1450 | 81.0 → 72.8 CFM |
-| [Vertical Gallery](../studio8/profiles/vertical.json#build/vertical/1450) | 9800X3D · RTX 5090 FE · VG4v4 | 1450 | 81.0 → 72.8 CFM |
-| [Airflow Lab](../studio8/profiles/airlab.json#build/airlab/1100) | 9600X · PULSE RX 9070 XT | 1100 | 77.6 → 75.0 CFM |
+| [Flagship Gaming](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/flagship/1450) | 9800X3D · RTX 5090 FE | 1450 | 81.0 → 72.8 CFM |
+| [Collector Edition](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/collector/1450) | 9800X3D · Astral RTX 5090 OC | 1450 | 80.8 → 72.4 CFM |
+| [Pro Workstation](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/pro/1450) | 9950X · RTX PRO 6000 Blackwell | 1450 | 80.8 → 72.4 CFM |
+| [Popular Desktop](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/desktop/1450) | 9600X · Dual RTX 4060 OC | 1450 | 34.4 → 23.4 CFM |
+| [Radeon Showcase](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/radeon/1450) | 9800X3D · PULSE RX 9070 XT | 1450 | 26.9 → 18.5 CFM |
+| [Intel Performance](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/intel/1450) | Ultra 9 285K · RTX 5080 FE | 1450 | 81.0 → 72.8 CFM |
+| [Vertical Gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/vertical/1450) | 9800X3D · RTX 5090 FE · VG4v4 | 1450 | 81.0 → 72.8 CFM |
+| [Airflow Lab](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/airlab/1100) | 9600X · PULSE RX 9070 XT | 1100 | 77.6 → 75.0 CFM |
 
 The fan network uses the same case and fans for Flagship and Vertical. Their total exhaust agrees by construction. Compare local clearance in the [mount study](hardware/mounts.md). Airflow Lab keeps the forward roof slot empty to stay within ten fans.
 
 ## Reference experiments
 
-In the [RC8 prerelease](rc8/release-notes.md), choose **Compare two layouts** at 1450 RPM to see the 950 RPM slice at the same depth.
+In [RC9](rc9/release-notes.md), choose **Compare two layouts** at 1450 RPM to see the 950 RPM slice at the same depth.
 
 [Open the gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) · [Downloads](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.8) · [Türkçe](guide.md) · [Source](../studio8/)
 
@@ -51,7 +51,7 @@ Pick a case below. Each link opens a starting layout at its original rear fan sp
 
 The [O11D EVO RGB specification](https://lian-li.com/product/o11d-evo-rgb/) lists three lower mounts. Our example uses three 120 mm intakes at 1,300 RPM. Keep the rear fan at 1,450 RPM and select **Remove center fan**. Estimated total intake falls from 118.7 to 98.9 CFM. [Open the two-fan variant](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450/mid-0) and select **Add center fan** to reverse the experiment.
 
-The count shows fans in this example versus available positions at the selected diameter. The O11D, H7 Flow, Flux Pro and APNX V2 examples offer a center control. The Flux Pro control is on the PSU shroud, where a fan can recirculate air inside the case. Other presets omit that control. Check the manufacturer's manual for included fans, bracket positions, GPU cable clearance and other restrictions. The default cable is illustrative.
+The count shows fans in this example versus available positions at the selected diameter. Four references (O11D, H7 Flow, Flux Pro and APNX V2) and seven showcase builds offer a center control. The Flux Pro control is on the PSU shroud, where a fan can recirculate air inside the case. Other presets omit that control. Check the manufacturer's manual for included fans, bracket positions, GPU cable clearance and other restrictions. The default cable is illustrative.
 
 **If a custom power lead blocks a fan:** open **Dijital ikiz → Kablo ve hortum**. Move the cable waypoint, select **Profile uygula**, then retry **+ Orta fanı tak**. Hiding the cable layer leaves its route unchanged. On the [LANCOOL 217](https://lian-li.com/product/lancool-217/), the shroud has three positions and comes with two fans. The [Vision-M](https://lian-li.com/product/o11-vision-m/) calls for routing above the GPU when lower fans are installed.
 

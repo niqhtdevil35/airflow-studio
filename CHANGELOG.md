@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.0.0-rc.9 · Fan mounting surfaces
+
+- Fan frames now sit on shared panels in the simplified 3D cases. Remove the center intake in the O11D example to see the continuous tray. Fan positions, saved layouts and solver inputs are unchanged.
+- Refreshed the gallery and [illustrated guide](docs/guide.md). The gallery now reads both group names in the selected language and links directly to the release checksums.
+- Added seven geometry regression tests and checks for stale capture versions and video sizes. See the [release notes and limits](docs/rc9/release-notes.md).
+
 ## 8.0.0-rc.8 · Hardware Lab (prerelease, 2026-12-31)
 
 - Eight [showcase builds](docs/builds.md) with offline product renders, bilingual notes and regenerated fan-network samples. Flagship Gaming opens on first use. Existing drafts, reference URLs and archived catalog IDs remain available.

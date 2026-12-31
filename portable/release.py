@@ -15,6 +15,7 @@ PDF, VIDEO = BASE+'-TR.pdf', BASE+'.mp4'
 ZIPS = [BASE+'-Web.zip', BASE+'-Windows.zip']
 ASSETS = [*ZIPS, PDF, VIDEO]
 SUMS = 'SHA256SUMS.txt'
+TOUR = ROOT/'docs'/('rc'+VERSION.rsplit('.',1)[-1])/'tour'
 
 
 def require(ok, message):
@@ -71,6 +72,17 @@ def page_check(text):
             'Missing or incomplete RC page')
 
 
+def check_media(records, video_size=None):
+    names = [item['file'] for item in records]
+    require(names.count(VIDEO) == 1 and len(names) == len(set(names)), 'Missing video or duplicate media')
+    for item in records:
+        require(item['version'] == VERSION, 'Stale media version')
+        name = item['file']
+        require(Path(name).name == name, 'Invalid media path')
+        size = video_size if name == VIDEO else (TOUR/name).stat().st_size
+        require(size is None or size == item['bytes'], 'Changed media: '+name)
+
+
 def check(dist, public, windows=False):
     identity(REPO,'v'+VERSION,True,False)
     for name in ['README.md','README.tr.md']:
@@ -78,9 +90,10 @@ def check(dist, public, windows=False):
         copy_check(body, public)
         for asset in ZIPS+[SUMS]:
             require(f'/releases/download/v{public}/{asset})' in body, 'Missing '+asset)
-    for item in json.loads((ROOT/'docs/rc8/tour/media.json').read_bytes()):
-        if item['file'] != VIDEO:
-            require((ROOT/'docs/rc8/tour'/item['file']).stat().st_size == item['bytes'], 'Changed media')
+    records = json.loads((TOUR/'media.json').read_bytes())
+    check_media(records)
+    require({i['file'] for i in records} == {VIDEO} | {p.name for p in TOUR.iterdir() if p.suffix in ('.webp','.png')},
+            'Incomplete media inventory')
     for name in ['Start.html','PoyrazFlow.html','README.md']:
         text = (dist/name).read_text('utf8')
         require(VERSION in text, 'Wrong version in '+name)
@@ -104,6 +117,7 @@ def payload(dist, out, name):
 
 
 def archives(dist, out, pack):
+    check_media(json.loads((TOUR/'media.json').read_bytes()), (out/VIDEO).stat().st_size)
     require((out/PDF).read_bytes().startswith(b'%PDF') and (out/VIDEO).read_bytes()[4:8] == b'ftyp', 'Missing guide or video')
     if pack:
         require(not any((out/n).exists() for n in ZIPS+[SUMS]), 'Use a fresh output directory')

@@ -3,6 +3,14 @@ from portable import release as r
 
 
 class ReleaseChecks(unittest.TestCase):
+    def test_media_identity(self):
+        records = [dict(file=r.VIDEO, version=r.VERSION, bytes=123)]
+        r.check_media(records, 123)
+        for invalid in [[], records * 2, [records[0] | dict(version='old')],
+                        [records[0] | dict(bytes=124)]]:
+            with self.assertRaises(ValueError):
+                r.check_media(invalid, 123)
+
     def test_delayed_publish(self):
         for current in ['8.0.0-rc.9','8.0.0-rc.10','8.1.0-rc.1','latest']:
             with self.assertRaises(ValueError):

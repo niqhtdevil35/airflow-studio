@@ -14,7 +14,7 @@ Run check first. Load product-copy and release-packaging. Isolate work in a clea
 python -m pip install --only-binary=:all: -r portable/media-requirements.txt
 python -B -m unittest tools.test_plates tools.test_release
 node --test portable/promo.test.mjs
-node portable/promo.mjs BUILD MEDIA flagship product tr product 8.0.0-rc.8
+node portable/promo.mjs BUILD MEDIA flagship product tr product
 ffmpeg -v error -framerate 12 -i MEDIA/frames/%03d.jpg -an -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart MEDIA/Poyraz-Flow-8.mp4
 python -B portable/plates.py MEDIA ART C:/Windows/Fonts/segoeuib.ttf
 node portable/guide.mjs MEDIA/Poyraz-Flow-8-TR.pdf

@@ -1,6 +1,6 @@
-# RC8 görsel regresyon testleri
+# Poyraz Flow görsel regresyon testleri
 
-`ci/rc8-visualci` dalının tabanı Hardware Lab `397b712`. [Proje](https://app.visualci.com/niqhtdevil35/airflow-studio) mevcut GitHub App bağlantısını kullanır. `RC8 visual tests` her PR güncellemesinde ve `main` push'unda çalışır. `Studio checks` ve yayın işleri bağımsız kalır.
+`ci/rc8-visualci` dalının tabanı Hardware Lab `397b712`. [Proje](https://app.visualci.com/niqhtdevil35/airflow-studio) mevcut GitHub App bağlantısını kullanır. `Poyraz Flow visual tests` her PR güncellemesinde ve `main` push'unda çalışır. `Studio checks` ve yayın işleri bağımsız kalır.
 
 ## Yerel tekrar
 

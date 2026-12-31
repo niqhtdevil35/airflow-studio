@@ -1,0 +1,288 @@
+[
+  {
+    "profile": "flagship",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "product",
+    "file": "product.webp",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 170038,
+    "use": "Cover A",
+    "lighting": "product"
+  },
+  {
+    "profile": "flagship",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "flow",
+    "file": "flow.webp",
+    "width": 2560,
+    "height": 1440,
+    "bytes": 236372,
+    "use": "Cover B",
+    "lighting": "flow"
+  },
+  {
+    "profile": "flagship",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "flow",
+    "file": "hero.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 117362,
+    "use": "README and release",
+    "lighting": "flow"
+  },
+  {
+    "profile": "flagship",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "product",
+    "file": "social.png",
+    "width": 1280,
+    "height": 640,
+    "bytes": 267261,
+    "use": "GitHub social preview",
+    "lighting": "product"
+  },
+  {
+    "profile": "vertical",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "product",
+    "file": "orientation.webp",
+    "width": 1920,
+    "height": 900,
+    "bytes": 123742,
+    "use": "flagship (left) / vertical (right), same camera",
+    "lighting": "product"
+  },
+  {
+    "profile": "vertical",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": "workshop rear",
+    "style": "product",
+    "file": "bracket.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 65230,
+    "use": "Guide and product gallery",
+    "lighting": "workshop"
+  },
+  {
+    "profile": "flagship",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "product",
+    "file": "editor.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 142242,
+    "use": "Guide and product gallery",
+    "lighting": "product"
+  },
+  {
+    "profile": "flagship",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": "gallery",
+    "style": "gallery",
+    "file": "gallery.webp",
+    "width": 1500,
+    "height": 1360,
+    "bytes": 145698,
+    "use": "Guide and product gallery",
+    "lighting": "gallery"
+  },
+  {
+    "profile": "o11d",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": "gallery",
+    "style": "gallery",
+    "file": "rpm950.webp",
+    "width": 1500,
+    "height": 1300,
+    "bytes": 138464,
+    "use": "Guide and product gallery",
+    "lighting": "gallery"
+  },
+  {
+    "profile": "o11d",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "product",
+    "file": "profiles.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 28946,
+    "use": "Guide and product gallery",
+    "lighting": "product"
+  },
+  {
+    "profile": "o11d",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "mount",
+    "file": "mount.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 149468,
+    "use": "Guide and product gallery",
+    "lighting": "mount"
+  },
+  {
+    "profile": "o11d",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "mount",
+    "file": "limit.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 54280,
+    "use": "Guide and product gallery",
+    "lighting": "mount"
+  },
+  {
+    "profile": "vertical",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": "workshop preview",
+    "style": "product",
+    "file": "workshop.webp",
+    "width": 1600,
+    "height": 1650,
+    "bytes": 75918,
+    "use": "Guide and product gallery",
+    "lighting": "workshop"
+  },
+  {
+    "profile": "vertical",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": "workshop preview",
+    "style": "product",
+    "file": "glass.webp",
+    "width": 1600,
+    "height": 1650,
+    "bytes": 79976,
+    "use": "Guide and product gallery",
+    "lighting": "workshop"
+  },
+  {
+    "profile": "o11d",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "mount",
+    "file": "point.webp",
+    "width": 1600,
+    "height": 1550,
+    "bytes": 61600,
+    "use": "Guide and product gallery",
+    "lighting": "mount"
+  },
+  {
+    "profile": "o11d",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "flow",
+    "file": "pair.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 55876,
+    "use": "Guide and product gallery",
+    "lighting": "flow"
+  },
+  {
+    "profile": "o11d",
+    "version": "8.0.0-rc.9",
+    "lang": "tr",
+    "seed": 771992,
+    "camera": {
+      "yaw": 0.49,
+      "pitch": 0.235,
+      "zoom": 1
+    },
+    "style": "flow",
+    "file": "Poyraz-Flow-8.mp4",
+    "width": 1600,
+    "height": 900,
+    "bytes": 2045074,
+    "use": "Release; 12 fps, 10 s, orbit to A/B",
+    "lighting": "flow"
+  }
+]
