@@ -100,12 +100,16 @@ async function capture(pass) {
 
   try {
     for (const [width,height,lang,id] of [[1366,768,'tr','home'],[390,844,'tr','phone'],[768,1024,'en','tablet']]) {
+      // Resize an empty document so the previous gallery cannot paint
+      // its controls at the next viewport size during navigation.
+      await page.goto('about:blank');
       await size(width,height);
       await page.goto(url('Start.html')+'?lang='+lang);
       await visible('[data-case="flagship"][aria-pressed="true"]');
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       await snap(`${id}-${lang}`,['#case']);
     }
+    await page.goto('about:blank');
     await size(1920,1080);
     await page.goto(url('PoyrazFlow.html')+'?lang=tr#metrics');
     await page.waitForFunction(() => window.sceneResources?.()?.triangles > 0);
