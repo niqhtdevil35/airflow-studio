@@ -65,4 +65,9 @@ for key in ('bracket','editor','gallery','rpm950','profiles','mount','limit','wo
     save(key,im.convert('RGB'),key+'.webp','Guide and product gallery')
 inventory.append(dict(meta['tour'],file='Poyraz-Flow-8.mp4',width=1600,height=900,
                       bytes=(src/'Poyraz-Flow-8.mp4').stat().st_size,use='Release; 12 fps, 10 s, orbit to A/B'))
-(dest/'media.json').write_text(json.dumps(inventory,indent=2)+'\n',encoding='utf8')
+for record in inventory:
+    record['lighting'] = record['style']
+    if record['file'] in ('workshop.webp','glass.webp','bracket.webp'):
+        record['camera'] = 'workshop rear' if record['file']=='bracket.webp' else 'workshop preview'
+        record['lighting'] = 'workshop'
+(dest/'media.json').write_text(json.dumps(inventory,indent=2)+'\n',encoding='utf8',newline='\n')

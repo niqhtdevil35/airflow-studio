@@ -1,6 +1,8 @@
 # Poyraz Flow · Hardware Lab and reference builds
 
-## Hardware Lab preview
+## Hardware Lab · 8.0.0-rc.8
+
+Start with [Flagship Gaming](rc8/tour/editor.webp), try the 4000D desktop, then inspect the [vertical GPU](rc8/tour/workshop.webp). Flagship Gaming and Vertical Gallery use a 646.67 W example load. The separate `o11d` reference below uses 510 W. The network estimates do not resolve bracket airflow. Check the cable path, side panel and mounting points on the actual hardware.
 
 [Build the candidate](../studio8/README.md) and open `Start.html`. The links below open the corresponding profile JSON in this repository. To open a preset locally, append its `#build/…` fragment to `Start.html?lang=en`. These presets are absent from the published RC2 gallery. [Images and workshop](hardware/README.md) · [Component sources and limits](hardware/catalog.md)
 

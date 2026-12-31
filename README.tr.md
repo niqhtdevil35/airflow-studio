@@ -1,24 +1,18 @@
 # Poyraz Flow
 
-3B kasaya fan yerleştirin, iki düzenin hava akışını karşılaştırın ve her sonucun hangi tahmine, çözüme veya ölçüme dayandığını görün.
+Fanların yerini değiştirin, hava akışını 3B kasada izleyin ve iki düzeni tarayıcıda veya çevrimdışı olarak yan yana karşılaştırın.
 
-**[O11D’yi tarayıcıda aç](https://niqhtdevil35.github.io/airflow-studio/?lang=tr#build/o11d/1450)** · **[RC2’yi indir](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2)** · [Resimli kılavuz](docs/guide.md) · [English](README.md)
+**[Canlı dene](https://niqhtdevil35.github.io/airflow-studio/?lang=tr)** · [Windows](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [Çevrimdışı Web](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [English](README.md) · [Sürüm notları](docs/rc8/release-notes.md)
 
-![Hardware Lab editöründe O11D EVO RGB ve RTX 5090 Founders Edition](docs/hardware/images/cover.webp)
+![RC8 önizlemesi: RTX 5090 FE takılı O11D EVO RGB kasasında temsili hava akışı](docs/rc8/tour/hero.webp)
 
 **Hardware Lab, RC8 üzerine kurulu bir önizlemedir.** Canlı galeri ve yayımlanmış indirmeler RC2'dir. [Önizlemeyi derleyerek](studio8/README.md) çift fanlı masaüstü kartından profesyonel iş istasyonuna uzanan sekiz yeni sistemi açabilirsiniz. [Sistemler](docs/builds.md) · [RC8 karşılaştırma videosu](docs/rc8/compare.mp4)
 
-## GPU fanlarıyla cam arasında ne kadar boşluk var?
+## Arka fanı yavaşlatınca ne değişiyor?
 
-![Aynı kamerayla yatay ve VG4v4 dikey montaj: O11D ve RTX 5090 FE](docs/hardware/images/pair.webp)
-
-**GPU · Montaj biçimi** bölümünden braket seçin veya deneysel eğimi önizleyin. İlk sistemde deneysel braketi 24 mm içeri almak en dar cam aralığını 18,16 mm’den 42,16 mm’ye çıkarıyor. Aynı derinlikte 10° eğimle 19,97 mm kalıyor. En dar nokta fanın kenarına kayıyor. Bu değerler tahminidir. Ankrajları ve kablo bükümünü fiziksel olarak kontrol edin. Bu montajlarda ayrıntılı CFD kapalıdır.
-
-[Atölye ve görüntüler](docs/hardware/README.md) · [Üretici ölçüleri](docs/hardware/catalog.md) · [Kaynaklar ve yöntemler](docs/hardware/sources.md) · [RC8 referans galerisi](docs/rc8/gallery.md)
-
-## Arka fan yavaşlayınca ne değişiyor?
-
-[O11D EVO RGB](https://niqhtdevil35.github.io/airflow-studio/?lang=tr#build/o11d/1450) örneğinde **950 RPM dene** seçeneğini kullanın. Yalnızca modeldeki arka fan ayarı değişir. Bilgisayarınızın fan devrine müdahale edilmez.
+1. [O11D referans deneyini 1450 RPM’de açın](https://niqhtdevil35.github.io/airflow-studio/?lang=tr#build/o11d/1450).
+2. **950 RPM dene** düğmesine basın. Yalnızca modeldeki arka fanın devri değişir.
+3. Arka fanın ve tüm egzoz fanlarının debilerini karşılaştırın. CFM, dakikadaki hava hacmini fit küp cinsinden gösterir.
 
 | Arka fan | Arka egzoz | Toplam fan egzozu | Kasa basıncı | Karışık çıkış |
 |---|---:|---:|---:|---:|
@@ -27,15 +21,23 @@
 
 Arka fan 8,6 CFM kaybediyor. Artan kasa basıncı diğer egzoz fanlarının debisini biraz artırıyor. Toplam düşüş **8,2 CFM**. Debi ve basınç Portable ağ tahminidir. RC8 enerji hesabında oda 22 °C, yük 510 W. Gerçek donanım için 0,1 °C farkla güvenilir bir tercih yapılamıyor.
 
-![Z = 221 mm kesitinde ortak hız ölçeğiyle 1450 ve 950 RPM](docs/rc8/both.webp)
+![Aynı kesitte ortak hız ölçeğiyle 1450 ve 950 RPM](docs/rc8/tour/pair.webp)
 
 RC8’de önce **1450 RPM’e dön** seçeneğine, ardından **İki düzeni karşılaştır → Δ** düğmesine basın. O anki ayar A olur. [Fark haritasında](docs/rc8/delta.webp) ekran kartının üstünde, arka çıkış yakınındaki azalmayı görebilirsiniz. XY kesiti, ızgara ve 160 CPU adımı ortaktır. Hız birimsizdir. Gri hücreler her iki koşuda da kapsam dışıdır. [Alanı okuma](docs/rc8/field.md)
 
+## GPU fanlarıyla cam arasında ne kadar boşluk var?
+
+![Aynı kamerayla yatay ve VG4v4 dikey montaj: O11D ve RTX 5090 FE](docs/rc8/tour/orientation.webp)
+
+**GPU · Montaj biçimi** bölümünü açın. Flagship Gaming örneğinde (646,67 W) deneysel braketi 24 mm içeri almak en dar cam aralığını 18,16 mm’den 42,16 mm’ye çıkarıyor. Aynı derinlikte 10° eğimle 19,97 mm kalıyor. Bu değerler tahminidir. Ankrajları ve kablo bükümünü fiziksel olarak kontrol edin. Bu montajlarda ayrıntılı CFD kapalıdır.
+
+[Resimli kılavuz](docs/guide.md) · [Düzenleyici](docs/rc8/tour/editor.webp) · [Braket](docs/rc8/tour/bracket.webp) · [Cam açıklığı](docs/rc8/tour/glass.webp) · [Atölye](docs/hardware/README.md) · [Üretici ölçüleri](docs/hardware/catalog.md) · [Kaynaklar](docs/hardware/sources.md)
+
 ## Önce montajı denetleyin
 
-![O11D fan çapları ve montaj kılavuzları](docs/rc8/mount.webp)
+![O11D fan çapları ve montaj kılavuzları](docs/rc8/tour/mount.webp)
 
-**Montaj → Arka** altında panelden 20 mm uzaklaşmak ihracı engeller. Konumu sıfırlayıp ray boyunca 20 mm kaydırın. [İki konum](docs/rc8/repair.webp) · [Fan çalışma noktası](docs/rc8/point.webp)
+**Montaj → Arka** altında panelden 20 mm uzaklaşmak CFD dışa aktarımını engeller. Konumu sıfırlayıp ray boyunca 20 mm kaydırın. [Montaj uyarısı](docs/rc8/tour/limit.webp) · [Fan çalışma noktası](docs/rc8/tour/point.webp)
 
 APNX V2’de iki disk düz izdüşümde kesişiyor. Modelde aralarında 40 mm boşluk var. [İki derinlik düzlemini](docs/rc8/mounts.svg) inceleyip 3B önizlemeyi kullanın. Ray hareket aralığı bilinmiyor. 11 fanlı örnek, üreticinin belirttiği 10 × 120 mm kapasitesini aşıyor. [Ölçüler ve sınırlar](docs/rc8/mechanical.md)
 

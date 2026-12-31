@@ -22,7 +22,7 @@ header{font:20px monospace;letter-spacing:1.1px}strong{font:bold 32px Arial;lett
 em,a{color:#71edfc;font-style:normal}a{text-underline-offset:4px}
 h1{font-size:48px;letter-spacing:-1.5px;line-height:1.1;margin:32px 0 28px}
 main{display:grid;grid-template-columns:935px 1fr;gap:36px;align-items:center;flex:1}
-img{display:block;width:100%;border-radius:14px;border:1px solid #33485c}
+img{display:block;max-width:100%;max-height:620px;margin:auto;border-radius:14px;border:1px solid #33485c}
 p{margin:0 0 20px;color:#c4d6e5}p:last-child{margin:0}b{color:white}
 p:last-child{padding:18px;border-left:4px solid #71edfc;background:#102331;border-radius:0 8px 8px 0}
 footer{font-size:18px;padding-top:20px;border-top:1px solid #30404e;margin-top:26px}
@@ -33,7 +33,7 @@ let html = `<!doctype html><html lang="tr"><meta charset="utf-8"><title>Poyraz F
 const pad = n => String(n).padStart(2,'0');
 for (const [i,section] of pages.entries()) {
   const [title,...lines] = section.trim().split('\n');
-  const image = section.match(/!\[([^\]]+)\]\((media\/[\w-]+\.jpg)\)/);
+  const image = section.match(/!\[([^\]]+)\]\((rc8\/tour\/[\w-]+\.webp)\)/);
   const numbered = /^\d+\. /.test(title);
   assert.equal(!!image,numbered,title);
   const text = lines.filter(line=>numbered?line && !line.startsWith('!['):line.startsWith('- '))
@@ -42,7 +42,7 @@ for (const [i,section] of pages.entries()) {
     <h1>${escape(title.replace(/^\d+\. /,''))}</h1>`;
   if(image){
     const encoded = (await readFile(new URL(image[2],source))).toString('base64');
-    html+=`<main><img src="data:image/jpeg;base64,${encoded}" alt="${escape(image[1])}"><div>${text}</div></main>`;
+    html+=`<main><img src="data:image/webp;base64,${encoded}" alt="${escape(image[1])}"><div>${text}</div></main>`;
   } else html+=`<main class="safety">${text}</main>`;
   html+=`<footer><a href="https://niqhtdevil35.github.io/airflow-studio/?lang=tr">Canlı deneyi aç</a>
     <span>Hızlı model · Sayısal tahminleri donanımda doğrulayın.</span>

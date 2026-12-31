@@ -1,24 +1,18 @@
 # Poyraz Flow
 
-Place fans in a 3D PC case, compare airflow layouts and see where estimates, simulations and measurements come from.
+Move fans inside a 3D PC case and compare two airflow layouts side by side, in your browser or offline.
 
-**[Try the live O11D](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450)** · **[Download RC2](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2)** · [Türkçe](README.tr.md) · [Resimli kılavuz](docs/guide.md)
+**[Try it live](https://niqhtdevil35.github.io/airflow-studio/?lang=en)** · [Windows](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Windows.zip) · [Offline Web](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.2/Poyraz-Flow-8-Web.zip) · [Türkçe](README.tr.md) · [Release notes](docs/rc8/release-notes.md)
 
-![Hardware Lab: RTX 5090 Founders Edition in the O11D EVO RGB editor](docs/hardware/images/cover.webp)
+![RC8 preview: simulated airflow through an O11D EVO RGB with an RTX 5090 FE](docs/rc8/tour/hero.webp)
 
 **Hardware Lab is a preview built on RC8.** The live gallery and published downloads are RC2. [Build the preview](studio8/README.md) to open eight new systems, from a compact dual-fan desktop card to a professional workstation. [Browse the builds](docs/builds.md) · [RC8 comparison video](docs/rc8/compare.mp4)
 
-## How much room do the GPU fans have?
-
-![Same camera, O11D and RTX 5090 FE: horizontal and VG4v4 vertical](docs/hardware/images/pair.webp)
-
-Open **GPU · Mount orientation**. Choose a bracket or preview an experimental tilt. On the flagship, moving the experimental bracket in by 24 mm increases the estimated minimum glass gap from 18.16 to 42.16 mm. Tilting it 10° at that depth leaves 19.97 mm. The tightest point moves to the fan rim. Bracket anchors and cable bends need physical checks. Detailed CFD is disabled for these mounts.
-
-[Workshop and images](docs/hardware/README.md) · [Manufacturer dimensions](docs/hardware/catalog.md) · [Sources and methods](docs/hardware/sources.md) · [RC8 reference gallery](docs/rc8/gallery.md)
-
 ## What happens when you slow down one case fan?
 
-Open the [O11D EVO RGB](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450) and choose **Try 950 RPM**. Only the rear fan setting changes. Your PC's fans keep running at their own speeds.
+1. Open the [O11D reference at 1450 RPM](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450).
+2. Choose **Try 950 RPM**. Only the simulated rear fan speed changes.
+3. Compare rear exhaust with total fan exhaust in cubic feet per minute (CFM).
 
 | Rear setting | Rear exhaust | Total fan exhaust | Case pressure | Mixed outlet |
 |---|---:|---:|---:|---:|
@@ -27,15 +21,23 @@ Open the [O11D EVO RGB](https://niqhtdevil35.github.io/airflow-studio/?lang=en#b
 
 The rear fan loses 8.6 CFM. Higher case pressure helps the other exhaust fans, so total exhaust falls by **8.2 CFM**. These are Portable network estimates. The RC8 heat balance assumes a 22 °C room and 510 W load. A 0.1 °C difference cannot establish which setting is better for real hardware.
 
-![Rear fan comparison with a shared speed scale at Z = 221 mm](docs/rc8/both.webp)
+![Rear fan comparison at a shared depth and speed scale](docs/rc8/tour/pair.webp)
 
 In RC8 restore **1450 RPM** first, then choose **Compare two layouts → Δ**. The current setting becomes A. The [difference map](docs/rc8/delta.webp) shows a drop near the rear outlet, above the graphics card. Both runs use the same XY plane, grid and 160 CPU steps. Speed is dimensionless. Grey cells are excluded from both runs. [How to read the field](docs/rc8/field.md)
 
+## How much room do the GPU fans have?
+
+![Same camera, O11D and RTX 5090 FE: horizontal and VG4v4 vertical](docs/rc8/tour/orientation.webp)
+
+Open **GPU · Mount orientation**. On Flagship Gaming (646.67 W example load), moving the experimental bracket inward by 24 mm increases the estimated minimum glass gap from 18.16 to 42.16 mm. Tilting it 10° leaves 19.97 mm. Verify anchors and cable bends physically. Detailed CFD is disabled for these mounts.
+
+[Editor](docs/rc8/tour/editor.webp) · [Bracket close-up](docs/rc8/tour/bracket.webp) · [Glass clearance](docs/rc8/tour/glass.webp) · [Workshop](docs/hardware/README.md) · [Manufacturer dimensions](docs/hardware/catalog.md) · [Sources](docs/hardware/sources.md)
+
 ## Check the fit before comparing airflow
 
-![O11D mounting guides and fan diameters](docs/rc8/mount.webp)
+![O11D mounting guides and fan diameters](docs/rc8/tour/mount.webp)
 
-Choose **Mount**, then the rear fan. Moving 20 mm off the panel blocks export. Reset it and move 20 mm along the rail instead. [See both positions](docs/rc8/repair.webp) · [Inspect the fan operating point](docs/rc8/point.webp)
+Choose **Mount**, then the rear fan. Moving 20 mm off the panel blocks CFD export. Reset it and move 20 mm along the rail instead. [Mount warning](docs/rc8/tour/limit.webp) · [Fan operating point](docs/rc8/tour/point.webp)
 
 On APNX V2, two fan disks overlap in a flat projection but have a 40 mm gap in the model. Inspect the [two depth planes](docs/rc8/mounts.svg) and use the 3D preview for this layout. Rail travel is unknown. The 11-fan example exceeds the manufacturer's stated 10 × 120 mm capacity. [Dimensions and limitations](docs/rc8/mechanical.md)
 

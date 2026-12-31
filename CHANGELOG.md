@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased · Hardware Lab on RC8
+## 8.0.0-rc.8 · Hardware Lab (prerelease candidate)
 
 - Eight [showcase builds](docs/builds.md) with offline product renders, bilingual notes and regenerated fan-network samples. Flagship Gaming opens on first use. Existing drafts, reference URLs and archived catalog IDs remain available.
 - [GPU workshop](docs/hardware/README.md): bracket selection, kit stops, experimental tilt, per-fan glass gaps, obstruction and riser diagnostics. The detailed solvers reject unsupported bracket geometry. Physical clearances and thermal response remain unverified.
 - [Evidence register](docs/hardware/sources.md), local search, opt-in OpenCode tools and offline regression tests. Historical benchmark reports omit device identifiers.
 
-## Unreleased · Poyraz Flow 8 RC8 candidate
+- Start with Flagship Gaming, Popular Desktop or a vertical GPU. Follow the [illustrated guide](docs/guide.md) to compare the rear fan at two speeds.
 
 ### Added
 
@@ -16,9 +16,11 @@
 ### Changed
 
 - The editor opens on the product view. Fold the panels, choose a camera or switch to mounting guides. [Four comparisons](docs/rc8/gallery.md) show the framing and lighting changes.
-- The [gallery](studio8/gallery/) links to the comparison and build tools. Downloads still refer to [RC2](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2).
+- The [gallery](studio8/gallery/) links to comparison tools and uses the Portable version to select its downloads.
 
 ### Fixed
+
+- The riser keeps its thickness at both detail levels. Contact checks now include the rail, arm and rear plate. Physical fit remains unverified.
 
 - Distinguish projected port overlap from physical contact. Reject incomplete box exports, preserve signed pressure under reverse flow and check the rear disk against its original seat.
 - Keep inlet seeds out of the hub. Close blocked paths, preserve A/B order when switching views and align standard PNG layers at different drawing resolutions.
