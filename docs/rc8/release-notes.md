@@ -1,6 +1,6 @@
 # Poyraz Flow 8.0.0-rc.8 · Hardware Lab
 
-This candidate has no published release. [Live gallery](https://niqhtdevil35.github.io/airflow-studio/) and [downloads with checksums](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2) remain on RC2.
+[Live gallery](https://niqhtdevil35.github.io/airflow-studio/) · [RC8 prerelease, downloads and checksums](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.8) · [Previous RC2 downloads](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2)
 
 1. **Explore eight new PCs.** Start with Flagship Gaming, Popular Desktop or the vertical GPU. Inspect fan slots, the estimated glass gap and riser route in the [workshop](../hardware/README.md). Bracket mounts disable detailed CFD.
 2. **Compare one change.** Open O11D at 1450 RPM, select **A/B slice** and inspect 950 RPM. Use the same depth for both runs. Orange in the difference view means slower flow at B.
