@@ -10,19 +10,13 @@ const [root, out, channel = 'chrome'] = process.argv.slice(2);
 assert.ok(root && out && ['chrome','chromium'].includes(channel), 'Expected portable-dir empty-output-dir [chrome|chromium]');
 await mkdir(out, {recursive:true});
 assert.deepEqual(await readdir(out), [], 'Use an empty snapshot directory');
+// Use Skia's baseline CPU path for SVG edges; keep WebGL on SwiftShader.
+const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-skia-runtime-opts']});
 const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
   front:[Math.PI/2,0], side:[0,0], top:[0,Math.PI/2-.0001]};
 
 async function capture(pass) {
-  const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
-  try {
-    console.log(channel, browser.version());
-    return await capturePage(browser,pass);
-  } finally { await browser.close(); }
-}
-
-async function capturePage(browser,pass) {
   const page = await browser.newPage({offline:true, locale:'tr-TR', timezoneId:'UTC',
     reducedMotion:'reduce', deviceScaleFactor:1});
   page.setDefaultTimeout(60000);
@@ -51,20 +45,6 @@ async function capturePage(browser,pass) {
       await document.fonts.ready;
       const root = editor ? document : document.querySelector('#explorer').shadowRoot;
       await Promise.all([...root.querySelectorAll('img')].filter(i => i.clientWidth).map(i => i.decode()));
-      // Invalidate the whole UI before capture. Partial tile updates sometimes
-      // round SVG edges differently. Preserve layout, then restore the exact
-      // style before checking canvases and taking the unmodified screenshot.
-      if (editor) {
-        const html = document.documentElement;
-        const style = html.getAttribute('style');
-        try {
-          html.style.visibility = 'hidden';
-          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        } finally {
-          if (style === null) html.removeAttribute('style');
-          else html.setAttribute('style',style);
-        }
-      }
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       if (document.documentElement.scrollWidth > innerWidth + 1) throw Error('Horizontal page overflow');
       const layers = document.querySelectorAll('#view > canvas');
@@ -235,7 +215,8 @@ async function capturePage(browser,pass) {
   } finally { await page.close(); }
 }
 
-{
+try {
+  console.log(channel, browser.version());
   const first = await capture(1), repeat = await capture(2);
   const mismatches = [];
   for (const [name,png] of first) {
@@ -251,4 +232,4 @@ async function capturePage(browser,pass) {
   assert.deepEqual(mismatches,[]);
   for (const [name,png] of first) await writeFile(join(out,name),png,{flag:'wx'});
   console.log(`${first.size} byte-identical pairs`);
-}
+} finally { await browser.close(); }
