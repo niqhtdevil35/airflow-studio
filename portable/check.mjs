@@ -136,7 +136,10 @@ try {
   const links = await page.locator('#packages a').evaluateAll(all=>all.map(a=>a.href));
   assert.equal(links.length,4);
   assert.equal(await text('.logo small'),pkg.version+' · Preview');
-  for(const link of links) assert.ok(link.includes('/releases/download/v8.0.0-rc.2/Poyraz-Flow-8'),link);
+  assert.deepEqual(links,['-Windows.zip','-Web.zip','-TR.pdf','.mp4'].map(suffix=>
+    `https://github.com/niqhtdevil35/airflow-studio/releases/download/v${pkg.version}/Poyraz-Flow-8${suffix}`));
+  assert.deepEqual(await page.locator('[data-case]').evaluateAll(rows=>rows.slice(0,3).map(r=>r.dataset.case)),
+    ['flagship','desktop','vertical']);
   await click('#download');
   assert.ok(await page.locator('#packages').evaluate(el=>el.matches(':focus')));
   for (const [width,height] of [[320,700],[375,812],[571,768],[681,768],[812,375],[875,768],[1024,768],[1440,900]]) {

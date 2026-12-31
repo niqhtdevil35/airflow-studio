@@ -58,7 +58,10 @@ jobs:
       - name: Verify recorded RC8 experiment data and plot
         run: python tools/rc8-foam.py verify docs/rc8
       - name: Check offline evidence
-        run: python -B -m unittest tools.test_evidence
+        run: |
+          python -m pip install --only-binary=:all: -r portable/media-requirements.txt
+          python -B -m unittest tools.test_evidence tools.test_release tools.test_plates
+          node --test portable/promo.test.mjs
       - name: Audit showcase profiles and images
         run: node tools/lab.mjs audit-showcase
       - name: Test Studio 8 and build Portable on Windows
@@ -71,6 +74,8 @@ jobs:
         run: npm ci --prefix portable --ignore-scripts --no-audit --no-fund
       - name: Exercise the delivered app in offline Chrome
         run: node portable/check.mjs dist
+      - name: Verify distribution and existing public links
+        run: python -B portable/release.py check dist ${{ runner.os == 'Windows' && '--windows' || '' }}
       - name: Test project tools
         run: node --test tools/lab.test.mjs tools/lab-capture.test.mjs
       - name: Verify GPU workshop and saved drafts offline
@@ -87,6 +92,20 @@ jobs:
         run: python examples/replay_all.py
       - name: Build offline HTML in the disposable checkout
         run: npm run build --prefix studio6/pcCaseAirflow/studio
+      - name: Record the review tour from the tested HTML
+        if: github.event_name == 'pull_request' && runner.os == 'Linux' && startsWith(github.head_ref, 'release/')
+        run: |
+          if ! command -v ffmpeg; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          node portable/promo.mjs dist out/review
+          ffmpeg -v error -framerate 12 -i out/review/frames/%03d.jpg -an -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart out/review/Poyraz-Flow-8.mp4
+      - name: Save silent video for review
+        if: github.event_name == 'pull_request' && runner.os == 'Linux' && startsWith(github.head_ref, 'release/')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Poyraz-Flow-tour
+          path: out/review/Poyraz-Flow-8.mp4
+          if-no-files-found: error
+          retention-days: 14
       - name: Save tested preview for review
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

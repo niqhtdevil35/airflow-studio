@@ -139,7 +139,7 @@ export function surfaces(s,g,cell,dims,thickness){
    const m=g.gpuMount;
    raster(mountedMesh(s.mesh||db.gpu[s.gpu].custom?.mesh,m),cell,dims,mask,2,budget);
    for(const b of m.support)raster(new BoxGeometry(...b.size).translate(...b.p),cell,dims,mask,7,budget);
-   pipes(m.ribbon,7.8,8);
+   pipes(m.ribbon,2*m.ribbonRadius,8);
     pipes(m.leads,2*m.wireRadius,9);
  }else part('gpu',g.gpu,2,s.design.vertical);
  part('cooler',g.cpu,3);part('board',g.board,1);

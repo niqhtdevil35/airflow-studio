@@ -1290,7 +1290,9 @@ function cfd() {
 }
 function help() {
   modal(
-    'Hızlı model nasıl çalışıyor?',
+    `Poyraz Flow ${RELEASE} · ${ui('Hakkında','About')}`,
+    `<p>${ui('Hardware Lab ile fanları yerleştirin, GPU ile cam arasındaki tahmini açıklığı inceleyin ve iki düzeni aynı kesitte karşılaştırın. Braketli GPU için ayrıntılı CFD kapalıdır.',
+      'Use Hardware Lab to place fans, inspect estimated GPU clearance and compare two layouts at the same depth. Detailed CFD is unavailable with a GPU bracket.')}</p>`+
     `<h3>3B önizleme</h3><p>Kasayı sürükleyin, tekerlekle yakınlaştırın. Fanı veya listedeki yuvasını seçerek yönünü, hızını ve eğrisini değiştirin. Listeden aynı boyutta bir yuvaya sürükleyebilirsiniz. Soğutucu veya radyatör montajı değişince fan düzeni yenilenir. Dış ölçüler katalogdan gelir; iç parçalar ve montaj konumları şematiktir.</p>
   <h3>Hesaplama</h3><p>Fan eğrileri ile filtre, radyatör ve kaçak kayıpları dengelenir. CSV olmayan fanlarda yaklaşık parabol kullanılır. PWM, işlemci veya ekran kartının göreli yüküne bağlıdır. Optimizasyon takılı fanların yönlerini ve dört ortak hız çarpanını dener.</p>
   <p>Sıcaklıklar ısı direnci ve hava debisine dayalı tahminlerdir. Grafik sabit yükte örnek ısınma eğrisidir. Gürültü yalnız kasa ve radyatör fanlarını kapsar. Toz riski filtrelerden ve kaçaklardan geçen tahmini paya dayanır. Tasarım menüsünde ölçümlerle düzeltme yapabilirsiniz.</p>

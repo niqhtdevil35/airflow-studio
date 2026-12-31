@@ -777,10 +777,7 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
     const socket=mount.riser.at(-1);
     box(...socket,86,7,10,black,1).rotation.x=mount.rotationX+pi/2;
     if(!focus)section='wires';
-    const cable=(path,count,pitch,radius)=>{
-      for(let i=0;i<count;i++)tube(path.map(([x,y,z])=>[x+(i-(count-1)/2)*pitch,y,z]),radius,i%4?0x202832:0x414a56);
-    };
-    cable(mount.riser,detail?24:8,detail?2.6:7.8,detail?1.3:3.9);
+    mount.ribbon.forEach((path,i)=>tube(path,mount.ribbonRadius,i%4?0x202832:0x414a56));
     if(mount.power.length>1){
       box(...mount.power[0],19,12,9,black,1).rotation.x=mount.rotationX+pi/2;
       const [px,py,pz]=mount.power.at(-1);

@@ -22,6 +22,15 @@ function mounted(kit='vg4v4',params={},id='flagship') {
 }
 const close=(n,want)=>assert.ok(Math.abs(n-want)<1e-8,`${n} ≠ ${want}`);
 
+test('VG4v4 riser clears the rail at the same thickness in CAD and in the viewer',()=>{
+  const m=layout(mounted()).gpuMount, rail=m.support[1];
+  assert.equal(wireContacts(m.ribbon, m.ribbonRadius, [rail]).hits.size,0);
+  assert.equal(m.ribbon.length,24);
+  close(m.ribbonRadius,1.3);
+  const raised={...rail,p:rail.p.map((v,i)=>i===1?v+2:v)};
+  assert.equal(wireContacts(m.ribbon,m.ribbonRadius,[raised]).hits.size,1);
+});
+
 test('legacy vertical snapshots remain unbranded; a kit determines the boolean and survives JSON',()=>{
   const s=profile('o11d');s.design.vertical=true;
   assert.equal(layout(validate(s)).gpu.p[2],245);

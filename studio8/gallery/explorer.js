@@ -5,7 +5,7 @@ import css from './gallery.css';
 
 const {builds, min, max, step, version, count} = data;
 const repo = 'https://github.com/niqhtdevil35/airflow-studio';
-const published='8.0.0-rc.2';
+const published=version;
 const assets = `${repo}/releases/download/v${published}/Poyraz-Flow-8`;
 const icon = (shape,size=18) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${shape.map(([tag,attrs])=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`).join('')}</svg>`;
 const clean = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -192,7 +192,7 @@ export function explorer(host, options={}) {
           <button id="export">${icon(FileJson,18)} V8 JSON</button></div>
         </div>
       </div>
-      ${embedded?'':`<nav class="routes"><a href="PoyrazFlow.html?lang=${tr?'tr':'en'}">${icon(Box)}${t('Build my own PC','Kendi sistemimi kur')}</a><a id="pair">${icon(Wind)}${t('Compare two layouts','İki düzeni karşılaştır')}</a><a href="${repo}/blob/feature/v8-rc8-integration/docs/rc8/validation.md">${t('Validation & limits','Doğrulama ve sınırlar')} ${icon(ArrowUpRight,16)}</a></nav>`}
+      ${embedded?'':`<nav class="routes"><a href="PoyrazFlow.html?lang=${tr?'tr':'en'}">${icon(Box)}${t('Build my own PC','Kendi sistemimi kur')}</a><a id="pair">${icon(Wind)}${t('Compare two layouts','İki düzeni karşılaştır')}</a><a href="${repo}/blob/main/docs/rc8/validation.md">${t('Validation & limits','Doğrulama ve sınırlar')} ${icon(ArrowUpRight,16)}</a></nav>`}
       ${[false,true].map(reference=>`<h3>${reference?t('Reference experiments','Referans deneyler'):t('Showcase builds','Vitrin sistemleri')}</h3><div class="picker" role="group" aria-label="${reference?'RC8':'Hardware Lab'}">
       ${builds.filter(m=>!!m.reference===reference).map(m=>`<button data-case="${m.id}" aria-label="${clean(m.id+' · '+m.brand+' '+m.model)}"><img alt="" src="${m.image}"><span>${clean(reference?m.brand:m.id)}</span><i>${icon(Check,13)}</i></button>`).join('')}
       </div>`).join('')}
@@ -234,9 +234,9 @@ export function explorer(host, options={}) {
       'Arka fanı yavaşlatın. Kasa basıncı değiştiği için sabit devirdeki diğer fanların da debisi değişebilir. Arka fandaki farkı toplam egzozdaki farkla karşılaştırın.')}</p></section>
       <section><h2>${t('Take it into 3D','3B görünümde inceleyin')}</h2><p>${t('The Turkish editor opens with your settings. Choose Montaj to move fans. Expand Katmanlar ve karşılaştırma, save A and change one setting. A’yı göster recalls A. Export a 4K PNG or a V8 JSON backup.',
       'Montaj ile fanları taşıyın. Katmanlar ve karşılaştırma bölümünde A’yı saklayın. Tek bir ayarı değiştirin ve A’yı göster ile karşılaştırın. 4K PNG veya V8 JSON yedeği alın.')}</p></section></div>
-      <section id="packages" tabindex="-1"><h2>${t('Published downloads','Yayımlanmış indirmeler')} · ${published}</h2>
-      <p>${t(`This preview has ${count} profiles. The downloads below are the earlier RC2 release. Extract the ZIP and open Start.html.`,
-        `Bu önizlemede ${count} profil var. Aşağıdaki indirmeler önceki RC2 sürümüdür. ZIP dosyasını çıkarıp Start.html dosyasını açın.`)}</p>
+      <section id="packages" tabindex="-1"><h2>${t('Release files','Sürüm dosyaları')} · ${published}</h2>
+      <p>${t(`Hardware Lab · ${count} profiles. Extract the full ZIP and open Start.html. The optional Windows launcher is unsigned.`,
+        `Hardware Lab · ${count} profil. ZIP dosyasının tamamını çıkarıp Start.html dosyasını açın. Windows başlatıcısı isteğe bağlıdır ve imzasızdır.`)}</p>
       <div class="links">${[['Windows ZIP','-Windows.zip'],['Web ZIP','-Web.zip'],[t('Guide · TR','Kılavuz · TR'),'-TR.pdf'],['Video · MP4','.mp4']].map(([title,ext])=>`<a href="${assets+ext}">${icon(Download)}${title}</a>`).join('')}</div></section>
       <footer><p>${t('Release candidate. Simplified geometry, estimated fan curves. Check measurements on hardware.','Sürüm adayı. Geometri temsilî, fan eğrileri tahminidir. Sonucu donanımda ölçerek doğrulayın.')}</p>
       <a href="${repo}/blob/main/NOTICE.md">${t('Credits','Kaynaklar')}</a><a href="${repo}/blob/main/CONTRIBUTING.md">${t('Contribute','Katkı')}</a>

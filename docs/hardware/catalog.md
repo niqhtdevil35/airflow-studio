@@ -57,6 +57,8 @@ Aşağıdaki GPU payı, kasa uzunluk sınırı eksi kart uzunluğudur. Ön radya
 
 ## Sonuçları yorumlama
 
-Oda 22 °C, filtre ayarı 20, sabit RPM; `pro` stres, diğerleri oyun senaryosu. `pro` için 170 + 600 W eşzamanlı giriş uzun süreli yükü temsil eder. 9800X3D için mevcut 85 W oyun varsayımı korundu. Yeni CPU’larda oyun gücü katalog güç girdisinin %70’i, ekran kartlarında %82’si, en yakın watt’a yuvarlanır. Isıl direnç, fan eğrisi, filtre kaybı, fiş konumu ve gövde ayrıntıları temsili. Studio’nun genel 25 mm kablo kontrolü, FE’nin 36 mm şartını doğrulamaz. Kablo demeti modellemesi kapalıdır. Özellikle 4000D ve LANCOOL 217’de genel PSU denetimi yerine yukarıdaki üretici sınırlarını kullanın.
+Oda 22 °C, filtre ayarı 20, sabit RPM; `pro` stres, diğerleri oyun senaryosu. `pro` için 170 + 600 W eşzamanlı giriş uzun süreli yükü temsil eder. 9800X3D için mevcut 85 W oyun varsayımı korundu. Yeni CPU'larda oyun gücü katalog güç girdisinin %70'i, ekran kartlarında %82'si, en yakın watt'a yuvarlanır. Isıl direnç, fan eğrisi, filtre kaybı, fiş konumu ve gövde ayrıntıları temsili. Özellikle 4000D ve LANCOOL 217'de genel PSU denetimi yerine yukarıdaki üretici sınırlarını kullanın.
+
+Braketli FE kartlarında güç fişi için 36 mm ayrılır. Kart verisi yoksa genel varsayım 25 mm’dir. Riser güzergâhı CAD ve iki görüntü ayrıntısında 24 × 2,6 mm ile temsil edilir. Ray, kol ve arka plaka denetlenir; soketle amaçlanan temas hariçtir. Bunlar model girdileridir. Gerçek kılıf, fiş ve kıvrım payını kurulumda doğrulayın.
 
 `node tools/lab.mjs refresh-hardware` ile yerel eşleştirmeyi görün. Değişiklikte tam SKU, BIOS, güç konektörü ve boyutları yeniden denetleyin; profil, galeri, sonuç ve görselleri birlikte yenileyin. APNX deneyi için aynı yükte yalnız alt orta fanı değiştirin; filtre ayarını karşılaştırırken fanı eski durumuna döndürün. Üreticinin gerçek filtre basınç kaybı eğrisi bilinmiyor.

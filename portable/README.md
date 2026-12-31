@@ -1,6 +1,6 @@
-# Poyraz Flow · 8.0.0-rc.8 Portable (review candidate)
+# Poyraz Flow · 8.0.0-rc.8 Portable · Hardware Lab
 
-This build is for review. Published downloads in the gallery still point to RC2. Back up your V8 JSON before switching builds. For O11D, choose **A/B slice** (A/B kesit) and compare 1450 and 950 RPM. CFM and Pa come from the fan network. The slice shows dimensionless speed; grey cells are excluded. **Heat & data** separates energy accounting from sensor trials. A synthetic worksheet cannot validate a PC.
+Back up your V8 JSON before switching builds. For the O11D reference, choose **A/B slice** (A/B kesit) and compare 1450 and 950 RPM. CFM and Pa come from the fan network. The slice shows dimensionless speed; grey cells are excluded. **Heat & data** separates energy accounting from sensor trials. A synthetic worksheet cannot validate a PC.
 
 Extract the complete ZIP. Open **`Start.html`** in Chrome or Edge and switch to English with **EN**. Pick one of eight showcase PCs or eight reference experiments, try **950 RPM**, then select **Open in 3D**. The gallery works offline. Its sliders use samples computed by the Portable solver.
 
@@ -18,7 +18,7 @@ Portable uses simplified case shells and estimated or user-supplied fan curves. 
 
 ## Türkçe
 
-RC8 inceleme adayıdır. Galeri indirmeleri yayımlanmış RC2'ye gider. Geçişten önce V8 JSON yedeği alın. **A/B kesit** ortak ölçekte birimsiz hızı, **Isı ve ölçüm** enerji hesabını ve ölçüm formunu açar. APNX V2 ray ölçüleri doğrulanmadı. Kaydırma yerine eş boyutlu yuvaları değiştirin.
+RC8 bir ön sürümdür. Geçişten önce V8 JSON yedeği alın. **A/B kesit** ortak ölçekte birimsiz hızı, **Isı ve ölçüm** enerji hesabını ve ölçüm formunu açar. APNX V2 ray ölçüleri doğrulanmadı. Kaydırma yerine eş boyutlu yuvaları değiştirin.
 
 ZIP arşivini bir klasöre çıkarın. **`Start.html`** dosyasını Chrome veya Edge ile açın. Gerekirse **TR** düğmesine basın. Bir kasa seçin, **950 RPM dene** ile toplam egzozu karşılaştırın. **3B stüdyoda aç** seçeneği ayarlarınızı `PoyrazFlow.html` dosyasına taşır. Açık bir taslağınız varsa **Düzeni uygula** ile onaylayın.
 
@@ -30,4 +30,4 @@ O11D örneğinde üç alt fan takılıdır. **Orta fanı çıkar** ve **Orta fan
 
 **Hazır sistemler** ile sekiz yeni sisteme ve sekiz referans deneye, **Profiller → İçe aktar** ile 30 JSON dosyasına ulaşabilirsiniz. **Geri al** son değişikliği kaldırır. Yedek için **Profiller → V8 JSON indir** seçeneğini kullanın. Windows paketindeki imzasız EXE isteğe bağlıdır. Kasa yüzeyleri temsilîdir. Tahmini veya kendi girdiğiniz fan eğrileri kullanılır. Sonuçları donanımda doğrulayın.
 
-[Resimli kılavuz](https://github.com/niqhtdevil35/airflow-studio/blob/main/docs/guide.md) · [Downloads and video](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.2)
+[Resimli kılavuz](https://github.com/niqhtdevil35/airflow-studio/blob/main/docs/guide.md) · [Downloads and video](https://github.com/niqhtdevil35/airflow-studio/releases)

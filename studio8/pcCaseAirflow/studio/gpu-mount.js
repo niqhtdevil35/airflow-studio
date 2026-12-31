@@ -177,7 +177,9 @@ export function gpuAssembly(s,g,d,size){
   const riser=[start,shift(start,xyz[2],14),[socket[0],y+8,z-30],[socket[0],y-5,z-18],
     shift(socket,axes[2],-7),socket];
   const riserMm=riser.slice(1).reduce((n,b,i)=>n+distance(b,riser[i]),0);
-  const ribbon=Array.from({length:8},(_,i)=>riser.map(q=>shift(q,xyz[0],(i-3.5)*7.8)));
+  // Preserve the 62.4 mm width without tripling thickness in CAD or low detail.
+  const ribbonRadius=1.3;
+  const ribbon=Array.from({length:24},(_,i)=>riser.map(q=>shift(q,xyz[0],(i-11.5)*2*ribbonRadius)));
   const plug=point(port,.219*T,B),reserve=card?.power??25;
   // Allow two nominal loom widths of lateral travel before turning toward the tray.
   // This routing estimate is independent of the card's straight connector reserve.
@@ -221,8 +223,10 @@ export function gpuAssembly(s,g,d,size){
   const maxLength=db.case[s.case].maxGPU;
   if(maxLength&&x+L-9>maxLength)add('LENGTH','GPU ve öne kayma kasa sınırını aşıyor.',x+L-9,maxLength);
   if(kit.riserMm!==null&&riserMm>kit.riserMm)add('RISER_SHORT','Önerilen güzergâh riser uzunluğunu aşıyor.',riserMm,kit.riserMm);
-  for(const [label,paths,radius] of [['Riser',ribbon,3.9],['GPU · güç',leads,wireRadius]]){
-    const {hits,outsideMm}=wireContacts(paths,radius,obstacles,[D,H,glassZ??Infinity]);
+  // The riser terminates inside the PCIe socket; the rail, arm and rear plate must clear it.
+  for(const [label,paths,radius] of [['Riser',ribbon,ribbonRadius],['GPU · güç',leads,wireRadius]]){
+    const partsToCheck=paths===ribbon?[...obstacles,...support.slice(1)]:obstacles;
+    const {hits,outsideMm}=wireContacts(paths,radius,partsToCheck,[D,H,glassZ??Infinity]);
     for(const b of hits)
       add('CABLE',`${label} / ${b.label} · güzergâh katı hacimden geçiyor.`,1,0,'FAIL','temas');
     if(outsideMm>1e-6)add('CABLE_BOUNDARY',`${label} · kasa sınırı dışında.`,outsideMm,0);
@@ -231,7 +235,7 @@ export function gpuAssembly(s,g,d,size){
   if(m.kit==='vg4v4'&&m.height===20.32)add('PORT','VG4v4 · üst konumda I/O erişimini kontrol edin (kılavuz s. 13).',m.height,null,'UNKNOWN');
   add('DIMENSIONS','Ankraj, I/O, kart taşması ve kablo bükümü doğrulanmadı. Yerleşim tahminidir.',null,null,'UNKNOWN');
   add('SOLVER','Braket, riser ve GPU girişlerini birlikte çözen CFD modeli yok.',null,null,'UNKNOWN',null);
-  return {...m,size,p,axes,rotationX,anchor,body,normal,fans,fanCenters,outlets,support,riser,power,ribbon,leads,wireRadius,
+  return {...m,size,p,axes,rotationX,anchor,body,normal,fans,fanCenters,outlets,support,riser,power,ribbon,ribbonRadius,leads,wireRadius,
     screws,backplate,fins,ports,installation,hingeAxis:axes[0],
     riserDirections:[xyz[2],axes[2]],measurements,diagnostics,blocked:diagnostics.some(f=>f.status==='FAIL'),blocksCfd:true};
 }
