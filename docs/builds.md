@@ -4,7 +4,7 @@
 
 Start with [Flagship Gaming](rc8/tour/editor.webp), try the 4000D desktop, then inspect the [vertical GPU](rc8/tour/workshop.webp). Flagship Gaming and Vertical Gallery use a 646.67 W example load. The separate `o11d` reference below uses 510 W. The network estimates do not resolve bracket airflow. Check the cable path, side panel and mounting points on the actual hardware.
 
-Try the [vertical build](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/vertical/1450) or extract the Web ZIP and open `Start.html`. The links below open the corresponding profile JSON in this repository. To open a preset locally, append its `#build/…` fragment to `Start.html?lang=en`. [Images and workshop](hardware/README.md) · [Component sources and limits](hardware/catalog.md)
+Open the [live gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) or extract the Web ZIP and open `Start.html`. The links below open the corresponding profile JSON in this repository. To open a preset locally, append its `#build/…` fragment to `Start.html?lang=en`. [Images and workshop](hardware/README.md) · [Component sources and limits](hardware/catalog.md)
 
 | Profile | CPU · GPU | Rear RPM → 950 | Total exhaust (Portable estimate) |
 |---|---|---:|---:|
