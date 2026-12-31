@@ -14,10 +14,10 @@ const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
   front:[Math.PI/2,0], side:[0,0], top:[0,Math.PI/2-.0001]};
 
-// Start with cold renderer caches for both passes. A second context sharing
-// the first browser changed the rasterization of the editor's bottom tile.
+// Keep tile scheduling consistent: parallel raster tasks can round the SVG
+// edges in the bottom tile differently, even across cold browser launches.
 async function capture(pass) {
-  const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+  const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--num-raster-threads=1']});
   try {
     console.log(channel, browser.version());
     return await capturePage(browser,pass);
