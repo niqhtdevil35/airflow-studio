@@ -524,6 +524,15 @@ function estimate(s, [w, g], overrides, d,geo) {
     inlet +
     (1-radIntake)*rise*(geom === 'viewer' ? 0.16 : rad.length ? 0.48 : 1.3) / (1 + nearCPU / 50);
   const loop=rad.length?liquid(cpuSpec,c,d.pump,w,radFlow,cpuIn):null;
+  // Keep the archived hydraulic solution and fin UA. At positive flow use
+  // the actual air heat capacity rate on both sides of the exchanger.
+  if(loop&&radFlow>0){
+    const minCapacity=Math.min(loop.C,volumetricCapacity*radFlow);
+    const conductance=-minCapacity*Math.expm1(-loop.ua/minCapacity);
+    loop.hot=cpuIn+w/conductance;
+    loop.cold=loop.hot-loop.delta;
+    loop.mean=(loop.hot+loop.cold)/2;
+  }
   const coolant = loop?.mean??null;
   const gpuT =
     gpuIn +

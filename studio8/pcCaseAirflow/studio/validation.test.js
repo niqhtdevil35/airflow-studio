@@ -117,6 +117,20 @@ test('monthly dust conserves incoming mass through floor filters and chamber lea
   }
 });
 
+test('at fixed radiator flow altitude raises coolant temperature and air stays below hot coolant',()=>{
+  const s=cpuOnlyAio();
+  for(const f of Object.values(s.fans))if(f.rad)f.rpm=400;
+  const sea=solve(validate(s));
+  s.design.altitude=4500;
+  const high=solve(validate(s));
+  close(high.radFlow,sea.radFlow);close(high.energy.radIn,sea.energy.radIn);
+  for(const r of [sea,high]){
+    assert.ok(r.energy.radOut<=r.loop.hot+1e-8,`${r.energy.radOut} vs ${r.loop.hot} °C`);
+    close(r.energy.liquid,150);close(r.coolant,(r.loop.hot+r.loop.cold)/2);
+  }
+  assert.ok(high.loop.hot>sea.loop.hot&&high.loop.cold>sea.loop.cold);
+});
+
 test('radiator air-side heat matches CPU power at sea level and at altitude',()=>{
   const s=cpuOnlyAio();
   for(const altitude of [0,3000]){

@@ -94,6 +94,10 @@ Her bağlantının yanındaki cümle proje kuralını veya sınanacak hipotezi a
 
 **EN:** The physical experiments above remain open. `validation.test.js` checks radiator energy balance at 150 W and 0/3000 m, the fraction of heat admitted as one port reverses between 598 and 597 RPM, and which Flux Pro intake sees carpet resistance. Altitude changes air heat capacity; no new pressure-dependent fan curve was measured. `regression.test.js` and `v6.test.js` check mounting positions with the twin disabled, diameter options and frame clearance. Default layouts cannot establish fit for every CPU, GPU and radiator combination.
 
+**TR · Radyatör:** 150 W ve 400 RPM ile yapılan model testinde debi 0,01033 m³/s düzeyinde sabit kalır. Deniz seviyesinden 4500 m’ye çıkıldığında sıcak sıvı 42,20 → 48,05 °C, çıkış havası 34,06 → 42,48 °C olur. Pozitif debide iki hesap aynı hacimsel ısı kapasitesini kullanır. Sıfır debide hava çıkış sıcaklığı tanımsızdır.
+
+**EN · Radiator:** At 150 W and 400 RPM the model holds airflow at 0.01033 m³/s. From sea level to 4500 m, hot coolant rises from 42.20 to 48.05 °C and outlet air from 34.06 to 42.48 °C. Both calculations use the same volumetric heat capacity at positive airflow. At zero flow the air outlet temperature is undefined.
+
 **TR · Toz:** Flux Pro’da yalnız bölmeler arasındaki fan çalışırken bir bölmeye dışarıdan hava girip diğerinden çıkabilir. `validation.test.js` her iki fan yönünü sınar. Toz göstergesi, açıklıklardan giren havaya mevcut 0,45 ağırlığını uygular. Aylık kütle hesabında bu hava filtresiz kabul edilir. Filtrede tutulan ve içeri geçen tozun toplamı, dışarıdan gelen toz kütlesine eşit olmalıdır. Bunlar model varsayımlarıdır.
 
 **EN · Dust:** With only the Flux Pro shroud fan running, air can enter one chamber and leave the other through passive openings. `validation.test.js` checks both fan directions. The dust index retains its 0.45 weighting for passive ingress. The monthly mass estimate treats that air as unfiltered. Captured and admitted dust must add up to the incoming mass. These are model assumptions.
