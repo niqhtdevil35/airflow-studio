@@ -3,7 +3,7 @@ import {mount,penetration,offsetIssue} from './mount.js';
 import {gpuAssembly,validGpuMount} from './gpu-mount.js';
 import {checkSkin} from './mesh.js';
 import presets from '../config/studio_defaults.json' with { type: 'json' };
-import { install, sidePanel, sideIntake, panelTable, closed, boardSizes } from './hardware.js';
+import { install, sidePanel, sideIntake, panelTable, lowerMounts, closed, boardSizes } from './hardware.js';
 
 // Millimetres, from the rear/bottom/tray corner. Presets are generic envelopes.
 for (const [id, name, depth, height, width] of [
@@ -144,7 +144,7 @@ export function layout(s) {
   const { depth: D, height: H, width: W } = db.case[s.case],
     d = { ...defaults, ...s.design };
   const table=panelTable(s),side=sideIntake(s),
-    assembly=s.twin&&db.case[s.case].assembly,a3=assembly==='a3',l207=assembly==='l207'||assembly==='d207',
+    assembly=db.case[s.case].assembly,a3=assembly==='a3',l207=assembly==='l207'||assembly==='d207',
     cad=!!db.case[s.case].step&&!db.case[s.case].assembly,
     inv = s.case === 'inverted',
     open = s.case === 'open';
@@ -262,6 +262,13 @@ export function layout(s) {
       normal = lateral ? [0, 0, 1] : [-1, 0, 0];
     }
     const horizontal=a3&&panel==='side'||panel==='upper';
+    // Wide, low envelopes: keep the two generic preview slots side by side
+    // when a vertical pair would overlap. These are not published mounts.
+    if(!table&&!assembly&&panel==='front'&&!f.rad&&keys.length===2&&
+       H-floor<2*size+6&&W>=2*size+12){
+      p[1]=(H+floor)/2;
+      p[2]=W/2+offset*size;
+    }
     if(visionM){
       if(panel==='bank'){
         p=[{bank_rear:85.8,bank_center:216,bank_front:336}[key],258,11.9+thickness/2];normal=[0,0,1];
@@ -301,7 +308,25 @@ export function layout(s) {
         const lower=Math.max(0,Math.min(floor,H-span-6));
         p[1]=(H+lower)/2-offset*size;
       }
-      if(panel==='rear'&&keys.length>1)p[1]=(H+floor)/2-offset*size;
+      if(panel==='rear'&&keys.length>1){
+        // Clear the generic expansion-slot covers on the lower rear row.
+        p[0]=8+thickness/2;
+        p[1]=(H+floor)/2-offset*size;
+      }
+      // Approximate two parallel carriers in the cube cases. A radiator
+      // always stays on one continuous rail, never across both columns.
+      const node=s.case==='v4_c2f1eu_k1dbsw';
+      if(!f.rad&&(node||s.case==='v4_1mx6gih_es0j91')){
+        if(panel==='top'&&keys.length===4){
+          p[0]=D/2+(index%2-.5)*size;
+          p[2]=W*(index<2?.25:.75);
+        }
+        if(node&&(panel==='front'||panel==='rear')){
+          p[1]=panel==='front'?H/2+(.5-index%2)*size:H-35-size/2;
+          p[2]=W*(index<keys.length/2?.25:.75);
+        }
+        if(!node&&panel==='side')p[1]=H/2-offset*size;
+      }
     }
     if(horizontal){p=[D/2+offset*size,H*.55,W-6-thickness/2];normal=[0,0,-1];}
     if(panel==='floor'){p=[D-36-keys.length*size/2+offset*size,3+thickness/2,W/2];normal=[0,1,0];}
@@ -367,7 +392,10 @@ export function layout(s) {
   }
   // LANCOOL 217: use the central shroud and removable cover (solids 303, 357).
   // Only the narrow outer lip continues to x=430.95; it is in the CAD mask.
-  const shroudLength=fans.some(a=>a.panel==='floor')?power?.length??190:s.case==='psu'?170:inf?410:assembly==='l217'?410.9:assembly==='v100'?285:D;
+  // Parametric front carriers stop the PSU cover before the fan stack,
+  // matching the clearance used by caseBody().
+  const coverEnd=table&&fans.some(a=>a.panel==='front')?D-Math.max(30,frontDepth()+6):D;
+  const shroudLength=fans.some(a=>a.panel==='floor')?power?.length??190:s.case==='psu'?170:inf?410:assembly==='l217'?410.9:assembly==='v100'?285:coverEnd;
   const psu = {
     label: 'PSU',
     p: [shroudLength/2, floor / 2, W / 2],
@@ -465,7 +493,7 @@ export function panelLoss(s, key) {
   if (panel === 'aux') return 0;
   return (
     (key === 'rear'||panel==='bottom'&&s.apnxPanel==='bottom' ? 0 : s.filter + d.dirty) +
-    (panel === 'bottom' && d.carpet ? 80 : 0) +
+    (d.carpet && (panel==='floor'||panel==='bottom'&&!lowerMounts(s)?.shroud120&&!lowerMounts(s)?.shroud140) ? 80 : 0) +
     (panel === 'front' && closed(s) ? 100 : 0) +
     (key === 'rear' ? Math.max(0, 60 - d.wall) : 0)
   );

@@ -43,6 +43,61 @@ test('CPU power goes through the radiator only once, including intake, board and
   }
 });
 
+function cpuOnlyAio(){
+  const s={...fixed(),cooler:'asus_rog_ryujin_360',cpuW:150,gpuW:0};
+  fit(s);
+  return s;
+}
+
+test('a reversing top port admits only its flow-weighted share of CPU heat, not the whole radiator load',()=>{
+  const s=cpuOnlyAio();
+  s.fans.bottom_rear.dir=s.fans.bottom_front.dir=0;
+  s.fans.front_high.dir=s.fans.front_mid.dir=-1;
+  for(const rpm of [598,597,400]){
+    s.fans.top_mid.rpm=rpm;
+    const r=solve(validate(s));
+    // All three top ports are mounted as exhausts: negative signed flow enters the case.
+    const [rear,mid,front]=['top_rear','top_mid','top_front'].map(k=>r.fans[k].signedFlow);
+    assert.ok(rear>0&&front>0);
+    assert.equal(mid<0,rpm<598);
+    const intakeShare=Math.max(0,-mid)/(rear+Math.abs(mid)+front);
+    close((r.exhaust-s.room)*r.energy.airCapacity,150*intakeShare,1e-6);
+  }
+});
+
+test('carpet restricts the external floor intake, not the internal PSU shroud',()=>{
+  const standard=cpuOnlyAio(),flux={...fixed(),case:'antec_flux_pro'};
+  fit(flux,true);
+  function flows(s,key){
+    return [false,true].map(carpet=>{
+      s.design.carpet=carpet;
+      return solve(validate(s)).fans[key].q;
+    });
+  }
+  const [bare,covered]=flows(standard,'bottom_rear');
+  assert.ok(bare>covered&&covered>0);
+  // Isolate the two rows so a change in chamber pressure cannot mimic a local loss.
+  flux.fans.floor_rear.dir=1;
+  const [floor,carpetFloor]=flows(flux,'floor_rear');
+  flux.fans.floor_rear.dir=0;
+  flux.fans.bottom_rear.dir=1;
+  const [shroud,carpetShroud]=flows(flux,'bottom_rear');
+  assert.ok(floor>carpetFloor&&carpetFloor>0,`floor: ${floor} vs ${carpetFloor} CFM`);
+  assert.ok(shroud>0);close(carpetShroud,shroud);
+});
+
+test('radiator air-side heat matches CPU power at sea level and at altitude',()=>{
+  const s=cpuOnlyAio();
+  for(const altitude of [0,3000]){
+    s.design.altitude=altitude;
+    const r=solve(validate(s)),{radIn,radOut,liquid,airCapacity}=r.energy;
+    assert.ok(r.radFlow>0&&r.net.fresh>0&&radOut>radIn);
+    close(liquid,150);
+    const capacityPerVolume=airCapacity/r.net.fresh;
+    close(capacityPerVolume*r.radFlow*(radOut-radIn),150,.01);
+  }
+});
+
 test('a stopped AIO is still a radiator; sub-floor flow cannot yield an extrapolated outlet temperature',()=>{
   const s={...fixed(),cooler:'arctic_liquid_freezer_360'};
   fit(s,true);

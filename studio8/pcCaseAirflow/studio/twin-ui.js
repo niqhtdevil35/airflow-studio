@@ -1,4 +1,4 @@
-import {copy,db,slots,solve,validate,fanPressure,systemPressure,fit} from './engine.js';
+import {copy,db,slots,solve,validate,fanPressure,systemPressure} from './engine.js';
 import {library} from './hardware.js';
 import {selectAssembly,assess,newCableIssue} from './compatibility.js';
 import {controls,settings,curves,pumps,pressureComparison} from './twin-settings.js';
@@ -122,19 +122,13 @@ export function twinUI({s,modal,apply,view,safe,json,download}){
   const samples=[],names=channels.map(()=>'');
   let run='A',room='',cancelRead;
   draft.twin??={...settings};
-  if(!s.twin&&db.case[s.case].step&&db.case[s.case].assembly){
-    fit(draft);
-    if(assess(draft).error){
-      try{draft=selectAssembly(draft,draft.case);}catch{ /* Show mounting error in the dialog. */ }
-    }
-  }
   const t=draft.twin,baseline=solve(s),mounted=assess(s),dialog=$('dialog');
   modal('Dijital ikiz',`<div class="tTop" id="tTop"></div><div class="tGrid"><div id="tNav">${Object.entries(pages).map(([key,title])=>`<button data-tpage="${key}">${title}</button>`).join('')}</div><div id="tPane"><div id="tFields"></div><div id="tResult"></div></div></div><div class="tFoot"><div id="tError" role="alert"></div><div>${button('tRemove','İkizi kapat')}${button('tReset','Varsayılanlar')}<button id="tApply" class="primary">Profile uygula</button></div></div>`,true);
   dialog.classList.add('twin');
   dialog.addEventListener('close',()=>cancelRead?.(),{once:true});
   const top=$('tTop');
   $('tRemove').hidden=!s.twin;
-  $('tRemove').onclick=()=>{const next=copy(s);delete next.twin;delete next.calibration;if(next.panelLayout||db.case[next.case].assembly){delete next.panelLayout;fit(next);}apply(next);};
+  $('tRemove').onclick=()=>{const next=copy(s);delete next.twin;delete next.calibration;apply(next);};
   $('tApply').onclick=()=>{
     if(!check())return;
     const conflict=newCableIssue(mounted,assess(draft));

@@ -1,4 +1,4 @@
-import { db, fit, incompatibility, slots, adjustableRow,mountLimits,rowCapacity } from './engine.js';
+import { db, fit, incompatibility, positions, slots, adjustableRow,mountLimits,rowCapacity } from './engine.js';
 import { layout } from './design.js';
 import {mountAllowed,mountCards} from './gpu-mount.js';
 import {spec} from './engineering.js';
@@ -50,9 +50,11 @@ export function previewMount(s,key,offset,mode='rail',auto=false){
   return {...edit,...checkMountChange(s,edit.next,mode)};
 }
 
-export function selectPart(s, k, id, slot, front = s.frontRad, table = s.case===id&&s.panelLayout) {
+export function selectPart(s, k, id, slot, front = s.frontRad, table = k==='case'&&!!db.case[id].limits&&!db.case[id].step) {
   const x = { ...s, design: { ...s.design }, fans: { ...s.fans } };
-  if (front === s.frontRad && (k!=='case'||!!table===!!s.panelLayout) && (k === 'fan' ? s.fans[slot]?.model === id && s.fans[slot]?.dir : s[k] === id))
+  const rows=k==='case'&&s.case===id&&db.case[id].assembly?positions(s):null;
+  const refit=rows&&(rows.length!==Object.keys(s.fans).length||rows.some(({key,size})=>db.fan[s.fans[key]?.model]?.size!==size));
+  if (!refit && front === s.frontRad && (k!=='case'||!!table===!!s.panelLayout) && (k === 'fan' ? s.fans[slot]?.model === id && s.fans[slot]?.dir : s[k] === id))
     return x;
   delete x.calibration;
   if (k === 'fan') {
@@ -65,8 +67,9 @@ export function selectPart(s, k, id, slot, front = s.frontRad, table = s.case===
       for(const [key,f] of Object.entries(s.fans))if(key.split('_')[0]===panel){
         x.fans[key]={...f,model:id,rad:false,rpm:Math.min(f.rpm,fan.max_rpm)};
       }
-      if(panel==='bottom'||panelTable(s)||s.twin&&db.case[s.case].assembly){
-        fit(x);
+      if(panel==='bottom'||panelTable(s)||db.case[s.case].assembly){
+        // A diameter change only replaces its own row, including in RC9 drafts.
+        fit(x,false,panel);
         for(const key in x.fans)if(!s.fans[key]&&key.startsWith(panel+'_'))x.fans[key]={...x.fans[slot],dir:0};
         x.fans[slot].dir=old.dir||(/^(front|side|bottom|floor)/.test(slot)?1:-1);
         return x;
@@ -99,9 +102,9 @@ export function selectPart(s, k, id, slot, front = s.frontRad, table = s.case===
       x.design.vertical=false;
     }
     if(s.case!==id){delete x.boardLow;delete x.bracket420;}
-    if(s.twin&&s.case!==id&&db.case[id].assembly==='inf217')delete x.fans.rear;
+    if(s.case!==id&&db.case[id].assembly==='inf217')delete x.fans.rear;
+    if(s.case!==id)delete x.mounts;
     if(s.case!==id||!!s.panelLayout!==!!table){
-      delete x.mounts;
       delete x.lowerOverride;
     }
     if(table)x.panelLayout=true;else delete x.panelLayout;
@@ -115,7 +118,7 @@ export function selectPart(s, k, id, slot, front = s.frontRad, table = s.case===
   x.frontRad = front;
   if (k === 'case' || k === 'cooler') {
     fit(x);
-    if(k==='case'&&s.twin&&s.case!==id&&db.case[id].assembly==='sup01'){
+    if(k==='case'&&s.case!==id&&db.case[id].assembly==='sup01'){
       for(const [key,f] of Object.entries(x.fans)){
         if(key==='rear')x.fans[key]={...f,dir:1};
         if(key.startsWith('bank_'))x.fans[key]={...f,dir:-1};
@@ -132,7 +135,7 @@ export function selectPart(s, k, id, slot, front = s.frontRad, table = s.case===
 }
 
 // The STEP picker can move an AIO between panels, but must preserve a valid user choice.
-export function selectAssembly(s,id,table=false){
+export function selectAssembly(s,id,table){
   const first=selectPart(s,'case',id,null,s.frontRad,table);
   if(db.cooler[s.cooler].type!=='aio'||!incompatibility(first))return first;
   const other=selectPart(s,'case',id,null,!s.frontRad,table);
@@ -164,6 +167,8 @@ export function clearance(s, g = layout(s)) {
   }
   for(const a of g.occupied){
     const offset=s.mounts?.[a.key];
+    if(a.panel==='bottom'&&shape.bottomFanMax!=null&&a.thickness>shape.bottomFanMax)
+      add('MOUNT_THICKNESS',`${slots[a.key]}: ${shape.bottomFanMax} mm fan kalınlığı sınırı aşıldı.`,a.thickness,shape.bottomFanMax,'mm');
     if (a.panel==='bottom' && s.twin?.wires && routeContacts(s,g,a).includes('Kablo')) {
       const issue=`${slots[a.key]}: güç kablosuyla çakışıyor. Dijital ikiz → Kablo ve hortum bölümünden güzergâhı değiştirin.`;
       add('CABLE_PATH_INTERFERENCE',issue,1,0,'temas');
@@ -193,12 +198,16 @@ export function clearance(s, g = layout(s)) {
       add('MOUNT_RAIL_UNKNOWN',`${slots[a.key]}: ray aralığı bilinmiyor, kaydırılmış montaj doğrulanamadı.`,Math.hypot(...offset),null,'mm','UNKNOWN');
   }
   for(const panel of ['top','front','bottom','side','bank','rear','upper'])for(const size of [120,140,160,170]){
-    const published=s.twin?shape.limits?.[panel+size]??(panel==='bottom'?shape.limits?.['shroud'+size]:null):null;
-    const limits=panel==='bottom'?lowerMounts(s)??table:panel==='front'?fixedFront(s)??table:table;
-    const n=limits?rowCapacity(limits,panel,size):published??shape[panel+size];
+    const limits=(panel==='bottom'?lowerMounts(s):panel==='front'?fixedFront(s):null)??table??shape.limits;
+    const n=limits?rowCapacity(limits,panel,size):shape[panel+size];
     const count=g.occupied.filter(a=>a.panel===panel&&a.diameter===size).length;
-    if(n!=null && count>n)
-      add('MOUNT_CAPACITY',`${({top:'Üst',front:'Ön',bottom:'Alt',side:'Yan',bank:'Yan 1',rear:'Arka',upper:'Üst'})[panel]}: üretici en çok ${n} × ${size} mm fan belirtiyor.`,count,n,'fan');
+    if(n!=null && count>n){
+      const label=({top:'Üst',front:'Ön',bottom:'Alt',side:'Yan',bank:'Yan 1',rear:'Arka',upper:'Üst'})[panel];
+      const row=panel==='bottom'&&(limits?.shroud120||limits?.shroud140)?'shroud':panel;
+      if(limits&&limits[row+size]==null)
+        add('MOUNT_CAPACITY',`${label}: ${size} mm fan kapasitesi belgelenmemiş.`,count,null,'fan','UNKNOWN');
+      else add('MOUNT_CAPACITY',`${label}: üretici en çok ${n} × ${size} mm fan belirtiyor.`,count,n,'fan');
+    }
   }
   for(const a of g.occupied){
     if(!a.surface.rails)continue;
@@ -250,6 +259,8 @@ export function clearance(s, g = layout(s)) {
       add('PUMP_SPEED',`Pompa devri üretici sınırı dışında: ${cool.pumpMin??500}–${cool.pumpMax??4500} RPM.`,s.design.pump,[cool.pumpMin??500,cool.pumpMax??4500],'RPM');
     const rad = g.occupied.filter((a) => s.fans[a.key].rad).at(-1);
     if (rad) {
+      const maxDepth=shape.radiatorDepth?.[rad.panel];
+      if(rad.radDepth>maxDepth)add('RADIATOR_THICKNESS',`${slots[rad.key]}: ${maxDepth} mm radyatör kalınlığı sınırı aşıldı.`,rad.radDepth,maxDepth,'mm');
       if(shape.assembly==='inf217'&&rad.thickness+rad.extra>=85)add('RADIATOR_THICKNESS','Üst radyatör ve fanların toplam kalınlığı 85 mm altında olmalı.',rad.thickness+rad.extra,85,'mm');
       const dist = Math.hypot(...rad.p.map((v, j) => v - g.cpu.p[j]));
       margin('Hortum (yaklaşık)', (cool.hosePair?.[0] ?? cool.hose ?? 400) - 1.2 * dist);

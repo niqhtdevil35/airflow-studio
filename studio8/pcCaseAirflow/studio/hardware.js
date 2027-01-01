@@ -32,11 +32,10 @@ export const radiators = [120, 140, 240, 280, 360, 420, 480];
 export function panelTable(s){
   const c=db.case[s.case];
   if(c.mountTable)return c.mountTable;
-  return s.twin&&s.panelLayout===true&&!c.step?c.limits:undefined;
+  return s.panelLayout===true&&!c.step?c.limits:undefined;
 }
 
-// Quick presets retain their original dimensions/IDs. Reuse just the fan row
-// from the matching catalogue record, without opting into a STEP assembly.
+// Preserve quick IDs; Flux only shares the lower row.
 const lowerAliases = new Map([
   ['antec_flux_pro', 'v4_dut6uo_uqn2zy'],
   ['lian_li_lancool_207', 'v4_1m3c7zl_1unj5mx'],
@@ -77,7 +76,7 @@ export function lowerMounts(s) {
   return lowerSpecs.get(c.name);
 }
 export function sideIntake(s){
-  if(s.twin&&db.case[s.case].assembly==='sup01')return true;
+  if(db.case[s.case].assembly==='sup01')return true;
   const rows=panelTable(s);
   return rows?!!(rows.side120||rows.side140)&&!(rows.front120||rows.front140):sidePanel(s)||!!db.case[s.case].sideMount;
 }
@@ -440,6 +439,35 @@ export function install() {
     published:['size','max_rpm','max_cfm','pressure','pwm'],calculated:['thick']},'v6_sup120');
   const custom = cooler(['480 mm · dört fanlı AIO', 480, 1500]);
   add('cooler', { ...custom, origin: 'Studio', grade: 'D' }, 'v4_aio480');
+  // The intake radiator field "front" represents the side on dual-chamber cases.
+  const h6={depth:415,height:435,width:287,maxGPU:365,maxCPU:163,maxPSU:200,radiatorDepth:{top:30},
+    roof:[120,140,240,280,360],front:[],limits:{side120:3,top120:3,top140:2,bottom140:2,rear120:1},
+    source:'https://support.nzxt.com/hc/en-us/articles/40183529624347-H6-Flow-2023-Specs'};
+  const panels={
+    'NZXT H6 Flow':h6,'NZXT H6 Flow RGB':h6,
+    'HYTE Y60':{depth:456,height:462,width:285,maxGPU:375,maxPSU:235,
+      roof:[120,240,360],front:[120,140,240,280],
+      limits:{side120:2,side140:2,top120:3,bottom120:2,bottom140:2,rear120:1},
+      source:'https://hyte.com/store/y60/cs-hyte-y60-bw'},
+    'HYTE Y70':{depth:470,height:470,width:320,maxGPU:422,maxCPU:180,maxPSU:235,bottomFanMax:32,radiatorDepth:{top:68,side:125},
+      roof:[120,140,240,280,360],front:[120,140,240,280,360],
+      limits:{side120:3,side140:2,top120:3,top140:2,bottom120:3,bottom140:2,rear120:1,rear140:1},
+      source:'https://hyte.com/store/y70/cs-hyte-y70-b'},
+    'Fractal Design North':{depth:447,height:469,width:215,maxGPU:355,maxCPU:170,
+      roof:[120,240],front:[120,140,240,280,360],
+      limits:{front120:3,front140:2,top120:2,top140:2,rear120:1},
+      source:'https://assets.fractal-design.com/files/uxzbxy2o/production/23a01a08f4b1cecd7b3efda20f85d8dcee09d891.pdf'},
+  };
+  for(const id of library.case){
+    const c=db.case[id],spec=panels[c.name];
+    if(!spec||c.name==='Fractal Design North'&&c.window!=='Tempered Glass')continue;
+    const {source,...fields}=spec;
+    Object.assign(c,fields,{source,grade:'C',published:Object.keys(fields)});
+  }
+  for(const [id,target] of lowerAliases){
+    const {assembly,depth,height,width,panel,roof,front,source,sideMount}=db.case[target];
+    if(assembly)Object.assign(db.case[id],{assembly,depth,height,width,panel,roof,front,source,sideMount});
+  }
   const additions={gpu:{},psu:{},ram:{},cpu:{},board:{},case:{},cooler:{},fan:{}};
   installShowcase(additions);
   for(const [kind,items] of Object.entries(additions))for(const [id,item] of Object.entries(items)){
@@ -582,7 +610,7 @@ export function register(record) {
   checkSkin(mesh,record.skin);if(record.skin)custom.skin=record.skin;
   return add(
     k,
-    { ...db[k][base], ...fields, name, custom, origin: 'Yerel', grade: 'D', source: null, published:[],step:null,assembly:null,limits:null,drawing:null,scaled:[],calculated:[],axisAssumed:false,sku:null,recommended:null,dimensionUnit:null,hosePair:null,pumpMin:null,pumpMax:null,top120:null,bottom120:null,side120:null,front120:null,top140:null,bottom140:null,side140:null,front140:null,shroud:false,shroud120:null,aioThreshold:null,maxGPUThickAio:null,sideMount:false,maxPSU:null },
+    { ...db[k][base], ...fields, name, custom, origin: 'Yerel', grade: 'D', source: null, published:[],step:null,assembly:null,limits:null,drawing:null,scaled:[],calculated:[],axisAssumed:false,sku:null,recommended:null,dimensionUnit:null,hosePair:null,pumpMin:null,pumpMax:null,top120:null,bottom120:null,side120:null,front120:null,top140:null,bottom140:null,side140:null,front140:null,shroud:false,shroud120:null,aioThreshold:null,maxGPUThickAio:null,sideMount:false,maxPSU:null,bottomFanMax:null,radiatorDepth:null },
     'local_' + identifier(JSON.stringify(custom)),
   );
 }

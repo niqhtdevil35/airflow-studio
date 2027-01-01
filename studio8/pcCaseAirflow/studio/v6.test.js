@@ -72,7 +72,7 @@ test('P12 Max pressure predictions at 80 measured operating points match indepen
 
 test('STEP assemblies have removable panels, finite coordinates, valid masks and distinct mounting rules',()=>{
   const cases=library.case.filter(k=>db.case[k].step);
-  assert.equal(cases.length,14);assert.equal(library.case.filter(k=>db.case[k].limits).length,127);
+  assert.equal(cases.length,14);assert.equal(library.case.filter(k=>db.case[k].limits).length,132);
   for(const key of cases){
     const s=validate(selectPart({...initial(),twin:{...settings}},'case',key)),g=layout(s),{assembly}=db.case[key];
     const parts=enclosureCAD(false,4,false,assembly),open=enclosureCAD(true,4,false,assembly);
@@ -140,9 +140,94 @@ test('SUP01 front GPU and rear fan, and 217 INF factory fan dimensions follow th
   assert.ok(assess(inf).issues.length);assert.throws(()=>caseInput(inf),/çakışma/);
 });
 
-test('All 113 optional panel templates follow published row counts, including diameter changes',()=>{
+test('quick rows respect documented panels and diameter alternatives without a twin',()=>{
+  const errors=[];
+  for(const id of library.case){
+    const c=db.case[id];if(!c.limits)continue;
+    const s=validate(selectPart(initial(),'case',id)),g=layout(s),counts={};
+    for(const a of g.fans){
+      const row=a.panel==='bottom'&&c.limits.shroud120?'shroud':a.panel==='floor'?'bottom':a.panel;
+      const key=row+a.diameter;
+      counts[key]=(counts[key]??0)+1;
+    }
+    for(const [key,n] of Object.entries(counts))if(n>(c.limits[key]??0))errors.push([c.name,key,n,c.limits[key]]);
+    if(!c.step)assert.deepEqual(layout(validate({...copy(s),twin:{...settings}})).fans,g.fans);
+  }
+  assert.deepEqual(errors,[]);
+});
+
+test('manufacturer rows: dual chambers, North TG and compact quick presets',()=>{
+  const get=name=>validate(selectPart(initial(),'case',library.case.find(id=>db.case[id].name===name)));
+  const sizes=(s,panel)=>layout(s).fans.filter(a=>a.panel===panel).map(a=>a.diameter);
+  for(const [name,dims,side,top,bottom] of [
+    ['HYTE Y60',[456,462,285],2,[120,120,120],[120,120]],
+    ['HYTE Y70',[470,470,320],3,[140,140],[120,120,120]],
+    ...['NZXT H6 Flow','NZXT H6 Flow RGB'].map(name=>[name,[415,435,287],3,[140,140],[140,140]]),
+  ]){
+    const s=get(name),g=layout(s);
+    assert.deepEqual([g.D,g.H,g.W],dims,name);
+    assert.deepEqual(sizes(s,'front'),[]);assert.deepEqual(sizes(s,'side'),Array(side).fill(120));
+    assert.deepEqual(sizes(s,'top'),top);assert.deepEqual(sizes(s,'bottom'),bottom);
+    assert.equal(adjustableRow(s,'side_mid'),!name.includes('H6'));
+  }
+  const north=get('Fractal Design North');
+  assert.deepEqual(sizes(north,'side'),[]);
+  assert.deepEqual(sizes(validate(selectPart(north,'fan','standard_140','front_mid')),'front'),[140,140]);
+  for(const [id,assembly] of [['lian_li_a3_matx','a3'],['lian_li_lancool_207','l207']]){
+    const x=validate(selectPart(initial(),'case',id)),y=get(db.case[library.case.find(k=>db.case[k].assembly===assembly)].name);
+    assert.deepEqual(Object.keys(x.fans),Object.keys(y.fans));
+    const row=s=>layout(s).fans.filter(a=>a.panel===(assembly==='a3'?'side':'bottom')).map(a=>[a.normal,a.p[0]]);
+    assert.deepEqual(row(x),row(y));
+  }
+});
+
+test('legacy quick profile keeps user settings and blocks an overpopulated row for CFD',()=>{
+  const s=initial();s.case=library.case.find(k=>db.case[k].name==='Fractal Design Pop Air');
+  s.fans.front_mid.rpm=975;s.mounts={front_mid:[0,0,0]};
+  const old=validate(copy(s));assert.deepEqual(old.fans,s.fans);assert.deepEqual(old.mounts,s.mounts);
+  assert.ok(assess(old).findings.some(f=>f.code==='MOUNT_CAPACITY'&&f.blocksCfd));
+  const next=validate(selectPart(old,'case',old.case));
+  assert.equal(next.fans.front_high,undefined);assert.equal(next.fans.front_mid.rpm,975);
+});
+
+test('legacy V100 quick rows remain editable and blocked until reselected',()=>{
+  const s=initial();s.case='v4_1xgmbx2_iq3dh8';
+  s.fans.rear.rpm=950;
+  const old=validate(copy(s));
+  assert.deepEqual(old.fans.front_mid,s.fans.front_mid);
+  assert.ok(assess(old).findings.some(f=>f.code==='MOUNT_CAPACITY'&&f.blocksCfd));
+  const edited=validate(selectPart(old,'fan','standard_140','rear'));
+  assert.deepEqual(edited.fans.front_mid,s.fans.front_mid);
+  assert.equal(edited.fans.rear.model,'standard_140');
+  const next=validate(selectPart(old,'case',old.case));
+  assert.equal(next.fans.front_mid,undefined);
+  assert.ok(next.fans.side_mid);
+  assert.equal(next.fans.rear.rpm,950);
+});
+
+test('legacy SUP01 intake AIO retains direction but cannot run CFD',()=>{
+  const old=selectPart(initial(),'cooler','asus_rog_ryujin_360',null,true);
+  old.case='v4_19oqlmn_137kdj7';
+  const s=validate(copy(old));
+  assert.equal(s.fans.front_mid.dir,1);
+  assert.ok(assess(s).cfdBlocked);
+});
+
+test('H6 front-right rejects radiators and thick top radiators block CFD',()=>{
+  const h6=selectPart(initial(),'case','v4_15bydgz_ybksyn');
+  const thick=library.cooler.find(k=>db.cooler[k].radiator_size===360&&db.cooler[k].radDepth>30);
+  assert.throws(()=>validate(selectPart(h6,'cooler',thick,null,true)));
+  const report=assess(selectPart(h6,'cooler',thick,null,false));
+  assert.ok(report.findings.some(f=>f.code==='RADIATOR_THICKNESS'&&f.allowed===30&&f.blocksCfd));
+  const old={...h6};delete old.panelLayout;
+  const draft=selectPart(old,'cooler','asus_rog_ryujin_360',null,true);
+  assert.equal(assess(validate(draft)).cfdBlocked,true);
+  assert.ok(draft.fans.side_mid.rad);
+});
+
+test('All 118 panel templates follow published row counts, including diameter changes',()=>{
   const ids=library.case.filter(id=>db.case[id].limits&&!db.case[id].step);
-  assert.equal(ids.length,113);
+  assert.equal(ids.length,118);
   const original={...initial(),twin:{...settings}},saved=copy(original);
   function check(s){
     const table=db.case[s.case].limits,g=layout(validate(copy(s)));
