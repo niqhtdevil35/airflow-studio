@@ -205,6 +205,31 @@ test('legacy V100 quick rows remain editable and blocked until reselected',()=>{
   assert.equal(next.fans.rear.rpm,950);
 });
 
+test('legacy Compact accepts a single updated roof row without replacing other rows',()=>{
+  const old=selectPart(initial(),'case','v4_1d3or5w_h0da9s');
+  delete old.fans.rear_low;
+  old.fans.side_mid.rpm=975;
+  const changed=validate(selectPart(validate(old),'fan','standard_120','top_rear'));
+  assert.equal(changed.fans.top_mid.dir,0);
+  assert.deepEqual(changed.fans.side_mid,old.fans.side_mid);
+  assert.equal(changed.fans.rear_low,undefined);
+  assert.deepEqual(validate(selectPart(changed,'fan','standard_140','top_rear')).fans,old.fans);
+  delete changed.fans.top_front;
+  assert.throws(()=>validate(changed));
+});
+
+test('legacy quick A3 opens unsupported roof 280 as a blocked draft',()=>{
+  const old=selectPart(initial(),'case','lian_li_a3_matx');
+  for(const key of ['side_high','side_mid','side_low','top_mid'])delete old.fans[key];
+  const aio=selectPart(initial(),'cooler','arctic_liquid_freezer_280');
+  old.cooler=aio.cooler;
+  for(const key of ['front_mid','front_low','top_rear','top_front'])old.fans[key]=aio.fans[key];
+  const s=validate(copy(old));
+  assert.deepEqual(s.fans,old.fans);
+  assert.equal(assess(s).cfdBlocked,true);
+  assert.throws(()=>validate(selectPart(selectPart(initial(),'case',old.case),'cooler',old.cooler)));
+});
+
 test('legacy SUP01 intake AIO retains direction but cannot run CFD',()=>{
   const old=selectPart(initial(),'cooler','asus_rog_ryujin_360',null,true);
   old.case='v4_19oqlmn_137kdj7';

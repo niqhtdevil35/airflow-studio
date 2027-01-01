@@ -670,7 +670,18 @@ export function validate(s) {
       return f?.rad===rad&&db.fan[f.model]?.size===size;
     });
     if(!matches(expected)){
-      const old=basePositions(s,true);
+      let old=basePositions(s,true);
+      // Diameter edits replace a complete shared row. Keep unrelated RC9
+      // rows intact and require the full slot set for the chosen diameter.
+      for(const panel of ['top','front','side','rear']){
+        const inPanel=({key})=>key.split('_')[0]===panel;
+        const row=expected.filter(inPanel);
+        if(!row.length||row.some(r=>r.rad)||!old.some(inPanel))continue;
+        if(Object.keys(s.fans).filter(key=>inPanel({key})).length!==row.length)continue;
+        if(!row.some(r=>adjustableRow(s,r.key)))continue;
+        if(row.every(r=>db.fan[s.fans[r.key]?.model]?.size===r.size))
+          old=[...old.filter(r=>!inPanel(r)),...row];
+      }
       if(matches(old)){
         expected=old;
         legacyAssembly=true;
@@ -704,7 +715,7 @@ export function validate(s) {
   }
   // Retain RC9 AIO drafts whose previously unspecified radiator support
   // has since been narrowed. assess() still rejects these for simulation.
-  const oldRadiator=legacyAssembly&&['sup01','v100'].includes(enclosure.assembly)||
+  const oldRadiator=legacyAssembly&&(['sup01','v100'].includes(enclosure.assembly)||s.case==='lian_li_a3_matx')||
     !s.panelLayout&&['NZXT H6 Flow','NZXT H6 Flow RGB','HYTE Y60','HYTE Y70'].includes(enclosure.name);
   check(!incompatibility(s)||oldRadiator&&db.cooler[s.cooler].type==='aio');
   return s;
