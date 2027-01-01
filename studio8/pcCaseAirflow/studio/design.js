@@ -313,6 +313,14 @@ export function layout(s) {
         p[0]=8+thickness/2;
         p[1]=(H+floor)/2-offset*size;
       }
+      // O11 Air Mini: the three roof frames extend over both vertical
+      // carriers. Translate each estimated row as a unit, keeping its pitch.
+      if(s.case==='v4_xvwf5q_1352sge'&&s.fans.top_mid&&!s.fans.top_mid.rad&&
+         !f.rad&&(panel==='rear'||panel==='front')){
+        const roof=panel==='rear'?s.fans.top_rear:s.fans.top_front;
+        const ceiling=H-3-(db.fan[roof.model].thick??24);
+        p[1]=Math.min(p[1],ceiling-(index+.5)*size);
+      }
       // Approximate two parallel carriers in the cube cases. A radiator
       // always stays on one continuous rail, never across both columns.
       const node=s.case==='v4_c2f1eu_k1dbsw';

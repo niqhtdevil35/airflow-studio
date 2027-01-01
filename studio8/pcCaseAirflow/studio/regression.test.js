@@ -4,8 +4,9 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {Ray,Raycaster,Vector3,BufferGeometry,Float32BufferAttribute} from 'three';
 import {raster} from './cad.js';
 import {importMesh,surfaceParts} from './mesh.js';
-import {solve,copy,validate,fit,initial,incompatibility} from './engine.js';
+import {solve,copy,validate,fit,initial,incompatibility,db,adjustableRow} from './engine.js';
 import {layout} from './design.js';
+import {library} from './hardware.js';
 import {assess,apnx,selectAssembly,selectPart,previewMount} from './compatibility.js';
 import {settings} from './twin-settings.js';
 import {penetration,railDeviation} from './mount.js';
@@ -84,6 +85,28 @@ test('Node 804: panel frames fit without overlap across four front and four roof
 test('short cube previews keep estimated front frames inside the shell',()=>{
   for(const id of ['v4_dhpzuj_1j40iah','v4_1ekc7xb_1xtkhl7'])
     checkPanelFrames(selectPart(initial(),'case',id),{front:[2,120]});
+});
+
+test('documented diameter combinations keep all fan frames clear of one another',()=>{
+  for(const id of library.case){
+    if(!db.case[id].limits)continue;
+    const s=selectPart(initial(),'case',id),variants=[s],seen=new Set();
+    for(const [key,f] of Object.entries(s.fans)){
+      const panel=key.split('_')[0];
+      if(seen.has(panel)||!adjustableRow(s,key))continue;
+      seen.add(panel);
+      const model=db.fan[f.model].size===120?'standard_140':'standard_120';
+      variants.push(...variants.map(x=>selectPart(x,'fan',model,key)));
+    }
+    for(const x of variants){
+      const g=layout(validate(x));
+      for(const [i,a] of g.fans.entries()){
+        if(!a.exterior)assert.ok(a.p.every((v,j)=>Math.min(v,[g.D,g.H,g.W][j]-v)>=a.size[j]/2-1e-8),`${id}/${a.key}`);
+        for(const b of g.fans.slice(i+1))
+          assert.ok(penetration(a,b)<=1e-8,`${id}: ${a.key}/${b.key} overlap ${penetration(a,b)} mm`);
+      }
+    }
+  }
 });
 test('multi-column templates keep each bolt line on its carrier without the twin',async()=>{
   for(const id of ['v4_c2f1eu_k1dbsw','v4_1mx6gih_es0j91']){
@@ -201,6 +224,13 @@ test('first contact at all bolt lines, including empty slots and radiator rows',
   await checkSeats(s,'push-pull');
   s.design.pushPull=false;s.pull=s.frontRad;
   await checkSeats(s,'pull');
+});
+
+test('O11 Air Mini: front and rear carriers clear the three-fan roof',async()=>{
+  const roof=selectPart(panelCase('v4_xvwf5q_1352sge'),'fan','standard_120','top_rear');
+  const s=selectPart(roof,'fan','standard_140','front_mid');
+  checkPanelFrames(s,{front:[2,140],rear:[1,120],top:[3,120]});
+  await checkSeats(s,s.case);
 });
 
 for(const id of ['lian_li_lancool_207','full','v4_1pl7koc_ifdgdw','v4_sp0hkq_1flouvq'])test(`${id}: grille clears the mounting face`,async()=>{
