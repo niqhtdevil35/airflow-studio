@@ -10,13 +10,10 @@ const [root, out, channel = 'chrome'] = process.argv.slice(2);
 assert.ok(root && out && ['chrome','chromium'].includes(channel), 'Expected portable-dir empty-output-dir [chrome|chromium]');
 await mkdir(out, {recursive:true});
 assert.deepEqual(await readdir(out), [], 'Use an empty snapshot directory');
-// Chromium's pixel-test setting: reusing oversized backing textures can change
-// rounding on the final row of tiles (cc/trees/layer_tree_settings.h).
 const browser = await chromium.launch({channel, args:[
   '--enable-unsafe-swiftshader','--use-angle=swiftshader','--disallow-non-exact-resource-reuse',
-  // Keep the 1080p editor in one GPU tile row, including border texels.
-  // Run 53190193030 showed two roundings in the final row across fresh pages.
-  '--min-height-for-gpu-raster-tile=1152',
+  // Finish each compositor stage before drawing, keeping default tile sizes.
+  '--run-all-compositor-stages-before-draw',
 ]});
 const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
