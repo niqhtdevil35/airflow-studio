@@ -14,9 +14,9 @@ assert.deepEqual(await readdir(out), [], 'Use an empty snapshot directory');
 // rounding on the final row of tiles (cc/trees/layer_tree_settings.h).
 const browser = await chromium.launch({channel, args:[
   '--enable-unsafe-swiftshader','--use-angle=swiftshader','--disallow-non-exact-resource-reuse',
-  // Raster each invalidated tile in full. Partial updates can leave different
-  // edge rounding in the bottom tiles after a profile change (run 53158023952).
-  '--disable-partial-raster',
+  // Keep the 1080p editor in one GPU tile row, including border texels.
+  // Run 53190193030 showed two roundings in the final row across fresh pages.
+  '--min-height-for-gpu-raster-tile=1152',
 ]});
 const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],

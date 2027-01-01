@@ -36,6 +36,8 @@ node portable/visualci.mjs out/visual-app out/visualci chromium
 
 İki tur aynı ortamda bayt düzeyinde eşleşirse yalnız 19 PNG yazılır. Farklı işletim sistemi ve tarayıcılar arasında eşitlik beklenmez. `visualci.yml` yalnız `out/visualci` klasörünü yükler. Studio 6 PDF'leri, önceki ürün çekimleri, ikinci tur ve yerel test dosyaları VisualCI'a gönderilmez. Eşleşmeyen çiftler ayrı bir `-differences` dizinine yazılır; CI bu çiftleri GitHub Actions üzerinde `unstable-pairs` adıyla iki gün saklar ve VisualCI yüklemesini durdurur.
 
+Test tarayıcısında `--min-height-for-gpu-raster-tile=1152` kullanılır. Amaç 1080 piksel yüksekliğindeki editörde alt sıranın ayrı çizilmesini önlemektir. Bu ayar diğer çözünürlüklerde de piksel yuvarlamasını değiştirebilir. Önceki çekimlerle farkları incelerken aynı HTML dosyasını iki ayarla karşılaştırın. Referansları otomatik güncellemeyin.
+
 ## İnceleme
 
 [Resmî GitHub Actions kılavuzu](https://visualci.com/docs/ci/github-actions.md): `DocSpring/visualci-action@v1` OIDC kullanır. Kalıcı anahtar gerekmez. İlk çalışmada henüz onaylı referans bulunmayabilir. Yükleme işleminin başarılı olması görsellerin kabul edildiği anlamına gelmez.
