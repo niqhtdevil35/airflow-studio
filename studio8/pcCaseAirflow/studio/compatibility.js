@@ -310,7 +310,8 @@ export function assess(s) {
   const g = layout(s),
     result = clearance(s, g);
   const findings=g.collisionDetails.filter(({label})=>!g.gpuMount?.diagnostics.some(f=>f.description===label)).map(({label,actual,allowed})=>{
-    const description='Çakışma: '+label.replace(/\b\w+\b/g,k=>Object.hasOwn(slots,k)?slots[k]:k);
+    const description='Çakışma: '+label.replace(/\b\w+\b/g,k=>Object.hasOwn(slots,k)?slots[k]:k)
+      +(g.estimatedCube?' (tahmini yerleşim)':'');
     return finding('MOUNT_CLEARANCE_COLLISION',description,actual,allowed,'mm');
   });
   findings.push(...result.findings);

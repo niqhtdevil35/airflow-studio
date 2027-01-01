@@ -82,6 +82,22 @@ test('Node 804: panel frames fit without overlap across four front and four roof
   checkPanelFrames(panelCase('v4_c2f1eu_k1dbsw'),{front:[4,120],top:[4,140],rear:[2,120]});
 });
 
+for(const [id,depths] of [['v4_c2f1eu_k1dbsw',[3.5,8,1.5]],['v4_1mx6gih_es0j91',[2,17]]])
+test(`${id}: estimated cube component collisions remain blocking for CFD`,()=>{
+  const s=selectPart(selectPart(initial(),'case',id),'fan','standard_120','top_rear');
+  s.gpu='rtx_4070';
+  for(const f of Object.values(s.fans)){f.dir=1;f.model='standard_120';}
+  const report=assess(validate(s));
+  const hits=report.findings.filter(f=>f.code==='MOUNT_CLEARANCE_COLLISION');
+  assert.deepEqual(hits.map(f=>f.actual),depths);
+  for(const f of hits){
+    assert.equal(f.allowed,1);assert.equal(f.unit,'mm');
+    assert.equal(f.blocksCfd,true);assert.equal(f.status,'FAIL');
+    assert.match(f.description,/tahmini yerleşim/);
+  }
+  assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+});
+
 test('short cube previews keep estimated front frames inside the shell',()=>{
   for(const id of ['v4_dhpzuj_1j40iah','v4_1ekc7xb_1xtkhl7'])
     checkPanelFrames(selectPart(initial(),'case',id),{front:[2,120]});

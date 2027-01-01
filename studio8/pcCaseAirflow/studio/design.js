@@ -154,6 +154,8 @@ export function layout(s) {
     mother = db.board[s.board],
     memory = db.ram[s.ram];
   const frontCard=assembly==='sup01',inf=assembly==='inf217';
+  const node804=s.case==='v4_c2f1eu_k1dbsw';
+  const estimatedCube=!db.case[s.case].step&&(node804||s.case==='v4_1mx6gih_es0j91');
   const mini=assembly==='mini2',visionM=assembly==='vm'||assembly==='vmd';
   const lower=cad&&s.boardLow?20.3:mini&&cool.type==='aio'&&cool.radiator_size===280&&!s.frontRad?20.32:0;
   const tray = frontCard?96:visionM?84:mini?83:sidePanel(s) && (power || db.case[s.case].origin) ? Math.min(92, Math.max(18, W - 202)) : 0;
@@ -323,17 +325,16 @@ export function layout(s) {
       }
       // Approximate two parallel carriers in the cube cases. A radiator
       // always stays on one continuous rail, never across both columns.
-      const node=s.case==='v4_c2f1eu_k1dbsw';
-      if(!f.rad&&(node||s.case==='v4_1mx6gih_es0j91')){
+      if(!f.rad&&estimatedCube){
         if(panel==='top'&&keys.length===4){
           p[0]=D/2+(index%2-.5)*size;
           p[2]=W*(index<2?.25:.75);
         }
-        if(node&&(panel==='front'||panel==='rear')){
+        if(node804&&(panel==='front'||panel==='rear')){
           p[1]=panel==='front'?H/2+(.5-index%2)*size:H-35-size/2;
           p[2]=W*(index<keys.length/2?.25:.75);
         }
-        if(!node&&panel==='side')p[1]=H/2-offset*size;
+        if(!node804&&panel==='side')p[1]=H/2-offset*size;
       }
     }
     if(horizontal){p=[D/2+offset*size,H*.55,W-6-thickness/2];normal=[0,0,-1];}
@@ -487,7 +488,7 @@ export function layout(s) {
     }
   if (memory && ramDepth(cpu)>1 && memory.height > (cool.ramGap ?? 40))
     collide('CPU / RAM',memory.height,cool.ramGap??40);
-  return { D, H, W, cpu, gpu, gpuMount, frontCard, fans, occupied, tanks, floor, psu, collisions, collisionDetails, board, ram, vrm, supply, tray };
+  return { D, H, W, cpu, gpu, gpuMount, frontCard, estimatedCube, fans, occupied, tanks, floor, psu, collisions, collisionDetails, board, ram, vrm, supply, tray };
 }
 
 export function filterRate(d,panel) {
