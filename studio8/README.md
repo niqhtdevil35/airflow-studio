@@ -2,7 +2,7 @@
 
 [RC9 release notes](../docs/rc9/release-notes.md)
 
-[RC8 evidence and limits](../docs/rc8/progress.md) · [New OpenFOAM experiments](../docs/rc8/foam.md) · [RC8 prerelease](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.8)
+[RC8 evidence and limits](../docs/rc8/progress.md) · [RC8 OpenFOAM experiments](../docs/rc8/foam.md) · [RC9 prerelease](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.9)
 
 `engine.js` supplies the pressure network, `validation.js` accounts for heat, `volume.js` samples the dimensionless field and `paired.js` compares two snapshots. `case-input.js` checks whether the chosen export can represent the fan geometry. `view.js` handles presentation and picking. See the [source and unit table](../docs/rc8/field.md).
 
@@ -22,7 +22,7 @@ Use a fresh output directory, Python 3.12, npm and Node 24. Add `--windows` on W
 
 ## GitHub Packages
 
-Use the [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.8/Poyraz-Flow-8-Web.zip) for an anonymous download. The [npm registry](https://github.com/niqhtdevil35/airflow-studio/pkgs/npm/airflow-studio) requires [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). After authenticating, run `npm pack @niqhtdevil35/airflow-studio@8.0.0-rc.8 --registry=https://npm.pkg.github.com --ignore-scripts`. Extract the `.tgz` and open `package/Start.html`. The npm distribution includes the two HTML files, profiles and notices. Both ZIPs also include the printable guide.
+Use the [Web ZIP](https://github.com/niqhtdevil35/airflow-studio/releases/download/v8.0.0-rc.9/Poyraz-Flow-8-Web.zip) for an anonymous download. The [npm registry](https://github.com/niqhtdevil35/airflow-studio/pkgs/npm/airflow-studio) requires [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). After authenticating, run `npm pack @niqhtdevil35/airflow-studio@8.0.0-rc.9 --registry=https://npm.pkg.github.com --ignore-scripts`. Extract the `.tgz` and open `package/Start.html`. The npm distribution includes the two HTML files, profiles and notices. Both ZIPs also include the printable guide.
 
 The [package check](../portable/check_package.py) compares every archive entry with the expected files and rejects missing, changed, repeated or unexpected entries. The release workflow downloads the published version into a fresh cache and repeats the check.
 

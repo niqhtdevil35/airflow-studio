@@ -21,9 +21,9 @@ The fan network uses the same case and fans for Flagship and Vertical. Their tot
 
 ## Reference experiments
 
-In [RC9](rc9/release-notes.md), choose **Compare two layouts** at 1450 RPM to see the 950 RPM slice at the same depth.
+In [RC9](rc9/release-notes.md), open the O11D reference in the first row below at 1450 RPM. Choose **Compare two layouts** to see the 950 RPM slice at the same depth.
 
-[Open the gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) · [Downloads](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.8) · [Türkçe](guide.md) · [Source](../studio8/)
+[Open the gallery](https://niqhtdevil35.github.io/airflow-studio/?lang=en) · [Downloads](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.9) · [Türkçe](guide.md) · [Source](../studio8/)
 
 Pick a case below. Each link opens a starting layout at its original rear fan speed. The gallery and editor use the same Portable model. The editor has additional controls for individual fans, components, loads and placement.
 
@@ -49,7 +49,7 @@ Pick a case below. Each link opens a starting layout at its original rear fan sp
 
 ## Does a third fan fit under the GPU?
 
-The [O11D EVO RGB specification](https://lian-li.com/product/o11d-evo-rgb/) lists three lower mounts. Our example uses three 120 mm intakes at 1,300 RPM. Keep the rear fan at 1,450 RPM and select **Remove center fan**. Estimated total intake falls from 118.7 to 98.9 CFM. [Open the two-fan variant](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450/mid-0) and select **Add center fan** to reverse the experiment.
+The [O11D EVO RGB specification](https://lian-li.com/product/o11d-evo-rgb/) lists three lower mounts. Our example uses three 120 mm intakes at 1,300 RPM. Keep the rear fan at 1,450 RPM and select **Remove center fan**. Estimated total intake falls from 118.7 to 98.9 CFM. [Open the layout with two bottom fans](https://niqhtdevil35.github.io/airflow-studio/?lang=en#build/o11d/1450/mid-0) and select **Add center fan** to reverse the experiment.
 
 The count shows fans in this example versus available positions at the selected diameter. Four references (O11D, H7 Flow, Flux Pro and APNX V2) and seven showcase builds offer a center control. The Flux Pro control is on the PSU shroud, where a fan can recirculate air inside the case. Other presets omit that control. Check the manufacturer's manual for included fans, bracket positions, GPU cable clearance and other restrictions. The default cable is illustrative.
 

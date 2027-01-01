@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.0.0-rc.9 · Fan mounting surfaces
+## 8.0.0-rc.9 · Fan mounting surfaces (prerelease, 2026-12-31)
 
 - Fan frames now sit on shared panels in the simplified 3D cases. Remove the center intake in the O11D example to see the continuous tray. Fan positions, saved layouts and solver inputs are unchanged.
 - Refreshed the gallery and [illustrated guide](docs/guide.md). The gallery now reads both group names in the selected language and links directly to the release checksums.

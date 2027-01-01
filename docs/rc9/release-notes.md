@@ -12,6 +12,8 @@ Extract the entire Windows or Web ZIP into a new folder and open `Start.html`. B
 
 Keep your old folder. Export **Profiller → V8 JSON indir** before switching. **Profiller → İçe aktar** replaces the current layout immediately. Open a copy and check fan directions, speeds, positions and power. To go back, open [RC8](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.8) in its own folder with your original backup.
 
+[RC9 downloads and checksums](https://github.com/niqhtdevil35/airflow-studio/releases/tag/v8.0.0-rc.9) · [Montaj testleri ve dağıtım kontrolleri](validation.md)
+
 ## Limits
 
 The [O11D experiment](../builds.md) uses 510 W. The cover shows Flagship Gaming at 646.67 W. The network estimates and dimensionless flow slices have no independent sensor validation. Bracket-mounted GPUs still disable detailed CFD. The [RC8 grid study](../rc8/foam.md) missed its 1 °C target (1.58 °C). RC9 adds no new OpenFOAM solution.
