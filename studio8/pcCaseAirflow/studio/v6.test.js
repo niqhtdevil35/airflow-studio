@@ -10,6 +10,7 @@ import {curves,dataFor,fanData,settings,pumps,measuredNoise,pressureComparison} 
 import {components,aging,candidates,spectrum,calibrate,water,cables} from './twin.js';
 import {enclosureCAD,surfaces} from './cad.js';
 import {caseInput,sameCaseInput} from './case-input.js';
+import {simulate} from './volume.js';
 import {recordSample,sampleCSV} from './measurements.js';
 import {shop} from './analysis.js';
 import demo from '../../O11D_RTX4090.json' with {type:'json'};
@@ -218,7 +219,31 @@ test('legacy Compact accepts a single updated roof row without replacing other r
   assert.throws(()=>validate(changed));
 });
 
-test('legacy quick A3 opens unsupported roof 280 as a blocked draft',()=>{
+for(const [id,label,slot,model] of [
+  ['v4_p67e0n_199nnkd','A3','side_mid','standard_140'],
+  ['v4_1vc1h8a_1w4575i','EVO XL','top_rear','standard_120'],
+])test(`legacy ${label} changes one diameter without refitting other panels`,()=>{
+  // RC9 quick picks had two 140 mm roof slots and a single rear exhaust.
+  const old=initial();
+  old.case=id;
+  const intake=old.fans.front_mid;
+  for(const suffix of ['high','mid','low']){
+    delete old.fans['front_'+suffix];
+    if(label!=='A3'||suffix!=='high')old.fans['side_'+suffix]={...intake};
+  }
+  old.fans.rear.rpm=975;
+  old.mounts={rear:[0,0,0]};
+  const before=copy(validate(old)),panel=slot.split('_')[0];
+  const other=s=>Object.fromEntries(Object.entries(s.fans).filter(([key])=>!key.startsWith(panel+'_')));
+  const changed=validate(selectPart(copy(before),'fan',model,slot));
+  assert.deepEqual(other(changed),other(before));
+  assert.deepEqual(changed.mounts,before.mounts);
+  const row=Object.entries(changed.fans).filter(([key])=>key.startsWith(panel+'_'));
+  assert.deepEqual(row.map(([,f])=>f.model),Array(label==='A3'?2:3).fill(model));
+  if(label==='EVO XL')assert.equal(changed.fans.top_mid.dir,0);
+});
+
+test('legacy quick A3 opens unsupported roof 280 as a blocked draft',async()=>{
   const old=selectPart(initial(),'case','lian_li_a3_matx');
   for(const key of ['side_high','side_mid','side_low','top_mid'])delete old.fans[key];
   const aio=selectPart(initial(),'cooler','arctic_liquid_freezer_280');
@@ -227,6 +252,8 @@ test('legacy quick A3 opens unsupported roof 280 as a blocked draft',()=>{
   const s=validate(copy(old));
   assert.deepEqual(s.fans,old.fans);
   assert.equal(assess(s).cfdBlocked,true);
+  assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+  await assert.rejects(simulate(s,16),{code:'CFD_MECHANICAL_BLOCKED'});
   assert.throws(()=>validate(selectPart(selectPart(initial(),'case',old.case),'cooler',old.cooler)));
 });
 
