@@ -1,4 +1,4 @@
-// One upload set, two independent offline browser contexts. No changes to the app.
+// Two offline passes, each with separate gallery and editor contexts.
 import assert from 'node:assert/strict';
 import {mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -12,18 +12,27 @@ await mkdir(out, {recursive:true});
 assert.deepEqual(await readdir(out), [], 'Use an empty snapshot directory');
 const browser = await chromium.launch({channel, args:[
   '--enable-unsafe-swiftshader','--use-angle=swiftshader','--disallow-non-exact-resource-reuse',
-  // Finish each compositor stage before drawing, keeping default tile sizes.
-  '--run-all-compositor-stages-before-draw',
 ]});
 const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
   front:[Math.PI/2,0], side:[0,0], top:[0,Math.PI/2-.0001]};
 
 async function capture(pass) {
+  const shots = new Map();
+  await capturePage(pass,shots,true);
+  await capturePage(pass,shots,false);
+  assert.equal(shots.size,19);
+  return shots;
+}
+
+async function capturePage(pass,shots,gallery) {
+  // Start the editor at its capture size in a fresh context. It must not
+  // inherit a compositor surface resized through the three gallery viewports.
   const page = await browser.newPage({offline:true, locale:'tr-TR', timezoneId:'UTC',
+    viewport:gallery?{width:1366,height:768}:{width:1920,height:1080},
     reducedMotion:'reduce', deviceScaleFactor:1});
   page.setDefaultTimeout(60000);
-  const errors = [], shots = new Map();
+  const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-01-01T12:00:00Z'));
   await page.addInitScript(() => {
@@ -101,18 +110,18 @@ async function capture(pass) {
   };
 
   try {
-    for (const [width,height,lang,id] of [[1366,768,'tr','home'],[390,844,'tr','phone'],[768,1024,'en','tablet']]) {
-      // Resize an empty document so the previous gallery cannot paint
-      // its controls at the next viewport size during navigation.
-      await page.goto('about:blank');
-      await size(width,height);
-      await page.goto(url('Start.html')+'?lang='+lang);
-      await visible('[data-case="flagship"][aria-pressed="true"]');
-      assert.equal(await page.locator('html').getAttribute('lang'),lang);
-      await snap(`${id}-${lang}`,['#case']);
+    if (gallery) {
+      for (const [width,height,lang,id] of [[1366,768,'tr','home'],[390,844,'tr','phone'],[768,1024,'en','tablet']]) {
+        await page.goto('about:blank');
+        await size(width,height);
+        await page.goto(url('Start.html')+'?lang='+lang);
+        await visible('[data-case="flagship"][aria-pressed="true"]');
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+        await snap(`${id}-${lang}`,['#case']);
+      }
+      assert.deepEqual(errors,[]);
+      return;
     }
-    await page.goto('about:blank');
-    await size(1920,1080);
     await page.goto(url('PoyrazFlow.html')+'?lang=tr#metrics');
     await page.waitForFunction(() => window.sceneResources?.()?.triangles > 0);
     assert.equal(await page.locator('#workspace').getAttribute('lang'),'tr');
@@ -217,8 +226,6 @@ async function capture(pass) {
     assert.notDeepEqual(tilted,horizontal,'Tilt must change the horizontal scene');
     assert.notDeepEqual(tilted,vertical,'Tilt must change the vertical scene');
     assert.deepEqual(errors,[]);
-    assert.equal(shots.size,19);
-    return shots;
   } finally { await page.close(); }
 }
 

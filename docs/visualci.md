@@ -36,7 +36,7 @@ node portable/visualci.mjs out/visual-app out/visualci chromium
 
 İki tur aynı ortamda bayt düzeyinde eşleşirse yalnız 19 PNG yazılır. Farklı işletim sistemi ve tarayıcılar arasında eşitlik beklenmez. `visualci.yml` yalnız `out/visualci` klasörünü yükler. Studio 6 PDF'leri, önceki ürün çekimleri, ikinci tur ve yerel test dosyaları VisualCI'a gönderilmez. Eşleşmeyen çiftler ayrı bir `-differences` dizinine yazılır; CI bu çiftleri GitHub Actions üzerinde `unstable-pairs` adıyla iki gün saklar ve VisualCI yüklemesini durdurur.
 
-Test tarayıcısında `--run-all-compositor-stages-before-draw` ile her karenin katman birleştirme aşamalarının tamamlanması beklenir. Varsayılan karo boyutları korunur. Önceki çekimlerle farkları incelerken aynı HTML dosyasını iki ayarla karşılaştırın. Referansları otomatik güncellemeyin.
+Her turda galeri ve editör ayrı tarayıcı oturumlarında açılır. Editör doğrudan 1920 × 1080 boyutunda başlar. Varsayılan karo boyutları korunur. Önceki çekimlerle farkları incelerken aynı HTML dosyasını iki ayarla karşılaştırın. Referansları otomatik güncellemeyin.
 
 ## İnceleme
 
