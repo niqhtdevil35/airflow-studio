@@ -544,22 +544,26 @@ function estimate(s, [w, g], overrides, d,geo) {
         resistance(c,cpuSpec,'cooler') * (rad.length ? (1/loop.q)**.25 : (1500/c.default_rpm)**.45) +
           (s.calibration?.[0] ?? 0)+(t?.pressure ? .015*(Math.sqrt(250/t.pressure)-1):0),
       );
-  const dust = Math.min(
+  // Opposite chamber leaks cancel in the net fan balance. Count gross ingress
+  // in CFM, without the 8 CFM lower bound used for thermal estimates.
+  const incoming=net?net.fresh/cfm:Math.max(input,output);
+  const leakIn=Math.max(0,incoming-input);
+  const dust = incoming ? Math.min(
     100,
     (100 *
       (Object.keys(fans).reduce(
          (n, k) => n + (k === 'aux'||fans[k].external===false ? 0 : entering(k) * (1 - filterRate(d,k.split('_')[0]))),
         0,
       ) +
-        Math.max(0, output - input) * 0.45)) /
-      fresh,
-  );
+        leakIn * 0.45)) /
+      incoming,
+  ) : 0;
   const heat=w+g+(t?.boardW??0)+psuLoss,airCapacity=volumetricCapacity*(net?.fresh??fresh*cfm);
   const radPower=loop?loop.C*(loop.hot-loop.cold):0;
   const energy={heat,airCapacity,liquid:radPower,radIn:loop?cpuIn:null,radOut:loop&&radFlow?cpuIn+radPower/(volumetricCapacity*radFlow):null,
     mixedOutlet:airCapacity>1e-6?ambientIn+heat/airCapacity:null,localGPU:nearGPU,localCPU:nearCPU};
   return {
-    net,energy,fans,
+    net,energy,fans,leakIn,
     input,
     output,
     p,

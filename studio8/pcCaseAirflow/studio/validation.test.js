@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {initial,fit,solve,validate} from './engine.js';
 import {settings} from './twin-settings.js';
+import {aging} from './twin.js';
 import * as v from './validation.js';
 
 const close=(x,y,tol=1e-8)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<tol,`${x} vs ${y}`);
@@ -84,6 +85,36 @@ test('carpet restricts the external floor intake, not the internal PSU shroud',(
   const [shroud,carpetShroud]=flows(flux,'bottom_rear');
   assert.ok(floor>carpetFloor&&carpetFloor>0,`floor: ${floor} vs ${carpetFloor} CFM`);
   assert.ok(shroud>0);close(carpetShroud,shroud);
+});
+
+test('dust includes simultaneous inward and outward leakage driven by a shroud fan',()=>{
+  const s={...fixed(),case:'antec_flux_pro'};
+  fit(s,true);
+  for(const f of Object.values(s.fans))f.dir=0;
+  close(solve(validate(s)).dust,0);
+  for(const dir of [1,-1]){
+    s.fans.bottom_rear.dir=dir;
+    const r=solve(validate(s));
+    assert.ok(r.net.internal>0&&r.net.fresh>0);
+    close(r.input,0);close(r.output,0);
+    // Both exterior paths are passive, so all incoming air uses the 45% leak factor.
+    close(r.dust,45);
+  }
+});
+
+test('monthly dust conserves incoming mass through floor filters and chamber leaks',()=>{
+  const s={...fixed(),case:'antec_flux_pro',twin:{...settings,months:1}};
+  fit(s,true);
+  for(const f of Object.values(s.fans))f.dir=0;
+  for(const key of ['bottom_rear','floor_rear']){
+    s.fans[key].dir=1;
+    const r=solve(validate(s)),{collected,passed}=aging(s)[1];
+    const grams=r.net.fresh*settings.dust*3600*settings.hours*30/1e6;
+    assert.ok(grams>0);
+    close(collected+passed,grams);
+    close(collected,key==='floor_rear'?r.fans[key].signedFlow*grams/r.net.fresh*s.design.bottom/100:0);
+    s.fans[key].dir=0;
+  }
 });
 
 test('radiator air-side heat matches CPU power at sea level and at altitude',()=>{
