@@ -1,4 +1,4 @@
-// Two offline passes, each with separate gallery and editor contexts.
+// Two offline passes, each with separate gallery, editor and 4K contexts.
 import assert from 'node:assert/strict';
 import {mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -19,15 +19,17 @@ const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
 
 async function capture(pass) {
   const shots = new Map();
-  await capturePage(pass,shots,true);
-  await capturePage(pass,shots,false);
+  await capturePage(pass,shots,'gallery');
+  await capturePage(pass,shots,'editor');
+  await capturePage(pass,shots,'airflow');
   assert.equal(shots.size,19);
   return shots;
 }
 
-async function capturePage(pass,shots,gallery) {
+async function capturePage(pass,shots,group) {
   // Start the editor at its capture size in a fresh context. It must not
   // inherit a compositor surface resized through the three gallery viewports.
+  const gallery=group==='gallery';
   const page = await browser.newPage({offline:true, locale:'tr-TR', timezoneId:'UTC',
     viewport:gallery?{width:1366,height:768}:{width:1920,height:1080},
     reducedMotion:'reduce', deviceScaleFactor:1});
@@ -126,16 +128,18 @@ async function capturePage(pass,shots,gallery) {
     await page.waitForFunction(() => window.sceneResources?.()?.triangles > 0);
     assert.equal(await page.locator('#workspace').getAttribute('lang'),'tr');
     await preset('product');
-    await snap('editor-tr');
-    await click('#library');
-    await visible('[data-kind="case"]');
-    await snap('case-picker',[],'#model4');
-    await click('#close');
-    await click('.sceneSettings summary');
-    await visible('[data-layer="radiator"]');
-    await page.locator('.sceneSettings').evaluate(el => el.scrollIntoView({block:'center'}));
-    await snap('layer-settings');
-    await click('.sceneSettings summary');
+    if(group==='editor'){
+      await snap('editor-tr');
+      await click('#library');
+      await visible('[data-kind="case"]');
+      await snap('case-picker',[],'#model4');
+      await click('#close');
+      await click('.sceneSettings summary');
+      await visible('[data-layer="radiator"]');
+      await page.locator('.sceneSettings').evaluate(el => el.scrollIntoView({block:'center'}));
+      await snap('layer-settings');
+      await click('.sceneSettings summary');
+    }
     await page.selectOption('#sceneStyle','product');
     await visible('#productMode[aria-pressed="true"]');
     const profile = async id => {
@@ -151,6 +155,19 @@ async function capturePage(pass,shots,gallery) {
       await page.locator('aside.left').evaluate(el => el.scrollTop = 0);
     };
     await profile('flagship');
+    // Never shrink a 4K surface back to 1080p before the vertical GPU shot.
+    const flowMode=async()=>{
+      await page.selectOption('#sceneStyle','flow');
+      await click('[data-mode="flow"]');
+      await visible('[data-mode="flow"][aria-pressed="true"]');
+    };
+    if(group==='airflow'){
+      await flowMode();
+      await size(3840,2160);
+      await snap('airflow',['#view canvas:last-child']);
+      assert.deepEqual(errors,[]);
+      return;
+    }
     const anchors = () => page.evaluate(() => ['rear','bottom_front','top_rear'].map(k => window.sceneSlot(k)));
     const frame = await anchors();
     // Camera fit uses the rebuilt mesh bounds; projected subpixel positions are floats.
@@ -189,12 +206,7 @@ async function capturePage(pass,shots,gallery) {
       await snap(`fan-${label}`);
       await click('#close');
     }
-    await page.selectOption('#sceneStyle','flow');
-    await click('[data-mode="flow"]');
-    await visible('[data-mode="flow"][aria-pressed="true"]');
-    await size(3840,2160);
-    await snap('airflow',['#view canvas:last-child']);
-    await size(1920,1080);
+    await flowMode();
     await click('#fieldPair');
     await visible('#pairOutput');
     assert.equal(await page.inputValue('#pairMode'),'both');
