@@ -157,6 +157,59 @@ test('quick rows respect documented panels and diameter alternatives without a t
   assert.deepEqual(errors,[]);
 });
 
+test('Y60 stock riser: new selections are vertical, horizontal drafts stay intact and block CFD',()=>{
+  const start=initial(),id=library.case.find(k=>db.case[k].name==='HYTE Y60');
+  const s=validate(selectPart(start,'case',id));
+  assert.equal(start.design.vertical,false);
+  assert.equal(s.design.vertical,true);
+  assert.deepEqual(layout(s).gpu.size.slice(1),[161,52]);
+  assert.equal(assess(s).status,'UNKNOWN');
+  assert.ok(!assess(s).issues.some(x=>x.includes('Kablo payı')));
+  const old=copy(s);old.design.vertical=false;
+  const draft=validate(old);
+  assert.equal(draft.design.vertical,false);
+  assert.ok(assess(draft).findings.some(f=>f.code==='MOUNT_VERTICAL_REQUIRED'&&f.blocksCfd));
+  assert.throws(()=>caseInput(draft),{code:'CFD_MECHANICAL_BLOCKED'});
+});
+
+test('Y60 stock GPU thickness separates the 60 mm cooling advice from the 75 mm maximum',()=>{
+  const s=selectPart(initial(),'case',library.case.find(k=>db.case[k].name==='HYTE Y60'));
+  s.design.vertical=true;
+  for(const thick of [60,61,75,76]){
+    s.design.thick=thick;
+    const report=assess(validate(s));
+    const limit=report.findings.find(f=>f.code==='MOUNT_GPU_THICKNESS');
+    assert.equal(!!limit,thick>75);
+    if(limit)assert.deepEqual([limit.actual,limit.allowed,limit.unit,limit.blocksCfd],[76,75,'mm',true]);
+    const unknown=report.findings.find(f=>f.code==='MOUNT_RISER_UNKNOWN');
+    assert.equal(unknown?.status,'UNKNOWN');assert.equal(unknown.level,'WARNING');
+    assert.equal(unknown.description.includes('60 mm'),thick>60);
+    assert.ok(!report.issues.some(x=>x.includes('GPU emiş payı')));
+    assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+  }
+  s.design.glass=true;
+  assert.ok(assess(validate(s)).findings.some(f=>f.code==='MOUNT_GPU_THICKNESS'));
+});
+
+test('H6 Flow distinguishes the estimated side plug margin from rear cable routing space',()=>{
+  for(const name of ['NZXT H6 Flow','NZXT H6 Flow RGB']){
+    const s=selectPart(initial(),'case',library.case.find(k=>db.case[k].name===name));
+    const issue=assess(s).findings.find(f=>f.code==='CLEARANCE_DEFICIT');
+    assert.equal(issue.actual,3);assert.match(issue.description,/tahmini/);
+    assert.equal(issue.blocksCfd,true);
+    s.design.breadth=158;
+    assert.ok(!assess(s).issues.some(x=>x.includes('Kablo payı')));
+    s.design.breadth=158.04;
+    const report=assess(validate(s));
+    const deficit=report.findings.find(f=>f.code==='CLEARANCE_DEFICIT');
+    assert.equal(report.status,'FAIL');
+    assert.equal(deficit.estimated,true);
+    close(deficit.actual,.04);
+    assert.equal(report.checks.find(([label])=>label.includes('Kablo payı'))[1],-.04);
+    assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+  }
+});
+
 test('manufacturer rows: dual chambers, North TG and compact quick presets',()=>{
   const get=name=>validate(selectPart(initial(),'case',library.case.find(id=>db.case[id].name===name)));
   const sizes=(s,panel)=>layout(s).fans.filter(a=>a.panel===panel).map(a=>a.diameter);

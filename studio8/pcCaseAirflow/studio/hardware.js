@@ -446,6 +446,7 @@ export function install() {
   const panels={
     'NZXT H6 Flow':h6,'NZXT H6 Flow RGB':h6,
     'HYTE Y60':{depth:456,height:462,width:285,maxGPU:375,maxPSU:235,
+      verticalOnly:true,maxGpuThickness:75,recommendedGpuThickness:60,
       roof:[120,240,360],front:[120,140,240,280],
       limits:{side120:2,side140:2,top120:3,bottom120:2,bottom140:2,rear120:1},
       source:'https://hyte.com/store/y60/cs-hyte-y60-bw'},

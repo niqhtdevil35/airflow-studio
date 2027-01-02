@@ -101,6 +101,8 @@ export function selectPart(s, k, id, slot, front = s.frontRad, table = k==='case
       delete x.design.gpuMount;
       x.design.vertical=false;
     }
+    // Set the stock orientation on a case change only. Preserve imported drafts.
+    if(s.case!==id&&db.case[id].verticalOnly)x.design.vertical=true;
     if(s.case!==id){delete x.boardLow;delete x.bracket420;}
     if(s.case!==id&&db.case[id].assembly==='inf217')delete x.fans.rear;
     if(s.case!==id)delete x.mounts;
@@ -214,10 +216,16 @@ export function clearance(s, g = layout(s)) {
     const deviation=railDeviation(a,s.mounts?.[a.key]??[0,0,0]);
     if(deviation>1)add('MOUNT_RAIL_ALIGNMENT',`${slots[a.key]}: vida merkezi veya oturma düzlemi seçilen ${a.diameter} mm CAD rayıyla uyuşmuyor.`,deviation,1,'mm');
   }
-  const margin = (label, n) => {
-    const v = Math.round(n * 10) / 10;
-    checks.push([label, v]);
-    if (v < 0) add('CLEARANCE_DEFICIT',`${label}: ${-v} mm eksik.`,-n,0,'mm');
+  const margin = (label, n, estimated=false) => {
+    // Preserve the sign of small gaps in the display; decide fit before rounding.
+    const v = Math.abs(n)<.1 ? Number(n.toPrecision(4)) : Math.round(n * 10) / 10;
+    const title=estimated?`${label} · tahmini`:label;
+    checks.push([title, v]);
+    if (n < 0) {
+      const issue=finding('CLEARANCE_DEFICIT',`${title}: ${-v} mm eksik.`,-n,0,'mm');
+      if(estimated)issue.estimated=true;
+      findings.push(issue);
+    }
   };
   const end = g.gpu.p[0] + g.gpu.size[0] / 2;
   const front = g.occupied.filter(
@@ -236,11 +244,26 @@ export function clearance(s, g = layout(s)) {
   );
   margin('GPU uzunluğu',g.frontCard?shape.maxGPU-g.gpu.size[1]:limit-end);
   margin('CPU / kapak', Math.min(g.W - g.tray - 25, shape.maxCPU ?? Infinity) - g.cpu.size[2] - s.design.cz);
-  if (gpu.connector !== 'none' && !g.gpuMount && (!s.design.vertical||g.frontCard) && !s.design.glass){
+  const stockVertical=shape.verticalOnly&&!g.gpuMount;
+  if(stockVertical){
+    if(!s.design.vertical){
+      add('MOUNT_VERTICAL_REQUIRED',`${shape.name}: ana ekran kartı yalnız dikey takılabilir.`);
+    }else{
+      const thickness=g.gpu.size[2],recommended=shape.recommendedGpuThickness;
+      if(thickness>shape.maxGpuThickness)
+        add('MOUNT_GPU_THICKNESS',`${shape.name}: ekran kartı kalınlığı ${shape.maxGpuThickness} mm sınırını aşıyor.`,thickness,shape.maxGpuThickness,'mm');
+      // The generic vertical preview has no measured stock riser anchor.
+      const advice=thickness>recommended?` HYTE soğutma için en fazla ${recommended} mm öneriyor.`:'';
+      findings.push({...finding('MOUNT_RISER_UNKNOWN',`${shape.name}: dikey kart konumu tahmini. Riser ve kablo güzergâhını doğrulayın.${advice}`,null,null,null,'UNKNOWN'),level:'WARNING'});
+    }
+  }
+  if (gpu.connector !== 'none' && !stockVertical && !g.gpuMount && (!s.design.vertical||g.frontCard) && !s.design.glass){
     const reserve=mountCards[s.gpu]?.power??25;
+    const estimated=!shape.step&&gpu.plug!=='rear'&&!g.frontCard;
     margin(
       `Kablo payı (${reserve} mm)`,
       (gpu.plug === 'rear' ? g.frontCard?g.H-g.gpu.p[1]-g.gpu.size[1]/2:limit - end : g.W - (mountCards[s.gpu]?.power?spec(s,'case').glassMM:0) - g.gpu.p[2] - g.gpu.size[2] / 2) - reserve,
+      estimated,
     );
   }
   if(g.gpuMount){
@@ -249,7 +272,7 @@ export function clearance(s, g = layout(s)) {
     if(m.min!==null)checks.push(['GPU / cam · min',m.min]);
     if(m.riserSlack!==null)checks.push(['Riser · kalan',m.riserSlack]);
     cableIssues.push(...diagnostics.filter(f=>f.code.startsWith('GPU_CABLE')).map(f=>f.description));
-  }else if (s.design.vertical && !g.frontCard && !s.design.glass)
+  }else if (s.design.vertical && !stockVertical && !g.frontCard && !s.design.glass)
     margin('GPU emiş payı (24 mm)', g.W - g.gpu.p[2] - g.gpu.size[2] / 2 - 24);
   if (cool.type === 'aio') {
     const supported=s.frontRad?shape.front:shape.roof;
