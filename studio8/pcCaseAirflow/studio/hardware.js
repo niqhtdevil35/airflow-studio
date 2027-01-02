@@ -609,9 +609,15 @@ export function register(record) {
     throw Error('Model verisi geçersiz.');
   const custom = { kind: k, base, name, fields, mesh };
   checkSkin(mesh,record.skin);if(record.skin)custom.skin=record.skin;
+  const inherited={...db[k][base]};
+  if(k==='case'){
+    delete inherited.verticalOnly;
+    delete inherited.maxGpuThickness;
+    delete inherited.recommendedGpuThickness;
+  }
   return add(
     k,
-    { ...db[k][base], ...fields, name, custom, origin: 'Yerel', grade: 'D', source: null, published:[],step:null,assembly:null,limits:null,drawing:null,scaled:[],calculated:[],axisAssumed:false,sku:null,recommended:null,dimensionUnit:null,hosePair:null,pumpMin:null,pumpMax:null,top120:null,bottom120:null,side120:null,front120:null,top140:null,bottom140:null,side140:null,front140:null,shroud:false,shroud120:null,aioThreshold:null,maxGPUThickAio:null,sideMount:false,maxPSU:null,bottomFanMax:null,radiatorDepth:null },
+    { ...inherited, ...fields, name, custom, origin: 'Yerel', grade: 'D', source: null, published:[],step:null,assembly:null,limits:null,drawing:null,scaled:[],calculated:[],axisAssumed:false,sku:null,recommended:null,dimensionUnit:null,hosePair:null,pumpMin:null,pumpMax:null,top120:null,bottom120:null,side120:null,front120:null,top140:null,bottom140:null,side140:null,front140:null,shroud:false,shroud120:null,aioThreshold:null,maxGPUThickAio:null,sideMount:false,maxPSU:null,bottomFanMax:null,radiatorDepth:null },
     'local_' + identifier(JSON.stringify(custom)),
   );
 }

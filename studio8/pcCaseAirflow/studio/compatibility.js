@@ -217,6 +217,8 @@ export function clearance(s, g = layout(s)) {
     if(deviation>1)add('MOUNT_RAIL_ALIGNMENT',`${slots[a.key]}: vida merkezi veya oturma düzlemi seçilen ${a.diameter} mm CAD rayıyla uyuşmuyor.`,deviation,1,'mm');
   }
   const margin = (label, n, estimated=false) => {
+    // Cancel arithmetic residue at the scale of the case, not physical gaps.
+    if(Math.abs(n)<=4*Number.EPSILON*Math.max(g.D,g.H,g.W))n=0;
     // Preserve the sign of small gaps in the display; decide fit before rounding.
     const v = Math.abs(n)<.1 ? Number(n.toPrecision(4)) : Math.round(n * 10) / 10;
     const title=estimated?`${label} · tahmini`:label;

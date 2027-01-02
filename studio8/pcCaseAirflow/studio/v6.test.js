@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {db,initial,solve,copy,validate,fanPressure,adjustableRow,bottomRow,fit,foamLayout} from './engine.js';
 import {lattice} from './lbm.js';
 import {spec} from './engineering.js';
-import {library} from './hardware.js';
+import {library,register} from './hardware.js';
 import {layout} from './design.js';
-import {selectPart,selectAssembly,assess} from './compatibility.js';
+import {selectPart,selectAssembly,assess,clearance} from './compatibility.js';
 import {curves,dataFor,fanData,settings,pumps,measuredNoise,pressureComparison} from './twin-settings.js';
 import {components,aging,candidates,spectrum,calibrate,water,cables} from './twin.js';
 import {enclosureCAD,surfaces} from './cad.js';
@@ -155,6 +155,29 @@ test('quick rows respect documented panels and diameter alternatives without a t
     if(!c.step)assert.deepEqual(layout(validate({...copy(s),twin:{...settings}})).fans,g.fans);
   }
   assert.deepEqual(errors,[]);
+});
+
+test('North TG clearance ignores subtraction roundoff but blocks a real 0.04 mm deficit',()=>{
+  const s=selectPart(initial(),'case',library.case.find(k=>db.case[k].name==='Fractal Design North'&&db.case[k].window==='Tempered Glass'));
+  for(const [cpuDepth,cz,blocked] of [[135,35,false],[134.9,35.1,false],[134.94,35.1,true]]){
+    Object.assign(s.design,{cpuDepth,cz});
+    const r=clearance(validate(s));
+    const issue=r.findings.find(f=>f.code==='CLEARANCE_DEFICIT'&&f.description.includes('CPU / kapak'));
+    assert.equal(!!issue,blocked,`${cpuDepth} + ${cz}`);
+    assert.equal(r.checks.find(([k])=>k==='CPU / kapak')[1],blocked?-.04:0);
+    if(blocked)assert.equal(issue.blocksCfd,true);
+  }
+});
+
+test('local case based on Y60 does not inherit the stock riser or GPU limits',()=>{
+  const base=library.case.find(k=>db.case[k].name==='HYTE Y60');
+  const id=register({kind:'case',base,name:'Local mesh test',fields:{width:300,depth:510,height:490,panel:'mesh'}});
+  const s=selectPart(initial(),'case',id);
+  assert.equal(s.design.vertical,false);
+  for(const key of ['verticalOnly','maxGpuThickness','recommendedGpuThickness'])assert.ok(!db.case[id][key]);
+  assert.ok(!assess(s).findings.some(f=>['MOUNT_RISER_UNKNOWN','MOUNT_VERTICAL_REQUIRED'].includes(f.code)));
+  assert.equal(db.case[base].verticalOnly,true);
+  assert.equal(db.case[base].maxGpuThickness,75);
 });
 
 test('Y60 stock riser: new selections are vertical, horizontal drafts stay intact and block CFD',()=>{
