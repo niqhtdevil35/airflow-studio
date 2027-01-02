@@ -54,6 +54,9 @@ async function capturePage(pass,shots,group) {
     await page.mouse.move(1,1);
     await page.locator('#toast.show').waitFor({state:'hidden'});
     const editor = page.url().includes('PoyrazFlow.html');
+    if(['gpu-horizontal','gpu-vertical','gpu-tilt'].includes(id))
+      assert.equal(await page.getAttribute('#stage','data-style'),'product',id);
+    if(id==='airflow')assert.equal(await page.getAttribute('#stage','data-style'),'flow',id);
     const {samples, layers} = await page.evaluate(async ({extra,editor,preview}) => {
       document.activeElement?.blur();
       await document.fonts.ready;
@@ -67,6 +70,10 @@ async function capturePage(pass,shots,group) {
         if (!base || !layers[1]?.getContext('2d')) throw Error('Missing scene layer');
         const gl = base.getContext('webgl2');
         if (!gl || gl.isContextLost() || !window.sceneResources()?.triangles || !base.clientWidth) throw Error('No WebGL scene');
+        const style=document.querySelector('#stage').dataset.style;
+        const alpha=Number(getComputedStyle(layers[1]).opacity);
+        if(style==='product'&&alpha!==0)throw Error('Product view must exclude the airflow overlay');
+        if((style==='flow'||style==='mount')&&alpha!==1)throw Error('Missing visible flow or mount overlay');
         gl.finish();
         // Reduced motion keeps view.js at t=0, before the first rotor or particle step.
         if (!/Oynat|Play/i.test(document.querySelector('#pause').title)) throw Error('Scene is running');

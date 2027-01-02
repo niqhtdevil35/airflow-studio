@@ -1616,11 +1616,16 @@ export function viewer(container, select, drop, move) {
     yaw = pitch = 0;
   }
   if (playing) raf = requestAnimationFrame(animate);
+  // A cleared canvas can still have a previous flow frame in the compositor.
+  // Keep pointer picking active and the 2D fallback visible if WebGL is lost.
+  function syncOverlay(){
+    screen.style.opacity=style==='product'&&renderer&&!lost?'0':'1';
+  }
   base.addEventListener('webglcontextlost',event=>{
-    event.preventDefault();lost=true;draw();
+    event.preventDefault();lost=true;syncOverlay();draw();
   });
   base.addEventListener('webglcontextrestored',()=>{
-    lost=false;scene.environment=null;environment?.dispose();environment=null;
+    lost=false;syncOverlay();scene.environment=null;environment?.dispose();environment=null;
     keyLight.shadow.map?.dispose();keyLight.shadow.map=null;
     signature=null;resize(false);
     if(state)api.update(state,result);
@@ -1640,7 +1645,7 @@ export function viewer(container, select, drop, move) {
       return this.camera();
     },
     mounting(on){mounting=on;drawBase();},
-    style(value){style=value;mounting=value==='mount';this.update(state,result)},
+    style(value){style=value;mounting=value==='mount';syncOverlay();this.update(state,result)},
     layers(excluded){hidden=new Set(excluded);model.hidden=hidden;for(const m of model.group.children)m.visible=!hidden.has(m.userData.section);if(renderer)renderer.shadowMap.needsUpdate=true;drawBase()},
     camera(value){if(value){({yaw,pitch,zoom}=value);drawBase()}return {yaw,pitch,zoom}},
     gpuCenters(){return {expected:model.geo.gpuMount?.fanCenters,
