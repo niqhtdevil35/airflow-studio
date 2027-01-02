@@ -12,6 +12,9 @@ await mkdir(out, {recursive:true});
 assert.deepEqual(await readdir(out), [], 'Use an empty snapshot directory');
 const browser = await chromium.launch({channel, args:[
   '--enable-unsafe-swiftshader','--use-angle=swiftshader','--disallow-non-exact-resource-reuse',
+  // Composite complete CPU-rasterized page tiles. Keep the WebGL renderer
+  // separate so the checks below still verify real scene and overlay pixels.
+  '--disable-gpu-rasterization','--disable-gpu-compositing','--disable-partial-raster',
 ]});
 const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],

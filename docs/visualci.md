@@ -38,6 +38,8 @@ node portable/visualci.mjs out/visual-app out/visualci chromium
 
 Her turda galeri, editör ve 4K akış görünümü ayrı tarayıcı oturumlarında açılır. Editör doğrudan 1920 × 1080 boyutunda başlar. Dikey GPU çekiminden önce aynı oturumda 4K’dan 1080p’ye dönülmez. Akış oturumu `flagship` profilini yeniden yükler. Varsayılan karo boyutları korunur. Önceki çekimlerle farkları incelerken aynı HTML dosyasını iki ayarla karşılaştırın. Referansları otomatik güncellemeyin.
 
+Yalnız çekim tarayıcısında sayfa katmanları CPU’da çizilir ve birleştirilir; kısmi karo güncellemeleri kapalıdır. WebGL sahnesi SwiftShader kullanır. Önceki çizim ayarlarına göre kenar ve gölge pikselleri değişebilir. İki tur arasında PNG dosyalarının tamamı yine bayt düzeyinde eşleşmelidir.
+
 ## İnceleme
 
 [Resmî GitHub Actions kılavuzu](https://visualci.com/docs/ci/github-actions.md): `DocSpring/visualci-action@v1` OIDC kullanır. Kalıcı anahtar gerekmez. İlk çalışmada henüz onaylı referans bulunmayabilir. Yükleme işleminin başarılı olması görsellerin kabul edildiği anlamına gelmez.
