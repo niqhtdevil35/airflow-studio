@@ -303,6 +303,15 @@ try {
     assert.equal(await page.locator('#middleFan').isVisible(),!!original.fans.bottom_mid,file);
     assert.equal(current.fans.bottom_mid?.dir,original.fans.bottom_mid?.dir,file);
     assert.equal(await page.locator('#visionCable').isVisible(),['vm.json','vmd.json'].includes(file),file);
+    if(['a3.json','v100.json','sup01.json','l207.json'].includes(file)){
+      await click('#twin');
+      await click('#tRemove');
+      await closeDialog();
+      const off=await draft();
+      assert.equal(off.twin,undefined,file);
+      assert.deepEqual(off.fans,current.fans,file);
+      assert.deepEqual(off.mounts,current.mounts,file);
+    }
   }
   await checkLowerRow();
   // A link opened during an edit should wait for the dialog and ask about the latest selection.

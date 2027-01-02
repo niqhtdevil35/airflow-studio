@@ -243,7 +243,7 @@ export function shop(s, prices, budget, goal, enclosure, casePrice) {
     casePrice > 0 &&
     casePrice <= budget
   ) {
-    const x = selectPart(copy(s),'case',enclosure,null,s.frontRad,!!(s.twin&&db.case[enclosure].limits&&!db.case[enclosure].step));
+    const x = selectPart(copy(s),'case',enclosure);
     for (const [k, f] of Object.entries(x.fans))
       if (!f.rad && (!s.fans[k] || s.fans[k].model !== f.model || s.fans[k].rad)) f.dir = 0;
     try {

@@ -46,12 +46,12 @@ function buildGrid(s, resolution = 32) {
   const cardNormal=geo.frontCard?[-Math.sin(tilt),Math.cos(tilt),0]:d.vertical?[Math.cos(tilt),0,-Math.sin(tilt)]:[Math.cos(tilt),Math.sin(tilt),0];
   const cpuNormal=db.cooler[s.cooler].tower==='flat'?[-Math.sin(turn+theta),Math.cos(turn+theta),0]:[Math.sin(theta)*Math.cos(turn),Math.sin(theta)*Math.sin(turn),Math.cos(theta)];
   const fans = geo.fans.filter((a) => r.fans[a.key]?.q),
-    frontOpen = !closed(s) && !(panelTable(s)?sideIntake(s):sidePanel(s)) && !(s.twin&&db.case[s.case].assembly==='v100'),
+    frontOpen = !closed(s) && !(panelTable(s)?sideIntake(s):sidePanel(s)) && db.case[s.case].assembly!=='v100',
     extras = [
       ...geo.tanks,
       ...(s.board ? db.board[s.board].custom?.mesh?[]:[geo.board, geo.vrm] : []),
       ...(s.ram&&!db.ram[s.ram].custom?.mesh ? geo.ram : []),
-       ...((geo.tray||s.twin&&db.case[s.case].assembly) && geo.supply&&!db.psu[s.psu].custom?.mesh ? [geo.supply] : []),
+       ...((geo.tray||db.case[s.case].assembly) && geo.supply&&!db.psu[s.psu].custom?.mesh ? [geo.supply] : []),
     ];
   for (let z = 0; z < l; z++)
     for (let y = 0; y < h; y++)

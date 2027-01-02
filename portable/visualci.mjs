@@ -1,4 +1,4 @@
-// One upload set, two independent offline browser contexts. No changes to the app.
+// Two offline passes, each with separate gallery, editor and 4K contexts.
 import assert from 'node:assert/strict';
 import {mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -10,18 +10,34 @@ const [root, out, channel = 'chrome'] = process.argv.slice(2);
 assert.ok(root && out && ['chrome','chromium'].includes(channel), 'Expected portable-dir empty-output-dir [chrome|chromium]');
 await mkdir(out, {recursive:true});
 assert.deepEqual(await readdir(out), [], 'Use an empty snapshot directory');
-// Chromium's pixel-test setting: reusing oversized backing textures can change
-// rounding on the final row of tiles (cc/trees/layer_tree_settings.h).
-const browser = await chromium.launch({channel, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disallow-non-exact-resource-reuse']});
+const browser = await chromium.launch({channel, args:[
+  '--enable-unsafe-swiftshader','--use-angle=swiftshader','--disallow-non-exact-resource-reuse',
+  // Composite complete CPU-rasterized page tiles. Keep the WebGL renderer
+  // separate so the checks below still verify real scene and overlay pixels.
+  '--disable-gpu-rasterization','--disable-gpu-compositing','--disable-partial-raster',
+]});
 const url = file => pathToFileURL(join(root,file)).href;
 const angles = {product:[.49,.235], iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],
   front:[Math.PI/2,0], side:[0,0], top:[0,Math.PI/2-.0001]};
 
 async function capture(pass) {
+  const shots = new Map();
+  await capturePage(pass,shots,'gallery');
+  await capturePage(pass,shots,'editor');
+  await capturePage(pass,shots,'airflow');
+  assert.equal(shots.size,19);
+  return shots;
+}
+
+async function capturePage(pass,shots,group) {
+  // Start the editor at its capture size in a fresh context. It must not
+  // inherit a compositor surface resized through the three gallery viewports.
+  const gallery=group==='gallery';
   const page = await browser.newPage({offline:true, locale:'tr-TR', timezoneId:'UTC',
+    viewport:gallery?{width:1366,height:768}:{width:1920,height:1080},
     reducedMotion:'reduce', deviceScaleFactor:1});
   page.setDefaultTimeout(60000);
-  const errors = [], shots = new Map();
+  const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.clock.setFixedTime(new Date('2026-01-01T12:00:00Z'));
   await page.addInitScript(() => {
@@ -41,6 +57,9 @@ async function capture(pass) {
     await page.mouse.move(1,1);
     await page.locator('#toast.show').waitFor({state:'hidden'});
     const editor = page.url().includes('PoyrazFlow.html');
+    if(['gpu-horizontal','gpu-vertical','gpu-tilt'].includes(id))
+      assert.equal(await page.getAttribute('#stage','data-style'),'product',id);
+    if(id==='airflow')assert.equal(await page.getAttribute('#stage','data-style'),'flow',id);
     const {samples, layers} = await page.evaluate(async ({extra,editor,preview}) => {
       document.activeElement?.blur();
       await document.fonts.ready;
@@ -54,6 +73,10 @@ async function capture(pass) {
         if (!base || !layers[1]?.getContext('2d')) throw Error('Missing scene layer');
         const gl = base.getContext('webgl2');
         if (!gl || gl.isContextLost() || !window.sceneResources()?.triangles || !base.clientWidth) throw Error('No WebGL scene');
+        const style=document.querySelector('#stage').dataset.style;
+        const alpha=Number(getComputedStyle(layers[1]).opacity);
+        if(style==='product'&&alpha!==0)throw Error('Product view must exclude the airflow overlay');
+        if((style==='flow'||style==='mount')&&alpha!==1)throw Error('Missing visible flow or mount overlay');
         gl.finish();
         // Reduced motion keeps view.js at t=0, before the first rotor or particle step.
         if (!/Oynat|Play/i.test(document.querySelector('#pause').title)) throw Error('Scene is running');
@@ -99,32 +122,34 @@ async function capture(pass) {
   };
 
   try {
-    for (const [width,height,lang,id] of [[1366,768,'tr','home'],[390,844,'tr','phone'],[768,1024,'en','tablet']]) {
-      // Resize an empty document so the previous gallery cannot paint
-      // its controls at the next viewport size during navigation.
-      await page.goto('about:blank');
-      await size(width,height);
-      await page.goto(url('Start.html')+'?lang='+lang);
-      await visible('[data-case="flagship"][aria-pressed="true"]');
-      assert.equal(await page.locator('html').getAttribute('lang'),lang);
-      await snap(`${id}-${lang}`,['#case']);
+    if (gallery) {
+      for (const [width,height,lang,id] of [[1366,768,'tr','home'],[390,844,'tr','phone'],[768,1024,'en','tablet']]) {
+        await page.goto('about:blank');
+        await size(width,height);
+        await page.goto(url('Start.html')+'?lang='+lang);
+        await visible('[data-case="flagship"][aria-pressed="true"]');
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+        await snap(`${id}-${lang}`,['#case']);
+      }
+      assert.deepEqual(errors,[]);
+      return;
     }
-    await page.goto('about:blank');
-    await size(1920,1080);
     await page.goto(url('PoyrazFlow.html')+'?lang=tr#metrics');
     await page.waitForFunction(() => window.sceneResources?.()?.triangles > 0);
     assert.equal(await page.locator('#workspace').getAttribute('lang'),'tr');
     await preset('product');
-    await snap('editor-tr');
-    await click('#library');
-    await visible('[data-kind="case"]');
-    await snap('case-picker',[],'#model4');
-    await click('#close');
-    await click('.sceneSettings summary');
-    await visible('[data-layer="radiator"]');
-    await page.locator('.sceneSettings').evaluate(el => el.scrollIntoView({block:'center'}));
-    await snap('layer-settings');
-    await click('.sceneSettings summary');
+    if(group==='editor'){
+      await snap('editor-tr');
+      await click('#library');
+      await visible('[data-kind="case"]');
+      await snap('case-picker',[],'#model4');
+      await click('#close');
+      await click('.sceneSettings summary');
+      await visible('[data-layer="radiator"]');
+      await page.locator('.sceneSettings').evaluate(el => el.scrollIntoView({block:'center'}));
+      await snap('layer-settings');
+      await click('.sceneSettings summary');
+    }
     await page.selectOption('#sceneStyle','product');
     await visible('#productMode[aria-pressed="true"]');
     const profile = async id => {
@@ -140,6 +165,19 @@ async function capture(pass) {
       await page.locator('aside.left').evaluate(el => el.scrollTop = 0);
     };
     await profile('flagship');
+    // Never shrink a 4K surface back to 1080p before the vertical GPU shot.
+    const flowMode=async()=>{
+      await page.selectOption('#sceneStyle','flow');
+      await click('[data-mode="flow"]');
+      await visible('[data-mode="flow"][aria-pressed="true"]');
+    };
+    if(group==='airflow'){
+      await flowMode();
+      await size(3840,2160);
+      await snap('airflow',['#view canvas:last-child']);
+      assert.deepEqual(errors,[]);
+      return;
+    }
     const anchors = () => page.evaluate(() => ['rear','bottom_front','top_rear'].map(k => window.sceneSlot(k)));
     const frame = await anchors();
     // Camera fit uses the rebuilt mesh bounds; projected subpixel positions are floats.
@@ -178,12 +216,7 @@ async function capture(pass) {
       await snap(`fan-${label}`);
       await click('#close');
     }
-    await page.selectOption('#sceneStyle','flow');
-    await click('[data-mode="flow"]');
-    await visible('[data-mode="flow"][aria-pressed="true"]');
-    await size(3840,2160);
-    await snap('airflow',['#view canvas:last-child']);
-    await size(1920,1080);
+    await flowMode();
     await click('#fieldPair');
     await visible('#pairOutput');
     assert.equal(await page.inputValue('#pairMode'),'both');
@@ -215,8 +248,6 @@ async function capture(pass) {
     assert.notDeepEqual(tilted,horizontal,'Tilt must change the horizontal scene');
     assert.notDeepEqual(tilted,vertical,'Tilt must change the vertical scene');
     assert.deepEqual(errors,[]);
-    assert.equal(shots.size,19);
-    return shots;
   } finally { await page.close(); }
 }
 

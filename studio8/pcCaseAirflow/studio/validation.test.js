@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {initial,fit,solve,validate} from './engine.js';
 import {settings} from './twin-settings.js';
+import {aging} from './twin.js';
 import * as v from './validation.js';
 
 const close=(x,y,tol=1e-8)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<tol,`${x} vs ${y}`);
@@ -40,6 +41,105 @@ test('CPU power goes through the radiator only once, including intake, board and
     const r=v.ledger(s);
     close(r.boardW,45);close(r.psuW,40);close(r.inputW,400);close(r.radiatorW,65);
     close(r.airW,400);close(r.loopResidualW,0);assert.ok(r.inletC>22);
+  }
+});
+
+function cpuOnlyAio(){
+  const s={...fixed(),cooler:'asus_rog_ryujin_360',cpuW:150,gpuW:0};
+  fit(s);
+  return s;
+}
+
+test('a reversing top port admits only its flow-weighted share of CPU heat, not the whole radiator load',()=>{
+  const s=cpuOnlyAio();
+  s.fans.bottom_rear.dir=s.fans.bottom_front.dir=0;
+  s.fans.front_high.dir=s.fans.front_mid.dir=-1;
+  for(const rpm of [598,597,400]){
+    s.fans.top_mid.rpm=rpm;
+    const r=solve(validate(s));
+    // All three top ports are mounted as exhausts: negative signed flow enters the case.
+    const [rear,mid,front]=['top_rear','top_mid','top_front'].map(k=>r.fans[k].signedFlow);
+    assert.ok(rear>0&&front>0);
+    assert.equal(mid<0,rpm<598);
+    const intakeShare=Math.max(0,-mid)/(rear+Math.abs(mid)+front);
+    close((r.exhaust-s.room)*r.energy.airCapacity,150*intakeShare,1e-6);
+  }
+});
+
+test('carpet restricts the external floor intake, not the internal PSU shroud',()=>{
+  const standard=cpuOnlyAio(),flux={...fixed(),case:'antec_flux_pro'};
+  fit(flux,true);
+  function flows(s,key){
+    return [false,true].map(carpet=>{
+      s.design.carpet=carpet;
+      return solve(validate(s)).fans[key].q;
+    });
+  }
+  const [bare,covered]=flows(standard,'bottom_rear');
+  assert.ok(bare>covered&&covered>0);
+  // Isolate the two rows so a change in chamber pressure cannot mimic a local loss.
+  flux.fans.floor_rear.dir=1;
+  const [floor,carpetFloor]=flows(flux,'floor_rear');
+  flux.fans.floor_rear.dir=0;
+  flux.fans.bottom_rear.dir=1;
+  const [shroud,carpetShroud]=flows(flux,'bottom_rear');
+  assert.ok(floor>carpetFloor&&carpetFloor>0,`floor: ${floor} vs ${carpetFloor} CFM`);
+  assert.ok(shroud>0);close(carpetShroud,shroud);
+});
+
+test('dust includes simultaneous inward and outward leakage driven by a shroud fan',()=>{
+  const s={...fixed(),case:'antec_flux_pro'};
+  fit(s,true);
+  for(const f of Object.values(s.fans))f.dir=0;
+  close(solve(validate(s)).dust,0);
+  for(const dir of [1,-1]){
+    s.fans.bottom_rear.dir=dir;
+    const r=solve(validate(s));
+    assert.ok(r.net.internal>0&&r.net.fresh>0);
+    close(r.input,0);close(r.output,0);
+    // Both exterior paths are passive, so all incoming air uses the 45% leak factor.
+    close(r.dust,45);
+  }
+});
+
+test('monthly dust conserves incoming mass through floor filters and chamber leaks',()=>{
+  const s={...fixed(),case:'antec_flux_pro',twin:{...settings,months:1}};
+  fit(s,true);
+  for(const f of Object.values(s.fans))f.dir=0;
+  for(const key of ['bottom_rear','floor_rear']){
+    s.fans[key].dir=1;
+    const r=solve(validate(s)),{collected,passed}=aging(s)[1];
+    const grams=r.net.fresh*settings.dust*3600*settings.hours*30/1e6;
+    assert.ok(grams>0);
+    close(collected+passed,grams);
+    close(collected,key==='floor_rear'?r.fans[key].signedFlow*grams/r.net.fresh*s.design.bottom/100:0);
+    s.fans[key].dir=0;
+  }
+});
+
+test('at fixed radiator flow altitude raises coolant temperature and air stays below hot coolant',()=>{
+  const s=cpuOnlyAio();
+  for(const f of Object.values(s.fans))if(f.rad)f.rpm=400;
+  const sea=solve(validate(s));
+  s.design.altitude=4500;
+  const high=solve(validate(s));
+  close(high.radFlow,sea.radFlow);close(high.energy.radIn,sea.energy.radIn);
+  for(const r of [sea,high]){
+    assert.ok(r.energy.radOut<=r.loop.hot+1e-8,`${r.energy.radOut} vs ${r.loop.hot} °C`);
+    close(r.energy.liquid,150);close(r.coolant,(r.loop.hot+r.loop.cold)/2);
+  }
+  assert.ok(high.loop.hot>sea.loop.hot&&high.loop.cold>sea.loop.cold);
+});
+
+test('radiator air-side heat matches CPU power at sea level and at altitude',()=>{
+  const s=cpuOnlyAio();
+  for(const altitude of [0,3000]){
+    s.design.altitude=altitude;
+    const r=solve(validate(s)),{radIn,radOut,liquid,airCapacity}=r.energy;
+    assert.ok(r.radFlow>0&&r.net.fresh>0&&radOut>radIn);
+    close(liquid,150);
+    const capacityPerVolume=airCapacity/r.net.fresh;
+    close(capacityPerVolume*r.radFlow*(radOut-radIn),150,.01);
   }
 });
 

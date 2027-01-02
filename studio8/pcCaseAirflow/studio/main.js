@@ -784,8 +784,13 @@ function mountFeedback(issue,t) {
     CABLE_PATH_INTERFERENCE:t('Power cable interference. Reroute the cable in Digital twin.',''),
     MOUNT_CAPACITY:t('Panel capacity exceeded. Remove an extra fan.','Paneldeki fazla fanı çıkarın.'),
     MOUNT_THICKNESS:t('Thickness limit exceeded. Choose a thinner fan.','Daha ince bir fan seçin.'),
+    MOUNT_VERTICAL_REQUIRED:t('The HYTE Y60 requires a vertical graphics card.','Dikey ekran kartı yerleşimini seçin.'),
+    MOUNT_GPU_THICKNESS:t('The card exceeds the stock GPU thickness limit.','Daha ince bir ekran kartı seçin.'),
+    MOUNT_RISER_UNKNOWN:t('Estimated vertical position. Check the riser and power cable route. HYTE recommends 60 mm or less for cooling.',''),
     MOUNT_LINK_REQUIRED:t('Use linked UNI FAN units or remove a side fan.','Bağlı UNI FAN kullanın veya bir yan fanı çıkarın.'),
-    CLEARANCE_DEFICIT:t('Insufficient clearance. Move the obstructing part or use a smaller one.','Engel oluşturan parçayı taşıyın veya daha küçük bir parça seçin.'),
+    CLEARANCE_DEFICIT:issue.estimated
+      ?t('Estimated GPU cable clearance is insufficient. Check the card and connector dimensions.','Kart ve konnektör ölçülerini kontrol edin.')
+      :t('Insufficient clearance. Move the obstructing part or use a smaller one.','Engel oluşturan parçayı taşıyın veya daha küçük bir parça seçin.'),
     RADIATOR_ALIGNMENT:t('Reset the radiator fans together to align them.','Radyatör fanlarının konumunu birlikte sıfırlayın.'),
     RADIATOR_SUPPORT_UNKNOWN:t('Radiator support is uncertain. Check the board height and rail.',''),
     RADIATOR_SUPPORT:t('Choose a radiator size supported on this panel.','Panelin desteklediği bir radyatör boyutu seçin.'),

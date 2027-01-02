@@ -66,7 +66,10 @@ function dualSize(c,panel){
   return c[panel+'120']===3&&[2,3].includes(c[panel+'140']);
 }
 export function mountLimits(s){
-  const c=db.case[s.case];return s.twin&&c.step&&c.limits?{...c,...c.limits,...c.twinLimits}:c;
+  const c=db.case[s.case];
+  if(!c.step&&!c.assembly)return c;
+  const limits=c.limits??lowerMounts(s);
+  return {...c,limits,...limits,...c.twinLimits};
 }
 // One alternative diameter per row. The single lower row represents the
 // shroud in cases listing both a shroud and a separate chassis floor.
@@ -119,9 +122,9 @@ function tablePositions(s,table,cooler,target){
 export function adjustableRow(s,key){
   const c=mountLimits(s),panel=key.split('_')[0];
   if(panel==='floor')return isFlux(s);
-  const table=panel==='bottom'?lowerMounts(s):panelTable(s)??(s.twin&&c.assembly?c.limits:null);
+  const table=panel==='bottom'?lowerMounts(s):panelTable(s)??(c.assembly?c.limits:null);
   if(table)return !s.fans[key]?.rad&&[120,140].every(size=>rowKeys(panel,rowCapacity(table,panel,size)).includes(key));
-  if(panel==='rear'&&c.rear140&&c.step&&s.twin)return true;
+  if(panel==='rear'&&c.rear140&&c.step)return true;
   if(!dualSize(c,panel)||s.fans[key]?.rad)return false;
   return c[panel+'140']===3||!['top_mid','side_high'].includes(key);
 }
@@ -135,12 +138,12 @@ export function positions(s) {
   if(isFlux(s))for(const key of ['floor_rear','floor_front'])rows.push({key,size:db.fan[s.fans?.floor_rear?.model]?.size===140?140:120,rad:false});
   return rows;
 }
-function basePositions(s) {
+function basePositions(s,legacy=false) {
   const geom = variant(s),
-    c = mountLimits(s),modern=s.twin&&c.step&&c.assembly,
+    c = legacy?db.case[s.case]:mountLimits(s),modern=!legacy&&c.assembly,
     cooler = db.cooler[s.cooler],
     rad = cooler.type === 'aio',
-    side = sideIntake(s),
+    side = legacy?c.panel==='side'||s.case!=='lian_li_a3_matx'&&!!c.sideMount:sideIntake(s),
     target = s.case==='apnx_v2' ? s.apnxPanel??(s.frontRad?'side':'upper') : s.frontRad ? (side ? 'side' : 'front') : 'top';
   const table=panelTable(s);
   if(table)return tablePositions(s,table,cooler,target);
@@ -149,7 +152,7 @@ function basePositions(s) {
   const rowSize=panel=>{
     const anchor={side:'side_mid',front:'front_high',top:'top_rear',bottom:'bottom_rear',rear:'rear'}[panel];
     const previous=s.fans?.[anchor];
-    if((dualSize(c,panel)||modern&&panel==='rear'&&c.rear140)&&previous&&!previous.rad)return db.fan[previous.model]?.size;
+    if((dualSize(c,panel)||panel==='rear'&&c.assembly&&c.limits?.rear140)&&previous&&!previous.rad)return db.fan[previous.model]?.size;
   };
   const keys = Object.keys(slots).filter((k) => {
     if(/^(floor|upper)_/.test(k))return false;
@@ -214,7 +217,7 @@ function basePositions(s) {
     return {key,size,rad:onRad};
   });
 }
-export function fit(s, reset = false) {
+export function fit(s, reset = false, onlyPanel = null) {
   const cooler = db.cooler[s.cooler],
     idle = variant(s) === 'viewer';
   if(s.case!=='apnx_v2'||cooler.type!=='aio')delete s.apnxPanel;
@@ -223,11 +226,13 @@ export function fit(s, reset = false) {
     s.frontRad = false;
     delete s.pull;
   }
-  const prev = s.fans, mounts=positions(s),assembly=s.twin&&db.case[s.case].assembly;
+  const prev = s.fans, mounts=positions(s),assembly=db.case[s.case].assembly;
   const lower=bottomRow(s);
-  s.fans = {};
+  const selected=key=>!onlyPanel||key.split('_')[0]===onlyPanel;
+  s.fans = onlyPanel?Object.fromEntries(Object.entries(prev).filter(([key])=>!selected(key))):{};
   if(s.mounts)s.mounts={...s.mounts};
   for (const { key, size, rad } of mounts) {
+    if(!selected(key))continue;
     const model = rad ? cooler.fan_model : size===170?'v6_inf170':assembly==='inf217'&&key==='rear'&&size===140?'v6_inf140':assembly==='sup01'&&key.startsWith('bank_')?'v6_sup120':`standard_${size}`;
     const dir = key==='bank_rear'?1:key==='bank_center'||key==='bank_front'?0:assembly==='sup01'&&rad?-1:!rad&&panelTable(s)&&(!prev[key]||/^(bottom|side)_/.test(key))?0:idle
       ? key.startsWith('front')
@@ -235,7 +240,7 @@ export function fit(s, reset = false) {
         : key === 'top_front'
           ? -1
           : 1
-        : !rad&&(addedMount(mountLimits(s),key)||key==='rear_low'||s.twin&&db.case[s.case].assembly&&/^(bottom|side)_/.test(key)) ? 0 : /^(front|bottom|side|aux)/.test(key)
+        : !rad&&(addedMount(mountLimits(s),key)||key==='rear_low'||assembly&&/^(bottom|side)_/.test(key)) ? 0 : /^(front|bottom|side|aux)/.test(key)
         ? 1
         : key === 'top_front' && !rad
           ? 0
@@ -283,7 +288,7 @@ export function incompatibility(s) {
     (s.frontRad ? c.front : c.roof)
   )
     return 'Bu panelde ' + cooler.radiator_size + ' mm radyatör desteği yok. Diğer montajı deneyin.';
-  if (s.frontRad && (s.twin&&c.assembly==='a3'?c.depth:c.height) < (cooler.radLength ?? cooler.radiator_size + 20))
+  if (s.frontRad && (c.assembly==='a3'?c.depth:c.height) < (cooler.radLength ?? cooler.radiator_size + 20))
     return `${cooler.radiator_size} mm ön radyatör bu yüksekliğe sığmıyor.`;
   if (!s.frontRad && (cooler.radLength ?? cooler.radiator_size + 30) > c.depth)
     return 'Radyatör ve bağlantılar için üst panel kısa.';
@@ -498,11 +503,13 @@ function estimate(s, [w, g], overrides, d,geo) {
     0.35 * entering('front_mid');
   const nearCPU = geo?localSupply(geo,fans,geo.cpu):
     entering('rear') + entering('rear_low') + entering('top_rear') + 0.55 * (entering('front_high') + entering('side_high'));
-  const radIntake=rad.some(f=>f.dir===1);
+  // The network has already resolved each port's actual direction.
+  const radIntake=radFlow ? rad.reduce((q,f)=>q+(f.dir===1?f.q:0),0)*cfm/radFlow : 0;
+  const volumetricCapacity=1204*Math.exp(-d.altitude/8500);
+  const freshCapacity=volumetricCapacity*fresh*cfm;
   const rise =
-    ((g * ({ blower: 0.25, hybrid: 0.2 }[d.type] ?? 1) + (!rad.length || radIntake ? w : 0)) /
-      (1204 * fresh * cfm)) *
-    Math.exp(d.altitude / 8500) *
+    ((g * ({ blower: 0.25, hybrid: 0.2 }[d.type] ?? 1) + (rad.length ? w*radIntake : w)) /
+      freshCapacity) *
     (d.desk ? 1.18 : 1) *
     (s.case === 'open' ? 0.35 : d.glass ? 0.7 : 1);
   const t=s.twin;
@@ -510,13 +517,22 @@ function estimate(s, [w, g], overrides, d,geo) {
   const bound=t?Math.min(.55,(.24*t.cabinet+.16*Math.exp(-d.wall/45)+.12*Math.exp(-t.clearance/55))/(1+t.wind)):0;
   if(net)net.exterior=exterior(geo,fans,bound);
   const recirculated=net?net.exterior.ratio:bound;
-  const ambientIn=s.room+(t?(rise+(t.boardW+psuLoss)/(1204*fresh*cfm))*recirculated/(1-recirculated)*(1+.0003*(t.humidity-50)):0);
-  const inlet=ambientIn+(t?t.boardW/(1204*fresh*cfm)*(1+.0003*(t.humidity-50)):0);
+  const ambientIn=s.room+(t?(rise+(t.boardW+psuLoss)/freshCapacity)*recirculated/(1-recirculated)*(1+.0003*(t.humidity-50)):0);
+  const inlet=ambientIn+(t?t.boardW/freshCapacity*(1+.0003*(t.humidity-50)):0);
   const gpuIn = inlet + rise * (0.38 + 1.05 / (1 + nearGPU / 24));
   const cpuIn =
     inlet +
-    (radIntake ? 0 : (rise * (geom === 'viewer' ? 0.16 : rad.length ? 0.48 : 1.3)) / (1 + nearCPU / 50));
+    (1-radIntake)*rise*(geom === 'viewer' ? 0.16 : rad.length ? 0.48 : 1.3) / (1 + nearCPU / 50);
   const loop=rad.length?liquid(cpuSpec,c,d.pump,w,radFlow,cpuIn):null;
+  // Keep the archived hydraulic solution and fin UA. At positive flow use
+  // the actual air heat capacity rate on both sides of the exchanger.
+  if(loop&&radFlow>0){
+    const minCapacity=Math.min(loop.C,volumetricCapacity*radFlow);
+    const conductance=-minCapacity*Math.expm1(-loop.ua/minCapacity);
+    loop.hot=cpuIn+w/conductance;
+    loop.cold=loop.hot-loop.delta;
+    loop.mean=(loop.hot+loop.cold)/2;
+  }
   const coolant = loop?.mean??null;
   const gpuT =
     gpuIn +
@@ -526,7 +542,7 @@ function estimate(s, [w, g], overrides, d,geo) {
         resistance(gpu,gpuSpec,'gpu') *
           (0.04 / gpu.flow) ** 0.45 *
           { single: 1.25, quad: 0.97, dual: 1.12, triple: 1, blower: 1.3, hybrid: 0.72, pass: 0.94 }[d.type] *
-          (!d.gpuMount && d.vertical && !d.glass && !(s.twin&&shape.assembly==='sup01') ? 1.1 : 1) +
+          (!d.gpuMount && d.vertical && !d.glass && shape.assembly!=='sup01' ? 1.1 : 1) +
           (s.calibration?.[1] ?? 0),
       );
   const cpuT =
@@ -537,22 +553,26 @@ function estimate(s, [w, g], overrides, d,geo) {
         resistance(c,cpuSpec,'cooler') * (rad.length ? (1/loop.q)**.25 : (1500/c.default_rpm)**.45) +
           (s.calibration?.[0] ?? 0)+(t?.pressure ? .015*(Math.sqrt(250/t.pressure)-1):0),
       );
-  const dust = Math.min(
+  // Opposite chamber leaks cancel in the net fan balance. Count gross ingress
+  // in CFM, without the 8 CFM lower bound used for thermal estimates.
+  const incoming=net?net.fresh/cfm:Math.max(input,output);
+  const leakIn=Math.max(0,incoming-input);
+  const dust = incoming ? Math.min(
     100,
     (100 *
       (Object.keys(fans).reduce(
          (n, k) => n + (k === 'aux'||fans[k].external===false ? 0 : entering(k) * (1 - filterRate(d,k.split('_')[0]))),
         0,
       ) +
-        Math.max(0, output - input) * 0.45)) /
-      fresh,
-  );
-  const heat=w+g+(t?.boardW??0)+psuLoss,airCapacity=1204*(net?.fresh??fresh*cfm)*Math.exp(-d.altitude/8500);
+        leakIn * 0.45)) /
+      incoming,
+  ) : 0;
+  const heat=w+g+(t?.boardW??0)+psuLoss,airCapacity=volumetricCapacity*(net?.fresh??fresh*cfm);
   const radPower=loop?loop.C*(loop.hot-loop.cold):0;
-  const energy={heat,airCapacity,liquid:radPower,radIn:loop?cpuIn:null,radOut:loop&&radFlow?cpuIn+radPower/(1204*radFlow):null,
+  const energy={heat,airCapacity,liquid:radPower,radIn:loop?cpuIn:null,radOut:loop&&radFlow?cpuIn+radPower/(volumetricCapacity*radFlow):null,
     mixedOutlet:airCapacity>1e-6?ambientIn+heat/airCapacity:null,localGPU:nearGPU,localCPU:nearCPU};
   return {
-    net,energy,fans,
+    net,energy,fans,leakIn,
     input,
     output,
     p,
@@ -651,7 +671,36 @@ export function validate(s) {
   if(alignment)throw Object.assign(Error(alignment.description),alignment);
   // Added holes in a mounting row must not silently install extra fans in old profiles.
   const lower=bottomRow(s);
-  const expected=positions(s);
+  let expected=positions(s);
+  let legacyAssembly=false;
+  // RC9 stored the generic quick-picker rows without the STEP assembly.
+  // Accept only the old schema; keep every fan and let clearance block
+  // undocumented mounts until the user explicitly reselects the case.
+  if(enclosure.assembly&&!s.panelLayout){
+    const matches=rows=>Object.keys(s.fans).every(k=>rows.some(r=>r.key===k))&&rows.every(({key,size,rad})=>{
+      const f=s.fans[key];
+      if(!f&&!rad&&lower?.keys.includes(key))return true;
+      return f?.rad===rad&&db.fan[f.model]?.size===size;
+    });
+    if(!matches(expected)){
+      let old=basePositions(s,true);
+      // Diameter edits replace a complete shared row. Keep unrelated RC9
+      // rows intact and require the full slot set for the chosen diameter.
+      for(const panel of ['top','front','side','rear']){
+        const inPanel=({key})=>key.split('_')[0]===panel;
+        const row=expected.filter(inPanel);
+        if(!row.length||row.some(r=>r.rad)||!old.some(inPanel))continue;
+        if(Object.keys(s.fans).filter(key=>inPanel({key})).length!==row.length)continue;
+        if(!row.some(r=>adjustableRow(s,r.key)))continue;
+        if(row.every(r=>db.fan[s.fans[r.key]?.model]?.size===r.size))
+          old=[...old.filter(r=>!inPanel(r)),...row];
+      }
+      if(matches(old)){
+        expected=old;
+        legacyAssembly=true;
+      }
+    }
+  }
   for(const {key,size,rad} of expected){
     if(!rad&&!Object.hasOwn(s.fans,key)&&(key.startsWith('floor_')||addedMount(enclosure,key)||lower?.keys.includes(key)))
       s.fans={...s.fans,[key]:{model:`standard_${size}`,dir:0,rad:false,rpm:1100,pwm:false}};
@@ -669,7 +718,7 @@ export function validate(s) {
         between(f.rpm, 400, db.fan[f.model].max_rpm) &&
         [-1, 0, 1].includes(f.dir) &&
         f.rad === rad &&
-        (!rad || f.dir === (s.frontRad&&!(s.twin&&enclosure.assembly==='sup01') ? 1 : -1)) &&
+        (!rad || f.dir === (s.frontRad&&(legacyAssembly||enclosure.assembly!=='sup01') ? 1 : -1)) &&
         typeof f.pwm === 'boolean',
     );
     if (f.curve !== undefined) {
@@ -677,7 +726,11 @@ export function validate(s) {
       f.curve = parseCurve(f.curve.map((r) => r.join(',')).join('\n'));
     }
   }
-  check(!incompatibility(s));
+  // Retain RC9 AIO drafts whose previously unspecified radiator support
+  // has since been narrowed. assess() still rejects these for simulation.
+  const oldRadiator=legacyAssembly&&(['sup01','v100'].includes(enclosure.assembly)||s.case==='lian_li_a3_matx')||
+    !s.panelLayout&&['NZXT H6 Flow','NZXT H6 Flow RGB','HYTE Y60','HYTE Y70'].includes(enclosure.name);
+  check(!incompatibility(s)||oldRadiator&&db.cooler[s.cooler].type==='aio');
   return s;
 }
 export function foamLayout(s) {

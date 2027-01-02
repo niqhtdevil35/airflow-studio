@@ -1,5 +1,5 @@
 import {cfm,copy,db,solve,validate} from './engine.js';
-import {layout} from './design.js';
+import {filterRate,layout} from './design.js';
 import {spec,thermal} from './engineering.js';
 import {wiring,hoses} from './twin-settings.js';
 import {CatmullRomCurve3,TubeGeometry,Vector3} from 'three';
@@ -64,10 +64,10 @@ export function aging(s){
     history.push({month,collected,passed,q:r.input,cpu:r.cpuT,gpu:r.gpuT,dirty:design.dirty});
     const grams=t.dust*cfm*3600*t.hours*30/1e6;
     for(const [key,f] of Object.entries(r.fans))if(f.dir===1&&f.external&&key!=='aux'){
-      const captured=design[key.startsWith('bank_')?'side':key.split('_')[0]]/100;
+      const captured=filterRate(design,key.split('_')[0]);
       collected+=grams*f.q*captured;passed+=grams*f.q*(1-captured);
     }
-    passed+=grams*Math.max(0,r.output-r.input);
+    passed+=grams*r.leakIn;
   }
   return history;
 }

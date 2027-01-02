@@ -4,9 +4,11 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {Ray,Raycaster,Vector3,BufferGeometry,Float32BufferAttribute} from 'three';
 import {raster} from './cad.js';
 import {importMesh,surfaceParts} from './mesh.js';
-import {solve,copy,validate,fit,initial,incompatibility} from './engine.js';
+import {solve,copy,validate,fit,initial,incompatibility,db,adjustableRow} from './engine.js';
 import {layout} from './design.js';
-import {assess,apnx,selectPart,previewMount} from './compatibility.js';
+import {library} from './hardware.js';
+import {assess,apnx,selectAssembly,selectPart,previewMount} from './compatibility.js';
+import {settings} from './twin-settings.js';
 import {penetration,railDeviation} from './mount.js';
 import {caseInput,case8Input} from './case-input.js';
 import {lattice} from './lbm.js';
@@ -15,6 +17,123 @@ import * as analysis from './analysis.js';
 const folder=new URL('../../Airflow_Studio_6_Profiller/',import.meta.url);
 export const profile=id=>validate(JSON.parse(readFileSync(new URL(id+'.json',folder))).studio);
 const studio8=id=>validate(JSON.parse(readFileSync(new URL(`../../profiles/${id}.json`,import.meta.url))).studio);
+
+// Mirror tRemove in twin-ui.js; the physical mounting stays in the profile.
+function withoutTwin(s){
+  const next=copy(s);
+  delete next.twin;delete next.calibration;
+  return validate(next);
+}
+
+function assemblyGeometry(s){
+  const {fans,supply,gpu,frontCard}=layout(s);
+  const slots=Object.fromEntries(fans.map(({key,panel,p,normal,size,surface,exterior})=>
+    [key,{panel,p,normal,size,u:surface.u,origin:surface.origin,exterior,dir:s.fans[key].dir}]));
+  return {slots,psu:supply.p,psuSize:supply.size,frontCard,gpu:gpu.p};
+}
+
+for(const id of ['v100','a3','sup01','l207'])test(`${id}: removing twin preserves assembly geometry and occupied slots`,()=>{
+  const on=studio8(id),before=assemblyGeometry(on);
+  assert.equal(assess(on).status,'PASS');
+  const off=withoutTwin(on);
+  assert.deepEqual(assemblyGeometry(off),before);
+  assert.equal(assess(off).status,'PASS');
+});
+
+test('v100: removing twin keeps all three CFD intakes on the side, not the front glass',()=>{
+  const on=studio8('v100');
+  const centers=layout(on).occupied.filter(a=>a.panel==='side').map(a=>a.fanCenter);
+  assert.equal(centers.length,3);
+  for(const s of [on,withoutTwin(on)]){
+    const {fans}=caseInput(s);
+    assert.equal(fans.filter(f=>f.panel==='front').length,0);
+    assert.deepEqual(fans.filter(f=>f.panel==='side').map(f=>f.center),centers);
+  }
+});
+
+function checkPanelFrames(s,expected){
+  const {D,H,W,fans}=layout(validate(s)),issues=[];
+  // Count even empty slots: dropping an offending fan is not a valid fit.
+  for(const [panel,[count,diameter]] of Object.entries(expected)){
+    assert.deepEqual(fans.filter(a=>a.panel===panel).map(a=>a.diameter),Array(count).fill(diameter),panel);
+  }
+  for(const [i,a] of fans.entries()){
+    for(const [axis,limit] of [D,H,W].entries()){
+      const over=a.size[axis]/2-Math.min(a.p[axis],limit-a.p[axis]);
+      if(!(over<=1e-8))issues.push(`${a.key} ${'XYZ'[axis]} outside by ${over} mm`);
+    }
+    for(const b of fans.slice(i+1)){
+      const overlap=penetration(a,b);
+      if(!(overlap<=1e-8))issues.push(`${a.key}/${b.key} overlap ${overlap} mm`);
+    }
+  }
+  assert.deepEqual(issues,[]);
+}
+
+const panelCase=id=>validate(selectAssembly({...initial(),twin:{...settings}},id,true));
+test('Core V21: panel frames fit without overlap with two 140 mm roof fans',()=>{
+  checkPanelFrames(panelCase('v4_1mx6gih_es0j91'),{top:[2,140]});
+});
+test('Core V21: panel frames fit without overlap after switching to four 120 mm roof fans',()=>{
+  const s=selectPart(panelCase('v4_1mx6gih_es0j91'),'fan','standard_120','top_rear');
+  checkPanelFrames(s,{top:[4,120],front:[2,120],rear:[1,120],side:[2,120],bottom:[2,120]});
+});
+test('Node 804: panel frames fit without overlap across four front and four roof slots',()=>{
+  checkPanelFrames(panelCase('v4_c2f1eu_k1dbsw'),{front:[4,120],top:[4,140],rear:[2,120]});
+});
+
+for(const [id,depths] of [['v4_c2f1eu_k1dbsw',[3.5,8,1.5]],['v4_1mx6gih_es0j91',[2,17]]])
+test(`${id}: estimated cube component collisions remain blocking for CFD`,()=>{
+  const s=selectPart(selectPart(initial(),'case',id),'fan','standard_120','top_rear');
+  s.gpu='rtx_4070';
+  for(const f of Object.values(s.fans)){f.dir=1;f.model='standard_120';}
+  const report=assess(validate(s));
+  const hits=report.findings.filter(f=>f.code==='MOUNT_CLEARANCE_COLLISION');
+  assert.deepEqual(hits.map(f=>f.actual),depths);
+  for(const f of hits){
+    assert.equal(f.allowed,1);assert.equal(f.unit,'mm');
+    assert.equal(f.blocksCfd,true);assert.equal(f.status,'FAIL');
+    assert.match(f.description,/tahmini yerleşim/);
+  }
+  assert.throws(()=>caseInput(s),{code:'CFD_MECHANICAL_BLOCKED'});
+});
+
+test('short cube previews keep estimated front frames inside the shell',()=>{
+  for(const id of ['v4_dhpzuj_1j40iah','v4_1ekc7xb_1xtkhl7'])
+    checkPanelFrames(selectPart(initial(),'case',id),{front:[2,120]});
+});
+
+test('documented diameter combinations keep all fan frames clear of one another',()=>{
+  for(const id of library.case){
+    if(!db.case[id].limits)continue;
+    const s=selectPart(initial(),'case',id),variants=[s],seen=new Set();
+    for(const [key,f] of Object.entries(s.fans)){
+      const panel=key.split('_')[0];
+      if(seen.has(panel)||!adjustableRow(s,key))continue;
+      seen.add(panel);
+      const model=db.fan[f.model].size===120?'standard_140':'standard_120';
+      variants.push(...variants.map(x=>selectPart(x,'fan',model,key)));
+    }
+    for(const x of variants){
+      const g=layout(validate(x));
+      for(const [i,a] of g.fans.entries()){
+        if(!a.exterior)assert.ok(a.p.every((v,j)=>Math.min(v,[g.D,g.H,g.W][j]-v)>=a.size[j]/2-1e-8),`${id}/${a.key}`);
+        for(const b of g.fans.slice(i+1))
+          assert.ok(penetration(a,b)<=1e-8,`${id}: ${a.key}/${b.key} overlap ${penetration(a,b)} mm`);
+      }
+    }
+  }
+});
+test('multi-column templates keep each bolt line on its carrier without the twin',async()=>{
+  for(const id of ['v4_c2f1eu_k1dbsw','v4_1mx6gih_es0j91']){
+    const s=panelCase(id);
+    for(const variant of [s,selectPart(s,'fan','standard_120','top_rear')]){
+      const off=withoutTwin(variant);
+      assert.deepEqual(layout(off).fans,layout(variant).fans);
+      await checkSeats(off,id);
+    }
+  }
+});
 
 // Only texture painting requires a canvas. Probe the actual batched case triangles.
 async function caseScene(s){
@@ -123,7 +242,14 @@ test('first contact at all bolt lines, including empty slots and radiator rows',
   await checkSeats(s,'pull');
 });
 
-for(const id of ['lian_li_lancool_207','full','v4_1pl7koc_ifdgdw'])test(`${id}: grille clears the mounting face`,async()=>{
+test('O11 Air Mini: front and rear carriers clear the three-fan roof',async()=>{
+  const roof=selectPart(panelCase('v4_xvwf5q_1352sge'),'fan','standard_120','top_rear');
+  const s=selectPart(roof,'fan','standard_140','front_mid');
+  checkPanelFrames(s,{front:[2,140],rear:[1,120],top:[3,120]});
+  await checkSeats(s,s.case);
+});
+
+for(const id of ['lian_li_lancool_207','full','v4_1pl7koc_ifdgdw','v4_sp0hkq_1flouvq'])test(`${id}: grille clears the mounting face`,async()=>{
   await checkSeats(selectPart(initial(),'case',id),id);
 });
 

@@ -138,8 +138,9 @@ function mountingSheets(geo,panel,shell,mesh,root,metal){
     // The SUP01 rear fan is outside; its opposite face meets the enclosure.
     if(a.exterior){face.addScaledVector(normal,a.thickness);normal.negate()}
     const d=face.dot(normal);
-    // VM banks run across v. Each bolt column needs its own pair of rails.
-    const column=a.panel==='bank'?dot(origin,v).toFixed(5):'';
+    // Vertical carriers need separate bolt rails per column. Horizontal
+    // carriers already share one full-width perforated sheet.
+    const column=Math.abs(n[1])<.98?dot(origin,v).toFixed(5):'';
     const key=a.panel+':'+d.toFixed(5)+':'+column;
     if(!rows.has(key))rows.set(key,{axis:a.panel,normal,d,u:V(...u),v:a.exterior?V(...v).negate():V(...v),slots:[]});
     rows.get(key).slots.push(a);
@@ -542,7 +543,7 @@ export function chassis(s, focus, slot,studio=false,redraw=()=>{},budget=budgets
     }
       mesh(root,g,0,0,0,window?0xaad6ee:({steel:metal,edge:0x454f5d,wood:0x996037,light:design.rgb?0x44e4ec:edge,trim:gray,drivePlates:gray})[key],key!=='light'||!design.rgb,window?{transparent:true,depthWrite:false,opacity:product.assembly==='a3'?.22:key==='glass'?.06:.14}:{});
   }
-  if(cad&&!focus&&s.twin&&['vmd','d207'].includes(product.assembly)){
+  if(cad&&!focus&&['vmd','d207'].includes(product.assembly)){
     // STEP bodies 274 and 112 locate the glass. Active area uses the published
     // diagonal and aspect ratio; the display shows the fast model, not telemetry.
     const front=product.assembly==='d207',w=front?1600:1920,h=front?720:462;
@@ -1615,11 +1616,16 @@ export function viewer(container, select, drop, move) {
     yaw = pitch = 0;
   }
   if (playing) raf = requestAnimationFrame(animate);
+  // A cleared canvas can still have a previous flow frame in the compositor.
+  // Keep pointer picking active and the 2D fallback visible if WebGL is lost.
+  function syncOverlay(){
+    screen.style.opacity=style==='product'&&renderer&&!lost?'0':'1';
+  }
   base.addEventListener('webglcontextlost',event=>{
-    event.preventDefault();lost=true;draw();
+    event.preventDefault();lost=true;syncOverlay();draw();
   });
   base.addEventListener('webglcontextrestored',()=>{
-    lost=false;scene.environment=null;environment?.dispose();environment=null;
+    lost=false;syncOverlay();scene.environment=null;environment?.dispose();environment=null;
     keyLight.shadow.map?.dispose();keyLight.shadow.map=null;
     signature=null;resize(false);
     if(state)api.update(state,result);
@@ -1639,7 +1645,7 @@ export function viewer(container, select, drop, move) {
       return this.camera();
     },
     mounting(on){mounting=on;drawBase();},
-    style(value){style=value;mounting=value==='mount';this.update(state,result)},
+    style(value){style=value;mounting=value==='mount';syncOverlay();this.update(state,result)},
     layers(excluded){hidden=new Set(excluded);model.hidden=hidden;for(const m of model.group.children)m.visible=!hidden.has(m.userData.section);if(renderer)renderer.shadowMap.needsUpdate=true;drawBase()},
     camera(value){if(value){({yaw,pitch,zoom}=value);drawBase()}return {yaw,pitch,zoom}},
     gpuCenters(){return {expected:model.geo.gpuMount?.fanCenters,
